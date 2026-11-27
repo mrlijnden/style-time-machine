@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Palm OS (2003) — components. Requires tokens.css.
+   Rounded-top indigo title tab, dotted-underline fields, dotted-border
+   selector triggers, rounded 1px command buttons, and 3px modal dialogs.
+   ========================================================================== */
+
+.palm {
+  margin: 0;
+  min-height: 100%;
+  background: var(--palm-backdrop);
+  color: var(--palm-ink);
+  font-family: var(--palm-font);
+  font-size: var(--palm-text-m);
+  line-height: var(--palm-line);
+  -webkit-font-smoothing: none;
+}
+.palm *, .palm *::before, .palm *::after { box-sizing: border-box; }
+.palm ::selection { background: var(--palm-select-bg); color: var(--palm-select-ink); }
+.palm a:not([class]) { color: var(--palm-accent); text-underline-offset: 2px; }
+.palm-address a { color: var(--palm-accent); text-underline-offset: 2px; }
+.palm :focus-visible { outline: 2px solid var(--palm-accent); outline-offset: 2px; }
+
+.palm-skip { position: absolute; left: -9999px; }
+.palm-skip:focus { position: fixed; left: 8px; top: 8px; z-index: 100; padding: 4px 10px; background: var(--palm-accent); color: var(--palm-on-accent); text-decoration: none; }
+
+/* ---------- LCD Screen Container ---------- */
+.palm-screen {
+  max-width: var(--palm-max-w);
+  margin: 0 auto;
+  min-height: 100%;
+  background: var(--palm-bg);
+  border-left: 2px solid var(--palm-accent);
+  border-right: 2px solid var(--palm-accent);
+}
+@media (max-width: 600px) {
+  .palm { background: var(--palm-bg); }
+  .palm-screen { border: 0; }
+}
+
+/* ---------- Form Title Tab Bar [O] (palm-os/1.png, 4.png) ---------- */
+.palm-tabbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  padding: 6px var(--palm-pad) 0 0;
+  background: var(--palm-bg);
+  border-bottom: 2px solid var(--palm-accent);
+}
+.palm-tabbar__tab {
+  margin: 0;
+  padding: 4px 14px 3px 12px;
+  background: var(--palm-accent);
+  color: var(--palm-on-accent);
+  border-top-right-radius: var(--palm-tab-radius);
+  font-size: var(--palm-text-l);
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.palm-tabbar__right {
+  display: flex; align-items: center; gap: 10px;
+  padding-bottom: 4px;
+}
+
+/* Sub-section tab header */
+.palm-subtab {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  padding: 12px var(--palm-pad) 0 0;
+  border-bottom: 2px solid var(--palm-accent);
+}
+.palm-subtab__title {
+  margin: 0;
+  padding: 2px 12px 2px 12px;
+  background: var(--palm-accent);
+  color: var(--palm-on-accent);
+  border-top-right-radius: var(--palm-tab-radius);
+  font-size: var(--palm-text-m); font-weight: 700; line-height: 1.2;
+}
+.palm-subtab__meta { padding-bottom: 3px; font-size: var(--palm-text-s); }
+
+/* Pop-up Trigger (e.g. "▾ Unfiled") [O] (palm-os/1.png) */
+.palm-trigger {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 4px; border: 0; background: transparent; color: var(--palm-ink);
+  font: inherit; font-size: var(--palm-text-s); font-weight: 400; cursor: pointer;
+}
+.palm-trigger:hover, .palm-trigger:active { background: var(--palm-accent); color: var(--palm-on-accent); }
+
+/* ---------- Command Buttons [O] (palm-os/1..4.png: 1px black, stepped rounded corners, regular weight) ---------- */
+.palm-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.palm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 64px; min-height: 30px; padding: 3px 12px;
+  border: 1px solid var(--palm-ink);
+  border-radius: var(--palm-btn-radius);
+  background: var(--palm-bg); color: var(--palm-ink);
+  font: inherit; font-size: var(--palm-text-s); font-weight: 400;
+  text-decoration: none; cursor: pointer;
+}
+.palm-btn:hover { box-shadow: inset 0 0 0 1px var(--palm-ink); }
+.palm-btn:active, .palm-btn.is-active {
+  background: var(--palm-accent); color: var(--palm-on-accent); border-color: var(--palm-accent);
+}
+/* Disabled: Palm hid unusable buttons; when one must stay visible, draw it grey. */
+.palm-btn:disabled { border-color: var(--palm-dot); color: var(--palm-dot); background: var(--palm-bg); box-shadow: none; cursor: default; }
+
+/* ---------- Push Button Strip [O] (palm-os/2.png "abc|123|Int'l", 4.png) ---------- */
+.palm-pushgroup { display: inline-flex; border: 1px solid var(--palm-ink); background: var(--palm-bg); }
+.palm-push {
+  min-width: 46px; min-height: 28px; padding: 2px 10px;
+  border: 0; border-left: 1px solid var(--palm-ink);
+  background: var(--palm-bg); color: var(--palm-ink);
+  font: inherit; font-size: var(--palm-text-s); font-weight: 400; cursor: pointer;
+}
+.palm-push:first-child { border-left: 0; }
+.palm-push[aria-pressed="true"] {
+  background: var(--palm-accent); color: var(--palm-on-accent); font-weight: 700;
+}
+
+/* ---------- Dotted-Underline Text Fields & Dotted Selector Triggers [O] (palm-os/1.png, 2.png) ---------- */
+.palm-form { padding: 12px var(--palm-pad); }
+.palm-formrow {
+  display: grid; grid-template-columns: 1fr; gap: 4px;
+  align-items: baseline; margin-bottom: 10px;
+}
+@media (min-width: 500px) {
+  .palm-formrow { grid-template-columns: 132px minmax(0, 1fr); gap: 10px; }
+  .palm-label { text-align: right; }
+}
+.palm-label { font-weight: 700; font-size: var(--palm-text-s); }
+.palm-required { color: var(--palm-accent); margin-left: 2px; }
+
+.palm-field, .palm input[type="date"] {
+  width: 100%; min-height: 30px; padding: 3px 2px;
+  border: 0; border-bottom: 1px dotted var(--palm-dot); border-radius: 0;
+  background: transparent; color: var(--palm-ink);
+  font: inherit; font-size: var(--palm-text-m); font-weight: 400;
+}
+.palm-field:disabled { color: var(--palm-ink-muted); border-bottom-color: transparent; }
+.palm-field:focus { border-bottom: 2px solid var(--palm-accent); outline: none; }
+.palm-field[aria-invalid="true"] { border-bottom: 2px solid var(--palm-error); }
+/* Ruled multi-line Palm notepad field [O] (palm-os/2.png) */
+textarea.palm-field, .palm-field--ruled {
+  min-height: 90px; line-height: 28px; resize: vertical;
+  border-bottom: 0;
+  background-image: repeating-linear-gradient(180deg, transparent 0 26px, var(--palm-dot) 26px 27px, transparent 27px 28px);
+}
+.palm-error { margin: 2px 0 0; font-size: var(--palm-text-xs); color: var(--palm-error); font-weight: 700; }
+.palm-error[hidden] { display: none; }
+
+/* Dotted-border Selector Trigger [O] (palm-os/1.png "10/31/01") */
+.palm-selector {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 8px;
+  border: 1px dotted var(--palm-ink);
+  background: var(--palm-bg); color: var(--palm-ink);
+  font: inherit; font-size: var(--palm-text-m); font-weight: 400;
+  cursor: pointer;
+}
+.palm-selector:hover, .palm-selector:active {
+  background: var(--palm-accent); color: var(--palm-on-accent); border-style: solid; border-color: var(--palm-accent);
+}
+
+/* Checkboxes */
+.palm-option { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; margin-right: 14px; cursor: pointer; font-size: var(--palm-text-s); }
+.palm-check {
+  appearance: none; -webkit-appearance: none;
+  width: 15px; height: 15px; margin: 0;
+  border: 1px solid var(--palm-ink); background: var(--palm-bg);
+  display: inline-grid; place-content: center; cursor: pointer;
+}
+.palm-check:checked::before {
+  content: ""; width: 8px; height: 5px; margin-top: -2px;
+  border: solid var(--palm-ink); border-width: 0 0 2px 2px; transform: rotate(-45deg);
+}
+
+.palm-check:disabled { border-color: var(--palm-dot); cursor: default; }
+.palm-check:disabled::before { border-color: var(--palm-dot); }
+.palm-option:has(:disabled) { color: var(--palm-ink-muted); cursor: default; }
+
+/* Pop-up list (opened from a ▾ trigger) [O]: 1px black box drawn over the
+   trigger, current item inverted; scroll arrows when longer than the screen. */
+.palm-popuplist {
+  margin: 0; padding: 1px 0; list-style: none; width: max-content; min-width: 120px;
+  border: 1px solid var(--palm-ink); background: var(--palm-bg);
+  box-shadow: 2px 2px 0 var(--palm-ink);
+}
+.palm-popuplist__item { padding: 2px 10px; font-size: var(--palm-text-s); cursor: pointer; }
+.palm-popuplist__item[aria-selected="true"], .palm-popuplist__item:hover { background: var(--palm-accent); color: var(--palm-on-accent); }
+
+/* Slider (Palm OS 3.5+) [A]: 1px track with a solid end-to-thumb fill and a
+   small rounded black-outlined thumb. */
+.palm-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 20px; margin: 0; background: transparent; cursor: pointer; }
+.palm-slider::-webkit-slider-runnable-track { height: 3px; border: 1px solid var(--palm-ink); background: var(--palm-bg); }
+.palm-slider::-moz-range-track { height: 3px; border: 1px solid var(--palm-ink); background: var(--palm-bg); }
+.palm-slider::-moz-range-progress { height: 3px; background: var(--palm-accent); }
+.palm-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 10px; height: 16px; margin-top: -8px; border: 1px solid var(--palm-ink); border-radius: 3px; background: var(--palm-accent); }
+.palm-slider::-moz-range-thumb { width: 8px; height: 14px; border: 1px solid var(--palm-ink); border-radius: 3px; background: var(--palm-accent); }
+.palm-slider:disabled { opacity: .5; }
+
+/* Scroll bar (Palm OS 3.0+) [O]: 7px wide, thin grey track line, solid black
+   thumb, small black arrow buttons at both ends. */
+.palm-scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--palm-ink) var(--palm-bg); }
+@supports selector(::-webkit-scrollbar) { .palm-scroll { scrollbar-width: auto; scrollbar-color: auto; } }
+.palm-scroll::-webkit-scrollbar { width: 9px; height: 9px; background: var(--palm-bg); }
+.palm-scroll::-webkit-scrollbar-track { background: linear-gradient(90deg, transparent 4px, var(--palm-dot) 4px 5px, transparent 5px); }
+.palm-scroll::-webkit-scrollbar-track:horizontal { background: linear-gradient(180deg, transparent 4px, var(--palm-dot) 4px 5px, transparent 5px); }
+.palm-scroll::-webkit-scrollbar-thumb { background: var(--palm-ink); border: 2px solid var(--palm-bg); border-radius: 2px; }
+.palm-scroll::-webkit-scrollbar-button:single-button { display: block; width: 9px; height: 9px; background: var(--palm-bg) no-repeat center / 7px 4px; }
+.palm-scroll::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4'%3E%3Cpath d='M3.5 0L7 4H0z'/%3E%3C/svg%3E"); }
+.palm-scroll::-webkit-scrollbar-button:single-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4'%3E%3Cpath d='M0 0h7L3.5 4z'/%3E%3C/svg%3E"); }
+.palm-scroll::-webkit-scrollbar-button:single-button:horizontal:decrement { background-size: 4px 7px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7'%3E%3Cpath d='M0 3.5L4 0v7z'/%3E%3C/svg%3E"); }
+.palm-scroll::-webkit-scrollbar-button:single-button:horizontal:increment { background-size: 4px 7px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7'%3E%3Cpath d='M0 0l4 3.5L0 7z'/%3E%3C/svg%3E"); }
+
+/* ---------- Two-Column List View [O] (palm-os/1.png) ---------- */
+.palm-list { margin: 0; padding: 0; list-style: none; }
+.palm-list__item {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  align-items: baseline; gap: 10px;
+  width: 100%; padding: 6px var(--palm-pad);
+  border: 0; border-bottom: 1px dotted var(--palm-dot);
+  background: transparent; color: var(--palm-ink);
+  font: inherit; font-size: var(--palm-text-m); text-align: left; cursor: pointer;
+}
+.palm-list__item:hover, .palm-list__item[aria-selected="true"] {
+  background: var(--palm-accent); color: var(--palm-on-accent);
+}
+.palm-list__price { font-weight: 700; white-space: nowrap; }
+
+/* ---------- Stippled Calendar / Week Schedule Grid [O] (palm-os/4.png) ---------- */
+.palm-week { padding: 8px var(--palm-pad) 12px; }
+.palm-week__days {
+  display: grid; grid-template-columns: 54px repeat(7, 1fr);
+  text-align: center; font-size: var(--palm-text-xs); margin-bottom: 4px;
+}
+.palm-week__day.is-today { font-weight: 700; text-decoration: underline; }
+.palm-week__grid {
+  display: grid; grid-template-columns: 54px repeat(7, 1fr);
+  border-top: 1px solid var(--palm-grid);
+  border-right: 1px solid var(--palm-grid);
+  border-bottom: 1px solid var(--palm-grid);
+  font-size: var(--palm-text-xs);
+}
+.palm-week__time {
+  padding: 4px 6px 4px 0; text-align: right;
+  border-right: 1px solid var(--palm-grid);
+  background: var(--palm-bg);
+}
+.palm-week__cell {
+  min-height: 24px; padding: 2px;
+  border-right: 1px solid var(--palm-grid);
+  border-bottom: 1px dotted var(--palm-dot);
+}
+.palm-week__cell:nth-child(8n) { border-right: 0; }
+/* 1-bit checkerboard stippled appointment block [O] (palm-os/4.png) */
+.palm-week__block {
+  display: block; height: 100%; min-height: 18px;
+  border: 1px solid var(--palm-ink);
+  background-image:
+    linear-gradient(45deg, var(--palm-ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--palm-ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--palm-ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--palm-ink) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+
+/* ---------- Modal Dialog Box [O] (palm-os/1.png "Loan Book", 2.png "Keyboard") ---------- */
+.palm-dialog {
+  width: min(92vw, 380px); max-width: 100%;
+  padding: 0;
+  border: var(--palm-dialog-border) solid var(--palm-accent);
+  border-top-left-radius: 7px; border-top-right-radius: 7px;
+  background: var(--palm-bg); color: var(--palm-ink);
+}
+.palm-dialog::backdrop { background: rgba(0, 0, 0, 0.3); }
+.palm-dialog__hdr {
+  display: grid; grid-template-columns: 28px 1fr 28px; align-items: center;
+  padding: 5px 8px;
+  background: var(--palm-accent); color: var(--palm-on-accent);
+}
+.palm-dialog__title { margin: 0; text-align: center; font-size: var(--palm-text-l); font-weight: 700; }
+.palm-dialog__tips {
+  width: 22px; height: 22px; border-radius: 50%; border: 0;
+  background: var(--palm-on-accent); color: var(--palm-accent);
+  font: inherit; font-weight: 700; font-size: 14px; line-height: 1;
+  cursor: pointer; justify-self: end;
+}
+.palm-dialog__body { padding: 12px; }
+/* Alert layout: icon left, message right, buttons bottom-left (p. 92) */
+.palm-dialog__alert { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start; }
+.palm-dialog__icon { width: 32px; height: 32px; }
+.palm-dialog__msg { margin: 0; font-size: var(--palm-text-m); }
+.palm-dialog__alert .palm-buttons { grid-column: 1 / -1; }
+
+/* ---------- Hidden Pull-Down Menu Bar with Graffiti Shortcuts ---------- */
+.palm-menu {
+  position: fixed; top: 44px; left: 16px; right: auto; bottom: auto;
+  margin: 0; padding: 0; width: 220px; max-width: 85vw;
+  border: 2px solid var(--palm-accent);
+  background: var(--palm-bg); color: var(--palm-ink);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+/* Menu bar: drops over the title tab when the Menu silkscreen button is tapped;
+   the open title is inverted and its menu hangs below it. */
+.palm-menubar { display: flex; flex-wrap: wrap; margin: 0; padding: 0 2px; list-style: none; border: 2px solid var(--palm-accent); border-top-width: 0; background: var(--palm-bg); width: max-content; max-width: 100%; }
+.palm-menubar__title { padding: 2px 8px; border: 0; background: transparent; color: var(--palm-ink); font: inherit; font-size: var(--palm-text-s); font-weight: 700; cursor: pointer; }
+.palm-menubar__title[aria-expanded="true"], .palm-menubar__title:hover { background: var(--palm-accent); color: var(--palm-on-accent); }
+.palm-menu--static { position: relative; top: auto; left: auto; display: block; }
+.palm-menu::backdrop { background: rgba(0, 0, 0, 0.15); }
+.palm-menu__list { margin: 0; padding: 4px 0; list-style: none; }
+.palm-menu__item {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: 5px 10px; border: 0; background: transparent; color: var(--palm-ink);
+  font: inherit; font-size: var(--palm-text-s); text-align: left; text-decoration: none; cursor: pointer;
+}
+.palm-menu__item:hover, .palm-menu__item:focus-visible { background: var(--palm-accent); color: var(--palm-on-accent); outline: none; }
+.palm-menu__sep { height: 0; margin: 3px 0; border-top: 1px dotted var(--palm-dot); }
+.palm-menu__shortcut { font-size: var(--palm-text-xs); opacity: 0.85; }
+
+/* ---------- Application Launcher [O] (icon grid; the platform's home) ---------- */
+.palm-launcher { margin: 0; padding: 8px var(--palm-pad); list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px 4px; }
+.palm-launcher__app { display: grid; justify-items: center; gap: 2px; padding: 4px 2px; border: 0; background: transparent; color: var(--palm-ink); font: inherit; font-size: var(--palm-text-xs); text-align: center; text-decoration: none; cursor: pointer; }
+.palm-launcher__app svg, .palm-icon { width: 32px; height: 32px; shape-rendering: crispEdges; }
+.palm-launcher__app:hover span, .palm-launcher__app[aria-current="true"] span { background: var(--palm-accent); color: var(--palm-on-accent); }
+
+/* ---------- Key-value rows (form-style: bold label with colon, regular value) ---------- */
+.palm-kv { margin: 0; padding: 8px var(--palm-pad); }
+.palm-kv > div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--palm-dot); font-size: var(--palm-text-s); }
+.palm-kv dt { font-weight: 700; }
+.palm-kv dd { margin: 0; text-align: right; }
+
+/* ---------- Hero, Address & Footer ---------- */
+.palm-hero { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--palm-dot); }
+@media (min-width: 640px) {
+  .palm-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .palm-hero__aside { border-left: 1px dotted var(--palm-dot); }
+}
+.palm-hero__main { padding: 12px var(--palm-pad); }
+.palm-hero__headline { margin: 0 0 6px; font-size: var(--palm-text-hero); font-weight: 700; line-height: 1.12; }
+.palm-hero__lede { margin: 0 0 10px; font-size: var(--palm-text-m); }
+.palm-address { padding: 10px var(--palm-pad); font-style: normal; font-size: var(--palm-text-s); line-height: 1.5; }
+.palm-footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 8px var(--palm-pad);
+  border-top: 2px solid var(--palm-accent);
+  font-size: var(--palm-text-xs);
+}

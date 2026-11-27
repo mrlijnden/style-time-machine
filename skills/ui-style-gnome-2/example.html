@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fennel &amp; Thyme — Community Kitchen Garden &amp; Seed Library, Ghent</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page-layout helpers only (unprefixed classes never draw chrome). */
+    html, body { height: auto; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+    .stack > * + * { margin-top: 12px; }
+    .muted { color: #333; }
+    .m0 { margin: 0; }
+    .mt12 { margin-top: 12px; }
+    .mt18 { margin-top: 18px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .stock-row { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 12px; align-items: center; }
+    .icon-sym { position: absolute; width: 0; height: 0; overflow: hidden; }
+    @media (max-width: 760px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .stock-row { grid-template-columns: minmax(0, 1fr) max-content; } .stock-row .gnome-progress { grid-column: 1 / -1; grid-row: 2; } }
+  </style>
+</head>
+<body class="gnome">
+<a class="gnome-skip" href="#main-content">Skip to content</a>
+
+<!-- ===== Original icon set (drawn for this demo, 2002 GNOME-icon spirit: soft gradients, dark outlines) ===== -->
+<svg class="icon-sym" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5d2c8"/><stop offset=".5" stop-color="#83a67f"/><stop offset="1" stop-color="#445632"/></linearGradient>
+    <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d0d0cc"/></linearGradient>
+    <linearGradient id="g-packet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe0cd"/><stop offset="1" stop-color="#b39169"/></linearGradient>
+    <linearGradient id="g-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c1665a"/><stop offset="1" stop-color="#884631"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9db8d2"/><stop offset="1" stop-color="#4b6983"/></linearGradient>
+    <linearGradient id="g-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset="1" stop-color="#d1940c"/></linearGradient>
+    <radialGradient id="g-bulb" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef0f8"/><stop offset="1" stop-color="#9da7c0"/></radialGradient>
+  </defs>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 22V11" stroke="#445632" stroke-width="2"/><path d="M12 12C12 6 7 3 2 4c0 5 4 9 10 8z" fill="url(#g-leaf)" stroke="#445632"/><path d="M12 10c1-5 5-7 10-6-1 5-4 7-10 6z" fill="url(#g-leaf)" stroke="#445632"/><ellipse cx="12" cy="22" rx="6" ry="1.6" fill="#826647"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11v10h16V11" fill="url(#g-paper)" stroke="#565248"/><path d="M1.5 12L12 3l10.5 9" fill="none" stroke="#663822" stroke-width="2.5"/><path d="M2 12L12 3.5 22 12z" fill="url(#g-roof)" opacity=".9"/><rect x="10" y="14" width="4.5" height="7" fill="#b39169" stroke="#565248"/><rect x="5.5" y="13" width="3.5" height="3.5" fill="#9db8d2" stroke="#565248"/></symbol>
+  <symbol id="i-seeds" viewBox="0 0 24 24"><path d="M5 3h14v18H5z" fill="url(#g-packet)" stroke="#663822"/><path d="M5 3h14v4H5z" fill="#c1665a" stroke="#663822"/><circle cx="12" cy="13" r="3.6" fill="url(#g-leaf)" stroke="#445632"/><path d="M8 18.5h8" stroke="#826647"/></symbol>
+  <symbol id="i-price" viewBox="0 0 24 24"><path d="M3 11l9-8h8v8l-9 9z" fill="url(#g-yellow)" stroke="#826647"/><circle cx="16.5" cy="6.5" r="1.6" fill="#fff" stroke="#826647"/><path d="M8 13l4 4" stroke="#826647"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" fill="url(#g-paper)" stroke="#565248"/><rect x="3" y="4" width="18" height="5" fill="#c1665a" stroke="#663822"/><g fill="#807d74"><rect x="6" y="11" width="3" height="2"/><rect x="10.5" y="11" width="3" height="2"/><rect x="15" y="11" width="3" height="2"/><rect x="6" y="15" width="3" height="2"/><rect x="10.5" y="15" width="3" height="2" fill="#4b6983"/></g></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M11 3h2v19h-2z" fill="#826647"/><path d="M4 5h13l3 2.5L17 10H4z" fill="url(#g-blue)" stroke="#314e6c"/><path d="M20 12H7l-3 2.5L7 17h13z" fill="url(#g-leaf)" stroke="#445632"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" fill="url(#g-paper)" stroke="#565248"/><path d="M2.5 5.5L12 13l9.5-7.5" fill="none" stroke="#565248"/></symbol>
+  <symbol id="i-request" viewBox="0 0 24 24"><path d="M4 2h12l4 4v16H4z" fill="url(#g-paper)" stroke="#565248"/><path d="M7 8h9M7 11h9M7 14h6" stroke="#807d74"/><path d="M13 20l1-4 7-7 3 3-7 7z" fill="url(#g-yellow)" stroke="#663822"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><ellipse cx="24" cy="46" rx="11" ry="1.6" fill="#000" opacity=".2"/><circle cx="24" cy="18" r="13" fill="url(#g-bulb)" stroke="#625b81"/><path d="M18 30h12v4H18zM18.5 34h11v3h-11zM19.5 37h9v3h-9z" fill="url(#g-yellow)" stroke="#826647"/><path d="M21 41h6l-1 3h-4z" fill="#565248"/><path d="M18 13c1-3 3-5 6-5" stroke="#fff" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="16" ry="1.8" fill="#000" opacity=".2"/><path d="M24 4l21 38H3z" fill="url(#g-yellow)" stroke="#826647" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 16h4l-1 14h-2z" fill="#000"/><circle cx="24" cy="35" r="2.2" fill="#000"/></symbol>
+  <symbol id="i-error" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="15" ry="1.8" fill="#000" opacity=".2"/><circle cx="24" cy="23" r="19" fill="#c1665a" stroke="#663822" stroke-width="1.5"/><circle cx="24" cy="23" r="16" fill="#df421e"/><path d="M16 15l16 16M32 15L16 31" stroke="#fff" stroke-width="4.5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="url(#g-blue)" stroke="#314e6c"/><path d="M9 9.5a3 3 0 1 1 4 2.8c-1 .5-1 1-1 2.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="17.5" r="1.3" fill="#fff"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" fill="#2a2a2a" stroke="#565248"/><path d="M5 9l3 2-3 2M10 14h5" stroke="#9de09d" fill="none" stroke-width="1.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="#dbe6f0" stroke="#314e6c" stroke-width="2"/><path d="M14.5 14.5l6 6" stroke="#565248" stroke-width="3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#807d74" stroke-width="2"/><rect x="5" y="11" width="14" height="10" fill="url(#g-yellow)" stroke="#826647"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="18" fill="#b39169" stroke="#663822"/><path d="M12 12h9M18 9l3 3-3 3" stroke="#990000" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-cancel" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#990000" stroke-width="2.6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><path d="M2 9l4 4 8-10" stroke="#267726" stroke-width="2.6" fill="none"/></symbol>
+  <symbol id="i-close" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="#000" stroke-width="2.2"/></symbol>
+  <symbol id="i-min" viewBox="0 0 10 10"><rect x="1" y="6.5" width="7" height="2.5" fill="#000"/></symbol>
+  <symbol id="i-max" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" fill="none" stroke="#000" stroke-width="1"/><rect x="1" y="1" width="8" height="2.2" fill="#000"/></symbol>
+</svg>
+
+<div class="gnome-desktop">
+
+  <!-- ================= Top panel: Applications / Actions menus, launchers, clock ================= -->
+  <header class="gnome-panel gnome-panel--top" aria-label="Top panel">
+    <span class="gnome-panel__handle" aria-hidden="true"></span>
+    <nav class="gnome-panel__menu" aria-label="Site menu">
+      <button type="button" class="gnome-panel__menu-title" aria-haspopup="true" aria-expanded="false" aria-controls="menu-apps" data-menu>
+        <svg aria-hidden="true"><use href="#i-sprout"/></svg><span>Applications</span>
+      </button>
+      <ul class="gnome-menu" id="menu-apps" role="menu" hidden>
+        <li role="none"><a class="gnome-menu__item" role="menuitem" href="#main-content"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-home"/></svg></span><span class="gnome-menu__label">Home</span></a></li>
+        <li role="none">
+          <button type="button" class="gnome-menu__item" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-apps-seeds" data-submenu><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-seeds"/></svg></span><span class="gnome-menu__label">Seed Library</span><span class="gnome-menu__arrow" aria-hidden="true"></span></button>
+          <ul class="gnome-menu gnome-menu--sub" id="menu-apps-seeds" role="menu" hidden>
+            <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-seeds" data-tab-link="seeds"><span class="gnome-menu__label">Herbs</span></a></li>
+            <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-seeds" data-tab-link="seeds"><span class="gnome-menu__label">Vegetables</span></a></li>
+            <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-seeds" data-tab-link="seeds"><span class="gnome-menu__label">Flowers for Pollinators</span></a></li>
+          </ul>
+        </li>
+        <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-prices" data-tab-link="prices"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-price"/></svg></span><span class="gnome-menu__label">Plots &amp; Prices</span></a></li>
+        <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-workshops" data-tab-link="workshops"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="gnome-menu__label">Workshops</span></a></li>
+        <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-visit" data-tab-link="visit"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-map"/></svg></span><span class="gnome-menu__label">Visit Us</span></a></li>
+        <li role="separator" class="gnome-menu__sep"></li>
+        <li role="none"><button type="button" class="gnome-menu__item" role="menuitem" data-open="win-request"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-request"/></svg></span><span class="gnome-menu__label">Request Seeds…</span></button></li>
+      </ul>
+    </nav>
+    <div class="gnome-panel__menu">
+      <button type="button" class="gnome-panel__menu-title" aria-haspopup="true" aria-expanded="false" aria-controls="menu-actions" data-menu><span>Actions</span></button>
+      <ul class="gnome-menu" id="menu-actions" role="menu" hidden>
+        <li role="none"><button type="button" class="gnome-menu__item" role="menuitem" data-open="win-request"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-run"/></svg></span><span class="gnome-menu__label">Request Seeds…</span></button></li>
+        <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-seeds" data-tab-link="seeds" data-focus="seed-filter"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-search"/></svg></span><span class="gnome-menu__label">Search the Seed Library…</span></a></li>
+        <li role="separator" class="gnome-menu__sep"></li>
+        <li role="none"><span class="gnome-menu__item" role="menuitem" aria-disabled="true"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="gnome-menu__label">Members’ Area</span></span></li>
+        <li role="none"><a class="gnome-menu__item" role="menuitem" href="mailto:hallo@fennelandthyme.example"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="gnome-menu__label">Write to Us…</span></a></li>
+      </ul>
+    </div>
+    <span class="gnome-panel__sep gnome-panel__sep--wide" aria-hidden="true"></span>
+    <a class="gnome-panel__launcher" href="#main-content" title="Home"><svg aria-hidden="true"><use href="#i-home"/></svg><span class="sr-only">Home</span></a>
+    <a class="gnome-panel__launcher" href="#tab-workshops" data-tab-link="workshops" title="Workshop calendar"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span class="sr-only">Workshop calendar</span></a>
+    <a class="gnome-panel__launcher" href="mailto:hallo@fennelandthyme.example" title="Write to us"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="sr-only">Write to us</span></a>
+    <span class="gnome-panel__spacer"></span>
+    <span class="gnome-panel__clock" id="clock" aria-label="Current time">Sat 14:00</span>
+    <span class="gnome-panel__handle" aria-hidden="true" style="margin:0 0 0 2px"></span>
+  </header>
+
+  <main class="gnome-desktop__stage gnome-desktop__stage--split" id="main-content">
+
+    <!-- ================= Primary window ================= -->
+    <section class="gnome-window" id="win-main" aria-labelledby="page-title" data-window>
+      <!-- Title bar text is decoration (HIG: Application Name); the page's real <h1> lives in the body. -->
+      <div class="gnome-window__titlebar">
+        <span class="gnome-window__title"><button type="button" class="gnome-window__menu-btn" aria-label="Window menu" tabindex="-1"></button><span class="gnome-window__title-text">Fennel &amp; Thyme</span></span>
+        <span class="gnome-window__controls">
+          <button type="button" class="gnome-window__control" aria-label="Minimize" data-minimize><svg aria-hidden="true"><use href="#i-min"/></svg></button>
+          <button type="button" class="gnome-window__control" aria-label="Maximize" data-maximize><svg aria-hidden="true"><use href="#i-max"/></svg></button>
+          <button type="button" class="gnome-window__control" aria-label="Close" data-minimize><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </span>
+      </div>
+
+      <ul class="gnome-menubar" role="menubar" aria-label="Main menu">
+        <li role="none">
+          <button type="button" class="gnome-menubar__item" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="m-file" data-menu><span class="gnome-mnemonic">F</span>ile</button>
+          <ul class="gnome-menu" id="m-file" role="menu" hidden>
+            <li role="none"><button type="button" class="gnome-menu__item" role="menuitem" data-open="win-request"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-request"/></svg></span><span class="gnome-menu__label">New Seed Request…</span><span class="gnome-menu__accel">Ctrl+N</span></button></li>
+            <li role="none"><button type="button" class="gnome-menu__item" role="menuitem" data-print><span class="gnome-menu__icon"></span><span class="gnome-menu__label">Print…</span><span class="gnome-menu__accel">Ctrl+P</span></button></li>
+            <li role="separator" class="gnome-menu__sep"></li>
+            <li role="none"><button type="button" class="gnome-menu__item" role="menuitem" data-minimize><span class="gnome-menu__icon"></span><span class="gnome-menu__label">Close</span><span class="gnome-menu__accel">Ctrl+W</span></button></li>
+          </ul>
+        </li>
+        <li role="none">
+          <button type="button" class="gnome-menubar__item" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="m-view" data-menu><span class="gnome-mnemonic">V</span>iew</button>
+          <ul class="gnome-menu" id="m-view" role="menu" hidden>
+            <li role="none"><button type="button" class="gnome-menu__item" role="menuitemcheckbox" aria-checked="true" data-toggle-part="toolbar"><span class="gnome-menu__label">Toolbar</span></button></li>
+            <li role="none"><button type="button" class="gnome-menu__item" role="menuitemcheckbox" aria-checked="true" data-toggle-part="statusbar"><span class="gnome-menu__label">Statusbar</span></button></li>
+          </ul>
+        </li>
+        <li role="none">
+          <button type="button" class="gnome-menubar__item" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="m-go" data-menu><span class="gnome-mnemonic">G</span>o</button>
+          <ul class="gnome-menu" id="m-go" role="menu" hidden>
+            <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-seeds" data-tab-link="seeds"><span class="gnome-menu__label">Seed Library</span><span class="gnome-menu__accel">Alt+1</span></a></li>
+            <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-prices" data-tab-link="prices"><span class="gnome-menu__label">Plots &amp; Prices</span><span class="gnome-menu__accel">Alt+2</span></a></li>
+            <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-workshops" data-tab-link="workshops"><span class="gnome-menu__label">Workshops</span><span class="gnome-menu__accel">Alt+3</span></a></li>
+            <li role="none"><a class="gnome-menu__item" role="menuitem" href="#tab-visit" data-tab-link="visit"><span class="gnome-menu__label">Visit Us</span><span class="gnome-menu__accel">Alt+4</span></a></li>
+          </ul>
+        </li>
+        <li role="none">
+          <button type="button" class="gnome-menubar__item" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="m-help" data-menu><span><span class="gnome-mnemonic">H</span>elp</span></button>
+          <ul class="gnome-menu" id="m-help" role="menu" hidden>
+            <li role="none"><span class="gnome-menu__item" role="menuitem" aria-disabled="true"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-help"/></svg></span><span class="gnome-menu__label">Contents</span><span class="gnome-menu__accel">F1</span></span></li>
+            <li role="none"><button type="button" class="gnome-menu__item" role="menuitem" data-dialog="dlg-about"><span class="gnome-menu__icon"></span><span class="gnome-menu__label">About</span></button></li>
+          </ul>
+        </li>
+      </ul>
+
+      <nav class="gnome-toolbar" id="toolbar" aria-label="Sections">
+        <span class="gnome-toolbar__handle" aria-hidden="true"></span>
+        <a class="gnome-toolbar__btn" href="#tab-seeds" data-tab-link="seeds" aria-current="page"><svg aria-hidden="true"><use href="#i-seeds"/></svg><span>Seeds</span></a>
+        <a class="gnome-toolbar__btn" href="#tab-prices" data-tab-link="prices"><svg aria-hidden="true"><use href="#i-price"/></svg><span>Prices</span></a>
+        <a class="gnome-toolbar__btn" href="#tab-workshops" data-tab-link="workshops"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>Workshops</span></a>
+        <a class="gnome-toolbar__btn" href="#tab-visit" data-tab-link="visit"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Visit</span></a>
+        <span class="gnome-toolbar__sep" aria-hidden="true"></span>
+        <button type="button" class="gnome-toolbar__btn" data-open="win-request"><svg aria-hidden="true"><use href="#i-request"/></svg><span>Request</span></button>
+      </nav>
+
+      <div class="gnome-window__body">
+        <!-- (c) Hero: h1 + lead left, facts right; facts stack directly under the headline on mobile -->
+        <div class="gnome-hero">
+          <div>
+            <div class="gnome-hero__head">
+              <svg class="gnome-hero__icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sprout"/></svg>
+              <h1 class="gnome-hero__title" id="page-title">Fennel &amp; Thyme</h1>
+            </div>
+            <p class="gnome-hero__lead">A community kitchen garden and seed library in the Bloemekenswijk, Ghent. Borrow a packet of seeds in spring, grow it on your balcony or one of our raised beds, and bring a few seeds back after harvest so the next neighbour can sow them too.</p>
+            <div class="row-actions">
+              <button type="button" class="gnome-btn gnome-btn--default" data-open="win-request"><svg aria-hidden="true"><use href="#i-request"/></svg>Request Seeds…</button>
+              <a class="gnome-btn" href="#tab-visit" data-tab-link="visit"><svg aria-hidden="true"><use href="#i-map"/></svg>Visit Us</a>
+            </div>
+          </div>
+          <aside class="gnome-hero__facts" aria-labelledby="facts-title">
+            <h2 class="gnome-group__title" id="facts-title">Opening Hours</h2>
+            <div class="gnome-group__body">
+              <!-- (a) key–value rows -->
+              <dl class="gnome-kv">
+                <dt>Wednesday</dt><dd>14:00 – 19:00</dd>
+                <dt>Saturday</dt><dd>09:00 – 13:00</dd>
+                <dt>Sunday</dt><dd>Garden open, library closed</dd>
+                <dt>Season</dt><dd>March – October</dd>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <hr class="gnome-sep">
+
+        <!-- ================= Notebook ================= -->
+        <div class="gnome-notebook">
+          <div class="gnome-tabs" role="tablist" aria-label="Sections">
+            <button type="button" class="gnome-tab" role="tab" id="tab-seeds" aria-controls="panel-seeds" aria-selected="true"><span>Seed Library</span></button>
+            <button type="button" class="gnome-tab" role="tab" id="tab-prices" aria-controls="panel-prices" aria-selected="false" tabindex="-1"><span>Plots &amp; Prices</span></button>
+            <button type="button" class="gnome-tab" role="tab" id="tab-workshops" aria-controls="panel-workshops" aria-selected="false" tabindex="-1"><span>Workshops</span></button>
+            <button type="button" class="gnome-tab" role="tab" id="tab-visit" aria-controls="panel-visit" aria-selected="false" tabindex="-1"><span>Visit Us</span></button>
+          </div>
+
+          <!-- Seed library -->
+          <div class="gnome-tabpanel" role="tabpanel" id="panel-seeds" aria-labelledby="tab-seeds">
+            <div class="gnome-group">
+              <h2 class="gnome-group__title">This Season’s Seeds</h2>
+              <div class="gnome-group__body">
+                <div class="gnome-form" style="margin-bottom:12px">
+                  <label class="gnome-label" for="seed-filter"><span class="gnome-mnemonic">S</span>how varieties containing:</label>
+                  <div class="gnome-field-cell"><input class="gnome-entry" type="search" id="seed-filter" placeholder="e.g. basil" style="max-width:260px"></div>
+                </div>
+                <div class="gnome-list-wrap" style="max-height:236px">
+                  <table class="gnome-list" id="seed-list">
+                    <thead><tr><th scope="col" aria-sort="ascending">Variety</th><th scope="col">Family</th><th scope="col">Sow</th><th scope="col" class="gnome-list__num">Packets</th></tr></thead>
+                    <tbody>
+                      <tr data-group="herbs" class="is-group"><td colspan="4"><button type="button" class="gnome-expander" aria-expanded="true" aria-label="Collapse herbs"></button><strong>Herbs</strong></td></tr>
+                      <tr data-in="herbs" aria-selected="false"><td>Florence fennel ‘Zefa Fino’</td><td>Apiaceae</td><td>Jun – Jul</td><td class="gnome-list__num">18</td></tr>
+                      <tr data-in="herbs" aria-selected="true"><td>Common thyme</td><td>Lamiaceae</td><td>Apr – May</td><td class="gnome-list__num">24</td></tr>
+                      <tr data-in="herbs" aria-selected="false"><td>Genovese basil</td><td>Lamiaceae</td><td>May</td><td class="gnome-list__num">31</td></tr>
+                      <tr data-in="herbs" aria-selected="false"><td>Dill ‘Mammoth’</td><td>Apiaceae</td><td>Apr – Jul</td><td class="gnome-list__num">9</td></tr>
+                      <tr data-group="veg" class="is-group"><td colspan="4"><button type="button" class="gnome-expander" aria-expanded="true" aria-label="Collapse vegetables"></button><strong>Vegetables</strong></td></tr>
+                      <tr data-in="veg" aria-selected="false"><td>Ghent white witloof</td><td>Asteraceae</td><td>May – Jun</td><td class="gnome-list__num">12</td></tr>
+                      <tr data-in="veg" aria-selected="false"><td>Runner bean ‘Painted Lady’</td><td>Fabaceae</td><td>May</td><td class="gnome-list__num">40</td></tr>
+                      <tr data-in="veg" aria-selected="false"><td>Tomato ‘Brandywine’</td><td>Solanaceae</td><td>Mar (indoors)</td><td class="gnome-list__num">0</td></tr>
+                      <tr data-group="flowers" class="is-group"><td colspan="4"><button type="button" class="gnome-expander" aria-expanded="false" aria-label="Expand flowers"></button><strong>Flowers for Pollinators</strong></td></tr>
+                      <tr data-in="flowers" aria-selected="false" hidden><td>Phacelia</td><td>Boraginaceae</td><td>Apr – Aug</td><td class="gnome-list__num">27</td></tr>
+                      <tr data-in="flowers" aria-selected="false" hidden><td>Borage</td><td>Boraginaceae</td><td>Apr – Jun</td><td class="gnome-list__num">15</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="gnome-group">
+              <h2 class="gnome-group__title">Library Stock</h2>
+              <div class="gnome-group__body stock-row">
+                <span>Packets on the shelf:</span>
+                <span class="gnome-progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Library stock"><span class="gnome-progress__bar" style="width:68%"></span></span>
+                <span>68%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plots & prices -->
+          <div class="gnome-tabpanel" role="tabpanel" id="panel-prices" aria-labelledby="tab-prices" hidden>
+            <div class="gnome-group">
+              <h2 class="gnome-group__title">Memberships and Plots</h2>
+              <div class="gnome-group__body">
+                <!-- (b) price list: price at body size -->
+                <div class="gnome-list-wrap">
+                  <div class="gnome-pricelist__head" aria-hidden="true"><span>Item</span><span>Description</span><span>Price</span></div>
+                  <ul class="gnome-pricelist">
+                    <li class="gnome-pricelist__row"><h3 class="gnome-pricelist__name">Seed library card</h3><p class="gnome-pricelist__desc">Borrow up to six packets a season. Return seeds at harvest, or don’t — we’ll still be friends.</p><span class="gnome-pricelist__price">Free</span></li>
+                    <li class="gnome-pricelist__row"><h3 class="gnome-pricelist__name">Garden membership</h3><p class="gnome-pricelist__desc">Tools, compost, water butts and the Saturday coffee, March to October.</p><span class="gnome-pricelist__price">€ 15 / year</span></li>
+                    <li class="gnome-pricelist__row"><h3 class="gnome-pricelist__name">Shared raised bed</h3><p class="gnome-pricelist__desc">Half a 1.2 × 2.4 m bed, shared with one other household.</p><span class="gnome-pricelist__price">€ 25 / season</span></li>
+                    <li class="gnome-pricelist__row"><h3 class="gnome-pricelist__name">Own raised bed</h3><p class="gnome-pricelist__desc">A whole bed, with a spot on the rota for the greenhouse.</p><span class="gnome-pricelist__price">€ 45 / season</span></li>
+                    <li class="gnome-pricelist__row"><h3 class="gnome-pricelist__name">School group visit</h3><p class="gnome-pricelist__desc">Two hours of sowing, tasting and worm-spotting for up to 24 pupils.</p><span class="gnome-pricelist__price">€ 60</span></li>
+                  </ul>
+                </div>
+                <p class="gnome-hint">Reduced rates for UiTPAS holders: ask at the shed.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workshops -->
+          <div class="gnome-tabpanel" role="tabpanel" id="panel-workshops" aria-labelledby="tab-workshops" hidden>
+            <div class="gnome-group">
+              <h2 class="gnome-group__title">Upcoming Workshops</h2>
+              <div class="gnome-group__body">
+                <div class="gnome-list-wrap">
+                  <table class="gnome-list">
+                    <thead><tr><th scope="col" aria-sort="ascending">Date</th><th scope="col">Workshop</th><th scope="col">Places Left</th></tr></thead>
+                    <tbody>
+                      <tr aria-selected="false"><td>Sat 7 March</td><td>Saving tomato seed the wet way</td><td class="gnome-list__num">4</td></tr>
+                      <tr aria-selected="false"><td>Wed 18 March</td><td>Sowing herbs on a windowsill</td><td class="gnome-list__num">9</td></tr>
+                      <tr aria-selected="false"><td>Sat 4 April</td><td>Building a raised bed from pallets</td><td class="gnome-list__num">2</td></tr>
+                      <tr aria-selected="false"><td>Sat 16 May</td><td>Companion planting with fennel (or not)</td><td class="gnome-list__num">12</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="gnome-group">
+              <h2 class="gnome-group__title">Remind Me</h2>
+              <div class="gnome-group__body">
+                <fieldset class="gnome-options">
+                  <legend class="sr-only">Reminder options</legend>
+                  <label class="gnome-check"><input type="checkbox" checked><span>Email me a week before each workshop</span></label>
+                  <label class="gnome-check"><input type="checkbox"><span>Also tell me about seed swaps</span></label>
+                  <label class="gnome-check"><input type="checkbox" disabled><span>Text message reminders (coming soon)</span></label>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visit -->
+          <div class="gnome-tabpanel" role="tabpanel" id="panel-visit" aria-labelledby="tab-visit" hidden>
+            <div class="two-col">
+              <div class="gnome-group">
+                <h2 class="gnome-group__title">Address</h2>
+                <div class="gnome-group__body">
+                  <!-- (d) address block -->
+                  <address class="gnome-address">
+                    <span>Fennel &amp; Thyme vzw</span>
+                    <span>Venkelstraat 14 (gate beside the bakery)</span>
+                    <span>9000 Gent, Belgium</span>
+                    <span class="mt12">Phone: <a href="tel:+3292345678">+32 9 234 56 78</a></span>
+                    <span>Email: <a href="mailto:hallo@fennelandthyme.example">hallo@fennelandthyme.example</a></span>
+                  </address>
+                </div>
+              </div>
+              <div class="gnome-group">
+                <h2 class="gnome-group__title">Getting Here</h2>
+                <div class="gnome-group__body">
+                  <dl class="gnome-kv">
+                    <dt>Tram</dt><dd>Line 1, stop Bloemekenswijk</dd>
+                    <dt>Bike</dt><dd>Racks inside the gate</dd>
+                    <dt>Access</dt><dd>Level paths, one raised bed at wheelchair height</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gnome-statusbar" id="statusbar" role="status">
+        <span class="gnome-statusbar__cell">10 varieties</span>
+        <span class="gnome-statusbar__cell gnome-statusbar__cell--grow" id="status-msg">Common thyme — 24 packets on the shelf</span>
+        <span class="gnome-statusbar__grip" aria-hidden="true"></span>
+      </div>
+      <footer class="gnome-footer">
+        <p class="m0">© Fennel &amp; Thyme vzw, Ghent · A page styled after the GNOME 2 desktop of 2002; not affiliated with the GNOME project.</p>
+      </footer>
+    </section>
+
+    <!-- ================= Dialog window: Request Seeds ================= -->
+    <section class="gnome-window gnome-window--narrow is-inactive" id="win-request" aria-labelledby="req-title" data-window>
+      <div class="gnome-window__titlebar">
+        <span class="gnome-window__title"><button type="button" class="gnome-window__menu-btn" aria-label="Window menu" tabindex="-1"></button><span class="gnome-window__title-text" id="req-title">Request Seeds</span></span>
+        <span class="gnome-window__controls">
+          <button type="button" class="gnome-window__control" aria-label="Close" data-close-request><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </span>
+      </div>
+      <form class="gnome-window__body" id="req-form" novalidate>
+        <!-- (e) legend line -->
+        <p class="gnome-legend">Fields marked <span class="gnome-req" aria-hidden="true">*</span> are required.</p>
+
+        <fieldset class="gnome-group">
+          <legend class="gnome-group__title">Your Details</legend>
+          <div class="gnome-group__body gnome-form">
+            <label class="gnome-label" for="f-name"><span class="gnome-mnemonic">N</span>ame:<span class="gnome-req" aria-hidden="true">*</span></label>
+            <div class="gnome-field-cell">
+              <input class="gnome-entry" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="gnome-error" id="f-name-err" hidden>Type your name so we can label your packets.</p>
+            </div>
+            <label class="gnome-label" for="f-email"><span class="gnome-mnemonic">E</span>mail:<span class="gnome-req" aria-hidden="true">*</span></label>
+            <div class="gnome-field-cell">
+              <input class="gnome-entry" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+              <p class="gnome-error" id="f-email-err" hidden>Type an email address like name@example.be.</p>
+            </div>
+            <label class="gnome-label" for="f-phone"><span class="gnome-mnemonic">P</span>hone:</label>
+            <div class="gnome-field-cell"><input class="gnome-entry" id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="gnome-group">
+          <legend class="gnome-group__title">Seeds</legend>
+          <div class="gnome-group__body gnome-form">
+            <label class="gnome-label" for="f-variety"><span class="gnome-mnemonic">V</span>ariety:</label>
+            <div class="gnome-field-cell">
+              <select class="gnome-option" id="f-variety" name="variety">
+                <option>Florence fennel ‘Zefa Fino’</option>
+                <option selected>Common thyme</option>
+                <option>Genovese basil</option>
+                <option>Dill ‘Mammoth’</option>
+                <option>Ghent white witloof</option>
+                <option>Runner bean ‘Painted Lady’</option>
+                <option>Phacelia</option>
+              </select>
+            </div>
+            <label class="gnome-label" for="f-packets">Pac<span class="gnome-mnemonic">k</span>ets:</label>
+            <div class="gnome-field-cell">
+              <span class="gnome-spin">
+                <input class="gnome-entry" id="f-packets" name="packets" type="number" min="1" max="6" value="2">
+                <span class="gnome-spin__arrows"><button type="button" tabindex="-1" aria-label="More packets" data-step="1"></button><button type="button" tabindex="-1" aria-label="Fewer packets" data-step="-1"></button></span>
+              </span>
+            </div>
+            <label class="gnome-label" for="f-date"><span class="gnome-mnemonic">C</span>ollect on:<span class="gnome-req" aria-hidden="true">*</span></label>
+            <div class="gnome-field-cell">
+              <input class="gnome-entry" id="f-date" name="date" type="date" required aria-describedby="f-date-err">
+              <p class="gnome-error" id="f-date-err" hidden>Choose a Wednesday or Saturday when the library is open.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="gnome-group">
+          <legend class="gnome-group__title">Experience</legend>
+          <div class="gnome-group__body">
+            <!-- (f) option group: 18px gap before the next field is enforced by .gnome-options -->
+            <div class="gnome-options" role="radiogroup" aria-label="Gardening experience">
+              <label class="gnome-radio"><input type="radio" name="exp" value="new" checked><span>First time growing anything</span></label>
+              <label class="gnome-radio"><input type="radio" name="exp" value="some"><span>A few seasons on a balcony</span></label>
+              <label class="gnome-radio"><input type="radio" name="exp" value="old"><span>I could teach the workshop</span></label>
+            </div>
+            <div class="gnome-options">
+              <label class="gnome-check"><input type="checkbox" name="return" checked><span>I’ll bring seeds back after harvest</span></label>
+              <label class="gnome-check"><input type="checkbox" name="news"><span>Send me the monthly garden letter</span></label>
+            </div>
+            <label class="gnome-label" for="f-notes"><span class="gnome-mnemonic">O</span>ther wishes:</label>
+            <textarea class="gnome-entry mt12" id="f-notes" name="notes" style="margin-top:6px" placeholder="Anything we should know"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="gnome-action-area">
+          <div class="gnome-buttons">
+            <button type="button" class="gnome-btn gnome-buttons__help" data-dialog="dlg-help"><svg aria-hidden="true"><use href="#i-help"/></svg><span><span class="gnome-mnemonic">H</span>elp</span></button>
+            <button type="button" class="gnome-btn" data-close-request><svg aria-hidden="true"><use href="#i-cancel"/></svg>Cancel</button>
+            <button type="submit" class="gnome-btn gnome-btn--default"><svg aria-hidden="true"><use href="#i-ok"/></svg><span><span class="gnome-mnemonic">R</span>equest</span></button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ================= Bottom panel: window list + workspace switcher ================= -->
+  <footer class="gnome-panel gnome-panel--bottom" aria-label="Window list">
+    <span class="gnome-panel__handle" aria-hidden="true"></span>
+    <div class="gnome-tasklist">
+      <button type="button" class="gnome-task" aria-pressed="true" data-task="win-main"><svg aria-hidden="true"><use href="#i-sprout"/></svg><span>Fennel &amp; Thyme</span></button>
+      <button type="button" class="gnome-task" aria-pressed="false" data-task="win-request"><svg aria-hidden="true"><use href="#i-request"/></svg><span>Request Seeds</span></button>
+    </div>
+    <div class="gnome-workspaces" aria-label="Workspaces">
+      <button type="button" aria-current="true" aria-label="Workspace 1"></button>
+      <button type="button" aria-label="Workspace 2"></button>
+      <button type="button" aria-label="Workspace 3"></button>
+      <button type="button" aria-label="Workspace 4"></button>
+    </div>
+    <span class="gnome-panel__handle" aria-hidden="true" style="margin:0 0 0 2px"></span>
+  </footer>
+</div>
+
+<!-- ================= Alerts (no title text; icon left, bold primary, secondary, buttons bottom-right) ================= -->
+<dialog class="gnome-alert" id="dlg-sent" aria-labelledby="sent-primary" aria-describedby="sent-secondary">
+  <div class="gnome-window">
+    <div class="gnome-window__titlebar gnome-alert__titlebar"><span class="gnome-window__title"><span class="gnome-window__menu-btn" aria-hidden="true"></span></span></div>
+    <div class="gnome-alert__body">
+      <svg class="gnome-alert__icon" aria-hidden="true" viewBox="0 0 48 48"><use href="#i-bulb"/></svg>
+      <p class="gnome-alert__primary" id="sent-primary">Your seeds will be waiting for you.</p>
+      <p class="gnome-alert__secondary" id="sent-secondary">We have put your packets aside. Collect them at the shed on the date you chose; bring an egg box if you have one.</p>
+      <form method="dialog" class="gnome-buttons"><button class="gnome-btn gnome-btn--default" value="ok" autofocus><svg aria-hidden="true"><use href="#i-ok"/></svg>OK</button></form>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="gnome-alert" id="dlg-discard" aria-labelledby="discard-primary" aria-describedby="discard-secondary">
+  <div class="gnome-window">
+    <div class="gnome-window__titlebar gnome-alert__titlebar"><span class="gnome-window__title"><span class="gnome-window__menu-btn" aria-hidden="true"></span></span></div>
+    <div class="gnome-alert__body">
+      <svg class="gnome-alert__icon" aria-hidden="true" viewBox="0 0 48 48"><use href="#i-warning"/></svg>
+      <p class="gnome-alert__primary" id="discard-primary">Send your seed request before closing?</p>
+      <p class="gnome-alert__secondary" id="discard-secondary">If you close without sending, the details you typed will be lost.</p>
+      <form method="dialog" class="gnome-buttons">
+        <button class="gnome-btn" value="discard">Close without Sending</button>
+        <button class="gnome-btn" value="cancel"><svg aria-hidden="true"><use href="#i-cancel"/></svg>Cancel</button>
+        <button class="gnome-btn gnome-btn--default" value="send" autofocus>Send</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="gnome-alert" id="dlg-error" aria-labelledby="error-primary" aria-describedby="error-secondary">
+  <div class="gnome-window">
+    <div class="gnome-window__titlebar gnome-alert__titlebar"><span class="gnome-window__title"><span class="gnome-window__menu-btn" aria-hidden="true"></span></span></div>
+    <div class="gnome-alert__body">
+      <svg class="gnome-alert__icon" aria-hidden="true" viewBox="0 0 48 48"><use href="#i-error"/></svg>
+      <p class="gnome-alert__primary" id="error-primary">Some details are missing.</p>
+      <p class="gnome-alert__secondary" id="error-secondary">Fill in the highlighted fields in the Request Seeds window, then press Request again.</p>
+      <form method="dialog" class="gnome-buttons"><button class="gnome-btn gnome-btn--default" value="ok" autofocus>OK</button></form>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="gnome-dialog" id="dlg-about" aria-labelledby="about-title">
+  <div class="gnome-window">
+    <div class="gnome-window__titlebar"><span class="gnome-window__title"><span class="gnome-window__menu-btn" aria-hidden="true"></span><span class="gnome-window__title-text">About Fennel &amp; Thyme</span></span></div>
+    <div class="gnome-window__body" style="text-align:center">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="48" height="48"><use href="#i-sprout"/></svg>
+      <h2 class="m0" id="about-title" style="font-size:16px">Fennel &amp; Thyme 2002</h2>
+      <p>A neighbourhood seed library run by volunteers since a windy spring afternoon.</p>
+      <p class="gnome-hint">Built in the style of the GNOME 2 desktop. Icons drawn for this page.</p>
+      <form method="dialog" class="gnome-buttons"><button class="gnome-btn gnome-btn--default" autofocus><svg aria-hidden="true"><use href="#i-cancel"/></svg><span><span class="gnome-mnemonic">C</span>lose</span></button></form>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="gnome-alert" id="dlg-help" aria-labelledby="help-primary">
+  <div class="gnome-window">
+    <div class="gnome-window__titlebar gnome-alert__titlebar"><span class="gnome-window__title"><span class="gnome-window__menu-btn" aria-hidden="true"></span></span></div>
+    <div class="gnome-alert__body">
+      <svg class="gnome-alert__icon" aria-hidden="true" viewBox="0 0 48 48"><use href="#i-bulb"/></svg>
+      <p class="gnome-alert__primary" id="help-primary">You can borrow up to six packets.</p>
+      <p class="gnome-alert__secondary">Pick a Wednesday or Saturday to collect. Packets you don’t collect within two weeks go back on the shelf.</p>
+      <form method="dialog" class="gnome-buttons"><button class="gnome-btn gnome-btn--default" autofocus>OK</button></form>
+    </div>
+  </div>
+</dialog>
+
+<span class="gnome-tooltip" id="tooltip" role="tooltip" hidden></span>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- Clock (GNOME 2.0 panel clock: "Sat 14:00") ---------- */
+  var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function tick() {
+    var d = new Date(), m = d.getMinutes();
+    $("#clock").textContent = days[d.getDay()] + " " + d.getHours() + ":" + (m < 10 ? "0" : "") + m;
+  }
+  tick(); setInterval(tick, 15000);
+
+  /* ---------- Menus (panel menus + menubar) ---------- */
+  var openTop = null;
+  function closeSub(menu) {
+    $$("[data-submenu]", menu).forEach(function (b) { b.setAttribute("aria-expanded", "false"); $("#" + b.getAttribute("aria-controls")).hidden = true; });
+  }
+  function closeAll() {
+    $$("[data-menu]").forEach(function (b) {
+      b.setAttribute("aria-expanded", "false");
+      var m = $("#" + b.getAttribute("aria-controls")); m.hidden = true; closeSub(m);
+    });
+    openTop = null;
+  }
+  function items(menu) { return $$(":scope > li > .gnome-menu__item:not([aria-disabled='true'])", menu); }
+  function openMenu(btn, focusFirst) {
+    closeAll();
+    var m = $("#" + btn.getAttribute("aria-controls"));
+    btn.setAttribute("aria-expanded", "true"); m.hidden = false; openTop = btn;
+    if (focusFirst) { var it = items(m)[0]; if (it) it.focus(); }
+  }
+  $$("[data-menu]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (btn.getAttribute("aria-expanded") === "true") closeAll(); else openMenu(btn, e.detail === 0);
+    });
+    btn.addEventListener("mouseenter", function () { if (openTop && openTop !== btn) openMenu(btn, false); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); openMenu(btn, true); }
+    });
+  });
+  $$("[data-submenu]").forEach(function (btn) {
+    var sub = $("#" + btn.getAttribute("aria-controls"));
+    function show(focus) { btn.setAttribute("aria-expanded", "true"); sub.hidden = false; if (focus) items(sub)[0].focus(); }
+    btn.addEventListener("mouseenter", function () { show(false); });
+    btn.parentElement.addEventListener("mouseleave", function () { btn.setAttribute("aria-expanded", "false"); sub.hidden = true; });
+    btn.addEventListener("click", function (e) { e.stopPropagation(); show(true); });
+    btn.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); show(true); } });
+    sub.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); sub.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); } });
+  });
+  $$(".gnome-menu").forEach(function (menu) {
+    menu.addEventListener("keydown", function (e) {
+      var list = items(menu), i = list.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+    });
+    menu.addEventListener("click", function (e) {
+      var it = e.target.closest(".gnome-menu__item");
+      if (!it || it.hasAttribute("data-submenu")) return;
+      if (it.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+      if (it.getAttribute("role") === "menuitemcheckbox") {
+        var on = it.getAttribute("aria-checked") !== "true";
+        it.setAttribute("aria-checked", String(on));
+        var part = $("#" + it.dataset.togglePart); if (part) part.hidden = !on;
+      }
+      var top = openTop; closeAll(); if (top && !it.getAttribute("href")) top.focus();
+    });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".gnome-menu")) closeAll(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && openTop) { var t = openTop; closeAll(); t.focus(); } });
+
+  /* ---------- Notebook tabs ---------- */
+  var tabs = $$(".gnome-tab");
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      $("#" + t.getAttribute("aria-controls")).hidden = !on;
+    });
+    var key = tab.id.replace("tab-", "");
+    $$(".gnome-toolbar__btn[data-tab-link]").forEach(function (b) {
+      if (b.dataset.tabLink === key) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t, false); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); selectTab(tabs[(i + 1) % tabs.length], true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); selectTab(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+    });
+  });
+  $$("[data-tab-link]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var tab = $("#tab-" + a.dataset.tabLink);
+      activate($("#win-main"));
+      selectTab(tab, true);
+      tab.scrollIntoView({ block: "nearest" });
+      if (a.dataset.focus) $("#" + a.dataset.focus).focus();
+    });
+  });
+
+  /* ---------- Windows: focus (blue Crux frame), minimize, window list ---------- */
+  var wins = $$("[data-window]");
+  function activate(win) {
+    wins.forEach(function (w) { w.classList.toggle("is-inactive", w !== win); });
+    $$(".gnome-task").forEach(function (t) { t.setAttribute("aria-pressed", String(t.dataset.task === win.id && !win.hidden)); });
+  }
+  wins.forEach(function (w) { w.addEventListener("mousedown", function () { activate(w); }); w.addEventListener("focusin", function () { activate(w); }); });
+  $$("[data-minimize]").forEach(function (b) {
+    b.addEventListener("click", function () { var w = $("#win-main"); w.hidden = true; activate($("#win-request")); $("[data-task='win-main']").setAttribute("aria-pressed", "false"); });
+  });
+  $$("[data-maximize]").forEach(function (b) {
+    b.addEventListener("click", function () { var w = b.closest(".gnome-window"); w.style.maxWidth = w.style.maxWidth ? "" : "none"; });
+  });
+  function showWin(id) { var w = $("#" + id); w.hidden = false; activate(w); w.scrollIntoView({ block: "start", behavior: "smooth" }); }
+  $$("[data-task]").forEach(function (t) {
+    t.addEventListener("click", function () {
+      var w = $("#" + t.dataset.task);
+      if (!w.hidden && !w.classList.contains("is-inactive")) { w.hidden = true; t.setAttribute("aria-pressed", "false"); }
+      else showWin(t.dataset.task);
+    });
+  });
+  $$("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () { showWin(b.dataset.open); setTimeout(function () { $("#f-name").focus({ preventScroll: true }); }, 250); });
+  });
+  $$(".gnome-workspaces button").forEach(function (b) {
+    b.addEventListener("click", function () { $$(".gnome-workspaces button").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "true"); });
+  });
+  $$("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
+
+  /* ---------- Dialogs ---------- */
+  function openDialog(id) { var d = $("#" + id); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); return d; }
+  $$("[data-dialog]").forEach(function (b) { b.addEventListener("click", function () { openDialog(b.dataset.dialog); }); });
+
+  /* ---------- Seed list: selection, expanders, filter ---------- */
+  var list = $("#seed-list");
+  list.addEventListener("click", function (e) {
+    var exp = e.target.closest(".gnome-expander");
+    if (exp) {
+      var row = exp.closest("tr"), g = row.dataset.group, open = exp.getAttribute("aria-expanded") !== "true";
+      exp.setAttribute("aria-expanded", String(open));
+      exp.setAttribute("aria-label", (open ? "Collapse " : "Expand ") + row.textContent.trim().toLowerCase());
+      $$("tr[data-in='" + g + "']", list).forEach(function (r) { r.hidden = !open; });
+      return;
+    }
+    var tr = e.target.closest("tbody tr[data-in]");
+    if (!tr) return;
+    $$("tbody tr[data-in]", list).forEach(function (r) { r.setAttribute("aria-selected", String(r === tr)); });
+    var c = tr.cells;
+    $("#status-msg").textContent = c[0].textContent + " — " + (c[3].textContent === "0" ? "out on loan" : c[3].textContent + " packets on the shelf");
+  });
+  $("#seed-filter").addEventListener("input", function () {
+    var q = this.value.trim().toLowerCase(), n = 0;
+    $$("tbody tr[data-in]", list).forEach(function (r) {
+      var grpOpen = $("tr[data-group='" + r.dataset.in + "'] .gnome-expander", list).getAttribute("aria-expanded") === "true";
+      var hit = !q || r.cells[0].textContent.toLowerCase().indexOf(q) > -1;
+      r.hidden = !(hit && (grpOpen || q)); if (hit) n++;
+    });
+    $("#statusbar .gnome-statusbar__cell").textContent = n + (n === 1 ? " variety" : " varieties");
+  });
+
+  /* ---------- Spin buttons ---------- */
+  $$(".gnome-spin__arrows button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var inp = b.closest(".gnome-spin").querySelector("input");
+      var v = (parseInt(inp.value, 10) || 0) + parseInt(b.dataset.step, 10);
+      inp.value = Math.max(+inp.min, Math.min(+inp.max, v));
+    });
+  });
+
+  /* ---------- Tooltips on toolbar + launchers ---------- */
+  var tip = $("#tooltip"), tipT;
+  $$(".gnome-panel__launcher").forEach(function (el) {
+    var text = el.getAttribute("title"); el.removeAttribute("title"); el.setAttribute("aria-label", text);
+    el.addEventListener("mouseenter", function () {
+      tipT = setTimeout(function () {
+        var r = el.getBoundingClientRect();
+        tip.textContent = text; tip.hidden = false;
+        tip.style.left = Math.min(r.left + window.scrollX, document.documentElement.clientWidth - tip.offsetWidth - 4) + "px";
+        tip.style.top = (r.bottom + window.scrollY + 4) + "px";
+      }, 500);
+    });
+    el.addEventListener("mouseleave", function () { clearTimeout(tipT); tip.hidden = true; });
+  });
+
+  /* ---------- Request form: validation + alerts ---------- */
+  var form = $("#req-form"), dirty = false;
+  form.addEventListener("input", function () { dirty = true; });
+  function check(input, ok) {
+    var err = $("#" + input.id + "-err");
+    input.setAttribute("aria-invalid", String(!ok)); err.hidden = ok;
+    if (ok) input.removeAttribute("aria-invalid");
+    return ok;
+  }
+  function validate() {
+    var name = $("#f-name"), email = $("#f-email"), date = $("#f-date");
+    var okDate = false;
+    if (date.value) { var d = new Date(date.value + "T12:00:00").getDay(); okDate = d === 3 || d === 6; }
+    var r = [check(name, name.value.trim().length > 1), check(email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())), check(date, okDate)];
+    return r.every(Boolean);
+  }
+  ["f-name", "f-email", "f-date"].forEach(function (id) {
+    $("#" + id).addEventListener("blur", function () { if (this.value) validate(); });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate()) {
+      var first = $("[aria-invalid='true']", form);
+      var dlg = openDialog("dlg-error");
+      dlg.addEventListener("close", function once() { dlg.removeEventListener("close", once); if (first) first.focus(); });
+      return;
+    }
+    send();
+  });
+  function send() {
+    form.reset(); dirty = false;
+    $$("[aria-invalid]", form).forEach(function (i) { i.removeAttribute("aria-invalid"); });
+    $$(".gnome-error", form).forEach(function (p) { p.hidden = true; });
+    openDialog("dlg-sent");
+  }
+  $$("[data-close-request]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!dirty) { $("#win-request").hidden = true; $("[data-task='win-request']").setAttribute("aria-pressed", "false"); return; }
+      var dlg = openDialog("dlg-discard");
+      dlg.addEventListener("close", function once() {
+        dlg.removeEventListener("close", once);
+        if (dlg.returnValue === "discard") { form.reset(); dirty = false; $("#win-request").hidden = true; $("[data-task='win-request']").setAttribute("aria-pressed", "false"); }
+        else if (dlg.returnValue === "send") { form.requestSubmit(); }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

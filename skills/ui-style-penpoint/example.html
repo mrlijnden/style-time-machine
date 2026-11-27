@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldnote Botanical Survey — GO PenPoint (1991) Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <!-- All component styling uses .pen-* classes from components.css.
+       No unprefixed layout classes are needed on this page. -->
+</head>
+<body class="pen">
+  <div class="pen-desktop">
+    <div class="pen-shell">
+      <!-- Main Notebook Frame (Figure 1, p. 12; Figure 96, p. 181) -->
+      <main class="pen-notebook" id="notebook">
+        <!-- Title Line: window/page chrome (never steals <h1> from the page hero) -->
+        <header class="pen-titleline">
+          <div class="pen-titleline__left">
+            <span aria-hidden="true">NB-91</span>
+            <span id="status-readout">Page 1 of 4</span>
+          </div>
+          <div class="pen-titleline__title" id="notebook-title">Table of Contents</div>
+          <nav class="pen-titleline__turn" aria-label="Turn notebook pages">
+            <button type="button" class="pen-titleline__arrow" id="page-prev" aria-label="Previous page">&lt;</button>
+            <span class="pen-titleline__num" id="page-num" aria-live="polite">1</span>
+            <button type="button" class="pen-titleline__arrow" id="page-next" aria-label="Next page">&gt;</button>
+          </nav>
+        </header>
+
+        <!-- Menu Line: PenPoint tap-tap menus (Ch. 5 & Ch. 9) -->
+        <nav class="pen-menubar" aria-label="Document menus">
+          <div class="pen-menubar__wrap">
+            <button type="button" class="pen-menubar__btn" aria-expanded="false" aria-controls="menu-document">Document</button>
+            <ul class="pen-menu" id="menu-document" hidden>
+              <li><button type="button" class="pen-menu__item" data-action="checkpoint">Checkpoint</button></li>
+              <li><button type="button" class="pen-menu__item" data-action="revert">Revert</button></li>
+              <li><button type="button" class="pen-menu__item" data-action="goto-intake">New Intake Sheet…</button></li>
+              <li><hr class="pen-menu__sep"></li>
+              <li><button type="button" class="pen-menu__item" data-action="open-info">About…</button></li>
+            </ul>
+          </div>
+
+          <div class="pen-menubar__wrap">
+            <button type="button" class="pen-menubar__btn" aria-expanded="false" aria-controls="menu-edit">Edit</button>
+            <ul class="pen-menu" id="menu-edit" hidden>
+              <li><button type="button" class="pen-menu__item" disabled>Undo</button></li>
+              <li><button type="button" class="pen-menu__item" data-action="open-options">Options…</button></li>
+              <li><hr class="pen-menu__sep"></li>
+              <li><button type="button" class="pen-menu__item" data-action="confirm-clear">Clear Intake Sheet…</button></li>
+            </ul>
+          </div>
+
+          <div class="pen-menubar__wrap">
+            <button type="button" class="pen-menubar__btn" aria-expanded="false" aria-controls="menu-options">Options</button>
+            <ul class="pen-menu" id="menu-options" hidden>
+              <li><button type="button" class="pen-menu__item" data-action="open-options">Display &amp; Paper…</button></li>
+              <li><button type="button" class="pen-menu__item" data-action="open-info">Title &amp; Info…</button></li>
+              <li><button type="button" class="pen-menu__item" data-action="open-help">Quick Help…</button></li>
+            </ul>
+          </div>
+
+          <div class="pen-menubar__wrap">
+            <button type="button" class="pen-menubar__btn" aria-expanded="false" aria-controls="menu-view">View</button>
+            <div class="pen-menu" id="menu-view" hidden>
+              <!-- Single dotted vertical bar = mutually exclusive choice (shot_3, Fig. 7) -->
+              <ul class="pen-menu__group" role="group" aria-label="Paper display mode">
+                <li>
+                  <button type="button" class="pen-menu__check" data-theme-set="paper" aria-pressed="true">
+                    <span class="pen-menu__mark" aria-hidden="true">✓</span>
+                    <span class="pen-menu__bar" aria-hidden="true"></span>
+                    <span>White Paper</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="pen-menu__check" data-theme-set="lcd" aria-pressed="false">
+                    <span class="pen-menu__mark" aria-hidden="true"></span>
+                    <span class="pen-menu__bar" aria-hidden="true"></span>
+                    <span>1991 Reflective LCD</span>
+                  </button>
+                </li>
+              </ul>
+              <!-- Double dotted vertical bar = multiple choice switches (shot_3, Fig. 10) -->
+              <ul class="pen-menu__group pen-menu__group--multi" role="group" aria-label="Visible document margins">
+                <li>
+                  <button type="button" class="pen-menu__check" data-toggle-ui="scroll" aria-pressed="true">
+                    <span class="pen-menu__mark" aria-hidden="true">✓</span>
+                    <span class="pen-menu__bar" aria-hidden="true"></span>
+                    <span>Scroll Margin</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="pen-menu__check" data-toggle-ui="cork" aria-pressed="true">
+                    <span class="pen-menu__mark" aria-hidden="true">✓</span>
+                    <span class="pen-menu__bar" aria-hidden="true"></span>
+                    <span>Cork Margin</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Work Area + Borderless Right Scroll Margin -->
+        <div class="pen-workarea">
+          <div>
+            <!-- ==========================================================
+                 PAGE 1: TABLE OF CONTENTS & SITE HERO
+                 ========================================================== -->
+            <section class="pen-page" id="page-1" role="tabpanel" aria-labelledby="tab-1" data-page-title="Table of Contents">
+              <!-- Pattern (c): Hero with <h1> + Side Facts (stacks before TOC on mobile) -->
+              <div class="pen-hero">
+                <div class="pen-hero__main">
+                  <h1 class="pen-hero__title">Fieldnote Botanical Survey</h1>
+                  <p class="pen-hero__lead">
+                    Coastal flora transects, marshland quadrat inventories, and archival herbarium mounting across the San Francisco Peninsula. Tap
+                    <button type="button" class="pen-link-btn" data-goto="2">Services &amp; Rates</button>
+                    to review field schedules or open our
+                    <button type="button" class="pen-link-btn" data-goto="3">Field Intake Sheet</button>
+                    to reserve a survey plot.
+                  </p>
+                  <div class="pen-actions pen-actions--start">
+                    <button type="button" class="pen-btn pen-btn--outline" data-goto="3">Open Field Intake</button>
+                    <button type="button" class="pen-btn pen-btn--outline" data-action="open-options">Survey Options…</button>
+                  </div>
+                </div>
+
+                <!-- Side Facts Card (Pattern a: compact key-value rows) -->
+                <aside class="pen-hero__facts" aria-label="Station summary">
+                  <h2 class="pen-hero__facts-title">Station Log</h2>
+                  <dl class="pen-kv pen-kv--compact">
+                    <div class="pen-kv__row">
+                      <dt class="pen-kv__key">Base:</dt>
+                      <dd class="pen-kv__val">Foster City, CA</dd>
+                    </div>
+                    <div class="pen-kv__row">
+                      <dt class="pen-kv__key">Field Hours:</dt>
+                      <dd class="pen-kv__val">Mon–Fri, 07:30–16:30</dd>
+                    </div>
+                    <div class="pen-kv__row">
+                      <dt class="pen-kv__key">Season:</dt>
+                      <dd class="pen-kv__val">Spring / Low-Tide</dd>
+                    </div>
+                    <div class="pen-kv__row">
+                      <dt class="pen-kv__key">Vouchers:</dt>
+                      <dd class="pen-kv__val">1,420 cataloged</dd>
+                    </div>
+                  </dl>
+                </aside>
+              </div>
+
+              <!-- Notebook Table of Contents (Figure 1, p. 12) -->
+              <section class="pen-section" aria-labelledby="toc-heading">
+                <h2 class="pen-section__title" id="toc-heading">Notebook Index</h2>
+                <ol class="pen-toc">
+                  <li class="pen-toc__item pen-toc__item--section">
+                    <button type="button" class="pen-toc__btn" data-goto="1">
+                      <svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z"/></svg>
+                      <span class="pen-toc__name">Station Overview &amp; Contents</span>
+                      <span class="pen-toc__leader" aria-hidden="true"></span>
+                      <span class="pen-toc__page">1</span>
+                    </button>
+                  </li>
+                  <li class="pen-toc__item pen-toc__item--section">
+                    <button type="button" class="pen-toc__btn" data-goto="2">
+                      <svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z"/></svg>
+                      <span class="pen-toc__name">Services &amp; Herbarium Rates</span>
+                      <span class="pen-toc__leader" aria-hidden="true"></span>
+                      <span class="pen-toc__page">2</span>
+                    </button>
+                  </li>
+                  <li class="pen-toc__item pen-toc__item--doc">
+                    <button type="button" class="pen-toc__btn" data-goto="2">
+                      <svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5 8h6M5 11h4"/></svg>
+                      <span class="pen-toc__name">Coastal Transect &amp; Mounting Schedule</span>
+                      <span class="pen-toc__leader" aria-hidden="true"></span>
+                      <span class="pen-toc__page">2</span>
+                    </button>
+                  </li>
+                  <li class="pen-toc__item pen-toc__item--section">
+                    <button type="button" class="pen-toc__btn" data-goto="3">
+                      <svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z"/></svg>
+                      <span class="pen-toc__name">Field Intake Sheet</span>
+                      <span class="pen-toc__leader" aria-hidden="true"></span>
+                      <span class="pen-toc__page">3</span>
+                    </button>
+                  </li>
+                  <li class="pen-toc__item pen-toc__item--doc">
+                    <button type="button" class="pen-toc__btn" data-goto="3">
+                      <svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5 8h6M5 11h6"/></svg>
+                      <span class="pen-toc__name">Plot Request &amp; Voucher Checklist</span>
+                      <span class="pen-toc__leader" aria-hidden="true"></span>
+                      <span class="pen-toc__page">3</span>
+                    </button>
+                  </li>
+                  <li class="pen-toc__item pen-toc__item--section">
+                    <button type="button" class="pen-toc__btn" data-goto="4">
+                      <svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z"/></svg>
+                      <span class="pen-toc__name">Studio Contact &amp; Specimen Drop-Off</span>
+                      <span class="pen-toc__leader" aria-hidden="true"></span>
+                      <span class="pen-toc__page">4</span>
+                    </button>
+                  </li>
+                </ol>
+              </section>
+
+              <!-- Core PenPoint Pen Gestures Quick-Card (Ch. 3, p. 17) -->
+              <section class="pen-section" aria-labelledby="gestures-heading">
+                <h2 class="pen-section__title" id="gestures-heading">Pen Gesture Reference (Tap Any Gesture to Try)</h2>
+                <div class="pen-gestures">
+                  <button type="button" class="pen-gesture" data-action="open-options">
+                    <span class="pen-gesture__glyph" aria-hidden="true">✓</span>
+                    <span>
+                      <span class="pen-gesture__name">Checkmark</span>
+                      <span class="pen-gesture__desc">Open Option Sheet</span>
+                    </span>
+                  </button>
+                  <button type="button" class="pen-gesture" data-goto="3">
+                    <span class="pen-gesture__glyph" aria-hidden="true">^</span>
+                    <span>
+                      <span class="pen-gesture__name">Caret</span>
+                      <span class="pen-gesture__desc">Insert / New Intake</span>
+                    </span>
+                  </button>
+                  <button type="button" class="pen-gesture" data-action="confirm-clear">
+                    <span class="pen-gesture__glyph" aria-hidden="true">X</span>
+                    <span>
+                      <span class="pen-gesture__name">Cross-out</span>
+                      <span class="pen-gesture__desc">Delete / Clear Sheet</span>
+                    </span>
+                  </button>
+                  <button type="button" class="pen-gesture" data-goto="2">
+                    <span class="pen-gesture__glyph" aria-hidden="true">&gt;</span>
+                    <span>
+                      <span class="pen-gesture__name">Flick</span>
+                      <span class="pen-gesture__desc">Turn Page / Scroll</span>
+                    </span>
+                  </button>
+                </div>
+              </section>
+            </section>
+
+            <!-- ==========================================================
+                 PAGE 2: SERVICES & RATES (Patterns a & b + Boxed List)
+                 ========================================================== -->
+            <section class="pen-page" id="page-2" role="tabpanel" aria-labelledby="tab-2" data-page-title="Services & Rates" hidden>
+              <!-- Pattern (b): Price List (body-size prices, never caption size) -->
+              <section class="pen-section" aria-labelledby="rates-heading">
+                <h2 class="pen-section__title" id="rates-heading">Field Survey &amp; Herbarium Rates</h2>
+                <ul class="pen-pricelist">
+                  <li class="pen-pricelist__item">
+                    <div class="pen-pricelist__head">
+                      <span class="pen-pricelist__name">Coastal Quadrat Transect</span>
+                      <span class="pen-pricelist__leader" aria-hidden="true"></span>
+                      <span class="pen-pricelist__price">$480</span>
+                    </div>
+                    <p class="pen-pricelist__desc">Half-day 50 m shoreline transect covering tidal marsh and dune scrub, with species cover table.</p>
+                  </li>
+                  <li class="pen-pricelist__item">
+                    <div class="pen-pricelist__head">
+                      <span class="pen-pricelist__name">Herbarium Voucher Mounting (10 Sheets)</span>
+                      <span class="pen-pricelist__leader" aria-hidden="true"></span>
+                      <span class="pen-pricelist__price">$220</span>
+                    </div>
+                    <p class="pen-pricelist__desc">Acid-free rag mounting, linen tape strapping, pressed drying, and archival accession labels.</p>
+                  </li>
+                  <li class="pen-pricelist__item">
+                    <div class="pen-pricelist__head">
+                      <span class="pen-pricelist__name">Invasive Canopy Audit</span>
+                      <span class="pen-pricelist__leader" aria-hidden="true"></span>
+                      <span class="pen-pricelist__price">$640</span>
+                    </div>
+                    <p class="pen-pricelist__desc">Plot-by-plot mapping of iceplant, pampas grass, and broom encroachment with removal staging notes.</p>
+                  </li>
+                  <li class="pen-pricelist__item">
+                    <div class="pen-pricelist__head">
+                      <span class="pen-pricelist__name">Rare Taxon Permit Dossier</span>
+                      <span class="pen-pricelist__leader" aria-hidden="true"></span>
+                      <span class="pen-pricelist__price">$910</span>
+                    </div>
+                    <p class="pen-pricelist__desc">Full coastal commission flora survey packet with voucher photographs and georeferenced site cards.</p>
+                  </li>
+                </ul>
+              </section>
+
+              <!-- Pattern (a): Key-Value Rows (Left-justified two-column grid, Book p. 58) -->
+              <section class="pen-section" aria-labelledby="specs-heading">
+                <h2 class="pen-section__title" id="specs-heading">Archival &amp; Field Specifications</h2>
+                <dl class="pen-kv">
+                  <div class="pen-kv__row">
+                    <dt class="pen-kv__key">Mounting Stock:</dt>
+                    <dd class="pen-kv__val">100% cotton rag, 29 × 42 cm buffered archival sheet</dd>
+                  </div>
+                  <div class="pen-kv__row">
+                    <dt class="pen-kv__key">Turnaround Time:</dt>
+                    <dd class="pen-kv__val">5 business days for field logs; 10 days for mounted vouchers</dd>
+                  </div>
+                  <div class="pen-kv__row">
+                    <dt class="pen-kv__key">Coverage Area:</dt>
+                    <dd class="pen-kv__val">San Mateo Coast, Foster City Lagoons, Half Moon Bay</dd>
+                  </div>
+                  <div class="pen-kv__row">
+                    <dt class="pen-kv__key">Deliverables:</dt>
+                    <dd class="pen-kv__val">Bound field notebook, CSV species ledger, physical voucher sheets</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <!-- Boxed List (Figure 13, p. 29; shot_4 monochrome stipple swatches) -->
+              <section class="pen-section" aria-labelledby="swatch-heading">
+                <h2 class="pen-section__title" id="swatch-heading">Map Hatching Swatch (Boxed List)</h2>
+                <div class="pen-boxed-list" role="group" aria-label="Transect map fill pattern">
+                  <button type="button" class="pen-boxed-opt" aria-pressed="false" data-swatch="Open Sand">
+                    <span class="pen-swatch pen-swatch--0" aria-hidden="true"></span>
+                    <span>Open Sand</span>
+                  </button>
+                  <button type="button" class="pen-boxed-opt" aria-pressed="true" data-swatch="Salt Marsh">
+                    <span class="pen-swatch pen-swatch--25" aria-hidden="true"></span>
+                    <span>Salt Marsh</span>
+                  </button>
+                  <button type="button" class="pen-boxed-opt" aria-pressed="false" data-swatch="Coastal Scrub">
+                    <span class="pen-swatch pen-swatch--50" aria-hidden="true"></span>
+                    <span>Coastal Scrub</span>
+                  </button>
+                  <button type="button" class="pen-boxed-opt" aria-pressed="false" data-swatch="Dense Canopy">
+                    <span class="pen-swatch pen-swatch--100" aria-hidden="true"></span>
+                    <span>Dense Canopy</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Compact Data Table -->
+              <section class="pen-section" aria-labelledby="recent-heading">
+                <h2 class="pen-section__title" id="recent-heading">Recent Transect Plots</h2>
+                <table class="pen-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Plot ID</th>
+                      <th scope="col">Site</th>
+                      <th scope="col">Taxa Recorded</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>FC-04</td>
+                      <td>Belmont Slough Margin</td>
+                      <td>34</td>
+                    </tr>
+                    <tr>
+                      <td>HM-11</td>
+                      <td>Pillar Point Bluff</td>
+                      <td>48</td>
+                    </tr>
+                    <tr>
+                      <td>PC-09</td>
+                      <td>Pescadero Marsh North</td>
+                      <td>52</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </section>
+            </section>
+
+            <!-- ==========================================================
+                 PAGE 3: FIELD INTAKE SHEET (Patterns e & f: Full Form)
+                 ========================================================== -->
+            <section class="pen-page" id="page-3" role="tabpanel" aria-labelledby="tab-3" data-page-title="Field Intake Sheet" hidden>
+              <section class="pen-section" aria-labelledby="intake-heading">
+                <h2 class="pen-section__title" id="intake-heading">Request a Botanical Survey</h2>
+                <form class="pen-form" id="intake-form" novalidate>
+                  <p class="pen-form__legend"><span class="pen-req" aria-hidden="true">*</span> Required field</p>
+
+                  <!-- Fill-in Field (Figure 23, p. 38) with inline validation -->
+                  <div class="pen-field-row">
+                    <label class="pen-label" for="client-name">Investigator:<span class="pen-req" aria-hidden="true">*</span></label>
+                    <div class="pen-field-col">
+                      <input type="text" id="client-name" name="name" class="pen-field" required placeholder="e.g. Dr. Clara Reyes" aria-describedby="err-name">
+                      <p class="pen-error" id="err-name" hidden>Enter the investigator or project lead name before submitting.</p>
+                    </div>
+                  </div>
+
+                  <div class="pen-field-row">
+                    <label class="pen-label" for="client-email">Email:<span class="pen-req" aria-hidden="true">*</span></label>
+                    <div class="pen-field-col">
+                      <input type="email" id="client-email" name="email" class="pen-field" required placeholder="name@agency.org" aria-describedby="err-email">
+                      <p class="pen-error" id="err-email" hidden>Provide a valid email address so we can send the field schedule.</p>
+                    </div>
+                  </div>
+
+                  <!-- Date & Time inputs (required by template) -->
+                  <div class="pen-field-row">
+                    <label class="pen-label" for="survey-date">Target Date:<span class="pen-req" aria-hidden="true">*</span></label>
+                    <div class="pen-field-col">
+                      <input type="date" id="survey-date" name="date" class="pen-field" required value="2026-05-14" aria-describedby="err-date">
+                      <p class="pen-error" id="err-date" hidden>Select a target survey date.</p>
+                    </div>
+                  </div>
+
+                  <div class="pen-field-row">
+                    <label class="pen-label" for="tide-time">Low-Tide Window:</label>
+                    <div class="pen-field-col">
+                      <input type="time" id="tide-time" name="time" class="pen-field" value="08:30">
+                    </div>
+                  </div>
+
+                  <!-- Overwrite Field: Character Comb Boxes (Figure 22, p. 37) -->
+                  <div class="pen-field-row">
+                    <span class="pen-label" id="comb-label">Plot Code:</span>
+                    <div class="pen-comb" role="group" aria-labelledby="comb-label">
+                      <input type="text" class="pen-comb__cell" maxlength="1" value="F" aria-label="Plot code letter 1">
+                      <input type="text" class="pen-comb__cell" maxlength="1" value="C" aria-label="Plot code letter 2">
+                      <span class="pen-comb__sep" aria-hidden="true">-</span>
+                      <input type="text" class="pen-comb__cell" maxlength="1" value="0" aria-label="Plot code digit 1">
+                      <input type="text" class="pen-comb__cell" maxlength="1" value="4" aria-label="Plot code digit 2">
+                    </div>
+                  </div>
+
+                  <!-- Pop-up Checklist (Figure 9, p. 27) -->
+                  <div class="pen-field-row">
+                    <label class="pen-label" for="service-type">Survey Package:</label>
+                    <span class="pen-popup-select">
+                      <select id="service-type" name="package">
+                        <option value="quadrat">Coastal Quadrat Transect ($480)</option>
+                        <option value="voucher">Herbarium Voucher Mounting ($220)</option>
+                        <option value="invasive">Invasive Canopy Audit ($640)</option>
+                        <option value="permit">Rare Taxon Permit Dossier ($910)</option>
+                      </select>
+                    </span>
+                  </div>
+
+                  <!-- Pattern (f): Single Checklist — single vertical dotted bar (Figure 7, p. 26) -->
+                  <div class="pen-field-row pen-field-row--top">
+                    <span class="pen-label" id="habitat-label">Habitat Zone:<span class="pen-req" aria-hidden="true">*</span></span>
+                    <fieldset class="pen-checklist" aria-labelledby="habitat-label">
+                      <label class="pen-checklist__opt">
+                        <input type="radio" name="habitat" value="marsh" checked required>
+                        <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                        <span class="pen-checklist__bar" aria-hidden="true"></span>
+                        <span class="pen-checklist__text">Tidal Salt Marsh</span>
+                      </label>
+                      <label class="pen-checklist__opt">
+                        <input type="radio" name="habitat" value="dune">
+                        <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                        <span class="pen-checklist__bar" aria-hidden="true"></span>
+                        <span class="pen-checklist__text">Coastal Dune Scrub</span>
+                      </label>
+                      <label class="pen-checklist__opt">
+                        <input type="radio" name="habitat" value="bluff">
+                        <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                        <span class="pen-checklist__bar" aria-hidden="true"></span>
+                        <span class="pen-checklist__text">Marine Terrace Bluff</span>
+                      </label>
+                    </fieldset>
+                  </div>
+
+                  <!-- Pattern (f): Multiple Checklist — double vertical dotted bar (Figure 10, p. 27) -->
+                  <div class="pen-field-row pen-field-row--top">
+                    <span class="pen-label" id="deliver-label">Deliverables:</span>
+                    <fieldset class="pen-checklist pen-checklist--multi" aria-labelledby="deliver-label">
+                      <label class="pen-checklist__opt">
+                        <input type="checkbox" name="deliverables" value="vouchers" checked>
+                        <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                        <span class="pen-checklist__bar" aria-hidden="true"></span>
+                        <span class="pen-checklist__text">Pressed Herbarium Vouchers</span>
+                      </label>
+                      <label class="pen-checklist__opt">
+                        <input type="checkbox" name="deliverables" value="ledger" checked>
+                        <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                        <span class="pen-checklist__bar" aria-hidden="true"></span>
+                        <span class="pen-checklist__text">Species Cover Ledger (CSV)</span>
+                      </label>
+                      <label class="pen-checklist__opt">
+                        <input type="checkbox" name="deliverables" value="sketch">
+                        <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                        <span class="pen-checklist__bar" aria-hidden="true"></span>
+                        <span class="pen-checklist__text">Quadrat Ink Sketch Plate</span>
+                      </label>
+                    </fieldset>
+                  </div>
+
+                  <!-- Standalone Checkbox (Figure 11, p. 28) -->
+                  <div class="pen-field-row">
+                    <span class="pen-label">Access Permit:</span>
+                    <label class="pen-checkbox">
+                      <input type="checkbox" id="permit-check" name="permit">
+                      <span>Site requires California coastal access clearance</span>
+                    </label>
+                  </div>
+
+                  <!-- Boxed Textarea for Notes (Figure 25, p. 40) -->
+                  <div class="pen-field-row pen-field-row--top">
+                    <label class="pen-label" for="site-notes">Site Notes:</label>
+                    <textarea id="site-notes" name="notes" rows="3" class="pen-field" placeholder="Trailhead gate codes, target taxa, or tide constraints…"></textarea>
+                  </div>
+
+                  <!-- Square Action Buttons / Outlined Form Actions (never raised grey buttons on flat paper!) -->
+                  <div class="pen-actions">
+                    <button type="button" class="pen-btn pen-btn--square" data-action="confirm-clear">Clear Form…</button>
+                    <button type="submit" class="pen-btn pen-btn--outline">Submit Intake Request</button>
+                  </div>
+                </form>
+              </section>
+            </section>
+
+            <!-- ==========================================================
+                 PAGE 4: STUDIO CONTACT (Pattern d: Semantic <address>)
+                 ========================================================== -->
+            <section class="pen-page" id="page-4" role="tabpanel" aria-labelledby="tab-4" data-page-title="Studio Contact" hidden>
+              <section class="pen-section" aria-labelledby="contact-heading">
+                <h2 class="pen-section__title" id="contact-heading">Foster City Herbarium &amp; Field Station</h2>
+                <!-- Pattern (d): Semantic <address> with full selectable tel:/mailto: -->
+                <address class="pen-address">
+                  <span class="pen-address__name">Fieldnote Botanical Survey</span>
+                  <span>950 Lagoon Drive, Suite 210</span>
+                  <span>Foster City, CA 94404</span>
+                  <a class="pen-address__link" href="tel:+16505550194">+1 (650) 555-0194</a>
+                  <a class="pen-address__link" href="mailto:survey@fieldnotebotanical.example">survey@fieldnotebotanical.example</a>
+                </address>
+              </section>
+
+              <section class="pen-section" aria-labelledby="hours-heading">
+                <h2 class="pen-section__title" id="hours-heading">Specimen Drop-Off &amp; Desk Hours</h2>
+                <dl class="pen-kv">
+                  <div class="pen-kv__row">
+                    <dt class="pen-kv__key">Monday–Thursday:</dt>
+                    <dd class="pen-kv__val">07:30 – 16:30 (Press room open until 18:00)</dd>
+                  </div>
+                  <div class="pen-kv__row">
+                    <dt class="pen-kv__key">Friday:</dt>
+                    <dd class="pen-kv__val">07:30 – 14:00 (Field dispatch &amp; courier pickup)</dd>
+                  </div>
+                  <div class="pen-kv__row">
+                    <dt class="pen-kv__key">Saturday–Sunday:</dt>
+                    <dd class="pen-kv__val">Closed (scheduled low-tide surveys only)</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="pen-section" aria-labelledby="dispatch-heading">
+                <h2 class="pen-section__title" id="dispatch-heading">Quick Dispatch Tools</h2>
+                <div class="pen-actions pen-actions--start">
+                  <button type="button" class="pen-btn pen-btn--square" data-goto="3">Open Field Intake Sheet</button>
+                  <button type="button" class="pen-btn pen-btn--square" data-action="open-info">View Document Title &amp; Info…</button>
+                </div>
+              </section>
+            </section>
+          </div>
+
+          <!-- PenPoint Right-Side Borderless Scroll Margin (Figure 15 & 96) -->
+          <aside class="pen-scrollmargin" id="scroll-margin" aria-label="Page scroll margin">
+            <button type="button" class="pen-scrollmargin__arrow" id="scroll-up" aria-label="Scroll up">▲</button>
+            <div class="pen-scrollmargin__track" aria-hidden="true">
+              <span class="pen-scrollmargin__thumb" id="scroll-thumb"></span>
+            </div>
+            <button type="button" class="pen-scrollmargin__arrow" id="scroll-down" aria-label="Scroll down">▼</button>
+          </aside>
+        </div>
+
+        <!-- Optional Cork Margin (Figure 96, pp. 181–182) -->
+        <div class="pen-cork" id="cork-margin" aria-label="Cork margin pinned notes">
+          <span class="pen-cork__label">Cork Margin:</span>
+          <button type="button" class="pen-cork__chip" data-goto="2">Spring Rates</button>
+          <button type="button" class="pen-cork__chip" data-goto="3">Plot FC-04</button>
+          <button type="button" class="pen-cork__chip" data-action="open-options">✓ Options…</button>
+        </div>
+
+        <!-- Quiet Ruled Document Footer -->
+        <footer class="pen-footer">
+          <span>Fieldnote Botanical Survey · Foster City, CA</span>
+          <span>Notebook UI inspired by GO PenPoint (1991)</span>
+        </footer>
+
+        <!-- Centered Bottom Notebook Grip (Figure 1) -->
+        <span class="pen-notebook__grip" aria-hidden="true"></span>
+      </main>
+
+      <!-- Protruding Right-Edge Physical Notebook Tabs (Figure 1, shot_1) -->
+      <div class="pen-tabs" role="tablist" aria-label="Notebook sections">
+        <button type="button" class="pen-tab" id="tab-1" role="tab" aria-selected="true" aria-controls="page-1" data-goto="1">Contents</button>
+        <button type="button" class="pen-tab" id="tab-2" role="tab" aria-selected="false" aria-controls="page-2" data-goto="2">Services</button>
+        <button type="button" class="pen-tab" id="tab-3" role="tab" aria-selected="false" aria-controls="page-3" data-goto="3">Intake</button>
+        <button type="button" class="pen-tab" id="tab-4" role="tab" aria-selected="false" aria-controls="page-4" data-goto="4">Contact</button>
+      </div>
+    </div>
+
+    <!-- Bottom Bookshelf Bar (Figure 1, p. 12, shot_1) -->
+    <nav class="pen-bookshelf" aria-label="Bookshelf utilities">
+      <button type="button" class="pen-bookshelf__item" data-action="open-help">
+        <span class="pen-bookshelf__icon" aria-hidden="true">
+          <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2.4M12 17h.01"/></svg>
+        </span>
+        <span class="pen-bookshelf__label">Help</span>
+      </button>
+      <button type="button" class="pen-bookshelf__item" data-action="open-options">
+        <span class="pen-bookshelf__icon" aria-hidden="true">
+          <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><path d="M4 13l4 4L15 7M18 5v14M21 5v14"/></svg>
+        </span>
+        <span class="pen-bookshelf__label">Preferences</span>
+      </button>
+      <button type="button" class="pen-bookshelf__item" data-goto="2">
+        <span class="pen-bookshelf__icon" aria-hidden="true">
+          <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        </span>
+        <span class="pen-bookshelf__label">Stationery</span>
+      </button>
+      <button type="button" class="pen-bookshelf__item" data-goto="3">
+        <span class="pen-bookshelf__icon" aria-hidden="true">
+          <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><path d="M4 19l4-1 11-11-3-3L5 15l-1 4zM14 6l3 3"/></svg>
+        </span>
+        <span class="pen-bookshelf__label">Intake</span>
+      </button>
+      <button type="button" class="pen-bookshelf__item" data-action="open-info">
+        <span class="pen-bookshelf__icon" aria-hidden="true">
+          <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M7 9h10M7 13h6M16 14h2"/></svg>
+        </span>
+        <span class="pen-bookshelf__label">Disks</span>
+      </button>
+      <button type="button" class="pen-bookshelf__item" data-goto="4">
+        <span class="pen-bookshelf__icon" aria-hidden="true">
+          <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M4 18h16v2H4z"/></svg>
+        </span>
+        <span class="pen-bookshelf__label">In</span>
+      </button>
+      <button type="button" class="pen-bookshelf__item" data-action="checkpoint">
+        <span class="pen-bookshelf__icon" aria-hidden="true">
+          <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M4 18h16v2H4z"/></svg>
+        </span>
+        <span class="pen-bookshelf__label">Out</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ======================================================================
+       MODELESS OPTION SHEET (<dialog class="pen-sheet">, Fig. 36 & Fig. 64)
+       ====================================================================== -->
+  <dialog class="pen-sheet" id="option-sheet" aria-labelledby="sheet-title">
+    <div class="pen-sheet__frame">
+      <button type="button" class="pen-peel" id="sheet-peel" aria-label="Close Option Sheet"></button>
+      <header class="pen-sheet__hdr">
+        <span id="sheet-title">Survey</span>
+        <span aria-hidden="true">▸</span>
+        <button type="button" class="pen-sheet__cat" id="sheet-category-btn" aria-label="Switch option sheet category">Display &amp; Paper</button>
+      </header>
+
+      <div class="pen-sheet__body" id="sheet-panel-display">
+        <div class="pen-form">
+          <div class="pen-field-row pen-field-row--top">
+            <span class="pen-label" id="opt-surface-lbl">Surface:</span>
+            <fieldset class="pen-checklist" aria-labelledby="opt-surface-lbl">
+              <label class="pen-checklist__opt">
+                <input type="radio" name="opt-theme" value="paper" checked>
+                <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                <span class="pen-checklist__bar" aria-hidden="true"></span>
+                <span class="pen-checklist__text">White Paper (1-Bit)</span>
+              </label>
+              <label class="pen-checklist__opt">
+                <input type="radio" name="opt-theme" value="lcd">
+                <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                <span class="pen-checklist__bar" aria-hidden="true"></span>
+                <span class="pen-checklist__text">1991 Reflective LCD</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="pen-field-row pen-field-row--top">
+            <span class="pen-label" id="opt-margins-lbl">Controls:</span>
+            <fieldset class="pen-checklist pen-checklist--multi" aria-labelledby="opt-margins-lbl">
+              <label class="pen-checklist__opt">
+                <input type="checkbox" id="opt-scroll" checked>
+                <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                <span class="pen-checklist__bar" aria-hidden="true"></span>
+                <span class="pen-checklist__text">Scroll Margin</span>
+              </label>
+              <label class="pen-checklist__opt">
+                <input type="checkbox" id="opt-cork" checked>
+                <span class="pen-checklist__mark" aria-hidden="true">✓</span>
+                <span class="pen-checklist__bar" aria-hidden="true"></span>
+                <span class="pen-checklist__text">Cork Margin</span>
+              </label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+
+      <div class="pen-sheet__body" id="sheet-panel-info" hidden>
+        <dl class="pen-kv">
+          <div class="pen-kv__row">
+            <dt class="pen-kv__key">Title:</dt>
+            <dd class="pen-kv__val">Fieldnote Botanical Survey</dd>
+          </div>
+          <div class="pen-kv__row">
+            <dt class="pen-kv__key">Author:</dt>
+            <dd class="pen-kv__val">Coastal Herbarium Unit</dd>
+          </div>
+          <div class="pen-kv__row">
+            <dt class="pen-kv__key">Station:</dt>
+            <dd class="pen-kv__val">Foster City, CA</dd>
+          </div>
+          <div class="pen-kv__row">
+            <dt class="pen-kv__key">Active Size:</dt>
+            <dd class="pen-kv__val">4 Notebook Pages</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Stippled Grey Command Line: standard modeless buttons, left-aligned like Fig. 36 -->
+      <div class="pen-cmdbar pen-cmdbar--start">
+        <button type="button" class="pen-btn" id="sheet-apply">Apply</button>
+        <button type="button" class="pen-btn pen-btn--default" id="sheet-apply-close">Apply&amp;Close</button>
+        <button type="button" class="pen-btn" id="sheet-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================
+       CONFIRMATION / HELP NOTE (<dialog class="pen-note">, Fig. 52, p. 69)
+       ====================================================================== -->
+  <dialog class="pen-note" id="pen-note" aria-labelledby="note-hdr">
+    <div class="pen-note__frame">
+      <header class="pen-note__hdr" id="note-hdr">Note from Fieldnote…</header>
+      <p class="pen-note__msg" id="note-msg">Confirm clearing all entries on the Field Intake Sheet.</p>
+      <div class="pen-cmdbar pen-cmdbar--center">
+        <button type="button" class="pen-btn pen-btn--default" id="note-primary">Clear</button>
+        <button type="button" class="pen-btn" id="note-cancel">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const totalPages = 4;
+      let currentPage = 1;
+      let sheetMode = 'display';
+      let noteCallback = null;
+
+      const pages = Array.from(document.querySelectorAll('.pen-page'));
+      const tabs = Array.from(document.querySelectorAll('.pen-tab'));
+      const titleEl = document.getElementById('notebook-title');
+      const pageNumEl = document.getElementById('page-num');
+      const statusEl = document.getElementById('status-readout');
+      const prevBtn = document.getElementById('page-prev');
+      const nextBtn = document.getElementById('page-next');
+      const scrollMargin = document.getElementById('scroll-margin');
+      const corkMargin = document.getElementById('cork-margin');
+      const scrollThumb = document.getElementById('scroll-thumb');
+
+      const optionSheet = document.getElementById('option-sheet');
+      const sheetCatBtn = document.getElementById('sheet-category-btn');
+      const panelDisplay = document.getElementById('sheet-panel-display');
+      const panelInfo = document.getElementById('sheet-panel-info');
+
+      const noteDialog = document.getElementById('pen-note');
+      const noteHdr = document.getElementById('note-hdr');
+      const noteMsg = document.getElementById('note-msg');
+      const notePrimary = document.getElementById('note-primary');
+      const noteCancel = document.getElementById('note-cancel');
+
+      function goToPage(n) {
+        currentPage = Math.max(1, Math.min(totalPages, Number(n)));
+        pages.forEach((p, idx) => {
+          const active = idx + 1 === currentPage;
+          p.hidden = !active;
+          if (active) titleEl.textContent = p.dataset.pageTitle;
+        });
+        tabs.forEach((t, idx) => {
+          t.setAttribute('aria-selected', String(idx + 1 === currentPage));
+        });
+        pageNumEl.textContent = String(currentPage);
+        statusEl.textContent = `Page ${currentPage} of ${totalPages}`;
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = currentPage === totalPages;
+        closeAllMenus();
+      }
+
+      /* Tap-tap menu behavior (Ch. 5, p. 46) */
+      const menuBtns = Array.from(document.querySelectorAll('.pen-menubar__btn'));
+      function closeAllMenus() {
+        menuBtns.forEach((b) => {
+          b.setAttribute('aria-expanded', 'false');
+          const m = document.getElementById(b.getAttribute('aria-controls'));
+          if (m) m.hidden = true;
+        });
+      }
+
+      menuBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+          closeAllMenus();
+          if (!wasOpen) {
+            btn.setAttribute('aria-expanded', 'true');
+            const m = document.getElementById(btn.getAttribute('aria-controls'));
+            if (m) m.hidden = false;
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.pen-menubar')) closeAllMenus();
+      });
+
+      /* Theme & margin state sync */
+      function setTheme(mode) {
+        if (mode === 'lcd') {
+          document.documentElement.setAttribute('data-theme', 'lcd');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        document.querySelectorAll('[data-theme-set]').forEach((el) => {
+          const active = el.dataset.themeSet === mode;
+          el.setAttribute('aria-pressed', String(active));
+          el.querySelector('.pen-menu__mark').textContent = active ? '✓' : '';
+        });
+        document.querySelectorAll('input[name="opt-theme"]').forEach((r) => {
+          r.checked = r.value === mode;
+        });
+      }
+
+      function setMarginVisibility(which, visible) {
+        if (which === 'scroll') {
+          scrollMargin.hidden = !visible;
+          document.getElementById('opt-scroll').checked = visible;
+        }
+        if (which === 'cork') {
+          corkMargin.hidden = !visible;
+          document.getElementById('opt-cork').checked = visible;
+        }
+        const menuToggle = document.querySelector(`[data-toggle-ui="${which}"]`);
+        if (menuToggle) {
+          menuToggle.setAttribute('aria-pressed', String(visible));
+          menuToggle.querySelector('.pen-menu__mark').textContent = visible ? '✓' : '';
+        }
+      }
+
+      function openSheet(mode) {
+        sheetMode = mode;
+        const isDisplay = mode === 'display';
+        panelDisplay.hidden = !isDisplay;
+        panelInfo.hidden = isDisplay;
+        sheetCatBtn.textContent = isDisplay ? 'Display & Paper' : 'Title & Info';
+        if (!optionSheet.open) optionSheet.showModal();
+        closeAllMenus();
+      }
+
+      function applySheetOptions() {
+        const chosenTheme = document.querySelector('input[name="opt-theme"]:checked')?.value || 'paper';
+        setTheme(chosenTheme);
+        setMarginVisibility('scroll', document.getElementById('opt-scroll').checked);
+        setMarginVisibility('cork', document.getElementById('opt-cork').checked);
+      }
+
+      function openNote(title, message, primaryLabel, cancelLabel, onPrimary) {
+        noteHdr.textContent = title;
+        noteMsg.textContent = message;
+        notePrimary.textContent = primaryLabel;
+        noteCancel.textContent = cancelLabel || 'Cancel';
+        noteCancel.hidden = !cancelLabel;
+        noteCallback = onPrimary || null;
+        if (!noteDialog.open) noteDialog.showModal();
+        closeAllMenus();
+      }
+
+      /* Navigation & global action delegation */
+      document.addEventListener('click', (e) => {
+        const gotoEl = e.target.closest('[data-goto]');
+        if (gotoEl) {
+          goToPage(gotoEl.dataset.goto);
+          return;
+        }
+
+        const themeBtn = e.target.closest('[data-theme-set]');
+        if (themeBtn) {
+          setTheme(themeBtn.dataset.themeSet);
+          closeAllMenus();
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-toggle-ui]');
+        if (toggleBtn) {
+          const which = toggleBtn.dataset.toggleUi;
+          const next = toggleBtn.getAttribute('aria-pressed') !== 'true';
+          setMarginVisibility(which, next);
+          return;
+        }
+
+        const swatchBtn = e.target.closest('[data-swatch]');
+        if (swatchBtn) {
+          document.querySelectorAll('[data-swatch]').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === swatchBtn));
+          });
+          return;
+        }
+
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+        const act = actionEl.dataset.action;
+        if (act === 'open-options') openSheet('display');
+        else if (act === 'open-info') openSheet('info');
+        else if (act === 'goto-intake') goToPage(3);
+        else if (act === 'checkpoint') {
+          statusEl.textContent = 'Checkpointed';
+          closeAllMenus();
+        } else if (act === 'revert') {
+          statusEl.textContent = `Page ${currentPage} of ${totalPages}`;
+          closeAllMenus();
+        } else if (act === 'open-help') {
+          openNote(
+            'Note from Quick Help…',
+            'Tap the right-edge Notebook Tabs or the < and > arrows in the Title Line to turn pages. Tap Preferences on the Bookshelf to switch between White Paper and 1991 Reflective LCD mode.',
+            'Continue',
+            null,
+            null
+          );
+        } else if (act === 'confirm-clear') {
+          openNote(
+            'Note from Fieldnote…',
+            'Confirm clearing all entries on the Field Intake Sheet. Unsaved plot details will be removed.',
+            'Clear',
+            'Cancel',
+            () => {
+              document.getElementById('intake-form').reset();
+              clearValidation();
+              goToPage(3);
+            }
+          );
+        }
+      });
+
+      prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+      nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+
+      /* Option Sheet events */
+      sheetCatBtn.addEventListener('click', () => {
+        openSheet(sheetMode === 'display' ? 'info' : 'display');
+      });
+      document.getElementById('sheet-apply').addEventListener('click', applySheetOptions);
+      document.getElementById('sheet-apply-close').addEventListener('click', () => {
+        applySheetOptions();
+        optionSheet.close();
+      });
+      document.getElementById('sheet-close').addEventListener('click', () => optionSheet.close());
+      document.getElementById('sheet-peel').addEventListener('click', () => optionSheet.close());
+
+      /* Note dialog events */
+      notePrimary.addEventListener('click', () => {
+        noteDialog.close();
+        if (typeof noteCallback === 'function') noteCallback();
+      });
+      noteCancel.addEventListener('click', () => noteDialog.close());
+
+      /* Scroll Margin controls */
+      let thumbPos = 8;
+      function nudgeScroll(delta) {
+        window.scrollBy({ top: delta, behavior: 'smooth' });
+        thumbPos = Math.max(4, Math.min(72, thumbPos + (delta > 0 ? 14 : -14)));
+        scrollThumb.style.top = `${thumbPos}%`;
+      }
+      document.getElementById('scroll-up').addEventListener('click', () => nudgeScroll(-200));
+      document.getElementById('scroll-down').addEventListener('click', () => nudgeScroll(200));
+
+      /* Character comb auto-advance */
+      const combCells = Array.from(document.querySelectorAll('.pen-comb__cell'));
+      combCells.forEach((cell, idx) => {
+        cell.addEventListener('input', () => {
+          cell.value = cell.value.toUpperCase();
+          if (cell.value && idx < combCells.length - 1) combCells[idx + 1].focus();
+        });
+      });
+
+      /* Intake form inline validation (Pattern e) */
+      const intakeForm = document.getElementById('intake-form');
+      const requiredFields = [
+        { input: document.getElementById('client-name'), err: document.getElementById('err-name') },
+        { input: document.getElementById('client-email'), err: document.getElementById('err-email') },
+        { input: document.getElementById('survey-date'), err: document.getElementById('err-date') }
+      ];
+
+      function clearValidation() {
+        requiredFields.forEach(({ input, err }) => {
+          input.removeAttribute('aria-invalid');
+          err.hidden = true;
+        });
+      }
+
+      requiredFields.forEach(({ input, err }) => {
+        input.addEventListener('input', () => {
+          if (input.checkValidity()) {
+            input.removeAttribute('aria-invalid');
+            err.hidden = true;
+          }
+        });
+      });
+
+      intakeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let firstInvalid = null;
+        requiredFields.forEach(({ input, err }) => {
+          const valid = input.value.trim() !== '' && input.checkValidity();
+          if (!valid) {
+            input.setAttribute('aria-invalid', 'true');
+            err.hidden = false;
+            if (!firstInvalid) firstInvalid = input;
+          } else {
+            input.removeAttribute('aria-invalid');
+            err.hidden = true;
+          }
+        });
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+        const plot = combCells.map((c) => c.value || '_').join('');
+        openNote(
+          'Note from Fieldnote…',
+          `Field intake for plot ${plot.slice(0, 2)}-${plot.slice(2)} recorded for ${document.getElementById('survey-date').value}. Confirmation details will be dispatched by email.`,
+          'Continue',
+          null,
+          null
+        );
+      });
+
+      goToPage(1);
+    })();
+  </script>
+</body>
+</html>

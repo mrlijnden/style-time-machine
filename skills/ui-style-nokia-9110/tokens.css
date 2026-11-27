@@ -1,0 +1,92 @@
+/* Nokia 9110 Communicator (1999) — design tokens
+   Values: "stated" = The User Interface of the Nokia 9110 Communicator (1999), ch. 5 & 16;
+           "observed" = measured/sampled from the guide's screen captures. See SOURCES.md. */
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500;1,700&family=Roboto+Mono:wght@400;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Greys: 16 linear levels supported, bitmaps use 4 (stated 5.5.1) ---- */
+  --nk-black: #000000;
+  --nk-grey-dark: #555555;      /* "dark grey" (4-level) */
+  --nk-grey-mid: #808080;       /* hairline scrollbar tracks, disabled ink (observed) */
+  --nk-grey-light: #b2b2b2;     /* indicator area, selection bar, frame shadow (sampled 177/177/177) */
+  --nk-grey-pale: #d8d8d8;      /* pressed key face, hover tint (web addition) */
+  --nk-white: #ffffff;
+
+  /* roles */
+  --nk-screen: var(--nk-white);         /* LCD background as printed in the guide */
+  --nk-ink: var(--nk-black);
+  --nk-ink-soft: var(--nk-grey-dark);   /* 18 Light secondary text (company, dates) */
+  --nk-ink-disabled: var(--nk-grey-mid);
+  --nk-indicator-bg: var(--nk-grey-light);
+  --nk-selection: var(--nk-grey-light); /* selection bar: light grey (stated 5.2) */
+  --nk-frame-shadow: var(--nk-grey-light);
+  --nk-error: var(--nk-black);          /* greyscale LCD: errors are carried by icon + italic "Note:" */
+
+  /* Device shell & page (decoration around the LCD, not from the guide) */
+  --nk-page: #c9cac6;
+  --nk-shell: #3c3f42;
+  --nk-shell-hi: #5a5e62;
+  --nk-shell-lo: #232527;
+  --nk-key: #8d9195;
+  --nk-key-hi: #b7bbbf;
+  --nk-key-lo: #55595d;
+  --nk-key-ink: #111;
+  --nk-bezel: #1b1c1d;
+
+  /* ---- Type: Geos "Systemfont" sizes (stated 5.5.2, Table 1) ---- */
+  --nk-font: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --nk-font-mono: "Roboto Mono", "Courier New", monospace;  /* Terminal font 7×8 */
+  --nk-fs-14: 14px;   /* bold: indicator slots */
+  --nk-fs-16: 16px;   /* normal: tight tables/logs; bold: app name in indicator */
+  --nk-fs-18: 18px;   /* normal: body/lists; italic: note text; light: company/date */
+  --nk-fs-20: 20px;   /* bold: main titles and command texts */
+  --nk-fs-21: 21px;   /* 120% zoom */
+  --nk-fs-26: 26px;   /* 150% zoom */
+  --nk-lh-18: 20px;   /* 18 font line = 20px incl. ascender/descent (stated) */
+  --nk-lh-20: 21px;
+  --nk-fw-light: 300;
+  --nk-fw-normal: 500;  /* Roboto Condensed 500 matches the heavy bitmap "Normal" */
+  --nk-fw-bold: 700;
+
+  /* ---- Screen geometry (stated 5.1/5.2/16; scaled where noted) ---- */
+  --nk-screen-w-native: 640px;        /* 640 × 200 LCD */
+  --nk-screen-h-native: 200px;
+  --nk-screen-w: 720px;               /* example: native width + 80 for web reading (adapted) */
+  --nk-screen-h: 272px;               /* adapted from 200 so ~9 list lines show */
+  --nk-indicator-w: 80px;             /* Indicator area 80 px wide */
+  --nk-indicator-slot-h: 22px;        /* profile / clock / status slots (observed) */
+  --nk-cba-w: 116px;                  /* Command Button Area 80–130 px */
+  --nk-cba-min: 80px;
+  --nk-cba-max: 130px;
+  --nk-cba-pad-r: 3px;                /* right margin in CBA (stated) */
+  --nk-app-gap-l: 8px;                /* left margin from indicator area (stated) */
+  --nk-frame: 2px;                    /* application frame line (stated) */
+  --nk-frame-shadow-w: 4px;           /* light grey shadow (stated) */
+  --nk-pad-l: 6px;                    /* inner margins: ≥6 left/right, 5 top, 4 bottom */
+  --nk-pad-t: 5px;
+  --nk-pad-b: 4px;
+  --nk-title-rule: 1px;               /* title line */
+  --nk-title-gap: 2px;                /* space under title line before first item */
+  --nk-row-h: 22px;                   /* selection bar height (stated) */
+  --nk-list-lines: 7;                 /* seven lines fit in the list (stated) */
+  --nk-icon-app-w: 64px;              /* application icon 64 × 50 */
+  --nk-icon-app-h: 50px;
+  --nk-icon-list-w: 25px;             /* list / settings / CBA icons 25 × 18 */
+  --nk-icon-list-h: 18px;
+  --nk-note-pad: 22px;                /* information/confirmation note margins */
+  --nk-flash-pad: 33px;               /* flashing / cancel note margins */
+  --nk-bubble-title-x: 24px;          /* bubble title starts 24 px from frame */
+  --nk-bubble-item-x: 38px;           /* bubble items start 38 px from frame */
+  --nk-scroll-w: 12px;                /* thin double-line scrollbar (observed) */
+  --nk-thumb: 10px;                   /* small square grey thumb (observed) */
+  --nk-group-gap: 14px;               /* gap after a checkbox/radio group (adapted from 22px row rhythm) */
+  --nk-field-gap: 8px;
+  --nk-radius: 0;                     /* no rounded corners anywhere on the LCD */
+
+  /* Motion */
+  --nk-flash-short: 1000ms;           /* flashing note: 1 s or 3 s (stated) */
+  --nk-flash-long: 3000ms;
+  --nk-flash-lock: 300ms;             /* 0.3 s input lock (stated) */
+}

@@ -1,0 +1,170 @@
+/* ==========================================================================
+   iPhone OS 2 (iPhone Human Interface Guidelines, 2008) — design tokens
+   Values pixel-sampled from the native 320×480 screenshots embedded in
+   Apple's "iPhone Human Interface Guidelines" (2008-11-21) unless noted.
+   [S] = stated in the guide text, [O] = sampled/measured from its figures,
+   [A] = web adaptation. Inspired by, not affiliated with, Apple Inc.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Screen geometry [S] p. 15 "480 x 320 pixels", [O] bar heights ---- */
+  --iph-screen-w: 320px;          /* [S] portrait width */
+  --iph-screen-h: 480px;          /* [S] portrait height incl. status bar */
+  --iph-status-h: 20px;           /* [O] status bar, Fig 6-2 */
+  --iph-navbar-h: 44px;           /* [O] navigation bar, Fig 6-3 (320×44 asset) */
+  --iph-toolbar-h: 44px;          /* [O] toolbar, Fig 6-7 (320×44 asset) */
+  --iph-tabbar-h: 49px;           /* [O] tab bar, Fig 6-9 (320×49 asset) */
+  --iph-row-h: 44px;              /* [O] table row; [S] 44×44 hit region p. 65 */
+  --iph-hit: 44px;                /* [S] minimum hit region */
+  --iph-group-inset: 10px;        /* [O] grouped table inset from screen edge */
+  --iph-group-gap: 20px;          /* [O] vertical gap between groups (≈ 20–22px) */
+  --iph-group-radius: 9px;        /* [O] grouped table corner */
+  --iph-cell-pad: 10px;           /* [O] text inset inside a row */
+  --iph-btn-h: 30px;              /* [O] bordered bar button (Cancel / Save) */
+  --iph-btn-radius: 5px;          /* [O] bordered bar button corner */
+  --iph-rr-radius: 9px;           /* [O] rounded-rect button corner, Fig 9-9 */
+  --iph-sheet-btn-h: 46px;        /* [O] action-sheet button, Fig 7-3 */
+  --iph-alert-w: 284px;           /* [O] alert view width, Fig 7-2 */
+  --iph-switch-w: 94px;           /* [O] switch control, Fig 8-9 */
+  --iph-switch-h: 27px;           /* [O] */
+  --iph-icon-app: 57px;           /* [S] application icon, p. 112 */
+  --iph-icon-settings: 29px;      /* [S] settings icon, p. 112 */
+  --iph-icon-tab: 30px;           /* [O] tab bar glyph box */
+
+  /* ---- Typography [O]; system font is Helvetica on iPhone OS 2 ---- */
+  --iph-font: Helvetica, "Helvetica Neue", Arimo, Arial, sans-serif;
+  --iph-text-status: 14px;        /* [O] bold clock in status bar */
+  --iph-text-carrier: 13px;       /* [O] */
+  --iph-text-title: 20px;         /* [O] nav-bar title, bold */
+  --iph-text-barbtn: 12px;        /* [O] bordered bar button label, bold */
+  --iph-text-plain-row: 20px;     /* [O] plain table row label, bold */
+  --iph-text-row: 17px;           /* [O] grouped row label, bold; value regular */
+  --iph-text-sub: 14px;           /* [O] secondary line in a row (Mail preview) */
+  --iph-text-group-head: 17px;    /* [O] grouped section header, bold */
+  --iph-text-group-foot: 15px;    /* [O] grouped section footer, regular */
+  --iph-text-section: 18px;       /* [O] plain section header, bold white */
+  --iph-text-sheet: 20px;         /* [O] action-sheet button, bold */
+  --iph-text-alert-title: 18px;   /* [O] alert title, bold */
+  --iph-text-alert: 16px;         /* [O] alert message */
+  --iph-text-tab: 10px;           /* [O] tab label, bold */
+
+  /* ---- Status bar (default gray) [O] e-063 ---- */
+  --iph-status-top: #edf5f7;
+  --iph-status-bottom: #bdc5c9;
+  --iph-status-edge: #5c6368;
+  --iph-status-black: #000000;     /* [S] opaque black option */
+
+  /* ---- Navigation bar & toolbar (default blue) [O] Fig 6-3 ---- */
+  --iph-bar-hilite: #cdd5df;       /* 1px top highlight */
+  --iph-bar-top: #b0bccd;
+  --iph-bar-mid-a: #889bb3;        /* soft gloss step at 50% */
+  --iph-bar-mid-b: #8195af;
+  --iph-bar-bottom: #6d84a2;
+  --iph-bar-edge: #2d3642;         /* 1px bottom rule */
+  --iph-bar-title: #ffffff;
+  --iph-bar-title-shadow: rgba(0, 0, 0, 0.45);
+
+  /* ---- Bordered bar buttons [O] Cancel / Save, Fig 6-6 ---- */
+  --iph-barbtn-top: #8ea4c1;
+  --iph-barbtn-mid: #5877a2;
+  --iph-barbtn-low: #476999;
+  --iph-barbtn-bottom: #4a6c9b;
+  --iph-barbtn-border: #2f3d55;
+  --iph-done-top: #7b9eea;         /* blue "Done/Save" button */
+  --iph-done-mid: #376fe0;
+  --iph-done-low: #2260dd;
+  --iph-done-bottom: #2463de;
+  --iph-done-border: #1947b2;
+
+  /* ---- Tab bar [O] Fig 6-10 ---- */
+  --iph-tab-top: #494949;
+  --iph-tab-mid: #353535;
+  --iph-tab-low: #252525;
+  --iph-tab-label: #999999;
+  --iph-tab-label-on: #ffffff;
+  --iph-tab-sel-bg: rgba(255, 255, 255, 0.13);
+  --iph-tab-icon-top: #c9c9c9;     /* gray glyph gradient */
+  --iph-tab-icon-bottom: #737373;
+  --iph-tab-on-top: #bfe7ff;       /* highlighted glyph: glossy sky blue */
+  --iph-tab-on-mid: #4fb0ec;
+  --iph-tab-on-bottom: #1e8ad8;
+  --iph-badge: #c8291a;            /* [S] "red oval with white text" p. 66 */
+
+  /* ---- Tables [O] Figs 8-2…8-7 ---- */
+  --iph-pin-base: #c5ccd4;         /* [S] "blue-striped background" p. 78 */
+  --iph-pin-stripe: #cbd2da;       /* 2px light stripe every 7px */
+  --iph-cell-bg: #ffffff;
+  --iph-group-border: #a9abae;
+  --iph-group-sep: #aaaaaa;        /* separator inside a grouped table */
+  --iph-plain-sep: #e0e0e0;        /* separator in a regular (plain) table */
+  --iph-text: #000000;
+  --iph-value: #324f85;            /* right-hand value / selected option */
+  --iph-detail: #2f55c2;           /* time/date accents (Voicemail, Mail) */
+  --iph-sub: #707070;              /* gray subtitle line ([O] #7f7f7f, darkened for 4.5:1) */
+  --iph-group-label: #4c566c;      /* grouped header / footer ink */
+  --iph-label-shadow: rgba(255, 255, 255, 0.85);
+  --iph-section-top: #90a0aa;      /* plain section header gradient */
+  --iph-section-bottom: #b7c0c8;
+  --iph-section-hilite: #a7b3bb;
+  --iph-section-edge: #999fa3;
+  --iph-chevron: #808080;
+  --iph-select-top: #5f98db;       /* tapped-row highlight */
+  --iph-select-bottom: #3869d2;
+  --iph-placeholder: #b3b3b3;
+
+  /* ---- Rounded-rect button [O] Fig 9-9 ---- */
+  --iph-rr-border: #aaadb0;
+  --iph-rr-ink: #516691;
+
+  /* ---- Switch & segmented control [O] Figs 8-9, 9-11 ---- */
+  --iph-on-top: #2858aa;           /* darker top, lighter bottom: an inset well */
+  --iph-on-mid: #3978e0;
+  --iph-on-low: #5695f2;
+  --iph-on-bottom: #70aafc;
+  --iph-off-top: #b5b5b5;
+  --iph-off-bottom: #ffffff;
+  --iph-off-ink: #7f7f7f;
+  --iph-seg-top: #fcfcfc;
+  --iph-seg-bottom: #c8c8c8;
+  --iph-seg-border: #8e8e8e;
+
+  /* ---- Glossy action buttons [O] Figs 7-3, 7-4, 6-9 (Voicemail) ---- */
+  --iph-white-top: #fefefe;
+  --iph-white-mid: #cfd0d2;
+  --iph-white-low: #b9babd;
+  --iph-white-bottom: #bdbfc2;
+  --iph-dark-top: #60656c;
+  --iph-dark-mid: #2e353f;
+  --iph-dark-low: #161f28;
+  --iph-dark-bottom: #242b36;
+  --iph-red-top: #e2858b;
+  --iph-red-mid: #c9454c;
+  --iph-red-low: #b50e18;
+  --iph-red-bottom: #cd2115;
+  --iph-green-top: #9ccf94;
+  --iph-green-mid: #5fae5a;
+  --iph-green-low: #1ca326;
+  --iph-green-bottom: #2aa54b;
+  --iph-sheet-btn-border: #2c2f34;
+
+  /* ---- Overlays [O] Figs 7-1…7-4; [S] translucent black = alpha 0.5 p. 62 ---- */
+  --iph-sheet-bg: rgba(72, 78, 90, 0.92);
+  --iph-sheet-gloss: #9fa5ad;
+  --iph-alert-bg: rgba(10, 24, 70, 0.86);
+  --iph-alert-border: rgba(236, 238, 244, 0.92);
+  --iph-dim: rgba(0, 0, 0, 0.4);
+
+  /* ---- Page around the device [A] ---- */
+  --iph-desk: #d8dbe0;
+  --iph-desk-ink: #3b4250;
+  --iph-bezel: #0d0d0e;
+  --iph-rim: #b9bec6;
+
+  /* ---- Errors [A] (the 2008 guide routes problems through alerts) ---- */
+  --iph-error: #9e0f08;
+  --iph-focus: #2f7bf5;
+}

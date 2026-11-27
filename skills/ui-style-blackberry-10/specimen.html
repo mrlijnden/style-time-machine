@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackBerry 10 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Phone screen: 384px (Z10 at 2x), black canvas */
+  body.bb { padding-bottom: 0; }
+  .spec-stage { width: 384px; max-width: 100%; padding: var(--bb-margin); background: var(--bb-bg); outline: 1px solid var(--bb-divider); }
+  .spec-stage--flush { padding: 0; }
+  .spec-bar-room { padding-top: 24px; }
+  .spec-col { display: grid; width: 100%; min-width: 0; }
+  .spec-col--gap { gap: var(--bb-margin); }
+  .spec-pad { padding: var(--bb-margin); }
+  .spec-scroll { width: 100%; height: 200px; overflow-y: scroll; }
+  .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec-head p { margin: 0; }
+</style>
+</head>
+<body class="bb">
+<!-- Inline icon set (same glyphs as example.html): flat single-colour, no vendor icons. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18v2.5H3zM3 10.75h18v2.5H3zM3 16.5h18V19H3z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.6 2.6l4.8 4.8L9 19.8 3 21l1.2-6zM5.9 15.6l-.5 3 3-.6z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M11 2h9a2 2 0 012 2v9L12.5 22.5 1.5 11.5zm6 3.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2.6 2.5L12 13l7.4-5.5v-.1H4.6z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 2h13v15h-3V5H8z"/><path d="M3 7h13v15H3z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M10.5 2h3v10.2l3.9-3.9 2.1 2.1-7.5 7.5-7.5-7.5 2.1-2.1 3.9 3.9zM3 19h18v3H3z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M8 2h8l1 2h5v3H2V4h5zM4 8.5h16L18.7 22H5.3z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M10 1h4l.6 3 2.2 1.3 2.9-1 2 3.4-2.3 2v2.6l2.3 2-2 3.4-2.9-1-2.2 1.3L14 23h-4l-.6-3-2.2-1.3-2.9 1-2-3.4 2.3-2v-2.6l-2.3-2 2-3.4 2.9 1L9.4 4zm2 7a4 4 0 100 8 4 4 0 000-8z"/></symbol>
+</svg>
+<main class="spec-sheet">
+  <header class="spec-head">
+    <p class="bb-text-l bb-medium">BlackBerry 10 <span class="bb-text-2">· OS 10.3 · 2013–2015</span></p>
+    <p class="bb-text-2">Component sheet: dark theme, Sky Blue primary, title bar on top, action bar at the bottom.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <header class="bb-titlebar"><h3 class="bb-titlebar__title">Projects</h3><button class="bb-titlebar__action" type="button" aria-label="Settings"><svg class="bb-icon bb-icon--s" aria-hidden="true"><use href="#i-gear"/></svg></button></header>
+        <div class="spec-pad"><p class="bb-text-2" style="margin:0">A screen, not a window: the canvas between the title bar and the action bar.</p></div>
+      </div>
+    </div>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <header class="bb-titlebar bb-titlebar--center"><button class="bb-titlebar__action bb-titlebar__action--start" type="button">Cancel</button><h3 class="bb-titlebar__title">New contact</h3><button class="bb-titlebar__action bb-titlebar__action--end" type="button" disabled>Save</button></header>
+        <div class="spec-pad"><p class="bb-text-2" style="margin:0">Sheet: dismissive left, positive right (disabled until valid).</p></div>
+      </div>
+    </div>
+    <p class="spec-note">.bb-titlebar, __title, __action; sheet: .bb-titlebar--center, __action--start, __action--end — no inactive state</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="bb-buttons bb-buttons--start" style="margin:0">
+        <button class="bb-btn" type="button">Cancel</button>
+        <button class="bb-btn bb-btn--primary" type="button">Send</button>
+        <button class="bb-btn bb-btn--pressed" type="button">Pressed</button>
+        <button class="bb-btn" type="button" disabled>Disabled</button>
+        <button class="bb-btn bb-btn--plain" type="button">Plain</button>
+      </div>
+      <a class="bb-signature" href="#buttons" style="margin-top:0"><span class="bb-signature__circle"><svg class="bb-icon" aria-hidden="true"><use href="#i-pencil"/></svg></span><span class="bb-signature__label">Compose</span></a>
+    </div>
+    <p class="spec-note">.bb-btn, --primary (default), --pressed, :disabled, --plain, .bb-buttons; signature action: .bb-signature, __circle, __label</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <form class="spec-col" novalidate onsubmit="return false">
+        <p class="bb-help" style="margin-bottom:var(--bb-margin)"><span class="bb-required" aria-hidden="true">*</span> required</p>
+        <div class="bb-field-group"><label class="bb-label" for="f-empty">Company</label><input class="bb-field" id="f-empty" placeholder="Example Ltd"></div>
+        <div class="bb-field-group"><label class="bb-label" for="f-filled">Name</label><input class="bb-field" id="f-filled" value="Jane Doe"></div>
+        <div class="bb-field-group"><label class="bb-label" for="f-email">Email<span class="bb-required" aria-hidden="true">*</span></label><input class="bb-field" id="f-email" type="email" value="jane@" required aria-invalid="true" aria-describedby="f-email-err"><p class="bb-error" id="f-email-err">Add an @, like name@example.com.</p></div>
+        <div class="bb-field-group"><label class="bb-label" for="f-dis">Account</label><input class="bb-field" id="f-dis" value="NL-0042" disabled></div>
+        <div class="bb-field-group"><label class="bb-label" for="f-date">Deadline</label><input class="bb-field" id="f-date" type="date" value="2027-03-15"></div>
+        <div class="bb-field-group"><label class="bb-label" for="f-msg">Message</label><textarea class="bb-field" id="f-msg" placeholder="A few lines is plenty"></textarea><p class="bb-help">Jane replies within a day.</p></div>
+      </form>
+    </div>
+    <p class="spec-note">.bb-field-group, .bb-label, .bb-field, .bb-required, .bb-error + aria-invalid, .bb-help, input[type=date], textarea</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <label class="bb-option"><input class="bb-check" type="checkbox"> Send me a copy</label>
+        <label class="bb-option"><input class="bb-check" type="checkbox" checked> Keep me signed in</label>
+        <label class="bb-option"><input class="bb-check" type="checkbox" disabled> Disabled</label>
+        <label class="bb-option"><input class="bb-check" type="checkbox" checked disabled> Disabled, checked</label>
+        <label class="bb-toggle"><span>Rush job</span><input type="checkbox" role="switch" checked><span class="bb-toggle__track" aria-hidden="true"></span></label>
+        <label class="bb-toggle"><span>Notifications</span><input type="checkbox" role="switch"><span class="bb-toggle__track" aria-hidden="true"></span></label>
+      </div>
+    </div>
+    <p class="spec-note">.bb-option, .bb-check (:checked, :disabled); toggle: .bb-toggle, __track — no mixed state in Cascades</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <fieldset class="bb-fieldset">
+          <legend class="bb-label">Format</legend>
+          <label class="bb-option"><input class="bb-radio" type="radio" name="fmt" checked> Print</label>
+          <label class="bb-option"><input class="bb-radio" type="radio" name="fmt"> Digital</label>
+          <label class="bb-option"><input class="bb-radio" type="radio" name="fmt" disabled> Fax</label>
+        </fieldset>
+        <div class="bb-field-group"><label class="bb-label" for="r-next">Copies</label><input class="bb-field" id="r-next" value="2"></div>
+      </div>
+    </div>
+    <p class="spec-note">.bb-fieldset, .bb-option, .bb-radio — 16px under the group before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <div class="bb-field-group"><label class="bb-label" for="s-closed">Project type</label><select class="bb-dropdown" id="s-closed"><option>Book cover</option><option>Editorial</option></select></div>
+        <div class="bb-field-group"><p class="bb-label" id="s-open-l" style="margin:0">Project type (expanded)</p>
+          <div>
+            <select class="bb-dropdown" aria-labelledby="s-open-l" tabindex="-1"><option>Book cover</option></select>
+            <ul class="bb-dropdown-list" role="listbox" aria-labelledby="s-open-l">
+              <li class="bb-dropdown-list__item" role="option">Editorial</li>
+              <li class="bb-dropdown-list__item" role="option" aria-selected="true">Book cover</li>
+              <li class="bb-dropdown-list__item" role="option">Picture book</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.bb-dropdown (closed), .bb-dropdown-list, __item[aria-selected] (expanded in place)</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <p class="spec-na spec-pad">No menu bar or pull-downs: ⋮ on the action bar slides the action menu in from the right. No shortcuts, submenus or ellipses; Delete always sits last, set apart.</p>
+        <dialog open class="bb-actionmenu bb-actionmenu--inline" aria-label="More actions">
+          <ul class="bb-actionmenu__list">
+            <li><button class="bb-actionmenu__item" type="button"><svg class="bb-icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></li>
+            <li><button class="bb-actionmenu__item" type="button"><svg class="bb-icon" aria-hidden="true"><use href="#i-down"/></svg>Download</button></li>
+            <li><button class="bb-actionmenu__item" type="button" disabled><svg class="bb-icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</button></li>
+            <li><button class="bb-actionmenu__item" type="button"><svg class="bb-icon" aria-hidden="true"><use href="#i-gear"/></svg>Settings</button></li>
+            <li><button class="bb-actionmenu__item bb-actionmenu__item--delete" type="button"><svg class="bb-icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete</button></li>
+          </ul>
+          <button class="bb-actionmenu__item bb-actionmenu__close" type="button">Close</button>
+        </dialog>
+      </div>
+    </div>
+    <p class="spec-note">.bb-actionmenu (+ --inline here), __list, __item (:disabled), __item--delete, __close</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <ul class="bb-segmented">
+          <li><button class="bb-segment" type="button" aria-pressed="true">All</button></li>
+          <li><button class="bb-segment" type="button" aria-pressed="false">Posters</button></li>
+          <li><button class="bb-segment" type="button" aria-pressed="false">Books</button></li>
+        </ul>
+        <ul class="bb-list">
+          <li><div class="bb-list__item"><span class="bb-list__body"><span class="bb-list__primary">Night Garden</span><span class="bb-list__secondary">12 posters</span></span></div></li>
+          <li><div class="bb-list__item"><span class="bb-list__body"><span class="bb-list__primary">The Allotment</span><span class="bb-list__secondary">Picture book</span></span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.bb-segmented, .bb-segment[aria-pressed] — app-level tabs live in the action bar (see Toolbar) or the .bb-sidebar tab menu</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <h3 class="bb-header">Projects <span class="bb-header__meta">4</span></h3>
+        <ul class="bb-list">
+          <li><a class="bb-list__item" href="#list"><span class="bb-list__body"><span class="bb-list__primary">Harbour Lights</span><span class="bb-list__secondary">Editorial, 6 pieces</span></span><span class="bb-list__meta">Oct</span></a></li>
+          <li><a class="bb-list__item" href="#list" aria-current="true"><span class="bb-list__body"><span class="bb-list__primary">Night Garden</span><span class="bb-list__secondary">12 posters</span></span><span class="bb-list__meta">Sep</span></a></li>
+          <li><a class="bb-list__item" href="#list"><span class="bb-list__body"><span class="bb-list__primary">The Allotment</span><span class="bb-list__secondary">Picture book</span></span><span class="bb-list__meta">Jul</span></a></li>
+          <li><a class="bb-list__item" href="#list"><span class="bb-list__body"><span class="bb-list__primary">City Archive Map</span><span class="bb-list__secondary">Museum</span></span><span class="bb-list__meta">May</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.bb-header, __meta, .bb-list, __item (aria-current = held/selected frame), __body, __primary, __secondary, __meta</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-scroll" tabindex="0" aria-label="Scrolling list">
+        <ul class="bb-list">
+          <li><div class="bb-list__item"><span class="bb-list__primary">Airplane mode</span></div></li>
+          <li><div class="bb-list__item"><span class="bb-list__primary">Networks and connections</span></div></li>
+          <li><div class="bb-list__item"><span class="bb-list__primary">Notifications</span></div></li>
+          <li><div class="bb-list__item"><span class="bb-list__primary">Display</span></div></li>
+          <li><div class="bb-list__item"><span class="bb-list__primary">Storage and access</span></div></li>
+          <li><div class="bb-list__item"><span class="bb-list__primary">Battery</span></div></li>
+          <li><div class="bb-list__item"><span class="bb-list__primary">About</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">automatic under .bb — thin grey thumb, no track</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-col--gap">
+        <div class="bb-field-group"><label class="bb-label" for="rg">Volume</label><input class="bb-slider" id="rg" type="range" value="40" style="--bb-value:40%"></div>
+        <div><span class="bb-progress-label" id="p1">Uploading 2 of 3</span><progress class="bb-progress" max="3" value="2" aria-labelledby="p1"></progress></div>
+        <div><span class="bb-progress-label" id="p2">Paused</span><progress class="bb-progress bb-progress--paused" max="100" value="45" aria-labelledby="p2"></progress></div>
+        <span class="bb-activity" role="img" aria-label="Loading"></span>
+      </div>
+    </div>
+    <p class="spec-note">.bb-slider (--bb-value), .bb-progress, --paused, .bb-progress-label, .bb-activity</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <dialog open class="bb-dialog bb-dialog--inline" aria-labelledby="d-t">
+        <h3 class="bb-dialog__title" id="d-t">Delete draft</h3>
+        <div class="bb-dialog__body"><p>This draft and its two sketches will be deleted.</p></div>
+        <div class="bb-dialog__buttons">
+          <button class="bb-btn" type="button">Cancel</button>
+          <button class="bb-btn" type="button">Delete</button>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.bb-dialog (+ --inline here), __title (base-colour band, no icon), __body, __buttons — equal buttons side by side, positive last</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--flush spec-bar-room">
+      <nav class="bb-actionbar bb-actionbar--inline" aria-label="Actions" style="width:100%">
+        <div class="bb-actionbar__start">
+          <button class="bb-action bb-action--icon" type="button" aria-label="Sections"><svg class="bb-icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Sections</span></button>
+          <a class="bb-action" href="#toolbar" aria-current="page"><svg class="bb-icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Work</span></a>
+        </div>
+        <div class="bb-actionbar__center">
+          <a class="bb-signature" href="#toolbar"><span class="bb-signature__circle"><svg class="bb-icon" aria-hidden="true"><use href="#i-pencil"/></svg></span><span class="bb-signature__label">Compose</span></a>
+        </div>
+        <div class="bb-actionbar__end">
+          <a class="bb-action" href="#toolbar"><svg class="bb-icon" aria-hidden="true"><use href="#i-tag"/></svg><span>Rates</span></a>
+          <button class="bb-action bb-action--icon" type="button" aria-label="More"><svg class="bb-icon" aria-hidden="true"><use href="#i-more"/></svg><span>More</span></button>
+        </div>
+      </nav>
+    </div>
+    <div class="spec-stage spec-stage--flush spec-bar-room">
+      <nav class="bb-actionbar bb-actionbar--inline" aria-label="Detail actions" style="width:100%">
+        <div class="bb-actionbar__start">
+          <a class="bb-action bb-actionbar__back" href="#toolbar" aria-label="Back"><span class="bb-text-l" aria-hidden="true">‹</span></a>
+        </div>
+        <div class="bb-actionbar__center"></div>
+        <div class="bb-actionbar__end">
+          <button class="bb-action" type="button"><svg class="bb-icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          <button class="bb-action bb-action--icon" type="button" aria-label="More"><svg class="bb-icon" aria-hidden="true"><use href="#i-more"/></svg><span>More</span></button>
+        </div>
+      </nav>
+    </div>
+    <p class="spec-note">.bb-actionbar (+ --inline here; fixed at the bottom on a page), __start, __center, __end, .bb-action (aria-current = tab), --icon, .bb-actionbar__back, .bb-signature</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <svg class="bb-icon" role="img" aria-label="Menu"><use href="#i-menu"/></svg>
+      <svg class="bb-icon" role="img" aria-label="Grid"><use href="#i-grid"/></svg>
+      <svg class="bb-icon" role="img" aria-label="Compose"><use href="#i-pencil"/></svg>
+      <svg class="bb-icon" role="img" aria-label="Tag"><use href="#i-tag"/></svg>
+      <svg class="bb-icon" role="img" aria-label="Contact"><use href="#i-user"/></svg>
+      <svg class="bb-icon" role="img" aria-label="Mail"><use href="#i-mail"/></svg>
+      <svg class="bb-icon" role="img" aria-label="Delete"><use href="#i-trash"/></svg>
+      <svg class="bb-icon" role="img" aria-label="Settings"><use href="#i-gear"/></svg>
+      <svg class="bb-icon bb-icon--m" role="img" aria-label="Copy, medium"><use href="#i-copy"/></svg>
+      <svg class="bb-icon bb-icon--s" role="img" aria-label="Download, small"><use href="#i-down"/></svg>
+    </div>
+    <p class="spec-note">.bb-icon, --m, --s — flat single-colour glyphs, light grey on dark</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-col--gap">
+        <div>
+          <h3 class="bb-header">Opening hours</h3>
+          <dl class="bb-kv">
+            <div><dt>Mon – Thu</dt><dd>9:00–17:00</dd></div>
+            <div><dt>Friday</dt><dd>9:00–13:00</dd></div>
+            <div><dt>Sat &amp; Sun</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 class="bb-header">Rates <span class="bb-header__meta">EUR</span></h3>
+          <ul class="bb-pricelist">
+            <li><h4 class="bb-pricelist__name">Spot illustration</h4><span class="bb-pricelist__price">€250</span><p class="bb-pricelist__desc">One small drawing</p></li>
+            <li><h4 class="bb-pricelist__name">Book cover</h4><span class="bb-pricelist__price">€1,600</span><p class="bb-pricelist__desc">Front, spine, back</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bb-header bb-header--plain">Visit us</h3>
+          <address class="bb-address">Jane Doe Illustration<br>Oudegracht 1, Utrecht<br><a href="tel:+31301234567">+31 30 123 4567</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.bb-kv, .bb-pricelist (__name, __price, __desc), .bb-header--plain + .bb-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+/* ==========================================================================
+   KDE Plasma Breeze (KDE HIG 2021) — components
+   Built only on tokens.css (--breeze-*). Classes are .breeze-*.
+   ========================================================================== */
+
+/* ---------- Icon images that must follow the theme ---------- */
+:root {
+  --breeze-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6.5l4 4 4-4' fill='none' stroke='%23232629' stroke-width='1.1'/%3E%3C/svg%3E");
+  --breeze-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fcfcfc' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] {
+  --breeze-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6.5l4 4 4-4' fill='none' stroke='%23eff0f1' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+/* ---------- Root ---------- */
+html:has(> body.breeze) { height: 100%; }
+body.breeze { min-height: 100%; display: flex; flex-direction: column; }
+body.breeze > .breeze-desktop { flex: 1 0 auto; }
+.breeze {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--breeze-font);
+  font-size: var(--breeze-fs-body);
+  line-height: var(--breeze-lh);
+  color: var(--breeze-text);
+  background: var(--breeze-shade-black);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.breeze *, .breeze *::before, .breeze *::after { box-sizing: border-box; }
+.breeze :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; }
+.breeze :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.breeze a:not([class]) { color: var(--breeze-link); text-decoration: none; }
+.breeze a:not([class]):hover { text-decoration: underline; }
+.breeze a:not([class]):visited { color: var(--breeze-link); }
+.breeze code, .breeze kbd { font-family: var(--breeze-mono); font-size: 1em; }
+.breeze ::selection { background: var(--breeze-selection-bg); color: var(--breeze-selection-ink); }
+
+.breeze-skip {
+  position: absolute; left: 8px; top: -60px; z-index: 100;
+  padding: 6px 12px; border-radius: var(--breeze-radius);
+  background: var(--breeze-selection-bg); color: var(--breeze-selection-ink);
+}
+.breeze-skip:focus { top: 8px; }
+
+/* Global keyboard focus: Breeze draws a Plasma Blue frame on the control */
+.breeze :focus-visible { outline: 2px solid var(--breeze-focus); outline-offset: 1px; }
+
+/* Typography roles (Style › Typography) */
+.breeze-h1 { font-size: var(--breeze-fs-h1); font-weight: 400; line-height: 1.25; }
+.breeze-h2 { font-size: var(--breeze-fs-h2); font-weight: 400; line-height: 1.3; }
+.breeze-h3 { font-size: var(--breeze-fs-h3); font-weight: 400; line-height: 1.3; }
+.breeze-h4 { font-size: var(--breeze-fs-h4); font-weight: 500; line-height: 1.3; }
+.breeze-small { font-size: var(--breeze-fs-small); }
+.breeze-muted { color: var(--breeze-text-muted); }
+
+/* ---------- Scrollbars: thin rounded groove, Plasma Blue slider ---------- */
+.breeze, .breeze * { scrollbar-width: thin; scrollbar-color: var(--breeze-alternate-gray) transparent; }
+.breeze ::-webkit-scrollbar { width: 12px; height: 12px; }
+.breeze ::-webkit-scrollbar-track { background: transparent; }
+.breeze ::-webkit-scrollbar-thumb {
+  background: var(--breeze-alternate-gray); border-radius: 6px;
+  border: 3px solid transparent; background-clip: content-box;
+}
+.breeze ::-webkit-scrollbar-thumb:hover { background-color: var(--breeze-plasma-blue); }
+
+/* ==========================================================================
+   Desktop + Plasma panel
+   ========================================================================== */
+.breeze-desktop {
+  position: relative;
+  min-height: 100%;
+  padding: 32px 24px 24px;
+  background: var(--breeze-desktop);
+  background-attachment: fixed;
+}
+.breeze-panel {
+  position: sticky; bottom: 0; z-index: 40;
+  display: flex; align-items: stretch; gap: 2px;
+  height: var(--breeze-panel-h);
+  padding: 0 4px;
+  background: var(--breeze-comp-bg);
+  color: var(--breeze-comp-ink);
+  border-top: 1px solid rgba(0, 0, 0, 0.4);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+.breeze-panel__launcher, .breeze-panel__task, .breeze-panel__tray-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 40px; padding: 0 8px; margin: 0;
+  border: 0; border-radius: 2px; background: transparent; color: inherit; cursor: default;
+  position: relative;
+}
+.breeze-panel__launcher svg, .breeze-panel__task svg { width: 24px; height: 24px; }
+.breeze-panel__launcher:hover, .breeze-panel__task:hover, .breeze-panel__tray-btn:hover {
+  background: rgba(61, 174, 230, 0.18);
+}
+.breeze-panel__tasks { display: flex; gap: 2px; flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.breeze-panel__task { justify-content: flex-start; max-width: 220px; min-width: 0; padding: 0 10px; }
+.breeze-panel__task span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.breeze-panel__task.is-active { background: rgba(255, 255, 255, 0.08); }
+.breeze-panel__task.is-active::after, .breeze-panel__task::after {
+  content: ""; position: absolute; left: 4px; right: 4px; bottom: 0; height: 3px;
+  border-radius: 1px; background: var(--breeze-comp-hover);
+}
+.breeze-panel__task:not(.is-active)::after { left: 40%; right: 40%; background: var(--breeze-comp-inactive); }
+.breeze-panel__tray { display: flex; align-items: stretch; gap: 0; }
+.breeze-panel__tray-btn svg { width: 18px; height: 18px; }
+.breeze-panel__clock {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 0 10px; line-height: 1.15; font-size: var(--breeze-fs-body);
+}
+.breeze-panel__clock small { font-size: var(--breeze-fs-small); color: var(--breeze-comp-inactive); }
+
+/* ==========================================================================
+   Window + decoration (titlebar)
+   ========================================================================== */
+.breeze-window {
+  position: relative;
+  max-width: 1120px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  background: var(--breeze-window-bg);
+  border-radius: 3px 3px 0 0;
+  box-shadow: var(--breeze-shadow-window);
+  overflow: clip;
+}
+.breeze-titlebar {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px;
+  height: var(--breeze-titlebar-h);
+  padding: 0 6px;
+  background: linear-gradient(var(--breeze-titlebar-top), var(--breeze-titlebar-bottom));
+  color: var(--breeze-titlebar-ink);
+  user-select: none;
+}
+.breeze-window.is-inactive > .breeze-titlebar, .breeze-titlebar.is-inactive {
+  background: linear-gradient(var(--breeze-titlebar-inactive-top), var(--breeze-titlebar-inactive-bottom));
+  color: var(--breeze-titlebar-inactive-ink);
+}
+.breeze-titlebar__icon { display: flex; gap: 4px; }
+.breeze-titlebar__icon svg { width: 16px; height: 16px; display: block; }
+.breeze-titlebar__title {
+  text-align: center; font-size: var(--breeze-fs-body); font-weight: 400;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.breeze-titlebar__buttons { display: flex; gap: 8px; align-items: center; }
+.breeze-titlebar__btn {
+  width: 20px; height: 20px; padding: 0; margin: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: default;
+}
+.breeze-titlebar__btn svg { width: 15px; height: 15px; display: block; }
+.breeze-titlebar__btn:hover { background: var(--breeze-titlebar-ink); color: var(--breeze-titlebar-bottom); }
+.breeze-titlebar__btn--close { background: var(--breeze-titlebar-ink); color: var(--breeze-titlebar-bottom); }
+.breeze-titlebar__btn--close:hover { background: var(--breeze-icon-red); color: #fcfcfc; }
+.breeze-titlebar.is-inactive .breeze-titlebar__btn--close,
+.breeze-window.is-inactive > .breeze-titlebar .breeze-titlebar__btn--close {
+  background: var(--breeze-titlebar-inactive-ink); color: var(--breeze-titlebar-inactive-top);
+}
+
+/* ==========================================================================
+   Menu bar + popup menu
+   ========================================================================== */
+.breeze-menubar {
+  display: flex; align-items: stretch; gap: 0;
+  height: 26px; padding: 0 4px;
+  background: var(--breeze-window-bg);
+}
+.breeze-menubar__item { position: relative; display: flex; }
+.breeze-menubar__btn {
+  padding: 0 8px; margin: 2px 0;
+  border: 1px solid transparent; border-radius: 2px;
+  background: transparent; cursor: default;
+}
+.breeze-menubar__btn:hover { background: var(--breeze-selection-hover); border-color: var(--breeze-hover); }
+.breeze-menubar__btn[aria-expanded="true"] { background: var(--breeze-selection-bg); color: var(--breeze-selection-ink); border-color: var(--breeze-selection-bg); }
+
+.breeze-menu {
+  position: absolute; z-index: 60; top: 100%; left: 0;
+  min-width: 220px; padding: 3px 0; margin: 0; list-style: none;
+  background: var(--breeze-view-bg);
+  border: 1px solid var(--breeze-frame-border);
+  border-radius: 3px;
+  box-shadow: var(--breeze-shadow-menu);
+}
+.breeze-menu[hidden] { display: none; }
+.breeze-menu__item {
+  display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 6px;
+  width: 100%; min-height: 26px; padding: 2px 10px 2px 6px;
+  border: 0; background: transparent; text-align: left; cursor: default; color: inherit;
+  text-decoration: none;
+}
+.breeze-menu__item svg { width: 16px; height: 16px; justify-self: center; }
+.breeze-menu__item:hover, .breeze-menu__item:focus-visible {
+  background: var(--breeze-selection-bg); color: var(--breeze-selection-ink); outline: none;
+}
+.breeze-menu__item[aria-disabled="true"] { color: var(--breeze-text-inactive); }
+.breeze-menu__item[aria-disabled="true"]:hover { background: transparent; color: var(--breeze-text-inactive); }
+.breeze-menu__shortcut { color: var(--breeze-text-muted); font-size: var(--breeze-fs-body); }
+.breeze-menu__item:hover .breeze-menu__shortcut { color: inherit; }
+.breeze-menu__sep { height: 1px; margin: 3px 6px; background: var(--breeze-separator); }
+.breeze-menu--static { position: static; display: block; margin-top: 2px; }   /* drawn open in flow: combo popups, docs */
+/* Submenu arrow: thin right chevron in the shortcut column */
+.breeze-menu__arrow { width: 16px; height: 16px; background: var(--breeze-chevron) center / 16px 16px no-repeat; transform: rotate(-90deg); justify-self: end; }
+.breeze-menu__item:hover .breeze-menu__arrow, .breeze-menu__item.is-active .breeze-menu__arrow { filter: brightness(0) invert(1); }
+.breeze-menu__item.is-active, .breeze-menu__item[aria-selected="true"] { background: var(--breeze-selection-bg); color: var(--breeze-selection-ink); }
+.breeze-menu__item.is-active .breeze-menu__shortcut { color: inherit; }
+.breeze-menu__check { width: 14px; height: 14px; border: 1px solid var(--breeze-check-border); border-radius: 2px; justify-self: center; }
+.breeze-menu__item[aria-checked="true"] .breeze-menu__check {
+  border-color: var(--breeze-plasma-blue);
+  background: linear-gradient(var(--breeze-plasma-blue), var(--breeze-plasma-blue)) center / 8px 8px no-repeat;
+}
+
+/* ==========================================================================
+   Toolbar + tool buttons (flat; icon beside text)
+   ========================================================================== */
+.breeze-toolbar {
+  display: flex; align-items: center; gap: 2px; flex-wrap: nowrap;
+  min-height: var(--breeze-toolbar-h); padding: 4px 6px;
+  background: var(--breeze-window-bg);
+  border-bottom: 1px solid var(--breeze-separator);
+}
+.breeze-toolbar__sep { width: 1px; align-self: stretch; margin: 4px 6px; background: var(--breeze-separator); }
+.breeze-toolbar__spacer { flex: 1 1 auto; }
+.breeze-toolbar__title {
+  font-size: var(--breeze-fs-h1); font-weight: 300; color: var(--breeze-text-inactive);
+  padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.breeze-toolbutton {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 8px; margin: 0;
+  border: 1px solid transparent; border-radius: var(--breeze-radius);
+  background: transparent; color: var(--breeze-text); cursor: default; white-space: nowrap;
+  text-decoration: none;
+}
+.breeze-toolbutton svg { width: var(--breeze-icon-sm); height: var(--breeze-icon-sm); flex: none; }
+.breeze-toolbutton:hover { border-color: var(--breeze-hover); background: var(--breeze-selection-hover); }
+.breeze-toolbutton:active,
+.breeze-toolbutton[aria-pressed="true"],
+.breeze-toolbutton[aria-expanded="true"] {
+  border-color: var(--breeze-plasma-blue);
+  background: linear-gradient(var(--breeze-btn-press-top), var(--breeze-btn-press-bottom));
+}
+.breeze-toolbutton--icon { width: 32px; padding: 0; justify-content: center; }
+.breeze-toolbutton--drawer { display: none; }
+.breeze-toolbutton:disabled { color: var(--breeze-text-inactive); }
+.breeze-toolbutton:disabled:hover { border-color: transparent; background: transparent; }
+
+/* ==========================================================================
+   Split view: sidebar (view colours) + page (window colours)
+   ========================================================================== */
+.breeze-window > .breeze-split { min-height: 560px; }
+.breeze-split { display: grid; grid-template-columns: 260px minmax(0, 1fr); flex: 1 1 auto; min-height: 0; }
+.breeze-sidebar {
+  background: var(--breeze-view-bg);
+  border-right: 1px solid var(--breeze-separator);
+  padding: 0 0 8px;
+  min-width: 0;
+}
+.breeze-sidebar__head {
+  display: flex; align-items: center; gap: 4px; padding: 6px;
+  border-bottom: 1px solid var(--breeze-separator); background: var(--breeze-window-bg);
+}
+.breeze-sidebar__head .breeze-field { flex: 1 1 auto; min-width: 0; height: 30px; }
+.breeze-sidebar__section {
+  padding: 10px 8px 4px; font-size: var(--breeze-fs-body); font-weight: 700;
+}
+.breeze-sidebar__list { list-style: none; margin: 0; padding: 0 4px; }
+.breeze-sidebar__item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; min-height: var(--breeze-row-h); padding: 4px 8px;
+  border: 0; border-radius: 0; background: transparent; color: var(--breeze-text);
+  text-align: left; cursor: default; text-decoration: none;
+}
+.breeze-sidebar__item svg { width: var(--breeze-icon-sm); height: var(--breeze-icon-sm); flex: none; }
+.breeze-sidebar__item:hover { background: var(--breeze-selection-hover); }
+.breeze-sidebar__item[aria-current="page"], .breeze-sidebar__item[aria-selected="true"] {
+  background: var(--breeze-selection-bg); color: var(--breeze-selection-ink);
+}
+.breeze-sidebar__item:focus-visible { outline-offset: -2px; }
+
+.breeze-page { min-width: 0; padding: 12px 18px 18px; background: var(--breeze-window-bg); }
+.breeze-page[hidden] { display: none; }
+.breeze-page__title { font-size: var(--breeze-fs-h1); font-weight: 400; margin: 0 0 12px; }
+.breeze-page > * + * { margin-top: var(--breeze-gap-unrelated); }
+
+/* Status bar — also the footer idiom */
+.breeze-statusbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
+  min-height: 26px; padding: 3px 10px;
+  border-top: 1px solid var(--breeze-separator);
+  background: var(--breeze-window-bg);
+  font-size: var(--breeze-fs-body); color: var(--breeze-text-muted);
+}
+.breeze-statusbar__sep { width: 1px; height: 14px; background: var(--breeze-separator); }
+
+/* ==========================================================================
+   Push buttons
+   ========================================================================== */
+.breeze-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: var(--breeze-btn-minw); height: var(--breeze-ctl-h); padding: 0 12px; margin: 0;
+  border: 1px solid var(--breeze-btn-border); border-radius: var(--breeze-radius);
+  background: linear-gradient(var(--breeze-btn-top), var(--breeze-btn-bottom));
+  box-shadow: var(--breeze-shadow-ctl);
+  color: var(--breeze-text); cursor: default; white-space: nowrap; text-decoration: none;
+  transition: border-color var(--breeze-dur) var(--breeze-ease);
+}
+.breeze-btn svg { width: var(--breeze-icon-s); height: var(--breeze-icon-s); flex: none; }
+.breeze-btn:hover { border-color: var(--breeze-hover); }
+.breeze-btn:focus-visible { outline: none; border-color: var(--breeze-focus); box-shadow: 0 0 0 1px var(--breeze-focus); }
+.breeze-btn:active, .breeze-btn--pressed, .breeze-btn[aria-pressed="true"], .breeze-btn[aria-expanded="true"] {
+  border-color: var(--breeze-plasma-blue);
+  background: linear-gradient(var(--breeze-btn-press-top), var(--breeze-btn-press-bottom));
+  box-shadow: none;
+}
+.breeze-btn--default { border-color: var(--breeze-plasma-blue); }
+.breeze-btn--accent {
+  border-color: var(--breeze-plasma-blue);
+  background: linear-gradient(#4cb6ec, var(--breeze-plasma-blue));
+  color: #fcfcfc;
+}
+.breeze-btn--accent:hover { border-color: var(--breeze-abyss-blue); }
+.breeze-btn:disabled, .breeze-btn[aria-disabled="true"] {
+  color: var(--breeze-text-inactive); border-color: var(--breeze-field-border); opacity: 0.75;
+}
+.breeze-btn__menu-arrow { width: 16px; height: 16px; background: var(--breeze-chevron) center no-repeat; margin-right: -4px; }
+
+/* Dialog button box: right-aligned; first child can be pushed left */
+.breeze-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--breeze-l); }
+.breeze-buttons--start { justify-content: flex-start; }
+.breeze-buttons__left { margin-right: auto; }
+
+/* ==========================================================================
+   Line edit, text edit, date/time, combo box
+   ========================================================================== */
+.breeze-field,
+.breeze :where(input[type="text"], input[type="email"], input[type="tel"], input[type="search"],
+  input[type="number"], input[type="password"], input[type="url"],
+  input[type="date"], input[type="time"], input[type="datetime-local"]).breeze-field {
+  width: 100%; min-width: 80px; height: var(--breeze-ctl-h);
+  padding: 0 8px; margin: 0;
+  border: 1px solid var(--breeze-field-border); border-radius: var(--breeze-radius);
+  background: var(--breeze-view-bg); color: var(--breeze-text);
+  transition: border-color var(--breeze-dur) var(--breeze-ease);
+}
+textarea.breeze-field { height: auto; min-height: 72px; padding: 6px 8px; resize: vertical; line-height: var(--breeze-lh); }
+.breeze-field::placeholder { color: var(--breeze-text-inactive); opacity: 1; }
+.breeze-field:hover { border-color: var(--breeze-hover); }
+.breeze-field:focus, .breeze-field:focus-visible { outline: none; border-color: var(--breeze-focus); box-shadow: 0 0 0 1px var(--breeze-focus) inset; }
+.breeze-field[aria-invalid="true"] { border-color: var(--breeze-negative); box-shadow: 0 0 0 1px var(--breeze-negative) inset; }
+.breeze-field:disabled { background: var(--breeze-window-bg); color: var(--breeze-text-inactive); }
+.breeze-field::-webkit-calendar-picker-indicator { opacity: 0.7; }
+:root[data-theme="dark"] .breeze-field::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+/* Combo box (non-editable drop-down) looks like a button with a chevron */
+.breeze-combo {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; min-width: 80px; height: var(--breeze-ctl-h);
+  padding: 0 30px 0 10px; margin: 0;
+  border: 1px solid var(--breeze-btn-border); border-radius: var(--breeze-radius);
+  background: var(--breeze-chevron) right 8px center / 16px 16px no-repeat,
+              linear-gradient(var(--breeze-btn-top), var(--breeze-btn-bottom));
+  box-shadow: var(--breeze-shadow-ctl);
+  color: var(--breeze-text); cursor: default;
+}
+.breeze-combo:hover { border-color: var(--breeze-hover); }
+.breeze-combo:focus-visible { outline: none; border-color: var(--breeze-focus); box-shadow: 0 0 0 1px var(--breeze-focus); }
+.breeze-combo[aria-invalid="true"] { border-color: var(--breeze-negative); }
+.breeze-combo option { background: var(--breeze-view-bg); color: var(--breeze-text); }
+
+/* ==========================================================================
+   Checkbox, radio, switch (switch only on touch / narrow layouts)
+   ========================================================================== */
+.breeze-check, .breeze-radio {
+  appearance: none; -webkit-appearance: none;
+  flex: none; width: var(--breeze-check); height: var(--breeze-check); margin: 2px 0 0;
+  border: 1px solid var(--breeze-check-border);
+  background: transparent; cursor: default;
+  box-shadow: 0 1px 0 var(--breeze-btn-shadow);
+  transition: border-color var(--breeze-dur) var(--breeze-ease);
+}
+.breeze-check { border-radius: var(--breeze-radius-check); }
+.breeze-radio { border-radius: 50%; }
+.breeze-check:hover, .breeze-radio:hover { border-color: var(--breeze-plasma-blue); }
+.breeze-check:checked {
+  border-color: var(--breeze-plasma-blue);
+  background: linear-gradient(var(--breeze-plasma-blue), var(--breeze-plasma-blue)) center / 10px 10px no-repeat;
+}
+.breeze-check:indeterminate {
+  border-color: var(--breeze-plasma-blue);
+  background: linear-gradient(var(--breeze-plasma-blue), var(--breeze-plasma-blue)) center / 10px 4px no-repeat;
+}
+.breeze-check--mixed {               /* static mixed state (same as :indeterminate) */
+  border-color: var(--breeze-plasma-blue);
+  background: linear-gradient(var(--breeze-plasma-blue), var(--breeze-plasma-blue)) center / 10px 4px no-repeat;
+}
+.breeze-radio:checked {
+  border-color: var(--breeze-plasma-blue);
+  background: radial-gradient(circle, var(--breeze-plasma-blue) 0 4.5px, transparent 5px);
+}
+.breeze-check:focus-visible, .breeze-radio:focus-visible { outline: none; border-color: var(--breeze-focus); box-shadow: 0 0 0 2px var(--breeze-hover); }
+.breeze-check:disabled, .breeze-radio:disabled { opacity: 0.45; }
+.breeze-check[aria-invalid="true"] { border-color: var(--breeze-negative); }
+
+.breeze-option { display: flex; align-items: flex-start; gap: 6px; min-height: 24px; cursor: default; }
+.breeze-option > span { padding-top: 0; }
+/* (f) Option group: smallSpacing between items, 18px spacer before what follows */
+.breeze-options { display: flex; flex-direction: column; gap: var(--breeze-s); margin-bottom: var(--breeze-gap-group); }
+.breeze-options--inline { flex-direction: row; flex-wrap: wrap; gap: var(--breeze-s) var(--breeze-gap-unrelated); }
+.breeze-options:last-child { margin-bottom: 0; }
+.breeze-form__row:has(> .breeze-form__control > .breeze-options) + .breeze-form__row { margin-top: calc(var(--breeze-gap-group) - var(--breeze-gap-related)); }
+
+.breeze-switch {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 36px; height: 18px; margin: 1px 0 0; border-radius: 9px;
+  background: var(--breeze-alternate-gray); position: relative; cursor: default;
+  transition: background var(--breeze-dur) var(--breeze-ease);
+}
+.breeze-switch::after {
+  content: ""; position: absolute; top: -1px; left: -1px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--breeze-paper-white); border: 1px solid var(--breeze-check-border);
+  transition: transform var(--breeze-dur) var(--breeze-ease);
+}
+.breeze-switch:checked { background: var(--breeze-plasma-blue); }
+.breeze-switch:checked::after { transform: translateX(18px); border-color: var(--breeze-plasma-blue); }
+
+/* Slider: thin groove, Plasma Blue fill, round handle */
+.breeze-slider { width: 100%; height: 22px; margin: 0; accent-color: var(--breeze-plasma-blue); background: transparent; }
+.breeze-slider { -webkit-appearance: none; appearance: none; }
+.breeze-slider::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--breeze-alternate-gray); }
+.breeze-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%;
+  background: linear-gradient(var(--breeze-btn-top), var(--breeze-btn-bottom));
+  border: 1px solid var(--breeze-btn-border); box-shadow: 0 1px 1px rgba(0,0,0,.15);
+}
+.breeze-slider:hover::-webkit-slider-thumb { border-color: var(--breeze-plasma-blue); }
+.breeze-slider::-moz-range-track { height: 6px; border-radius: 3px; background: var(--breeze-alternate-gray); }
+.breeze-slider::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--breeze-plasma-blue); }
+.breeze-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--breeze-btn-border); background: var(--breeze-btn-top); }
+
+/* Progress bar: same 6px rounded groove as the slider, Plasma Blue fill */
+.breeze-progress { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 6px; border: 0; border-radius: 3px; background: var(--breeze-alternate-gray); color: var(--breeze-plasma-blue); overflow: hidden; }
+.breeze-progress::-webkit-progress-bar { background: var(--breeze-alternate-gray); border-radius: 3px; }
+.breeze-progress::-webkit-progress-value { background: var(--breeze-plasma-blue); border-radius: 3px; }
+.breeze-progress::-moz-progress-bar { background: var(--breeze-plasma-blue); border-radius: 3px; }
+
+/* ==========================================================================
+   Form layout (desktop: right-aligned labels ending in a colon)
+   ========================================================================== */
+.breeze-form { display: flex; flex-direction: column; gap: var(--breeze-gap-related); max-width: 640px; margin-inline: auto; }
+.breeze-form__row { display: grid; grid-template-columns: minmax(120px, 34%) minmax(0, 1fr); gap: var(--breeze-gap-related); align-items: start; }
+.breeze-form__label { text-align: right; padding-top: 6px; }
+.breeze-form__label--plain { padding-top: 0; }
+.breeze-form__control { min-width: 0; }
+.breeze-form__actions { margin-top: var(--breeze-gap-unrelated); }
+.breeze-req { color: var(--breeze-negative-ink); margin-left: 2px; }
+.breeze-legend { color: var(--breeze-text-muted); text-align: center; }
+.breeze-help { margin-top: 2px; font-size: var(--breeze-fs-small); color: var(--breeze-text-muted); }
+/* (e) inline field error: Icon Red text with a small negative glyph */
+.breeze-error {
+  display: flex; align-items: flex-start; gap: 4px; margin-top: 4px;
+  color: var(--breeze-negative-ink); font-size: var(--breeze-fs-body);
+}
+.breeze-error[hidden] { display: none; }
+.breeze-error::before {
+  content: "!"; flex: none; display: grid; place-items: center;
+  width: 14px; height: 14px; margin-top: 2px; border-radius: 50%;
+  background: var(--breeze-negative); color: #fcfcfc; font-size: 10px; font-weight: 700; line-height: 1;
+}
+
+/* ==========================================================================
+   Group box (fieldset with centred caption inside the frame)
+   ========================================================================== */
+.breeze-groupbox {
+  min-width: 120px; margin: 0; padding: 4px var(--breeze-pad-frame) var(--breeze-pad-frame);
+  border: 1px solid var(--breeze-frame-border); border-radius: var(--breeze-radius);
+  background: var(--breeze-frame-fill);
+}
+.breeze-groupbox > legend, .breeze-groupbox__title {
+  float: left; width: 100%; text-align: center; padding: 2px 0 8px; margin: 0;
+}
+.breeze-groupbox > legend + * { clear: both; }
+.breeze-frame { border: 1px solid var(--breeze-frame-border); border-radius: var(--breeze-radius); background: var(--breeze-frame-fill); padding: var(--breeze-pad-frame); }
+
+/* ==========================================================================
+   Tabs (North only, text only, not expanding)
+   ========================================================================== */
+.breeze-tabs { display: flex; gap: 0; padding-left: 0; position: relative; z-index: 1; overflow-x: auto; scrollbar-width: none; }
+.breeze-tab {
+  flex: none; height: 30px; padding: 0 14px; margin: 0 -1px 0 0;
+  border: 1px solid var(--breeze-frame-border); border-bottom: 0; border-radius: 3px 3px 0 0;
+  background: var(--breeze-tab-inactive); color: var(--breeze-text); cursor: default; white-space: nowrap;
+  margin-top: 3px; height: 27px;
+}
+.breeze-tab:hover { background: color-mix(in srgb, var(--breeze-tab-inactive) 60%, var(--breeze-hover)); }
+.breeze-tab[aria-selected="true"] {
+  margin-top: 0; height: 31px; margin-bottom: -1px;
+  background: var(--breeze-frame-fill); position: relative; z-index: 2;
+}
+.breeze-tab:focus-visible { outline-offset: -3px; }
+.breeze-tabpanel {
+  padding: 12px var(--breeze-pad-frame) var(--breeze-pad-frame);
+  border: 1px solid var(--breeze-frame-border); border-radius: 0 3px 3px 3px;
+  background: var(--breeze-frame-fill);
+}
+.breeze-tabpanel[hidden] { display: none; }
+
+/* ==========================================================================
+   List view + table
+   ========================================================================== */
+.breeze-list {
+  list-style: none; margin: 0; padding: 0;
+  background: var(--breeze-view-bg);
+  border: 1px solid var(--breeze-frame-border); border-radius: var(--breeze-radius);
+  overflow: hidden;
+}
+.breeze-list__item {
+  display: flex; align-items: center; gap: 10px;
+  min-height: var(--breeze-row-h); padding: 4px 10px;
+  border-bottom: 1px solid var(--breeze-separator);
+}
+.breeze-list__item:last-child { border-bottom: 0; }
+.breeze-list__item svg { width: var(--breeze-icon-sm); height: var(--breeze-icon-sm); flex: none; }
+.breeze-list__item--selectable { cursor: default; }
+.breeze-list__item--selectable:hover { background: var(--breeze-selection-hover); }
+.breeze-list__item[aria-selected="true"] { background: var(--breeze-selection-bg); color: var(--breeze-selection-ink); }
+.breeze-list__text { display: flex; flex-direction: column; min-width: 0; }
+.breeze-list__sub { font-size: var(--breeze-fs-small); color: var(--breeze-text-muted); }
+.breeze-list__item[aria-selected="true"] .breeze-list__sub { color: inherit; }
+
+.breeze-table-wrap { overflow-x: auto; border: 1px solid var(--breeze-frame-border); border-radius: var(--breeze-radius); background: var(--breeze-view-bg); }
+.breeze-table { width: 100%; border-collapse: collapse; }
+.breeze-table th {
+  text-align: left; font-weight: 400; padding: 4px 8px; white-space: nowrap;
+  background: linear-gradient(var(--breeze-btn-top), var(--breeze-btn-bottom));
+  border-bottom: 1px solid var(--breeze-frame-border); border-right: 1px solid var(--breeze-separator);
+}
+.breeze-table th:last-child { border-right: 0; }
+.breeze-table td { padding: 5px 8px; border-bottom: 1px solid transparent; }
+.breeze-table tbody tr:nth-child(even) td { background: var(--breeze-view-alt); }
+.breeze-table tbody tr:hover td { background: var(--breeze-selection-hover); }
+.breeze-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   Inline message (Kirigami InlineMessage)
+   ========================================================================== */
+.breeze-message {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  min-height: 36px; padding: 5px 8px;
+  border: 1px solid var(--breeze-msg-info-border); border-radius: var(--breeze-radius);
+  background: var(--breeze-msg-info-bg); color: var(--breeze-text);
+}
+.breeze-message[hidden] { display: none; }
+.breeze-message--error .breeze-message__icon { color: var(--breeze-negative); }
+.breeze-message--error { border-color: var(--breeze-msg-error-border); background: var(--breeze-msg-error-bg); }
+.breeze-message--ok { border-color: var(--breeze-msg-ok-border); background: var(--breeze-msg-ok-bg); }
+.breeze-message--warn { border-color: var(--breeze-msg-warn-border); background: var(--breeze-msg-warn-bg); }
+.breeze-message__icon { width: 16px; height: 16px; flex: none; }
+.breeze-message__text { flex: 1 1 200px; min-width: 0; }
+.breeze-message__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.breeze-message__actions .breeze-btn { height: 28px; min-width: 0; }
+.breeze-message__close { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; color: inherit; cursor: default; }
+.breeze-message__close:hover { background: var(--breeze-negative); color: #fcfcfc; }
+.breeze-message__close svg { width: 12px; height: 12px; }
+
+/* Tooltip */
+.breeze-tooltip { position: relative; }
+.breeze-tooltip[data-tip]:hover::after, .breeze-tooltip[data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  z-index: 70; padding: 4px 8px; white-space: nowrap; font-size: var(--breeze-fs-body);
+  background: var(--breeze-tooltip-bg); color: var(--breeze-tooltip-ink); border-radius: 3px;
+  box-shadow: var(--breeze-shadow-menu);
+}
+
+/* ==========================================================================
+   Card (Kirigami Card)
+   ========================================================================== */
+.breeze-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--breeze-l); }
+.breeze-card {
+  display: flex; flex-direction: column;
+  background: var(--breeze-view-bg);
+  border: 1px solid var(--breeze-frame-border); border-radius: var(--breeze-radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+.breeze-card__banner { position: relative; height: 96px; display: flex; align-items: flex-end; padding: 8px; color: #fcfcfc; }
+.breeze-card__banner-title { font-size: var(--breeze-fs-h2); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.breeze-card__body { padding: var(--breeze-l); flex: 1 1 auto; }
+.breeze-card__title { font-size: var(--breeze-fs-h4); font-weight: 500; margin-bottom: 4px; }
+.breeze-card__actions { display: flex; gap: 2px; padding: 4px; border-top: 1px solid var(--breeze-separator); }
+
+/* ==========================================================================
+   Dialog (secondary window with decoration)
+   ========================================================================== */
+.breeze-dialog {
+  width: min(520px, calc(100% - 24px)); max-height: calc(100% - 24px);
+  padding: 0; border: 0; border-radius: 3px 3px 0 0;
+  background: var(--breeze-window-bg); color: var(--breeze-text);
+  box-shadow: var(--breeze-shadow-window);
+}
+.breeze-dialog--inline { position: relative; inset: auto; display: block; margin: 0; max-height: none; }   /* <dialog open> in flow (docs/specimens) */
+.breeze-dialog::backdrop { background: rgba(35, 38, 41, 0.45); }
+.breeze-dialog__body { padding: 14px 16px 8px; display: flex; gap: 14px; align-items: flex-start; }
+.breeze-dialog__icon { width: 48px; height: 48px; flex: none; color: var(--breeze-plasma-blue); }
+.breeze-dialog__heading { font-size: var(--breeze-fs-h3); font-weight: 400; margin-bottom: 6px; }
+.breeze-dialog__footer { padding: 8px 16px 14px; }
+
+/* ==========================================================================
+   Global drawer (narrow / touch) + scrim
+   ========================================================================== */
+.breeze-scrim { position: fixed; inset: 0; z-index: 49; background: rgba(35, 38, 41, 0.55); }
+.breeze-scrim[hidden] { display: none; }
+.breeze-drawer__close { display: none; }
+
+/* ==========================================================================
+   Content patterns
+   ========================================================================== */
+/* (c) Hero: h1 in the page body; facts box to the right, stacked first-after-title on mobile */
+.breeze-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: var(--breeze-grid);
+  align-items: start;
+}
+.breeze-hero__title { font-size: var(--breeze-fs-display); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em; }
+.breeze-hero__kicker { color: var(--breeze-text-muted); margin-bottom: 2px; }
+.breeze-hero__lead { font-size: var(--breeze-fs-h4); margin-top: 8px; max-width: 46ch; }
+.breeze-hero__actions { margin-top: var(--breeze-gap-unrelated); display: flex; flex-wrap: wrap; gap: var(--breeze-l); }
+.breeze-hero__facts { padding: 4px var(--breeze-pad-frame) var(--breeze-pad-frame); }
+
+/* (a) Key–value rows */
+.breeze-kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+.breeze-kv dt { text-align: right; color: var(--breeze-text-muted); }
+.breeze-kv dt::after { content: ":"; }
+.breeze-kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+.breeze-kv .is-today { font-weight: 700; color: var(--breeze-text); }
+
+/* (b) Price list — item, description, price; price at body size */
+.breeze-pricelist { list-style: none; margin: 0; padding: 0; background: var(--breeze-view-bg); border: 1px solid var(--breeze-frame-border); border-radius: var(--breeze-radius); }
+.breeze-pricelist__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline;
+  padding: 7px 10px; border-bottom: 1px solid var(--breeze-separator);
+}
+.breeze-pricelist__row:last-child { border-bottom: 0; }
+.breeze-pricelist__row:nth-child(even) { background: var(--breeze-view-alt); }
+.breeze-pricelist__name { font-size: var(--breeze-fs-body); font-weight: 500; }
+.breeze-pricelist__price { font-size: var(--breeze-fs-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.breeze-pricelist__desc { grid-column: 1 / -1; color: var(--breeze-text-muted); }
+
+/* (d) Address block */
+.breeze-address { font-style: normal; display: grid; grid-template-columns: 22px 1fr; gap: 6px 8px; align-items: start; }
+.breeze-address svg { width: 22px; height: 22px; color: var(--breeze-text); }
+.breeze-address a { color: var(--breeze-link); text-decoration: none; user-select: text; }
+.breeze-address a:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   Responsive: convergent (Kirigami) layout below 760px
+   ========================================================================== */
+@media (max-width: 760px) {
+  .breeze-desktop { padding: 0; background: var(--breeze-window-bg); }
+  .breeze-window { border-radius: 0; box-shadow: none; max-width: none; }
+  .breeze-window > .breeze-titlebar, .breeze-menubar { display: none; }
+  .breeze-toolbutton--drawer { display: inline-flex; }
+  .breeze-toolbutton__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .breeze-toolbar__title { font-size: var(--breeze-fs-h2); color: var(--breeze-text); padding: 0 4px; flex: 1 1 auto; min-width: 0; }
+  .breeze-split { grid-template-columns: minmax(0, 1fr); }
+  .breeze-window > .breeze-split { min-height: 0; }
+  .breeze-sidebar {
+    position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: min(300px, 84vw);
+    overflow-y: auto; border-right: 0; box-shadow: var(--breeze-shadow-window);
+    transform: translateX(-105%); transition: transform 200ms var(--breeze-ease);
+  }
+  .breeze-sidebar.is-open { transform: none; }
+  .breeze-drawer__close { display: inline-flex; }
+  .breeze-sidebar__item { min-height: 44px; }
+  .breeze-page { padding: 12px; }
+  .breeze-hero { grid-template-columns: minmax(0, 1fr); gap: var(--breeze-l); }
+  .breeze-hero__title { font-size: var(--breeze-fs-h1); font-weight: 400; }
+  .breeze-form { gap: 6px; }
+  .breeze-form__row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .breeze-form__label { text-align: left; padding-top: 4px; }
+  .breeze-btn, .breeze-field, .breeze-combo { min-height: 40px; }
+  .breeze-field, .breeze-combo, textarea.breeze-field { font-size: 16px; }
+  .breeze-check, .breeze-radio { width: 20px; height: 20px; }
+  .breeze-option { min-height: 32px; align-items: center; }
+  .breeze-panel__task span { display: none; }
+  .breeze-panel__task { max-width: 48px; }
+  .breeze-statusbar { padding: 6px 12px; }
+  .breeze-statusbar__sep { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breeze *, .breeze *::before, .breeze *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   IBM SAA Common User Access / CUA '91 (IBM, 1993) — design tokens
+   Derived from "Object-Oriented Interface Design: IBM Common User Access
+   Guidelines" (Que / IBM, 1993) and OS/2 2.x Workplace Shell conventions.
+   Inspired by IBM CUA; not affiliated with or endorsed by IBM.
+
+   Default theme: Classic CUA '91 / OS/2 2.x color palette (cool grey #cccccc
+   chrome, deep IBM navy #000080 active title bar & selection, crisp 3D bevels).
+   Set data-theme="mono" on <html> for the 1993 printed-book grayscale variant.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Workplace & window surfaces [O] (Figs. 19, 33, 58, 142) ---- */
+  --cua-desktop: #5b7c94;          /* OS/2 2.x cool slate-teal desktop */
+  --cua-desktop-grid: #527289;     /* subtle desktop texture tone */
+  --cua-surface: #cccccc;          /* primary window & control grey (#cecacb sampled) */
+  --cua-surface-hi: #dcdcdc;       /* lifted panel / menu highlight */
+  --cua-surface-lo: #b4b4b4;       /* recessed panel / inactive tab face */
+  --cua-page: #ffffff;             /* client area, details view, notebook paper */
+  --cua-field-bg: #ffffff;         /* entry field on grey window surface */
+  --cua-field-on-page: #e2e2e2;    /* shaded entry field on white notebook page (Fig. 58) */
+  --cua-shaft: #989898;            /* recessed scrollbar & slider shaft */
+
+  /* ---- Ink & selection [O] ---- */
+  --cua-ink: #000000;
+  --cua-ink-muted: #3d3d3d;
+  --cua-ink-disabled: #6e6e6e;
+  --cua-title-active: #000080;     /* IBM CUA / OS/2 active title bar navy */
+  --cua-title-inactive: #7a7a7a;   /* inactive window title bar */
+  --cua-title-ink: #ffffff;
+  --cua-title-inactive-ink: #e8e8e8;
+  --cua-select-bg: #000080;        /* selected row, menu highlight, active tab */
+  --cua-select-ink: #ffffff;
+  --cua-link: #000080;
+  --cua-link-visited: #4a2378;
+
+  /* ---- 3D bevels, borders & notebook binding [O] (Figs. 50, 58, 142) ---- */
+  --cua-border: #000000;
+  --cua-bevel-light: #ffffff;
+  --cua-bevel-shadow: #7f7f7f;
+  --cua-bevel-deep: #404040;
+  --cua-spine: #4a4a4a;            /* notebook top/left binding bar */
+  --cua-spine-ring: #d6d6d6;       /* spiral binding coil highlight */
+  --cua-paper-edge: #9c9c9c;       /* stacked notebook page edge lines */
+  --cua-hatch: #555555;            /* diagonal in-use emphasis hatching */
+
+  /* ---- Semantic cues [S]→[A] (Figs. 145–148) ---- */
+  --cua-error: #a80000;
+  --cua-error-bg: #fff2f2;
+  --cua-warn: #7a4b00;
+  --cua-info: #000080;
+
+  /* ---- Typography [S]→[A] (System Proportional / Helv → IBM Plex Sans) ---- */
+  --cua-font: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --cua-mono: "IBM Plex Mono", "Courier New", monospace;
+  --cua-text-xs: 12px;
+  --cua-text-sm: 13px;
+  --cua-text-base: 14px;
+  --cua-text-md: 16px;
+  --cua-text-lg: 18px;
+  --cua-text-hero: clamp(20px, 2.6vw, 26px);
+  --cua-line: 1.42;
+
+  /* ---- Metrics & spacing [O] / [S] (Window Layout, pp. 500–502) ---- */
+  --cua-max-w: 980px;
+  --cua-radius: 0px;               /* crisp orthogonal CUA geometry */
+  --cua-frame-w: 4px;              /* outer window sizing border thickness */
+  --cua-title-h: 28px;
+  --cua-ctrl-h: 28px;
+  --cua-btn-min-w: 84px;
+  --cua-space-xs: 4px;
+  --cua-space-sm: 8px;
+  --cua-space-md: 12px;
+  --cua-space-lg: 16px;
+  --cua-space-group: 16px;         /* mandatory gap after option groups */
+}
+
+/* ---------- 1993 Printed Guide Monochrome Variant ---------- */
+[data-theme="mono"] {
+  --cua-desktop: #b8b8b8;
+  --cua-desktop-grid: #aeaeae;
+  --cua-title-active: #525252;
+  --cua-select-bg: #262626;
+  --cua-link: #000000;
+  --cua-link-visited: #3d3d3d;
+  --cua-info: #262626;
+}

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Metal — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Style-specific specimen layout (body.jmetal carries 16px padding of its own) */
+  body.jmetal { padding: 0; }
+  .spec-head, .spec-label, .spec-note { color: var(--jmetal-white); }
+  .spec-label, .spec-note { opacity: .9; }
+  .spec-head h1 { margin: 0 0 4px; font-size: 20px; }
+  .spec-head p { margin: 0; }
+  .spec-stage { background: var(--jmetal-surface); border: 1px solid var(--jmetal-border-dark); box-shadow: var(--jmetal-flush-raised); }
+  .spec-stage--desktop { background: transparent; border-color: transparent; box-shadow: none; }
+  .spec-center { align-items: center; }
+  .spec-col { flex: 1 1 100%; min-width: 0; max-width: 580px; }
+  .spec-w-xs { width: 160px; max-width: 100%; }
+  .spec-w-sm { width: 280px; max-width: 100%; }
+  .spec-w-md { width: 420px; max-width: 100%; }
+  .spec-menu-room { min-height: 250px; }
+  .spec-p { margin: 0; }
+  .spec-stack { display: grid; gap: 0; }
+  .spec-scroll-tall { max-height: 150px; }
+  .spec-icon { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px; font-size: var(--jmetal-size-small); text-align: center; }
+  .spec-icon .jmetal-icon { width: 32px; height: 32px; flex-basis: 32px; }
+</style>
+</head>
+<body class="jmetal">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Java Look and Feel “Metal”</h1>
+    <p>Sun Microsystems Swing, 1999. Flush 3D borders, periwinkle steel palette, Metal bump drag texture.</p>
+  </header>
+
+  <!-- WINDOW -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="jmetal-frame spec-w-md">
+        <div class="jmetal-titlebar">
+          <span class="jmetal-titlebar__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#ffffff" stroke="#666699" stroke-width="1.2"/><rect x="2" y="3" width="12" height="3" fill="#9999cc"/></svg></span>
+          <h3 class="jmetal-titlebar__title">Notepad — notes.txt</h3>
+          <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+          <span class="jmetal-titlebar__controls">
+            <button type="button" class="jmetal-winbtn" aria-label="Minimize"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="7" width="4" height="4" fill="none" stroke="#000" stroke-width="1.2"/><path d="M10 2 L6 6 M6 3 L6 6 L9 6" fill="none" stroke="#000" stroke-width="1.2"/></svg></button>
+            <button type="button" class="jmetal-winbtn" aria-label="Maximize"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="4.5" width="6" height="6" fill="none" stroke="#000" stroke-width="1.2"/><path d="M4.5 7.5 L10 2 M7 2 L10 2 L10 5" fill="none" stroke="#000" stroke-width="1.2"/></svg></button>
+            <button type="button" class="jmetal-winbtn" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="none" stroke="#666699"/><path d="M3.5 3.5 L8.5 8.5 M8.5 3.5 L3.5 8.5" stroke="#000" stroke-width="1.4"/></svg></button>
+          </span>
+        </div>
+        <div class="jmetal-frame__body">
+          <div class="jmetal-iframe__body"><p class="spec-p">Active JFrame: periwinkle title bar with bumps, 3px primary frame.</p></div>
+        </div>
+      </div>
+      <section class="jmetal-iframe jmetal-iframe--inactive spec-w-sm" aria-labelledby="w2">
+        <div class="jmetal-titlebar jmetal-titlebar--inactive">
+          <h3 class="jmetal-titlebar__title" id="w2">Status</h3>
+          <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+        </div>
+        <div class="jmetal-iframe__body"><p class="spec-p">Inactive internal frame: grey title bar.</p></div>
+      </section>
+      <section class="jmetal-iframe spec-w-xs" aria-labelledby="w3">
+        <div class="jmetal-titlebar jmetal-titlebar--palette">
+          <h3 class="jmetal-titlebar__title" id="w3">Tools</h3>
+          <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+        </div>
+        <div class="jmetal-iframe__body"><p class="spec-p">Palette</p></div>
+      </section>
+    </div>
+    <p class="spec-note">.jmetal-frame, __body, .jmetal-iframe, --inactive, __body, .jmetal-titlebar, --inactive, --palette, __icon, __title, __bumps, __controls, .jmetal-winbtn</p>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage spec-center">
+      <button type="button" class="jmetal-btn jmetal-btn--default">Save</button>
+      <button type="button" class="jmetal-btn"><span class="jmetal-mnemonic">D</span>iscard</button>
+      <button type="button" class="jmetal-btn" disabled>Apply</button>
+      <button type="button" class="jmetal-btn is-pressed">Cancel</button>
+      <button type="button" class="jmetal-btn jmetal-btn--toggle" aria-pressed="true">Bold</button>
+      <button type="button" class="jmetal-toolbtn" aria-label="Print"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="5" fill="#ffffff" stroke="#666699"/><rect x="1.5" y="6.5" width="13" height="6" fill="#ccccff" stroke="#666699"/><rect x="4" y="10.5" width="8" height="4" fill="#ffffff" stroke="#666699"/></svg></button>
+    </div>
+    <p class="spec-note">.jmetal-btn · --default (double border) · :disabled · .is-pressed · --toggle [aria-pressed] · icon: .jmetal-toolbtn</p>
+  </section>
+
+  <!-- FIELDS -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <p class="jmetal-required-legend">Required <span class="jmetal-req">*</span></p>
+        <div class="jmetal-form-grid">
+          <div class="jmetal-field-row">
+            <label for="f-name" class="jmetal-label">Customer Name:</label>
+            <div class="jmetal-field-ctrl"><input id="f-name" type="text" class="jmetal-input" placeholder="Full name"></div>
+          </div>
+          <div class="jmetal-field-row">
+            <label for="f-city" class="jmetal-label">City:</label>
+            <div class="jmetal-field-ctrl"><input id="f-city" type="text" class="jmetal-input" value="Santa Clara"></div>
+          </div>
+          <div class="jmetal-field-row">
+            <label for="f-email" class="jmetal-label">Email: <span class="jmetal-req">*</span></label>
+            <div class="jmetal-field-ctrl">
+              <input id="f-email" type="email" class="jmetal-input" required value="bench@" aria-invalid="true" aria-describedby="f-email-err">
+              <p id="f-email-err" class="jmetal-error">Enter a complete email address, such as bench@example.org.</p>
+            </div>
+          </div>
+          <div class="jmetal-field-row">
+            <label for="f-ref" class="jmetal-label jmetal-label--inactive">Order Ref:</label>
+            <div class="jmetal-field-ctrl"><input id="f-ref" type="text" class="jmetal-input" value="SC-99B" disabled></div>
+          </div>
+          <div class="jmetal-field-row">
+            <label for="f-date" class="jmetal-label">Delivery Date:</label>
+            <div class="jmetal-field-ctrl"><input id="f-date" type="date" class="jmetal-input" value="1999-06-14"></div>
+          </div>
+          <div class="jmetal-field-row">
+            <label for="f-notes" class="jmetal-label">Notes:</label>
+            <div class="jmetal-field-ctrl"><textarea id="f-notes" class="jmetal-input">Ship in a double box.</textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.jmetal-required-legend, .jmetal-req, .jmetal-form-grid, .jmetal-field-row, .jmetal-label (--inactive), .jmetal-field-ctrl, .jmetal-input, .jmetal-error</p>
+  </section>
+
+  <!-- CHECKBOXES -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <label class="jmetal-check"><input type="checkbox"><span>Word Wrap</span></label>
+      <label class="jmetal-check"><input type="checkbox" checked><span>Line Numbers</span></label>
+      <label class="jmetal-check"><input type="checkbox" disabled><span>Read Only</span></label>
+      <label class="jmetal-check"><input type="checkbox" checked disabled><span>Auto Save</span></label>
+    </div>
+    <p class="spec-note">.jmetal-check · JCheckBox has no mixed state</p>
+  </section>
+
+  <!-- RADIOS -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <div class="jmetal-field-row">
+          <span class="jmetal-label" id="r-lbl">Shipping:</span>
+          <div class="jmetal-field-ctrl">
+            <div class="jmetal-option-group" role="radiogroup" aria-labelledby="r-lbl">
+              <label class="jmetal-radio"><input type="radio" name="r-ship" checked><span>Bench Pickup</span></label>
+              <label class="jmetal-radio"><input type="radio" name="r-ship"><span>Courier</span></label>
+              <label class="jmetal-radio"><input type="radio" name="r-ship" disabled><span>Overnight Air</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="jmetal-field-row">
+          <label for="r-zip" class="jmetal-label">ZIP Code:</label>
+          <div class="jmetal-field-ctrl"><input id="r-zip" type="text" class="jmetal-input" value="95050"></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.jmetal-option-group, .jmetal-radio · 5px within the group, 11px after it</p>
+  </section>
+
+  <!-- SELECT -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-w-sm">
+        <select class="jmetal-select" aria-label="Vessel">
+          <option>Alembic Retort</option><option>Soxhlet Extractor</option>
+        </select>
+      </div>
+      <div class="spec-w-sm spec-stack">
+        <select class="jmetal-select" aria-label="Joint size (open)"><option>24/40 Standard</option></select>
+        <ul class="jmetal-list" role="listbox" aria-label="Joint size">
+          <li><button type="button" class="jmetal-list__item" role="option" aria-selected="false">14/20 Microscale</button></li>
+          <li><button type="button" class="jmetal-list__item" role="option" aria-selected="true">24/40 Standard</button></li>
+          <li><button type="button" class="jmetal-list__item" role="option" aria-selected="false">45/50 Soxhlet</button></li>
+        </ul>
+      </div>
+      <div class="spec-w-sm">
+        <div class="jmetal-combobox">
+          <input type="text" class="jmetal-input" value="19/22 Medium" aria-label="Editable joint size">
+          <button type="button" class="jmetal-combobox__btn" aria-label="Show sizes">&#9660;</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">Noneditable: .jmetal-select · open popup list: .jmetal-list + __item[aria-selected] · editable: .jmetal-combobox, __btn</p>
+  </section>
+
+  <!-- MENU -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="jmetal-frame spec-col">
+        <div class="jmetal-titlebar">
+          <span class="jmetal-titlebar__title">Notepad</span>
+          <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+        </div>
+        <div class="jmetal-frame__body">
+          <nav class="jmetal-menubar" aria-label="Menu bar">
+            <div class="jmetal-menu-wrap">
+              <button type="button" class="jmetal-menu-trigger" aria-expanded="true" aria-haspopup="menu"><span class="jmetal-mnemonic">F</span>ile</button>
+              <ul class="jmetal-menu" role="menu">
+                <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem"><span><span class="jmetal-mnemonic">N</span>ew</span><span class="jmetal-menu__accel">Ctrl-N</span></button></li>
+                <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem"><span><span class="jmetal-mnemonic">O</span>pen...</span><span class="jmetal-menu__accel">Ctrl-O</span></button></li>
+                <li role="none"><button type="button" class="jmetal-menu__item is-highlighted" role="menuitem" aria-haspopup="true"><span>Open <span class="jmetal-mnemonic">R</span>ecent</span><span class="jmetal-menu__arrow" aria-hidden="true"></span></button></li>
+                <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" disabled><span><span class="jmetal-mnemonic">S</span>ave</span><span class="jmetal-menu__accel">Ctrl-S</span></button></li>
+                <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem"><span>Save <span class="jmetal-mnemonic">A</span>s...</span></button></li>
+                <li class="jmetal-menu__sep" role="separator"></li>
+                <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem"><span>E<span class="jmetal-mnemonic">x</span>it</span><span class="jmetal-menu__accel">Ctrl-Q</span></button></li>
+              </ul>
+            </div>
+            <div class="jmetal-menu-wrap"><button type="button" class="jmetal-menu-trigger" aria-expanded="false" aria-haspopup="menu"><span class="jmetal-mnemonic">E</span>dit</button></div>
+            <div class="jmetal-menu-wrap"><button type="button" class="jmetal-menu-trigger" aria-expanded="false" aria-haspopup="menu"><span class="jmetal-mnemonic">H</span>elp</button></div>
+          </nav>
+          <div class="jmetal-iframe__body spec-menu-room"></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.jmetal-menubar, .jmetal-menu-wrap, .jmetal-menu-trigger [aria-expanded], .jmetal-mnemonic, .jmetal-menu, __item (.is-highlighted, :disabled), __accel, __arrow, __sep</p>
+  </section>
+
+  <!-- TABS -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="jmetal-tabs spec-col">
+        <div class="jmetal-tablist" role="tablist" aria-label="Preferences">
+          <button type="button" class="jmetal-tab" role="tab" aria-selected="true">General</button>
+          <button type="button" class="jmetal-tab" role="tab" aria-selected="false">Fonts</button>
+          <button type="button" class="jmetal-tab" role="tab" aria-selected="false">Printing</button>
+        </div>
+        <section class="jmetal-tabpanel" role="tabpanel">
+          <p class="spec-p">Changes take effect the next time you open a document.</p>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.jmetal-tabs, .jmetal-tablist, .jmetal-tab [aria-selected] (45° cut corner), .jmetal-tabpanel</p>
+  </section>
+
+  <!-- LIST -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="jmetal-table-wrap spec-col">
+        <table class="jmetal-table">
+          <thead><tr><th scope="col" aria-sort="ascending">Part</th><th scope="col">Vessel</th><th scope="col" class="is-num">Price</th></tr></thead>
+          <tbody>
+            <tr><td>BB-101</td><td>Beaker 250 mL</td><td class="is-num">$18.00</td></tr>
+            <tr class="is-selected"><td class="is-focused">BB-104</td><td>Alembic Retort</td><td class="is-num">$148.00</td></tr>
+            <tr><td>BB-209</td><td>Soxhlet Extractor</td><td class="is-num">$212.00</td></tr>
+            <tr><td>BB-310</td><td>Graham Condenser</td><td class="is-num">$96.00</td></tr>
+            <tr><td>BB-412</td><td>Separatory Funnel</td><td class="is-num">$64.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="jmetal-tree spec-w-sm" role="tree" aria-label="Files">
+        <li class="jmetal-tree__node" role="treeitem" aria-expanded="true">
+          <button type="button" class="jmetal-tree__row"><span class="jmetal-tree__turner" aria-hidden="true">-</span><span>Projects</span></button>
+          <ul class="jmetal-tree__branch" role="group">
+            <li class="jmetal-tree__node" role="treeitem"><button type="button" class="jmetal-tree__row" aria-selected="true"><span>notes.txt</span></button></li>
+            <li class="jmetal-tree__node" role="treeitem"><button type="button" class="jmetal-tree__row"><span>orders.csv</span></button></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <p class="spec-note">.jmetal-table-wrap, .jmetal-table (th[aria-sort], tr.is-selected, td.is-focused, .is-num) · .jmetal-tree, __node, __row, __turner, __branch</p>
+  </section>
+
+  <!-- SCROLLBAR -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="jmetal-scrollpane spec-w-sm">
+        <div class="jmetal-scrollpane__view spec-scroll-tall">
+          <p class="spec-p">Drawn Metal scrollbar: square arrow buttons and a periwinkle thumb with bumps.</p>
+        </div>
+        <div class="jmetal-scrollbar" aria-hidden="true">
+          <button type="button" class="jmetal-scrollbar__arrow" tabindex="-1">▲</button>
+          <div class="jmetal-scrollbar__track"><div class="jmetal-scrollbar__thumb"></div></div>
+          <button type="button" class="jmetal-scrollbar__arrow" tabindex="-1">▼</button>
+        </div>
+      </div>
+      <div class="jmetal-scrollpane jmetal-scrollpane--native spec-w-sm">
+        <div class="jmetal-scrollpane__view spec-scroll-tall" tabindex="0" aria-label="Glassware">
+          <ul class="jmetal-list">
+            <li><button type="button" class="jmetal-list__item">Alembic Retort</button></li>
+            <li><button type="button" class="jmetal-list__item" aria-selected="true">Beaker 250 mL</button></li>
+            <li><button type="button" class="jmetal-list__item">Graham Condenser</button></li>
+            <li><button type="button" class="jmetal-list__item">Separatory Funnel</button></li>
+            <li><button type="button" class="jmetal-list__item">Soxhlet Extractor</button></li>
+            <li><button type="button" class="jmetal-list__item">Volumetric Flask</button></li>
+            <li><button type="button" class="jmetal-list__item">Watch Glass</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">Drawn: .jmetal-scrollpane + .jmetal-scrollbar, __arrow, __track, __thumb · native overflow: .jmetal-scrollpane--native › __view (styled ::-webkit-scrollbar)</p>
+  </section>
+
+  <!-- RANGE -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="jmetal-slider-wrap spec-w-md">
+        <label for="s-temp" class="jmetal-label">Mantle Temperature:</label>
+        <input id="s-temp" class="jmetal-slider" type="range" min="60" max="120" value="94" style="--jmetal-fill: 56%;">
+        <div class="jmetal-slider__ticks" aria-hidden="true"><span>60</span><span>75</span><span>90</span><span>105</span><span>120</span></div>
+      </div>
+      <div class="spec-w-md">
+        <span class="jmetal-label" id="p-lbl">Copying files:</span>
+        <div class="jmetal-progress" role="progressbar" aria-labelledby="p-lbl" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100">
+          <div class="jmetal-progress__bar" style="width:74%;"></div>
+          <span class="jmetal-progress__text">74%</span>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.jmetal-slider-wrap, .jmetal-slider (--jmetal-fill), __ticks · .jmetal-progress, __bar (width), __text</p>
+  </section>
+
+  <!-- DIALOG -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="jmetal-dialog" role="alertdialog" aria-labelledby="d-title" aria-describedby="d-msg">
+        <div class="jmetal-titlebar">
+          <span class="jmetal-titlebar__title" id="d-title">Notepad: Warning</span>
+          <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+        </div>
+        <div class="jmetal-dialog__body">
+          <div class="jmetal-alert">
+            <span class="jmetal-alert__icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 34 34"><polygon points="17,2 32,30 2,30" fill="#d8b838" stroke="#666666" stroke-width="1.6"/><polygon points="17,5 29.5,28 4.5,28" fill="none" stroke="#ffffff"/><rect x="15.5" y="11" width="3" height="10" fill="#000"/><rect x="15.5" y="23.5" width="3" height="3" fill="#000"/></svg>
+            </span>
+            <div>
+              <p class="jmetal-alert__heading">Save Changes to notes.txt?</p>
+              <p class="jmetal-alert__msg" id="d-msg">If you close without saving, your edits since the last save will be lost.</p>
+            </div>
+          </div>
+          <div class="jmetal-btn-row">
+            <button type="button" class="jmetal-btn jmetal-btn--default">Save</button>
+            <button type="button" class="jmetal-btn"><span class="jmetal-mnemonic">D</span>iscard</button>
+            <button type="button" class="jmetal-btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.jmetal-dialog (on &lt;dialog&gt; when live), .jmetal-dialog__body, .jmetal-alert, __icon, __heading, __msg · right-aligned row, default leftmost</p>
+  </section>
+
+  <!-- TOOLBAR -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="jmetal-frame spec-col">
+        <div class="jmetal-frame__body">
+          <div class="jmetal-toolbar" role="toolbar" aria-label="Editing">
+            <span class="jmetal-toolbar__grip" aria-hidden="true"></span>
+            <div class="jmetal-toolbar__group">
+              <button type="button" class="jmetal-toolbtn" aria-label="New"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5 H10 L12.5 4 V14.5 H3.5 Z" fill="#ffffff" stroke="#666699" stroke-width="1.2"/></svg></button>
+              <button type="button" class="jmetal-toolbtn" aria-label="Open"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 H6 L7.5 5 H14.5 V13 H1.5 Z" fill="#ccccff" stroke="#666699" stroke-width="1.2"/></svg></button>
+              <button type="button" class="jmetal-toolbtn" disabled aria-label="Save"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#ccccff" stroke="#999999" stroke-width="1.2"/><rect x="4.5" y="2" width="7" height="4" fill="#ffffff" stroke="#999999"/></svg></button>
+            </div>
+            <div class="jmetal-toolbar__group">
+              <button type="button" class="jmetal-toolbtn jmetal-toolbtn--toggle" aria-pressed="true">Bold</button>
+              <button type="button" class="jmetal-toolbtn jmetal-toolbtn--toggle" aria-pressed="false">Italic</button>
+            </div>
+            <div class="jmetal-toolbar__group">
+              <button type="button" class="jmetal-toolbtn jmetal-toolbtn--rollover">Find...</button>
+            </div>
+          </div>
+          <div class="jmetal-footer">
+            <div class="jmetal-statusbar"><span class="jmetal-statusbar__cell">Ready</span><span class="jmetal-statusbar__cell">Line 12, Col 4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.jmetal-toolbar, __grip, __group, .jmetal-toolbtn, --toggle, --rollover · status bar: .jmetal-footer, .jmetal-statusbar, __cell</p>
+  </section>
+
+  <!-- ICONS -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="spec-icon"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 H6 L7.5 5 H14.5 V13 H1.5 Z" fill="#ccccff" stroke="#666699"/><path d="M2 6 H14" stroke="#ffffff"/></svg><span>Folder</span></div>
+      <div class="spec-icon"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5 H10 L12.5 4 V14.5 H3.5 Z" fill="#ffffff" stroke="#666699"/><path d="M5.5 7 H10.5 M5.5 9 H10.5 M5.5 11 H9" stroke="#9999cc"/></svg><span>Document</span></div>
+      <div class="spec-icon"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#ccccff" stroke="#666699"/><rect x="4.5" y="2" width="7" height="4" fill="#ffffff" stroke="#666699"/><rect x="4" y="9" width="8" height="5" fill="#9999cc"/></svg><span>Save</span></div>
+      <div class="spec-icon"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="#ffffff" stroke="#666699" stroke-width="1.2"/><path d="M10 10 L14.5 14.5" stroke="#666699" stroke-width="2"/></svg><span>Find</span></div>
+      <div class="spec-icon"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="5" fill="#ffffff" stroke="#666699"/><rect x="1.5" y="6.5" width="13" height="6" fill="#ccccff" stroke="#666699"/><rect x="4" y="10.5" width="8" height="4" fill="#ffffff" stroke="#666699"/></svg><span>Print</span></div>
+      <div class="spec-icon"><svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#ccccff" stroke="#666699"/><rect x="7.2" y="6.5" width="1.6" height="5.5" fill="#333366"/><rect x="7.2" y="3.8" width="1.6" height="1.6" fill="#333366"/></svg><span>Info</span></div>
+    </div>
+    <p class="spec-note">.jmetal-icon (16px native, shown here at 32px) · #ccccff fill, #666699 line, flush and flat</p>
+  </section>
+
+  <!-- PATTERNS -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <dl class="jmetal-kv spec-w-sm">
+        <div class="jmetal-kv__row"><dt class="jmetal-kv__key">Tue – Fri:</dt><dd class="jmetal-kv__val">08:30 – 17:30</dd></div>
+        <div class="jmetal-kv__row"><dt class="jmetal-kv__key">Saturday:</dt><dd class="jmetal-kv__val">10:00 – 14:00</dd></div>
+        <div class="jmetal-kv__row"><dt class="jmetal-kv__key">Sun – Mon:</dt><dd class="jmetal-kv__val">Closed</dd></div>
+      </dl>
+      <ul class="jmetal-pricelist spec-w-md" aria-label="Price list">
+        <li class="jmetal-pricelist__item"><div class="jmetal-pricelist__info"><span class="jmetal-pricelist__name">Alembic Retort 500 mL</span><span class="jmetal-pricelist__desc">Hand-pulled borosilicate, 24/40 stopper.</span></div><span class="jmetal-pricelist__price">$148.00</span></li>
+        <li class="jmetal-pricelist__item"><div class="jmetal-pricelist__info"><span class="jmetal-pricelist__name">Soxhlet Extractor</span><span class="jmetal-pricelist__desc">250 mL body, calibrated siphon.</span></div><span class="jmetal-pricelist__price">$212.00</span></li>
+      </ul>
+      <address class="jmetal-address spec-w-sm">
+        <span class="jmetal-address__name">Bluebell Glassware</span>
+        <span>1480 Martin Avenue, Santa Clara, CA</span>
+        <span>Phone: <a class="jmetal-address__link" href="tel:+14085550194">+1 (408) 555-0194</a></span>
+        <span>Email: <a class="jmetal-address__link" href="mailto:bench@example.org">bench@example.org</a></span>
+      </address>
+    </div>
+    <p class="spec-note">.jmetal-kv, __row, __key, __val · .jmetal-pricelist, __item, __info, __name, __desc, __price · .jmetal-address, __name, __link</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

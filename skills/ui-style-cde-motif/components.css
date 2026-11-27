@@ -1,0 +1,1687 @@
+/* ==========================================================================
+   CDE / OSF Motif (1996) — Component Stylesheet
+   Built exclusively on tokens.css (--cde-*). Prefix: .cde-*
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --- Root Workspace & Base Typography --- */
+.cde {
+  margin: 0;
+  padding: 0;
+  font-family: var(--cde-font-ui);
+  font-size: var(--cde-text-base);
+  line-height: var(--cde-leading-base);
+  color: var(--cde-ink);
+  background-color: var(--cde-desktop);
+  background-image:
+    radial-gradient(var(--cde-desktop-dot) 1px, transparent 1px),
+    radial-gradient(var(--cde-desktop-dot) 1px, transparent 1px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cde-desktop {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--cde-space-4) var(--cde-space-4) var(--cde-space-6);
+}
+
+/* Scoped bare link styles so component buttons/nav items are unaffected */
+.cde a:not([class]) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+
+.cde a:not([class]):hover {
+  background-color: var(--cde-select-bg);
+  color: var(--cde-select-ink);
+  text-decoration: none;
+}
+
+.cde a:not([class]):focus-visible,
+.cde button:focus-visible,
+.cde input:focus-visible,
+.cde select:focus-visible,
+.cde textarea:focus-visible,
+.cde [tabindex]:focus-visible {
+  outline: 2px solid var(--cde-focus);
+  outline-offset: 1px;
+}
+
+/* --- Reusable Motif 2px Chiseled Bevels --- */
+.cde-raised {
+  border-style: solid;
+  border-width: var(--cde-bevel);
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+.cde-sunken {
+  border-style: solid;
+  border-width: var(--cde-bevel);
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+/* --- Etched Groove Separators (XmSeparator) --- */
+.cde-sep {
+  border: 0;
+  height: 2px;
+  margin: var(--cde-space-3) 0;
+  border-top: 1px solid var(--cde-bevel-dark);
+  border-bottom: 1px solid var(--cde-bevel-light);
+}
+
+.cde-sep--v {
+  display: inline-block;
+  width: 2px;
+  height: 22px;
+  margin: 0 var(--cde-space-1);
+  border-left: 1px solid var(--cde-bevel-dark);
+  border-right: 1px solid var(--cde-bevel-light);
+  vertical-align: middle;
+}
+
+/* --- Motif / dtwm Window Frame --- */
+.cde-window {
+  --_frame: var(--cde-inactive);
+  --_frame-light: var(--cde-inactive-light);
+  --_frame-dark: var(--cde-inactive-dark);
+  --_frame-ink: var(--cde-inactive-ink);
+
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--_frame);
+  padding: var(--cde-frame);
+  border: 2px solid;
+  border-color: var(--_frame-light) var(--_frame-dark) var(--_frame-dark) var(--_frame-light);
+  box-shadow: 0 0 0 1px var(--cde-bevel-deep);
+}
+
+.cde-window--active {
+  --_frame: var(--cde-active);
+  --_frame-light: var(--cde-active-light);
+  --_frame-dark: var(--cde-active-dark);
+  --_frame-ink: var(--cde-active-ink);
+}
+
+/* Visible corner L-seam tick marks along the 6px resize border (Fig. 5-1) */
+.cde-window:not(.cde-window--secondary)::before,
+.cde-window:not(.cde-window--secondary)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--_frame-dark) 0,
+    var(--_frame-dark) 6px,
+    transparent 6px,
+    transparent calc(100% - 6px),
+    var(--_frame-dark) calc(100% - 6px),
+    var(--_frame-dark) 100%
+  );
+}
+
+.cde-window:not(.cde-window--secondary)::before {
+  top: 22px;
+}
+
+.cde-window:not(.cde-window--secondary)::after {
+  bottom: 22px;
+}
+
+.cde-window__inner {
+  min-width: 0;
+  background: var(--cde-surface);
+  border: 1px solid var(--_frame-dark);
+}
+
+/* --- Window Title Bar --- */
+.cde-window__titlebar {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--cde-titlebar-h);
+  background: var(--_frame);
+  color: var(--_frame-ink);
+  border-bottom: 1px solid var(--_frame-dark);
+  user-select: none;
+}
+
+.cde-window__title {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 2px var(--cde-space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--cde-text-md);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  border: 2px solid;
+  border-color: var(--_frame-light) var(--_frame-dark) var(--_frame-dark) var(--_frame-light);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cde-window__wmenu,
+.cde-window__min,
+.cde-window__max {
+  flex: 0 0 var(--cde-titlebar-h);
+  width: var(--cde-titlebar-h);
+  min-height: var(--cde-titlebar-h);
+  padding: 0;
+  background: var(--_frame);
+  color: var(--_frame-ink);
+  border: 2px solid;
+  border-color: var(--_frame-light) var(--_frame-dark) var(--_frame-dark) var(--_frame-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cde-window__wmenu:active,
+.cde-window__min:active,
+.cde-window__max:active {
+  border-color: var(--_frame-dark) var(--_frame-light) var(--_frame-light) var(--_frame-dark);
+}
+
+/* Iconic Motif window-menu horizontal bar */
+.cde-window__wmenu::before {
+  content: "";
+  width: 11px;
+  height: 4px;
+  border: 1px solid;
+  border-color: var(--_frame-light) var(--_frame-dark) var(--_frame-dark) var(--_frame-light);
+}
+
+/* Minimize tiny centered dot (Fig. 5-1) */
+.cde-window__min::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: 1px solid;
+  border-color: var(--_frame-light) var(--_frame-dark) var(--_frame-dark) var(--_frame-light);
+}
+
+/* Maximize outer square (Fig. 5-1) */
+.cde-window__max::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 1px solid;
+  border-color: var(--_frame-light) var(--_frame-dark) var(--_frame-dark) var(--_frame-light);
+}
+
+.cde-window__body {
+  padding: var(--cde-space-4);
+}
+
+/* Lower-margin informational message / status bar (Fig. 8-2) */
+.cde-window__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cde-space-2);
+  padding: 4px var(--cde-space-3);
+  font-size: var(--cde-text-xs);
+  font-family: var(--cde-font-mono);
+  background: var(--cde-surface-alt);
+  border-top: 2px solid var(--cde-bevel-dark);
+  color: var(--cde-ink);
+}
+
+/* --- Motif Menu Bar (XmMenuBar — Help strictly right-justified) --- */
+.cde-menubar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+  padding: 2px var(--cde-space-2);
+  background: var(--cde-surface);
+  border-bottom: 2px solid var(--cde-bevel-dark);
+  box-shadow: inset 0 2px 0 var(--cde-bevel-light);
+}
+
+.cde-menubar__group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cde-menubar__group--help {
+  margin-left: auto;
+}
+
+.cde-menubar__item {
+  appearance: none;
+  background: transparent;
+  color: var(--cde-ink);
+  font-family: var(--cde-font-ui);
+  font-size: var(--cde-text-base);
+  font-weight: 700;
+  padding: 4px 10px;
+  min-height: 28px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cde-menubar__item:hover,
+.cde-menubar__item[aria-expanded="true"] {
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  background: var(--cde-surface);
+}
+
+.cde-menubar__item:active {
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  background: var(--cde-trough);
+}
+
+.cde-mnemonic {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Pull-Down Menu Popup */
+.cde-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--cde-z-menu);
+  min-width: 196px;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cde-menubar__group--help .cde-menu {
+  left: auto;
+  right: 0;
+}
+
+.cde-menu[hidden] {
+  display: none;
+}
+
+.cde-menu__tearoff {
+  height: 10px;
+  margin: 2px 4px 4px;
+  border-bottom: 2px dashed var(--cde-bevel-dark);
+}
+
+.cde-menu__sep {
+  height: 2px;
+  margin: 4px 2px;
+  border-top: 1px solid var(--cde-bevel-dark);
+  border-bottom: 1px solid var(--cde-bevel-light);
+}
+
+.cde-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cde-space-4);
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--cde-ink);
+  font-family: var(--cde-font-ui);
+  font-size: var(--cde-text-base);
+  text-align: left;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.cde-menu__item:hover,
+.cde-menu__item:focus-visible {
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  background: var(--cde-surface-alt);
+}
+
+.cde-menu__item[disabled] {
+  color: var(--cde-ink-disabled);
+  text-shadow: 1px 1px 0 var(--cde-ink-disabled-shadow);
+  cursor: not-allowed;
+}
+
+.cde-menu__accel {
+  font-size: var(--cde-text-xs);
+  font-family: var(--cde-font-mono);
+  color: var(--cde-ink-muted);
+}
+
+/* Mobile Menu Toggle — higher specificity than .cde-btn so it stays hidden on desktop */
+.cde-menubar .cde-nav-toggle {
+  display: none;
+}
+
+/* --- CDE Tool Bar (Fig. 6-1: redundant quick actions below Menu Bar) --- */
+.cde-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cde-space-2);
+  padding: 6px var(--cde-space-3);
+  background: var(--cde-surface-alt);
+  border-bottom: 2px solid var(--cde-bevel-dark);
+  box-shadow: inset 0 1px 0 var(--cde-bevel-light);
+}
+
+.cde-toolbar__spacer {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cde-space-2);
+}
+
+/* --- Motif Push Buttons & Default Button Moat (XmPushButton) --- */
+.cde-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--cde-control-min-h);
+  padding: 4px 14px;
+  font-family: var(--cde-font-ui);
+  font-size: var(--cde-text-base);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cde-ink);
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  border-radius: var(--cde-radius);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cde-btn:hover:not(:disabled) {
+  background: var(--cde-surface);
+  filter: brightness(1.03);
+}
+
+.cde-btn:active:not(:disabled),
+.cde-btn[aria-pressed="true"] {
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  background: var(--cde-trough);
+}
+
+.cde-btn:disabled {
+  color: var(--cde-ink-disabled);
+  text-shadow: 1px 1px 0 var(--cde-ink-disabled-shadow);
+  cursor: not-allowed;
+}
+
+.cde-btn--sm {
+  min-height: 26px;
+  padding: 2px 10px;
+  font-size: var(--cde-text-sm);
+}
+
+/* Default button wrapped in Motif's unmistakable recessed moat (Figs. 7-1, 7-2, 8-1) */
+.cde-btn-moat {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--cde-trough);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+.cde-btn--default {
+  box-shadow:
+    inset 0 0 0 1px var(--cde-surface),
+    0 0 0 2px var(--cde-trough),
+    0 0 0 3px var(--cde-bevel-dark);
+}
+
+/* Button Row — right-aligned by default; modifiers for start / spread */
+.cde-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--cde-space-3);
+}
+
+.cde-btn-row--start {
+  justify-content: flex-start;
+}
+
+.cde-btn-row--spread {
+  justify-content: space-between;
+}
+
+/* --- Text Fields, Date/Time Inputs & Validation --- */
+.cde-legend {
+  margin: 0 0 var(--cde-space-3);
+  font-size: var(--cde-text-sm);
+  color: var(--cde-ink-muted);
+}
+
+.cde-req {
+  color: var(--cde-error);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.cde-field-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 168px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--cde-space-2) var(--cde-space-3);
+  margin-bottom: var(--cde-space-3);
+}
+
+.cde-label {
+  padding-top: 6px;
+  font-weight: 700;
+  font-size: var(--cde-text-base);
+  text-align: right;
+  color: var(--cde-ink);
+}
+
+.cde-field-control {
+  min-width: 0;
+}
+
+.cde-field,
+input[type="text"].cde-field,
+input[type="email"].cde-field,
+input[type="number"].cde-field,
+input[type="url"].cde-field,
+input[type="tel"].cde-field,
+input[type="search"].cde-field,
+input[type="password"].cde-field,
+input[type="date"].cde-field,
+input[type="time"].cde-field,
+input[type="datetime-local"].cde-field,
+textarea.cde-field {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  font-family: var(--cde-font-mono);
+  font-size: var(--cde-text-base);
+  color: #000000;
+  background: var(--cde-field);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  border-radius: var(--cde-radius);
+}
+
+textarea.cde-field {
+  min-height: 76px;
+  resize: vertical;
+  font-family: var(--cde-font-ui);
+}
+
+.cde-field[aria-invalid="true"],
+input.cde-field[aria-invalid="true"],
+textarea.cde-field[aria-invalid="true"] {
+  border-color: var(--cde-error) #d9a0aa #d9a0aa var(--cde-error);
+  background: #fff8f9;
+}
+
+.cde-field:disabled,
+input.cde-field:disabled,
+textarea.cde-field:disabled {
+  background: var(--cde-surface-alt);
+  color: var(--cde-ink-disabled);
+  cursor: not-allowed;
+}
+
+.cde-error {
+  margin: 6px 0 0;
+  padding: 5px 8px;
+  font-size: var(--cde-text-sm);
+  font-weight: 700;
+  color: var(--cde-error);
+  background: var(--cde-error-bg);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.cde-error[hidden] {
+  display: none;
+}
+
+/* --- Motif Option Groups (Enforced Spacing), Diamond Radios & Square Checkboxes --- */
+.cde-optgroup {
+  margin: 0 0 var(--cde-space-group);
+  padding: var(--cde-space-2) var(--cde-space-3) var(--cde-space-3);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  box-shadow: inset 1px 1px 0 var(--cde-bevel-light), inset -1px -1px 0 var(--cde-bevel-dark);
+}
+
+.cde-optgroup__legend {
+  padding: 0 6px;
+  font-weight: 700;
+  font-size: var(--cde-text-base);
+  color: var(--cde-ink);
+}
+
+.cde-optgroup__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cde-space-2) var(--cde-space-4);
+  margin-top: 4px;
+}
+
+.cde-optgroup__items--stack {
+  flex-direction: column;
+  gap: var(--cde-space-2);
+}
+
+/* Motif Diamond Radio Button (motif-2.png) */
+.cde-radio,
+.cde-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 26px;
+  font-size: var(--cde-text-base);
+  user-select: none;
+}
+
+.cde-radio input[type="radio"] {
+  appearance: none;
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  margin: 2px 3px 2px 2px;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  transform: rotate(45deg);
+  cursor: pointer;
+}
+
+.cde-radio input[type="radio"]:checked {
+  background: var(--cde-accent);
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  box-shadow: inset 0 0 0 2px var(--cde-accent);
+}
+
+/* Motif Square Recessed Checkbox (motif-2.png) */
+.cde-check input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  cursor: pointer;
+}
+
+.cde-check input[type="checkbox"]:checked {
+  background: var(--cde-accent);
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+.cde-check input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: var(--cde-accent-ink);
+  clip-path: polygon(14% 48%, 0 62%, 40% 100%, 100% 24%, 86% 10%, 40% 70%);
+}
+
+/* --- Motif Option Menu (XmOptionMenu with iconic raised horizontal bar) --- */
+.cde-option-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+.cde-option-menu__select {
+  appearance: none;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 36px 4px 10px;
+  font-family: var(--cde-font-ui);
+  font-size: var(--cde-text-base);
+  font-weight: 700;
+  color: var(--cde-ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Signature Motif Option Menu raised horizontal bar glyph (Figs. 7-1, 7-2) */
+.cde-option-menu__bar {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 13px;
+  height: 6px;
+  pointer-events: none;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+/* --- Motif Tabs (XmNotebook) --- */
+.cde-tabs {
+  min-width: 0;
+}
+
+.cde-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding-left: var(--cde-space-2);
+  position: relative;
+  z-index: 2;
+}
+
+.cde-tabs__tab {
+  appearance: none;
+  padding: 6px 14px;
+  min-height: 30px;
+  font-family: var(--cde-font-ui);
+  font-size: var(--cde-text-base);
+  font-weight: 700;
+  color: var(--cde-ink);
+  background: var(--cde-surface-alt);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  border-bottom: 0;
+  cursor: pointer;
+}
+
+.cde-tabs__tab[aria-selected="true"] {
+  background: var(--cde-surface);
+  padding-bottom: 8px;
+  margin-bottom: -2px;
+  border-bottom: 2px solid var(--cde-surface);
+}
+
+.cde-tabs__panel {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: var(--cde-space-3);
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+.cde-tabs__panel[hidden] {
+  display: none;
+}
+
+/* --- Motif Scrolling List, Tables & Scrollbar --- */
+.cde-scrollpane {
+  display: flex;
+  align-items: stretch;
+  background: var(--cde-field);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+.cde-list {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  max-height: 196px;
+  overflow-y: auto;
+}
+
+/* Firefox only: in Chromium, scrollbar-width/-color switch off the
+   ::-webkit-scrollbar Motif styling below, so keep them behind @supports. */
+@supports not selector(::-webkit-scrollbar) {
+  .cde-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cde-surface) var(--cde-trough);
+  }
+}
+
+.cde-list::-webkit-scrollbar,
+.cde-table-wrap::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.cde-list::-webkit-scrollbar-track,
+.cde-table-wrap::-webkit-scrollbar-track {
+  background: var(--cde-trough);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+.cde-list::-webkit-scrollbar-thumb,
+.cde-table-wrap::-webkit-scrollbar-thumb {
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+.cde-list__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--cde-space-3);
+  padding: 5px 8px;
+  font-family: var(--cde-font-mono);
+  font-size: var(--cde-text-sm);
+  color: #000000;
+  cursor: pointer;
+}
+
+.cde-list__item:hover {
+  background: #e2e0db;
+}
+
+.cde-list__item[aria-selected="true"] {
+  background: var(--cde-select-bg);
+  color: var(--cde-select-ink);
+  font-weight: 600;
+}
+
+/* Explicit decorative Motif Scrollbar beside recessed list (motif-4.png, motif-6.png) */
+.cde-scrollbar {
+  flex: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px;
+  background: var(--cde-trough);
+  border-left: 2px solid var(--cde-bevel-dark);
+}
+
+.cde-scrollbar__arrow {
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--cde-ink);
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  cursor: pointer;
+  padding: 0;
+}
+
+.cde-scrollbar__arrow:active {
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+.cde-scrollbar__track {
+  flex: 1 1 auto;
+  position: relative;
+  margin: 2px 0;
+}
+
+.cde-scrollbar__thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8%;
+  height: 44%;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+/* Data Table */
+.cde-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--cde-field);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+.cde-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cde-text-sm);
+  color: #000000;
+}
+
+.cde-table th {
+  text-align: left;
+  padding: 6px 10px;
+  background: var(--cde-surface);
+  color: var(--cde-ink);
+  font-weight: 700;
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  white-space: nowrap;
+}
+
+.cde-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #d2d0cb;
+  font-family: var(--cde-font-mono);
+  vertical-align: top;
+}
+
+.cde-table tr.is-selected td {
+  background: var(--cde-select-bg);
+  color: var(--cde-select-ink);
+}
+
+/* --- Content Patterns (a)–(d) --- */
+
+/* (c) Hero / Site Header with Side Facts */
+.cde-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+  gap: var(--cde-space-4);
+  align-items: start;
+}
+
+.cde-hero__main h1 {
+  margin: 0 0 var(--cde-space-2);
+  font-size: var(--cde-text-xl);
+  line-height: var(--cde-leading-tight);
+  color: var(--cde-ink);
+}
+
+.cde-hero__lead {
+  margin: 0 0 var(--cde-space-3);
+  color: var(--cde-ink);
+  max-width: 58ch;
+}
+
+.cde-hero__facts {
+  padding: var(--cde-space-3);
+  background: var(--cde-surface-alt);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+.cde-hero__facts-title {
+  margin: 0 0 var(--cde-space-2);
+  font-size: var(--cde-text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cde-ink);
+}
+
+/* (a) Key–Value Rows */
+.cde-kv {
+  margin: 0;
+  padding: 0;
+}
+
+.cde-kv__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--cde-space-3);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--cde-bevel-dark);
+  box-shadow: 0 1px 0 var(--cde-bevel-light);
+}
+
+.cde-kv__row:last-child {
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.cde-kv__key {
+  font-weight: 700;
+  font-size: var(--cde-text-sm);
+  color: var(--cde-ink-muted);
+}
+
+.cde-kv__val {
+  margin: 0;
+  font-family: var(--cde-font-mono);
+  font-size: var(--cde-text-sm);
+  font-weight: 600;
+  text-align: right;
+  color: var(--cde-ink);
+}
+
+/* (b) Price List (Prices strictly at full body size, never caption size) */
+.cde-pricelist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cde-pricelist__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--cde-space-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--cde-bevel-dark);
+  box-shadow: 0 1px 0 var(--cde-bevel-light);
+}
+
+.cde-pricelist__item:last-child {
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.cde-pricelist__info {
+  min-width: 0;
+}
+
+.cde-pricelist__name {
+  display: block;
+  font-weight: 700;
+  font-size: var(--cde-text-base);
+  color: var(--cde-ink);
+}
+
+.cde-pricelist__desc {
+  display: block;
+  font-size: var(--cde-text-sm);
+  color: var(--cde-ink-muted);
+  margin-top: 2px;
+}
+
+.cde-pricelist__price {
+  flex: 0 0 auto;
+  font-family: var(--cde-font-mono);
+  font-size: var(--cde-text-base);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  background: var(--cde-field);
+  color: #000000;
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+/* (d) Semantic Address / Contact Block & Footer */
+.cde-address {
+  font-style: normal;
+  padding: var(--cde-space-3);
+  background: var(--cde-surface-alt);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  display: grid;
+  gap: 4px;
+}
+
+.cde-address__line {
+  margin: 0;
+  font-size: var(--cde-text-base);
+}
+
+.cde-address__link {
+  font-family: var(--cde-font-mono);
+  font-size: var(--cde-text-base);
+  font-weight: 600;
+  color: var(--cde-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cde-address__link:hover {
+  background: var(--cde-select-bg);
+  color: var(--cde-select-ink);
+  text-decoration: none;
+}
+
+.cde-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--cde-space-2);
+  padding: 6px var(--cde-space-3);
+  font-size: var(--cde-text-xs);
+  background: var(--cde-surface-alt);
+  border-top: 2px solid var(--cde-bevel-dark);
+  color: var(--cde-ink-muted);
+}
+
+/* --- Icon & Badge Treatment (22-color CDE style) --- */
+.cde-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.cde-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  font-family: var(--cde-font-mono);
+  font-size: var(--cde-text-xs);
+  font-weight: 600;
+  background: var(--cde-active);
+  color: var(--cde-active-ink);
+  border: 1px solid var(--cde-active-dark);
+}
+
+.cde-badge--ok {
+  background: var(--cde-ok);
+  color: #ffffff;
+  border-color: #103328;
+}
+
+/* --- Motif MessageBox Dialog (<dialog class="cde-dialog">) --- */
+.cde-dialog {
+  padding: 0;
+  max-width: 460px;
+  width: calc(100% - 32px);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.cde-dialog::backdrop {
+  background: rgba(20, 32, 36, 0.55);
+}
+
+.cde-dialog__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cde-space-4);
+  padding: var(--cde-space-4);
+}
+
+.cde-dialog__icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cde-error);
+  background: var(--cde-error-bg);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+.cde-dialog__content p {
+  margin: 0 0 var(--cde-space-2);
+}
+
+.cde-dialog__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Separator directly above the action area sits flush (no extra 12px margins) */
+.cde-dialog .cde-sep {
+  margin: 0;
+}
+
+.cde-dialog__actions {
+  padding: var(--cde-space-3) var(--cde-space-4);
+}
+
+/* --- Signature CDE Front Panel & Subpanel Drawer (Fig. 4-4, cde-4.png) --- */
+.cde-frontpanel-dock {
+  margin-top: var(--cde-space-5);
+  display: flex;
+  justify-content: center;
+}
+
+.cde-frontpanel {
+  position: relative;
+  z-index: var(--cde-z-panel);
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  box-shadow: 0 0 0 2px var(--cde-bevel-deep);
+}
+
+/* Ribbed left/right Front Panel drag handles (cde-4.png) */
+.cde-fp__handle {
+  flex: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  background: var(--cde-surface);
+  border-right: 2px solid var(--cde-bevel-dark);
+}
+
+.cde-fp__handle--right {
+  border-right: 0;
+  border-left: 2px solid var(--cde-bevel-light);
+}
+
+.cde-fp__handle-btn {
+  height: 20px;
+  padding: 0;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cde-fp__handle-btn::before {
+  content: "";
+  width: 10px;
+  height: 3px;
+  border: 1px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+.cde-fp__ribs {
+  flex: 1 1 auto;
+  margin: 3px 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--cde-bevel-light) 0px,
+    var(--cde-bevel-light) 1px,
+    var(--cde-bevel-dark) 1px,
+    var(--cde-bevel-dark) 2px,
+    var(--cde-surface) 2px,
+    var(--cde-surface) 4px
+  );
+}
+
+.cde-fp__controls {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+
+/* Front Panel Icon Slot with Drawer Arrow perched above */
+.cde-fp__slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 68px;
+  border-right: 1px solid var(--cde-bevel-dark);
+  box-shadow: inset -1px 0 0 var(--cde-bevel-light);
+}
+
+.cde-fp__drawer-btn {
+  height: 18px;
+  padding: 0;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--cde-ink);
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cde-fp__drawer-btn[aria-expanded="true"] {
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  background: var(--cde-trough);
+}
+
+.cde-fp__drawer-bar {
+  height: 18px;
+  background: var(--cde-surface-alt);
+  border-bottom: 2px solid var(--cde-bevel-dark);
+}
+
+.cde-fp__icon-btn {
+  flex: 1 1 auto;
+  min-height: 54px;
+  padding: 4px;
+  background: var(--cde-surface);
+  color: var(--cde-ink);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--cde-font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cde-fp__icon-btn:hover {
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+}
+
+.cde-fp__icon-btn:active {
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  background: var(--cde-trough);
+}
+
+/* Front Panel Clock Face */
+.cde-fp__clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 4px;
+  font-family: var(--cde-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cde-ink);
+  background: var(--cde-surface);
+  text-align: center;
+}
+
+/* Center Workspace Switcher (Lock | One Two / Three Four | Exit) */
+.cde-fp__switcher {
+  display: grid;
+  grid-template-columns: 32px minmax(170px, auto) 32px;
+  align-items: stretch;
+  gap: 4px;
+  padding: 5px 6px;
+  background: var(--cde-surface-alt);
+  border-left: 2px solid var(--cde-bevel-light);
+  border-right: 2px solid var(--cde-bevel-dark);
+}
+
+.cde-fp__side-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.cde-fp__side-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--cde-surface);
+  color: var(--cde-ink);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cde-fp__side-btn:active {
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  background: var(--cde-trough);
+}
+
+.cde-fp__led {
+  width: 14px;
+  height: 8px;
+  background: var(--cde-led-on);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+}
+
+.cde-fp__ws-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(78px, 1fr));
+  gap: 4px;
+}
+
+.cde-fp__ws-btn {
+  min-height: 28px;
+  padding: 2px 8px;
+  font-family: var(--cde-font-ui);
+  font-size: var(--cde-text-sm);
+  font-weight: 700;
+  color: var(--cde-ink);
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  cursor: pointer;
+}
+
+.cde-fp__ws-btn[aria-pressed="true"] {
+  background: var(--cde-active);
+  color: var(--cde-active-ink);
+  border-color: var(--cde-active-dark) var(--cde-active-light) var(--cde-active-light) var(--cde-active-dark);
+}
+
+/* Front Panel Pop-Up Subpanel Drawer (Fig. 4-4, cde-4.png) */
+.cde-subpanel {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: -4px;
+  z-index: var(--cde-z-subpanel);
+  width: 224px;
+  background: var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  box-shadow: 0 0 0 1px var(--cde-bevel-deep);
+}
+
+.cde-subpanel[hidden] {
+  display: none;
+}
+
+.cde-subpanel__hdr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  background: var(--cde-active);
+  color: var(--cde-active-ink);
+  font-size: var(--cde-text-sm);
+  font-weight: 700;
+  border-bottom: 2px solid var(--cde-active-dark);
+}
+
+.cde-subpanel__dropzone {
+  margin: 6px;
+  padding: 6px 8px;
+  font-size: var(--cde-text-xs);
+  color: var(--cde-ink-muted);
+  background: var(--cde-surface-alt);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  text-align: center;
+}
+
+.cde-subpanel__list {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-top: 2px solid var(--cde-bevel-dark);
+}
+
+.cde-subpanel__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--cde-ink);
+  font-family: var(--cde-font-ui);
+  font-size: var(--cde-text-sm);
+  font-weight: 700;
+  text-align: left;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.cde-subpanel__item:hover {
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  background: var(--cde-surface-alt);
+}
+
+/* --- Specimen additions: armed states, cascade arrow, in-flow menu, insensitive toggles, XmScale --- */
+
+/* Static "armed" (pressed) push button, same look as :active */
+.cde-btn--armed {
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  background: var(--cde-trough);
+}
+
+/* Armed menu item drawn statically (keyboard-traversed / highlighted entry) */
+.cde-menu__item--armed {
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  background: var(--cde-surface-alt);
+}
+
+/* Cascade button arrow: right-pointing beveled triangle at the item's right edge */
+.cde-menu__cascade {
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--cde-bevel-dark);
+  filter: drop-shadow(-1px -1px 0 var(--cde-bevel-light));
+}
+
+/* Pull-down / option-menu popup drawn in normal flow (documentation, static open lists) */
+.cde-menu--static {
+  position: static;
+  display: inline-block;
+  min-width: 220px;
+  max-width: 100%;
+}
+
+/* Insensitive (disabled) toggles: stippled label, flat indicator */
+.cde-radio:has(input:disabled),
+.cde-check:has(input:disabled) {
+  color: var(--cde-ink-disabled);
+  text-shadow: 1px 1px 0 var(--cde-ink-disabled-shadow);
+  cursor: not-allowed;
+}
+
+.cde-radio input[type="radio"]:disabled,
+.cde-check input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Motif Scale (XmScale): value label above a sunken trough with a raised, center-grooved slider */
+.cde-scale {
+  display: inline-grid;
+  gap: 2px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.cde-scale__value {
+  justify-self: center;
+  font-family: var(--cde-font-mono);
+  font-size: var(--cde-text-sm);
+  font-weight: 600;
+  color: var(--cde-ink);
+}
+
+.cde-scale__input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  background: var(--cde-trough);
+  border: 2px solid;
+  border-color: var(--cde-bevel-dark) var(--cde-bevel-light) var(--cde-bevel-light) var(--cde-bevel-dark);
+  border-radius: var(--cde-radius);
+  cursor: pointer;
+}
+
+.cde-scale__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 16px;
+  background:
+    linear-gradient(to right, transparent 13px, var(--cde-bevel-dark) 13px, var(--cde-bevel-dark) 14px, var(--cde-bevel-light) 14px, var(--cde-bevel-light) 15px, transparent 15px),
+    var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  border-radius: 0;
+}
+
+.cde-scale__input::-moz-range-thumb {
+  width: 26px;
+  height: 12px;
+  background:
+    linear-gradient(to right, transparent 11px, var(--cde-bevel-dark) 11px, var(--cde-bevel-dark) 12px, var(--cde-bevel-light) 12px, var(--cde-bevel-light) 13px, transparent 13px),
+    var(--cde-surface);
+  border: 2px solid;
+  border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light);
+  border-radius: 0;
+}
+
+.cde-scale__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cde-scale__ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 13px;
+  font-family: var(--cde-font-mono);
+  font-size: var(--cde-text-xs);
+  color: var(--cde-ink-muted);
+}
+
+/* --- Responsive & Reduced Motion --- */
+@media (max-width: 760px) {
+  .cde-desktop {
+    padding: var(--cde-space-2);
+  }
+
+  .cde-window {
+    padding: 4px;
+  }
+
+  .cde-window__body {
+    padding: var(--cde-space-3);
+  }
+
+  /* Hero stacks cleanly with Side Facts immediately under headline, before other sections */
+  .cde-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .cde-field-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .cde-label {
+    text-align: left;
+    padding-top: 0;
+  }
+
+  /* Prevent mobile iOS zoom on inputs */
+  .cde-field,
+  .cde-option-menu__select {
+    font-size: 16px;
+  }
+
+  /* Mobile menu bar collapses cleanly behind a Motif Menu button */
+  .cde-menubar .cde-nav-toggle {
+    display: inline-flex;
+  }
+
+  .cde-kv__row {
+    flex-wrap: wrap;
+    gap: 2px var(--cde-space-2);
+  }
+
+  .cde-kv__val {
+    text-align: left;
+  }
+
+  .cde-option-menu {
+    max-width: 100%;
+  }
+
+  .cde-optgroup {
+    min-width: 0;
+  }
+
+  .cde-menubar {
+    flex-wrap: wrap;
+    padding: 4px 6px;
+  }
+
+  .cde-menubar:not(.is-open) .cde-menubar__group {
+    display: none;
+  }
+
+  .cde-menubar.is-open .cde-menubar__group {
+    display: inline-flex;
+  }
+
+  .cde-menubar.is-open .cde-menubar__group--help {
+    margin-left: 0;
+  }
+
+  /* Compact Front Panel wraps cleanly without horizontal overflow */
+  .cde-frontpanel {
+    width: 100%;
+  }
+
+  .cde-fp__handle {
+    display: none;
+  }
+
+  .cde-fp__controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cde-fp__slot {
+    flex: 1 1 25%;
+    min-width: 72px;
+    border-bottom: 1px solid var(--cde-bevel-dark);
+  }
+
+  .cde-fp__switcher {
+    flex: 1 1 100%;
+    grid-template-columns: 32px 1fr 32px;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .cde-subpanel {
+    left: 0;
+    right: 0;
+    width: auto;
+    min-width: 210px;
+  }
+
+  .cde-pricelist__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

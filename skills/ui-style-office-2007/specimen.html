@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en" class="fluent-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2007 Microsoft Office Fluent UI — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+  .spec-sheet { grid-template-columns: minmax(0, 1fr); }
+  .spec-note { overflow-wrap: anywhere; }
+  .spec-head { color: #fff; }
+  .spec-head .fluent-doc-title { color: #fff; border-color: rgba(255,255,255,.6); }
+  .spec-head .fluent-doc-subtitle { color: #eaf2fd; }
+  .spec-label, .spec-note, .spec-na { color: #fff; }
+  .spec-stage { background: var(--fluent-workspace); border: 1px solid #3b5a82; }
+  .spec-wide { flex: 1 1 100%; min-width: 0; }
+  .spec-static { position: relative; }
+  .spec-page { flex: 1 1 auto; }
+  .spec-panel { width: 470px; max-width: 100%; margin: 0; }
+  .spec-ribbon { flex: 0 1 auto; max-width: 100%; margin: 0; }
+  .spec-inline { position: relative; top: auto; left: auto; }
+  .spec-col { display: grid; gap: 0; justify-items: start; }
+  .spec-combo { width: 180px; }
+  .spec-menu { width: 250px; margin-left: 4px; }
+  .spec-scrollbox { width: 360px; max-width: 100%; height: 180px; overflow: auto; padding: 16px 20px; }
+  .spec-statusbar { width: 520px; max-width: 100%; }
+  .spec-full { flex-basis: 100%; width: 100%; }
+  .spec-sw1 { background: linear-gradient(#dbe5f1 0 40%, #4f81bd 40% 52%, #dbe5f1 52%); }
+  .spec-sw2 { background: linear-gradient(#ebf1dd 0 40%, #9bbb59 40% 52%, #ebf1dd 52%); }
+  .spec-sw3 { background: linear-gradient(#f2dcdb 0 40%, #c0504d 40% 52%, #f2dcdb 52%); }
+</style>
+</head>
+<body class="fluent">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d0ff"/><stop offset=".5" stop-color="#4f8fe0"/><stop offset="1" stop-color="#2459b3"/></linearGradient>
+    <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ee8e"/><stop offset=".5" stop-color="#6cb33f"/><stop offset="1" stop-color="#3b7d1c"/></linearGradient>
+    <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a3"/><stop offset=".5" stop-color="#f7a33a"/><stop offset="1" stop-color="#d0670d"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".5" stop-color="#e2493a"/><stop offset="1" stop-color="#a71d12"/></linearGradient>
+    <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ef"/></linearGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#b9820c"/></linearGradient>
+    <linearGradient id="g-grey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".5" stop-color="#c3cbd6"/><stop offset="1" stop-color="#8b96a6"/></linearGradient>
+  </defs>
+  <symbol id="i-logo" viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="25" rx="2" fill="url(#g-green)" stroke="#2c5e14"/><rect x="8" y="4" width="3" height="25" fill="#2f6a17" opacity=".55"/><path d="M14 10h10M14 14h10M14 18h7" stroke="#eaffd6" stroke-width="1.6"/><rect x="22" y="20" width="7" height="6" rx="1" fill="url(#g-gold)" stroke="#8a5d05"/><path d="M6 5.5h20" stroke="#fff" stroke-opacity=".6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 32 32"><rect x="3.5" y="6.5" width="25" height="22" rx="1.5" fill="url(#g-paper)" stroke="#5a6f8f"/><rect x="3.5" y="6.5" width="25" height="7" fill="url(#g-red)" stroke="#8c1f15"/><rect x="9" y="3.5" width="3" height="6" rx="1" fill="url(#g-grey)" stroke="#5a6070"/><rect x="20" y="3.5" width="3" height="6" rx="1" fill="url(#g-grey)" stroke="#5a6070"/><g fill="#7e93b3"><rect x="7" y="16" width="4" height="3"/><rect x="14" y="16" width="4" height="3"/><rect x="21" y="16" width="4" height="3"/><rect x="7" y="22" width="4" height="3"/><rect x="21" y="22" width="4" height="3"/></g><rect x="13.5" y="21.5" width="5" height="4" fill="url(#g-orange)" stroke="#a14f07"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 32 32"><rect x="2.5" y="7.5" width="27" height="18" rx="1.5" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M3 8.5l13 10 13-10" fill="none" stroke="#5a6f8f" stroke-width="1.2"/><path d="M3 25l10-8M29 25l-10-8" stroke="#9aaac2"/><circle cx="25" cy="22" r="0" /></symbol>
+  <symbol id="i-phone" viewBox="0 0 32 32"><path d="M8 4.5c2 0 3.5 1 4.2 2.8l1.2 3.4c.5 1.4-.2 2.5-1.6 3.2l-1.4.7c1.3 3 3.6 5.5 6.6 7l.8-1.3c.8-1.3 2-1.9 3.3-1.4l3.4 1.3c1.7.7 2.6 2.2 2.4 4.1-.3 2.6-2.6 4.4-5.4 4.1C11.6 27.5 4.6 20.4 4 10.1 3.8 7 5.5 4.5 8 4.5z" fill="url(#g-blue)" stroke="#1c4687"/><path d="M7 7c1-1 3-.8 3.6.7" stroke="#e6f1ff" stroke-width="1.3" fill="none"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 29.5S6.5 18.6 6.5 12a9.5 9.5 0 0 1 19 0c0 6.6-9.5 17.5-9.5 17.5z" fill="url(#g-red)" stroke="#8c1f15"/><circle cx="16" cy="12" r="3.6" fill="#fff" stroke="#8c1f15"/><path d="M10 9a6.5 6.5 0 0 1 5-4" stroke="#ffe0da" stroke-width="1.4" fill="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill="url(#g-blue)" stroke="#1c4687"/><circle cx="16" cy="16" r="9.5" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M16 9v7l5 3" stroke="#1f3f74" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 10a10 10 0 0 1 7-5" stroke="#eaf3ff" stroke-width="1.4" fill="none"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 32 32"><path d="M4.5 7.5c4-2 8-2 11.5 0v20c-3.5-2-7.5-2-11.5 0z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M27.5 7.5c-4-2-8-2-11.5 0v20c3.5-2 7.5-2 11.5 0z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M7 11h6M7 14h6M7 17h6M19 11h6M19 14h6M19 17h4" stroke="#4f81bd"/><path d="M19 21h6" stroke="#c0504d" stroke-width="1.4"/><path d="M7 21h6" stroke="#9bbb59" stroke-width="1.4"/></symbol>
+  <symbol id="i-vat" viewBox="0 0 32 32"><path d="M7.5 3.5h17v25l-3-2-2.7 2-2.8-2-2.8 2-2.7-2-3 2z" fill="url(#g-paper)" stroke="#5a6f8f"/><circle cx="12.5" cy="11" r="2" fill="none" stroke="#c0504d" stroke-width="1.6"/><circle cx="19.5" cy="18" r="2" fill="none" stroke="#c0504d" stroke-width="1.6"/><path d="M20 9.5L12 19.5" stroke="#c0504d" stroke-width="1.8"/><path d="M11 23h10" stroke="#9aaac2"/></symbol>
+  <symbol id="i-payroll" viewBox="0 0 32 32"><circle cx="11" cy="10" r="4.5" fill="url(#g-orange)" stroke="#a14f07"/><path d="M3.5 26c0-5 3.3-8.5 7.5-8.5s7.5 3.5 7.5 8.5z" fill="url(#g-blue)" stroke="#1c4687"/><circle cx="22" cy="12" r="4" fill="url(#g-orange)" stroke="#a14f07"/><path d="M15.5 26.5c.4-4.5 3-7.5 6.5-7.5s6.5 3 6.5 7.5z" fill="url(#g-green)" stroke="#2c5e14"/></symbol>
+  <symbol id="i-print" viewBox="0 0 32 32"><rect x="8.5" y="3.5" width="15" height="10" fill="url(#g-paper)" stroke="#5a6f8f"/><rect x="3.5" y="11.5" width="25" height="11" rx="2" fill="url(#g-grey)" stroke="#4d5767"/><rect x="8.5" y="18.5" width="15" height="10" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M11 22h10M11 25h7" stroke="#4f81bd"/><circle cx="24.5" cy="15" r="1.2" fill="#6cb33f"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 32 32"><ellipse cx="13" cy="24" rx="9.5" ry="3.5" fill="url(#g-gold)" stroke="#8a5d05"/><ellipse cx="13" cy="20" rx="9.5" ry="3.5" fill="url(#g-gold)" stroke="#8a5d05"/><ellipse cx="13" cy="16" rx="9.5" ry="3.5" fill="url(#g-gold)" stroke="#8a5d05"/><circle cx="22" cy="11" r="7.5" fill="url(#g-gold)" stroke="#8a5d05"/><text x="22" y="14.6" font-size="10" font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="#7a4f00">£</text></symbol>
+  <symbol id="i-calc" viewBox="0 0 32 32"><rect x="6.5" y="3.5" width="19" height="25" rx="2" fill="url(#g-grey)" stroke="#4d5767"/><rect x="9" y="6" width="14" height="5" fill="#d9f0c8" stroke="#5a7a44"/><g fill="#fff" stroke="#5a6070"><rect x="9" y="14" width="3.5" height="3"/><rect x="14.3" y="14" width="3.5" height="3"/><rect x="9" y="19" width="3.5" height="3"/><rect x="14.3" y="19" width="3.5" height="3"/><rect x="9" y="24" width="3.5" height="2.5"/><rect x="14.3" y="24" width="3.5" height="2.5"/></g><rect x="19.5" y="14" width="3.5" height="12.5" fill="url(#g-orange)" stroke="#a14f07"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 32 32"><path d="M6.5 2.5h13l6 6v21h-19z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M19.5 2.5v6h6" fill="#dfe6ef" stroke="#5a6f8f"/><path d="M10 13h12M10 17h12M10 21h12M10 25h8" stroke="#4f81bd"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1" fill="url(#g-blue)" stroke="#1c4687"/><rect x="4" y="2" width="8" height="5" fill="#fff"/><rect x="4" y="10" width="8" height="4.5" fill="#c9d6e8"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M5 3L1.5 6.5 5 10V8c3.5-.3 6 .7 7.5 4 0-4.5-2.8-7-7.5-7z" fill="url(#g-blue)" stroke="#1c4687" stroke-linejoin="round"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 16 16"><path d="M11 3l3.5 3.5L11 10V8c-3.5-.3-6 .7-7.5 4 0-4.5 2.8-7 7.5-7z" fill="url(#g-blue)" stroke="#1c4687" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 32 32"><rect x="4.5" y="4.5" width="23" height="23" rx="2" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M8.5 16.5l5 5 10-12" fill="none" stroke="url(#g-green)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 16.5l5 5 10-12" fill="none" stroke="#2c5e14" stroke-width=".8"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 32 32"><path d="M4.5 21.5l12-12 9 9-7 7h-8z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M16.5 9.5l5-5 9 9-5 5z" fill="url(#g-red)" stroke="#8c1f15"/><path d="M5 28.5h22" stroke="#5a6f8f"/></symbol>
+  <symbol id="i-person" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6" fill="url(#g-orange)" stroke="#a14f07"/><path d="M5.5 28.5c0-7 4.5-11 10.5-11s10.5 4 10.5 11z" fill="url(#g-blue)" stroke="#1c4687"/></symbol>
+  <symbol id="i-person2" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6" fill="url(#g-orange)" stroke="#a14f07"/><path d="M5.5 28.5c0-7 4.5-11 10.5-11s10.5 4 10.5 11z" fill="url(#g-green)" stroke="#2c5e14"/></symbol>
+  <symbol id="i-award" viewBox="0 0 32 32"><path d="M10 18l-3 11 5-2.5 3 4 2-10zM22 18l3 11-5-2.5-3 4-2-10z" fill="url(#g-blue)" stroke="#1c4687"/><circle cx="16" cy="13" r="9" fill="url(#g-gold)" stroke="#8a5d05"/><circle cx="16" cy="13" r="5.5" fill="none" stroke="#fff6c9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 32 32"><rect x="6.5" y="3.5" width="19" height="25" rx="1" fill="url(#g-blue)" stroke="#1c4687"/><rect x="9" y="3.5" width="2" height="25" fill="#1c4687" opacity=".4"/><rect x="13" y="8" width="10" height="5" fill="#fff" stroke="#9ab"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 32 32"><path d="M16 3L30 28H2z" fill="url(#g-gold)" stroke="#8a5d05" stroke-linejoin="round"/><path d="M16 11v9" stroke="#3b2a00" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="24" r="1.8" fill="#3b2a00"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2 2v7h-8z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M5.5 5.5h6l2 2v7h-8z" fill="url(#g-paper)" stroke="#5a6f8f"/></symbol>
+  <symbol id="i-highlight" viewBox="0 0 16 16"><rect x="1" y="12" width="14" height="3.5" fill="#ffff00"/><path d="M4 11l6-8 3 2-6 8H4z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M4 11l3 0" stroke="#5a6f8f"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 16 16"><path d="M1.5 2.5h13v8.5h-7l-3.5 3v-3H1.5z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M4 6h8M4 8.5h5" stroke="#4f81bd"/></symbol>
+  <symbol id="i-up" viewBox="0 0 7 5"><path d="M0 5L3.5 1 7 5z" fill="#3c4f6b"/></symbol>
+  <symbol id="i-down" viewBox="0 0 7 5"><path d="M0 0l3.5 4L7 0z" fill="#3c4f6b"/></symbol>
+  <symbol id="i-more" viewBox="0 0 7 5"><path d="M0 0h7" stroke="#3c4f6b"/><path d="M0 1.5l3.5 3.5L7 1.5z" fill="#3c4f6b"/></symbol>
+  <symbol id="i-v-print" viewBox="0 0 14 14"><rect x="2.5" y="1.5" width="9" height="11" fill="#fff" stroke="#2c4b7c"/><path d="M4.5 4h5M4.5 6h5M4.5 8h5" stroke="#6a87b4"/></symbol>
+  <symbol id="i-v-read" viewBox="0 0 14 14"><rect x=".5" y="2.5" width="6" height="9" fill="#fff" stroke="#2c4b7c"/><rect x="7.5" y="2.5" width="6" height="9" fill="#fff" stroke="#2c4b7c"/></symbol>
+  <symbol id="i-v-web" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="#d9e8fb" stroke="#2c4b7c"/><path d="M1.5 7h11M7 1.5c-3 3.5-3 7.5 0 11M7 1.5c3 3.5 3 7.5 0 11" fill="none" stroke="#2c4b7c" stroke-width=".8"/></symbol>
+</svg>
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1 class="fluent-doc-title">2007 Microsoft Office “Fluent” UI</h1>
+    <p class="fluent-doc-subtitle">Microsoft, 2006–2010 · Ribbon, Application Button, orange hover gradients on a blue workspace.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <div class="fluent-app spec-wide">
+        <div class="fluent-chrome spec-static">
+          <header class="fluent-titlebar">
+            <button class="fluent-appbtn" aria-haspopup="true" aria-expanded="false" aria-label="Application menu"><svg class="fluent-appbtn__logo" aria-hidden="true"><use href="#i-logo"/></svg></button>
+            <div class="fluent-qat" role="toolbar" aria-label="Quick Access Toolbar">
+              <button class="fluent-qat__btn" aria-label="Save"><svg aria-hidden="true"><use href="#i-save"/></svg></button>
+              <button class="fluent-qat__btn" aria-label="Undo"><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+              <button class="fluent-qat__btn" aria-label="Redo" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+            </div>
+            <button class="fluent-qat__more" aria-label="Customize Quick Access Toolbar"></button>
+            <span class="fluent-title"><span class="fluent-title__doc">Specimen</span><span class="fluent-title__dash"> – </span><span class="fluent-title__app">Word</span></span>
+            <div class="fluent-captions">
+              <button class="fluent-caption" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 8h8" stroke="currentColor" stroke-width="2"/></svg></button>
+              <button class="fluent-caption" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1.5" width="8" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1 2h8" stroke="currentColor" stroke-width="2"/></svg></button>
+              <button class="fluent-caption fluent-caption--close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8"/></svg></button>
+            </div>
+          </header>
+          <div class="fluent-tabstrip">
+            <div class="fluent-tabs" role="tablist" aria-label="Ribbon">
+              <button class="fluent-tab" role="tab" aria-selected="true">Home</button>
+              <button class="fluent-tab" role="tab" aria-selected="false">Insert</button>
+              <button class="fluent-tab" role="tab" aria-selected="false">View</button>
+            </div>
+            <button class="fluent-help" aria-label="Help">?</button>
+          </div>
+          <div class="fluent-ribbon fluent-ribbon--minimized"></div>
+        </div>
+        <main class="fluent-workspace">
+          <article class="fluent-page fluent-doc spec-page">
+            <p>The document page floats on the blue workspace. Title-bar text is decoration; the page’s heading lives inside the page.</p>
+          </article>
+        </main>
+        <footer class="fluent-statusbar spec-static">
+          <div class="fluent-statusbar__left">
+            <span class="fluent-statusbar__item">Page: 1 of 1</span>
+            <span class="fluent-statusbar__item">Words: 18</span>
+          </div>
+          <div class="fluent-statusbar__right">
+            <button class="fluent-viewbtn" aria-pressed="true" aria-label="Print Layout"><svg aria-hidden="true"><use href="#i-v-print"/></svg></button>
+            <button class="fluent-viewbtn" aria-pressed="false" aria-label="Web Layout"><svg aria-hidden="true"><use href="#i-v-web"/></svg></button>
+            <div class="fluent-zoom"><output class="fluent-zoom__value">100%</output></div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <p class="spec-note">.fluent-app › .fluent-chrome (.fluent-titlebar, .fluent-appbtn, .fluent-qat, .fluent-title, .fluent-captions, .fluent-tabstrip, .fluent-ribbon--minimized) › .fluent-workspace › .fluent-page.fluent-doc › .fluent-statusbar. No separate inactive look is drawn.</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="fluent-dialog__body spec-panel">
+        <div class="fluent-buttons fluent-buttons--start">
+          <button class="fluent-btn">Cancel</button>
+          <button class="fluent-btn fluent-btn--default">OK</button>
+          <button class="fluent-btn" disabled>Apply</button>
+          <button class="fluent-btn fluent-btn--pressed">Pressed</button>
+          <button class="fluent-btn"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call Back</button>
+        </div>
+      </div>
+      <div class="fluent-ribbon spec-ribbon">
+        <div class="fluent-ribbon__panel">
+          <div class="fluent-group" role="group" aria-label="Clipboard">
+            <div class="fluent-group__body">
+              <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-doc"/></svg>Paste<span class="fluent-arrow"></span></button>
+              <button class="fluent-btn-large" aria-pressed="true"><svg aria-hidden="true"><use href="#i-check"/></svg>Tracking</button>
+              <div class="fluent-stack">
+                <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+                <button class="fluent-btn-small" aria-disabled="true"><svg aria-hidden="true"><use href="#i-highlight"/></svg>Format Painter</button>
+                <div class="fluent-row">
+                  <div class="fluent-btngroup" role="group" aria-label="View">
+                    <button aria-pressed="true" aria-label="Print layout"><svg aria-hidden="true"><use href="#i-v-print"/></svg></button>
+                    <button aria-pressed="false" aria-label="Reading layout"><svg aria-hidden="true"><use href="#i-v-read"/></svg></button>
+                    <button aria-pressed="false" aria-label="Web layout"><svg aria-hidden="true"><use href="#i-v-web"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fluent-group__label">Clipboard</div>
+            <button class="fluent-launcher" aria-label="Clipboard options"></button>
+          </div>
+        </div>
+      </div>
+      <button class="fluent-appbtn spec-inline" aria-label="Application Button"><svg class="fluent-appbtn__logo" aria-hidden="true"><use href="#i-logo"/></svg></button>
+    </div>
+    <p class="spec-note">.fluent-btn, .fluent-btn--default, :disabled, .fluent-btn--pressed · Ribbon: .fluent-btn-large (+ .fluent-arrow), [aria-pressed="true"], .fluent-btn-small[aria-disabled], .fluent-btngroup, .fluent-launcher · .fluent-appbtn</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="fluent-dialog__body spec-panel spec-form">
+        <p class="fluent-legend">Fields marked <span class="fluent-req" aria-hidden="true">*</span> are required.</p>
+        <div class="fluent-field-row">
+          <label class="fluent-label" for="f-empty">Company</label>
+          <div><input class="fluent-field" id="f-empty"></div>
+        </div>
+        <div class="fluent-field-row">
+          <label class="fluent-label" for="f-filled">Name</label>
+          <div><input class="fluent-field" id="f-filled" value="Ruth Thorne"></div>
+        </div>
+        <div class="fluent-field-row">
+          <label class="fluent-label" for="f-err">E-mail <span class="fluent-req" aria-hidden="true">*</span></label>
+          <div><input class="fluent-field" id="f-err" type="email" required aria-invalid="true" aria-describedby="f-err-msg" value="ruth@"><p class="fluent-error" id="f-err-msg">Type your e-mail address.</p></div>
+        </div>
+        <div class="fluent-field-row">
+          <label class="fluent-label" for="f-dis">Account number</label>
+          <div><input class="fluent-field" id="f-dis" value="TW-0042" disabled></div>
+        </div>
+        <div class="fluent-field-row">
+          <label class="fluent-label" for="f-date">Preferred day</label>
+          <div><input class="fluent-field" id="f-date" type="date" value="2007-01-30"></div>
+        </div>
+        <div class="fluent-field-row">
+          <label class="fluent-label" for="f-msg">Anything else?</label>
+          <div><textarea class="fluent-field" id="f-msg">Quarterly VAT from April.</textarea></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.fluent-legend, .fluent-field-row, .fluent-label, .fluent-field (input, date, textarea), .fluent-req, .fluent-error + aria-invalid / aria-describedby</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="fluent-dialog__body spec-panel">
+        <div class="fluent-options">
+          <label class="fluent-option"><input type="checkbox" class="fluent-check"> Bookkeeping</label>
+          <label class="fluent-option"><input type="checkbox" class="fluent-check" checked> VAT returns</label>
+          <label class="fluent-option"><input type="checkbox" class="fluent-check" disabled> Payroll (unavailable)</label>
+          <label class="fluent-option"><input type="checkbox" class="fluent-check" checked disabled> Self Assessment (included)</label>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.fluent-options › .fluent-option › input.fluent-check (unchecked, :checked, :disabled). No mixed state is drawn.</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="fluent-dialog__body spec-panel spec-form">
+        <fieldset class="fluent-options">
+          <legend class="fluent-section spec-full">How should we meet?</legend>
+          <label class="fluent-option"><input type="radio" class="fluent-radio" name="meet" checked> Phone call</label>
+          <label class="fluent-option"><input type="radio" class="fluent-radio" name="meet"> Visit the office</label>
+          <label class="fluent-option"><input type="radio" class="fluent-radio" name="meet" disabled> Video call (unavailable)</label>
+        </fieldset>
+        <div class="fluent-field-row">
+          <label class="fluent-label" for="r-next">Phone number</label>
+          <div><input class="fluent-field" id="r-next" type="tel"></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">fieldset.fluent-options › legend.fluent-section + .fluent-option › input.fluent-radio · options 5px apart, 12px (--fluent-space-group) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="fluent-dialog__body spec-panel">
+        <div class="fluent-field-row">
+          <label class="fluent-label" for="s-biz">Business type</label>
+          <div><select class="fluent-select spec-full" id="s-biz"><option>Sole trader</option><option>Landlord</option><option>Limited company</option></select></div>
+        </div>
+      </div>
+      <div class="spec-col">
+        <select class="fluent-combo spec-combo" aria-label="Font"><option>Calibri (Body)</option><option>Cambria (Headings)</option></select>
+        <ul class="fluent-dropdown spec-combo" role="listbox" aria-label="Font">
+          <li class="fluent-dropdown__option" role="option">Cambria (Headings)</li>
+          <li class="fluent-dropdown__option" role="option" aria-selected="true">Calibri (Body)</li>
+          <li class="fluent-dropdown__option" role="option">Arial</li>
+          <li class="fluent-dropdown__option" role="option">Times New Roman</li>
+          <li class="fluent-dropdown__option" role="option" aria-disabled="true">Segoe UI (not installed)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">select.fluent-select (forms) · select.fluent-combo (Ribbon) · open list: ul.fluent-dropdown › li.fluent-dropdown__option[aria-selected="true"]</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-full">No menu bar: the Ribbon replaces menus. Commands drop down from Ribbon controls and the Application Button.</p>
+      <div class="spec-col">
+        <div class="fluent-ribbon spec-ribbon">
+          <div class="fluent-ribbon__panel">
+            <div class="fluent-group" role="group" aria-label="Clipboard">
+              <div class="fluent-group__body">
+                <button class="fluent-btn-large" aria-haspopup="true" aria-expanded="true"><svg aria-hidden="true"><use href="#i-doc"/></svg>Paste<span class="fluent-arrow"></span></button>
+                <div class="fluent-stack">
+                  <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+                  <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-highlight"/></svg>Highlight<span class="fluent-arrow"></span></button>
+                </div>
+              </div>
+              <div class="fluent-group__label">Clipboard</div>
+            </div>
+          </div>
+        </div>
+        <div class="fluent-menu fluent-menu--inline spec-menu" role="menu" aria-label="Paste">
+          <div class="fluent-menu__heading">Paste Options</div>
+          <button class="fluent-menu__item" role="menuitem"><svg aria-hidden="true"><use href="#i-doc"/></svg><span><u>P</u>aste</span><span class="fluent-menu__shortcut">Ctrl+V</span></button>
+          <button class="fluent-menu__item" role="menuitemcheckbox" aria-checked="true"><span>Keep Source <u>F</u>ormatting</span></button>
+          <button class="fluent-menu__item fluent-menu__item--sub" role="menuitem" aria-haspopup="true"><span><u>M</u>erge Formatting</span></button>
+          <div class="fluent-menu__sep" role="separator"></div>
+          <button class="fluent-menu__item" role="menuitem" disabled><span>Paste as <u>H</u>yperlink</span><span class="fluent-menu__shortcut">Ctrl+K</span></button>
+          <button class="fluent-menu__item" role="menuitem"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Paste <u>S</u>pecial…</span><span class="fluent-menu__shortcut">Alt+Ctrl+V</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.fluent-btn-large[aria-expanded="true"] + .fluent-menu.fluent-menu--inline › .fluent-menu__heading, .fluent-menu__item ([aria-checked], :disabled, --sub), .fluent-menu__shortcut, .fluent-menu__sep · “…” only on menu commands that open a dialog</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="fluent-app spec-wide">
+        <div class="fluent-chrome spec-static">
+          <div class="fluent-tabstrip">
+            <div class="fluent-tabs" role="tablist" aria-label="Ribbon">
+              <button class="fluent-tab" role="tab" aria-selected="true" aria-controls="t-home">Home</button>
+              <button class="fluent-tab" role="tab" aria-selected="false">Services</button>
+              <button class="fluent-tab" role="tab" aria-selected="false">Fees</button>
+              <button class="fluent-tab" role="tab" aria-selected="false">Contact</button>
+              <button class="fluent-tab fluent-tab--contextual" role="tab" aria-selected="false">Enquiry</button>
+            </div>
+            <button class="fluent-help" aria-label="Help">?</button>
+          </div>
+          <div class="fluent-ribbon">
+            <div class="fluent-ribbon__panel" role="tabpanel" id="t-home">
+              <div class="fluent-group" role="group" aria-label="Get in Touch">
+                <div class="fluent-group__body">
+                  <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Book a Call</button>
+                  <div class="fluent-stack">
+                    <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</button>
+                    <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-mail"/></svg>E-mail</button>
+                    <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
+                  </div>
+                </div>
+                <div class="fluent-group__label">Get in Touch</div>
+                <button class="fluent-launcher" aria-label="More contact options"></button>
+              </div>
+              <div class="fluent-group" role="group" aria-label="Packages">
+                <div class="fluent-group__body">
+                  <div class="fluent-gallery">
+                    <div class="fluent-gallery__items">
+                      <button class="fluent-gallery__item" aria-pressed="true"><span class="fluent-gallery__swatch spec-sw1"></span>Sole Trader</button>
+                      <button class="fluent-gallery__item" aria-pressed="false"><span class="fluent-gallery__swatch spec-sw2"></span>Landlord</button>
+                      <button class="fluent-gallery__item" aria-pressed="false"><span class="fluent-gallery__swatch spec-sw3"></span>Small Ltd</button>
+                    </div>
+                    <div class="fluent-gallery__nav">
+                      <button aria-label="Previous row" disabled><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+                      <button aria-label="Next row"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+                      <button aria-label="More"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="fluent-group__label">Packages</div>
+              </div>
+              <div class="fluent-group" role="group" aria-label="Opening Hours">
+                <div class="fluent-group__body">
+                  <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-clock"/></svg>Hours</button>
+                </div>
+                <div class="fluent-group__label">Opening Hours</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.fluent-tabstrip › .fluent-tabs › .fluent-tab[aria-selected="true"], .fluent-tab--contextual · panel: .fluent-ribbon › .fluent-ribbon__panel › .fluent-group (__body, __label, .fluent-launcher), .fluent-gallery</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="fluent-page fluent-doc spec-page">
+        <div class="fluent-table-wrap">
+          <table class="fluent-table">
+            <thead><tr><th scope="col">Included</th><th scope="col">Sole Trader</th><th scope="col">Landlord</th><th scope="col">Small Ltd</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bank reconciliation</th><td>Quarterly</td><td>Quarterly</td><td>Monthly</td></tr>
+              <tr aria-selected="true"><th scope="row">MTD submissions</th><td>Yes</td><td>Yes</td><td>VAT only</td></tr>
+              <tr><th scope="row">Self Assessment</th><td>Yes</td><td>Yes</td><td>Directors</td></tr>
+              <tr><th scope="row">Year-end pack</th><td>—</td><td>—</td><td>Yes</td></tr>
+              <tr><th scope="row">Payroll</th><td>£6 each</td><td>—</td><td>£6 each</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.fluent-table-wrap › table.fluent-table (Word “Medium Shading 1 – Accent 1”, banded) · tr[aria-selected="true"] = selection tint</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="fluent-scroll fluent-page fluent-doc spec-scrollbox" tabindex="0" aria-label="Scrolling text">
+        <p>Office 2007 draws its own scroll bars: a 17px sunken track and a beveled thumb with four grip lines that turns orange under the pointer.</p>
+        <p>Making Tax Digital for Income Tax starts in April for sole traders and landlords over £50,000 turnover. We will move you across at no charge.</p>
+        <p>Self Assessment returns and payments are due by 31 January. Send us your papers by 30 November.</p>
+        <p>Christmas: closed from 24 December, open again on 2 January.</p>
+        <p>Both partners are AAT licensed accountants and members of the Institute of Certified Bookkeepers.</p>
+      </div>
+    </div>
+    <p class="spec-note">.fluent-scroll on any overflow box (html.fluent-root themes the page scroll bars) · WebKit/Blink draw the full bevel; Firefox gets scrollbar-color only</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <footer class="fluent-statusbar spec-static spec-statusbar">
+        <div class="fluent-statusbar__left">
+          <span class="fluent-statusbar__item">Page: 1 of 3</span>
+        </div>
+        <div class="fluent-statusbar__right">
+          <div class="fluent-zoom">
+            <output class="fluent-zoom__value" for="z">100%</output>
+            <button class="fluent-zoom__step" aria-label="Zoom out">−</button>
+            <input class="fluent-zoom__slider" id="z" type="range" min="10" max="500" value="100" aria-label="Zoom">
+            <button class="fluent-zoom__step" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <p class="spec-note">.fluent-zoom › .fluent-zoom__value, .fluent-zoom__step, input.fluent-zoom__slider (status-bar zoom slider; the Ribbon has no general slider or progress bar)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="fluent-dialog spec-dialog" role="alertdialog" aria-labelledby="d-title" aria-describedby="d-msg">
+        <div class="fluent-dialog__titlebar"><h2 class="fluent-dialog__title" id="d-title">Thorne &amp; Wick Bookkeeping</h2>
+          <button class="fluent-caption fluent-caption--close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <div class="fluent-dialog__body">
+          <div class="fluent-alert__row">
+            <svg class="fluent-alert__icon" aria-hidden="true"><use href="#i-warn"/></svg>
+            <p class="fluent-alert__msg" id="d-msg"><strong>Clear the enquiry form?</strong>Everything you have typed will be removed. This cannot be undone.</p>
+          </div>
+          <div class="fluent-buttons">
+            <button class="fluent-btn fluent-btn--default">Clear Form</button>
+            <button class="fluent-btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.fluent-dialog (div[role=alertdialog] here; a &lt;dialog&gt; in pages) › .fluent-dialog__titlebar, __title, __body › .fluent-alert__row, __icon, __msg · .fluent-buttons right-aligned, verb buttons, default first</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <div class="fluent-app spec-wide">
+        <div class="fluent-chrome spec-static">
+          <header class="fluent-titlebar">
+            <button class="fluent-appbtn" aria-haspopup="true" aria-expanded="false" aria-label="Application menu"><svg class="fluent-appbtn__logo" aria-hidden="true"><use href="#i-logo"/></svg></button>
+            <div class="fluent-qat" role="toolbar" aria-label="Quick Access Toolbar">
+              <button class="fluent-qat__btn" aria-label="Save"><svg aria-hidden="true"><use href="#i-save"/></svg></button>
+              <button class="fluent-qat__btn" aria-label="Print"><svg aria-hidden="true"><use href="#i-print"/></svg></button>
+              <button class="fluent-qat__btn" aria-label="Undo"><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+              <button class="fluent-qat__btn" aria-label="Redo" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+            </div>
+            <button class="fluent-qat__more" aria-label="Customize Quick Access Toolbar"></button>
+            <span class="fluent-title"><span class="fluent-title__doc">Quick Access Toolbar</span></span>
+          </header>
+        </div>
+      </div>
+      <div class="fluent-minibar spec-inline" role="toolbar" aria-label="Mini Toolbar">
+        <button class="fluent-btn-small" aria-label="Copy"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-highlight"/></svg>Highlight</button>
+        <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-quote"/></svg>Ask About This</button>
+      </div>
+      <p class="spec-na spec-full">The Ribbon itself is the primary command bar (see Tabs); no floating toolbars beside it.</p>
+    </div>
+    <p class="spec-note">.fluent-qat › .fluent-qat__btn, .fluent-qat__more (Quick Access Toolbar in the title bar) · .fluent-minibar (Mini Toolbar, floats above a selection)</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="fluent-ribbon spec-ribbon">
+        <div class="fluent-ribbon__panel">
+          <div class="fluent-group" role="group" aria-label="Icons, 32px">
+            <div class="fluent-group__body">
+              <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Calendar</button>
+              <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-mail"/></svg>E-mail</button>
+              <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+              <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-coins"/></svg>Fees</button>
+              <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-payroll"/></svg>Payroll</button>
+              <button class="fluent-btn-large"><svg aria-hidden="true"><use href="#i-clock"/></svg>Hours</button>
+            </div>
+            <div class="fluent-group__label">32px large</div>
+          </div>
+          <div class="fluent-group" role="group" aria-label="Icons, 16px">
+            <div class="fluent-group__body">
+              <div class="fluent-stack">
+                <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-save"/></svg>Save</button>
+                <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-undo"/></svg>Undo</button>
+                <button class="fluent-btn-small"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+              </div>
+            </div>
+            <div class="fluent-group__label">16px small</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">Inline SVG &lt;symbol&gt; sprite: dark outline, glossy vertical gradient fill, white highlight; 32px in .fluent-btn-large, 16px in .fluent-btn-small / QAT / menus</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <article class="fluent-page fluent-doc spec-page">
+        <h2>Opening hours</h2>
+        <dl class="fluent-kv">
+          <div><dt>Monday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>08:30–17:30</dd></div>
+          <div class="is-today"><dt>Tuesday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>08:30–17:30</dd></div>
+          <div><dt>Friday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>08:30–15:00</dd></div>
+          <div><dt>Sunday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>Closed</dd></div>
+        </dl>
+        <h2>Fees</h2>
+        <ul class="fluent-pricelist">
+          <li class="fluent-pricelist__row">
+            <div class="fluent-pricelist__head"><h3 class="fluent-pricelist__name">Sole Trader</h3><span class="fluent-pricelist__leader" aria-hidden="true"></span><span class="fluent-pricelist__price">£65 a month</span></div>
+            <p class="fluent-pricelist__desc">Quarterly bookkeeping, MTD updates and your Self Assessment return.</p>
+          </li>
+          <li class="fluent-pricelist__row">
+            <div class="fluent-pricelist__head"><h3 class="fluent-pricelist__name">Small Limited Company</h3><span class="fluent-pricelist__leader" aria-hidden="true"></span><span class="fluent-pricelist__price">£145 a month</span></div>
+            <p class="fluent-pricelist__desc">Monthly books, quarterly VAT and a year-end pack for your accountant.</p>
+          </li>
+        </ul>
+        <h2>Contact</h2>
+        <address class="fluent-address">
+          <strong>Thorne &amp; Wick Bookkeeping</strong><br>
+          First Floor, 14 Call Lane<br>
+          Leeds LS1 6DT<br>
+          Phone: <a href="tel:+441134960721">0113 496 0721</a><br>
+          E-mail: <a href="mailto:hello@thorneandwick.co.uk">hello@thorneandwick.co.uk</a>
+        </address>
+      </article>
+    </div>
+    <p class="spec-note">dl.fluent-kv (+ .fluent-kv__leader, .is-today) · ul.fluent-pricelist › __row, __head, __name, __leader, __price, __desc · address.fluent-address</p>
+  </section>
+
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

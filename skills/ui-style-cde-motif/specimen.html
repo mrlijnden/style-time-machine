@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDE / OSF Motif — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Style-specific specimen layout */
+  .spec-head, .spec-label, .spec-note { color: var(--cde-active-ink); }
+  .spec-head h1 { margin: 0 0 4px; font-size: var(--cde-text-xl); }
+  .spec-head p { margin: 0; }
+  .spec-stage { background: var(--cde-surface); border: 2px solid; border-color: var(--cde-bevel-light) var(--cde-bevel-dark) var(--cde-bevel-dark) var(--cde-bevel-light); }
+  .spec-stage--desktop { background: transparent; border-color: transparent; }
+  .spec-center { align-items: center; }
+  .spec-col { flex: 1 1 100%; min-width: 0; max-width: 560px; }
+  .spec-w-sm { width: 300px; max-width: 100%; }
+  .spec-w-md { width: 420px; max-width: 100%; }
+  .spec-w-lg { width: 560px; max-width: 100%; }
+  .spec-menu-room { min-height: 260px; }
+  .spec-p { margin: 0; }
+  .spec-icon { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 72px; font-size: var(--cde-text-sm); text-align: center; }
+</style>
+</head>
+<body class="cde">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>CDE / OSF Motif</h1>
+    <p>Common Desktop Environment, Unix workstations, 1996. Chiseled 2px bevels, putty-stone controls, mauve active frame.</p>
+  </header>
+
+  <!-- WINDOW -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="cde-window cde-window--active spec-w-md">
+        <div class="cde-window__inner">
+          <header class="cde-window__titlebar">
+            <button type="button" class="cde-window__wmenu" aria-label="Window menu"></button>
+            <span class="cde-window__title">File Manager — /home/ops</span>
+            <button type="button" class="cde-window__min" aria-label="Minimize"></button>
+            <button type="button" class="cde-window__max" aria-label="Maximize"></button>
+          </header>
+          <div class="cde-window__body">
+            <p class="spec-p">Active primary window: mauve resize frame with corner seams, Window Menu, Minimize and Maximize.</p>
+          </div>
+          <div class="cde-window__status"><span>12 items</span><span>4.2 MB free</span></div>
+        </div>
+      </div>
+      <div class="cde-window cde-window--secondary spec-w-sm">
+        <div class="cde-window__inner">
+          <header class="cde-window__titlebar">
+            <button type="button" class="cde-window__wmenu" aria-label="Window menu"></button>
+            <h3 class="cde-window__title">File Manager : Properties</h3>
+          </header>
+          <div class="cde-window__body">
+            <p class="spec-p">Inactive secondary window: gray frame, no Minimize or Maximize.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.cde-window, --active, --secondary, __inner, __titlebar, __wmenu, __title, __min, __max, __body, __status</p>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage spec-center">
+      <button type="button" class="cde-btn">Apply</button>
+      <span class="cde-btn-moat"><button type="button" class="cde-btn">OK</button></span>
+      <button type="button" class="cde-btn" disabled>Reset</button>
+      <button type="button" class="cde-btn cde-btn--armed">Cancel</button>
+      <button type="button" class="cde-btn cde-btn--sm">Small…</button>
+      <button type="button" class="cde-btn" aria-label="Print">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="2" width="10" height="5" fill="#f5f4f0" stroke="#2a2927"/><rect x="1.5" y="7" width="15" height="7" fill="#a2a09c" stroke="#2a2927"/><rect x="4" y="11" width="10" height="5" fill="#f5f4f0" stroke="#2a2927"/></svg>
+      </button>
+      <button type="button" class="cde-btn" aria-pressed="true">Bold</button>
+    </div>
+    <p class="spec-note">.cde-btn · default: .cde-btn-moat wrapper · :disabled · pressed: .cde-btn--armed · .cde-btn--sm · icon button · toggle [aria-pressed]</p>
+  </section>
+
+  <!-- FIELDS -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <p class="cde-legend"><span class="cde-req">*</span> Required field</p>
+        <div class="cde-field-row">
+          <label class="cde-label" for="f-host">Host Name:</label>
+          <div class="cde-field-control"><input class="cde-field" id="f-host" type="text" placeholder="e.g. sparc20"></div>
+        </div>
+        <div class="cde-field-row">
+          <label class="cde-label" for="f-user">User:</label>
+          <div class="cde-field-control"><input class="cde-field" id="f-user" type="text" value="ops"></div>
+        </div>
+        <div class="cde-field-row">
+          <label class="cde-label" for="f-port">Port:<span class="cde-req" aria-hidden="true">*</span></label>
+          <div class="cde-field-control">
+            <input class="cde-field" id="f-port" type="number" required value="99999" aria-invalid="true" aria-describedby="f-port-err">
+            <p class="cde-error" id="f-port-err"><span aria-hidden="true">⊘</span><span>Port 99999 is out of range. Enter a value from 1 to 65535.</span></p>
+          </div>
+        </div>
+        <div class="cde-field-row">
+          <label class="cde-label" for="f-dis">Domain:</label>
+          <div class="cde-field-control"><input class="cde-field" id="f-dis" type="text" value="nis.example" disabled></div>
+        </div>
+        <div class="cde-field-row">
+          <label class="cde-label" for="f-date">Start Date:</label>
+          <div class="cde-field-control"><input class="cde-field" id="f-date" type="date" value="1996-06-14"></div>
+        </div>
+        <div class="cde-field-row">
+          <label class="cde-label" for="f-notes">Notes:</label>
+          <div class="cde-field-control"><textarea class="cde-field" id="f-notes">Mount /export/home at login.</textarea></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.cde-field-row, .cde-label, .cde-field-control, .cde-field, .cde-req, .cde-legend, .cde-error</p>
+  </section>
+
+  <!-- CHECKBOXES -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <label class="cde-check"><input type="checkbox"><span>Underline</span></label>
+      <label class="cde-check"><input type="checkbox" checked><span>Bold</span></label>
+      <label class="cde-check"><input type="checkbox" disabled><span>Outline</span></label>
+      <label class="cde-check"><input type="checkbox" checked disabled><span>Shadow</span></label>
+    </div>
+    <p class="spec-note">.cde-check · Motif toggle buttons have no mixed state</p>
+  </section>
+
+  <!-- RADIOS -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <fieldset class="cde-optgroup">
+          <legend class="cde-optgroup__legend">Measurements</legend>
+          <div class="cde-optgroup__items cde-optgroup__items--stack">
+            <label class="cde-radio"><input type="radio" name="r-unit" checked><span>Inch</span></label>
+            <label class="cde-radio"><input type="radio" name="r-unit"><span>Centimeter</span></label>
+            <label class="cde-radio"><input type="radio" name="r-unit"><span>Pica</span></label>
+            <label class="cde-radio"><input type="radio" name="r-unit" disabled><span>Points</span></label>
+          </div>
+        </fieldset>
+        <div class="cde-field-row">
+          <label class="cde-label" for="r-next">Margin:</label>
+          <div class="cde-field-control"><input class="cde-field" id="r-next" type="text" value="1.5"></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.cde-optgroup, __legend, __items, __items--stack, .cde-radio · 16px group gap (--cde-space-group)</p>
+  </section>
+
+  <!-- SELECT -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="cde-option-menu spec-w-sm">
+        <select class="cde-option-menu__select" aria-label="Paper size">
+          <option>US Letter</option>
+          <option>A4</option>
+          <option>Legal</option>
+        </select>
+        <span class="cde-option-menu__bar" aria-hidden="true"></span>
+      </div>
+      <ul class="cde-menu cde-menu--static" role="listbox" aria-label="Paper size (open)">
+        <li role="none"><button type="button" class="cde-menu__item" role="option" aria-selected="false"><span>US Letter</span></button></li>
+        <li role="none"><button type="button" class="cde-menu__item cde-menu__item--armed" role="option" aria-selected="true"><span>A4</span></button></li>
+        <li role="none"><button type="button" class="cde-menu__item" role="option" aria-selected="false"><span>Legal</span></button></li>
+        <li role="none"><button type="button" class="cde-menu__item" role="option" aria-selected="false"><span>Executive</span></button></li>
+      </ul>
+    </div>
+    <p class="spec-note">.cde-option-menu, __select, __bar · open list: .cde-menu.cde-menu--static, .cde-menu__item--armed</p>
+  </section>
+
+  <!-- MENU -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="cde-window cde-window--active spec-w-lg">
+        <div class="cde-window__inner">
+          <header class="cde-window__titlebar">
+            <button type="button" class="cde-window__wmenu" aria-label="Window menu"></button>
+            <span class="cde-window__title">Text Editor — notes.txt</span>
+            <button type="button" class="cde-window__min" aria-label="Minimize"></button>
+            <button type="button" class="cde-window__max" aria-label="Maximize"></button>
+          </header>
+          <nav class="cde-menubar is-open" aria-label="Application menu">
+            <div class="cde-menubar__group">
+              <button type="button" class="cde-menubar__item" aria-haspopup="true" aria-expanded="true"><span class="cde-mnemonic">F</span>ile</button>
+              <ul class="cde-menu" role="menu">
+                <li class="cde-menu__tearoff" aria-hidden="true"></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem"><span><span class="cde-mnemonic">N</span>ew</span><span class="cde-menu__accel">Ctrl+N</span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem"><span><span class="cde-mnemonic">O</span>pen…</span><span class="cde-menu__accel">Ctrl+O</span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item cde-menu__item--armed" role="menuitem" aria-haspopup="true"><span>Open <span class="cde-mnemonic">R</span>ecent</span><span class="cde-menu__cascade" aria-hidden="true"></span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" disabled><span><span class="cde-mnemonic">S</span>ave</span><span class="cde-menu__accel">Ctrl+S</span></button></li>
+                <li class="cde-menu__sep" role="separator"></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem"><span><span class="cde-mnemonic">P</span>rint…</span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem"><span>C<span class="cde-mnemonic">l</span>ose</span><span class="cde-menu__accel">Alt+F4</span></button></li>
+              </ul>
+            </div>
+            <div class="cde-menubar__group"><button type="button" class="cde-menubar__item" aria-haspopup="true" aria-expanded="false"><span class="cde-mnemonic">E</span>dit</button></div>
+            <div class="cde-menubar__group"><button type="button" class="cde-menubar__item" aria-haspopup="true" aria-expanded="false"><span class="cde-mnemonic">F</span>ormat</button></div>
+            <div class="cde-menubar__group cde-menubar__group--help"><button type="button" class="cde-menubar__item" aria-haspopup="true" aria-expanded="false"><span class="cde-mnemonic">H</span>elp</button></div>
+          </nav>
+          <div class="cde-window__body spec-menu-room"></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.cde-menubar (.is-open below 760px), __group, __group--help, __item, .cde-mnemonic, .cde-menu, __tearoff, __item, __sep, __accel, __cascade, __item--armed</p>
+  </section>
+
+  <!-- TABS -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="cde-tabs spec-col">
+        <div class="cde-tabs__list" role="tablist" aria-label="Style Manager">
+          <button type="button" class="cde-tabs__tab" role="tab" aria-selected="true">Color</button>
+          <button type="button" class="cde-tabs__tab" role="tab" aria-selected="false">Font</button>
+          <button type="button" class="cde-tabs__tab" role="tab" aria-selected="false">Backdrop</button>
+        </div>
+        <div class="cde-tabs__panel" role="tabpanel">
+          <p class="spec-p">Palette: Default. Changes to the color set apply to every window when you choose OK.</p>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.cde-tabs, __list, __tab [aria-selected], __panel</p>
+  </section>
+
+  <!-- LIST -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="cde-table-wrap spec-col">
+        <table class="cde-table">
+          <thead><tr><th>Name</th><th>Size</th><th>Modified</th></tr></thead>
+          <tbody>
+            <tr><td>.dtprofile</td><td>2 KB</td><td>06/02/96</td></tr>
+            <tr class="is-selected"><td>calendar.dat</td><td>18 KB</td><td>06/14/96</td></tr>
+            <tr><td>Mail</td><td>—</td><td>06/13/96</td></tr>
+            <tr><td>notes.txt</td><td>4 KB</td><td>06/11/96</td></tr>
+            <tr><td>xterm.log</td><td>31 KB</td><td>06/10/96</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="spec-note">.cde-table-wrap, .cde-table, tr.is-selected</p>
+  </section>
+
+  <!-- SCROLLBAR -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="cde-scrollpane spec-w-sm">
+        <ul class="cde-list" role="listbox" aria-label="Hosts">
+          <li class="cde-list__item" role="option" aria-selected="false"><span>aurora</span><span>up</span></li>
+          <li class="cde-list__item" role="option" aria-selected="true"><span>borealis</span><span>up</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>cassini</span><span>down</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>deimos</span><span>up</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>europa</span><span>up</span></li>
+        </ul>
+        <div class="cde-scrollbar" aria-hidden="true">
+          <button type="button" class="cde-scrollbar__arrow" tabindex="-1">▲</button>
+          <div class="cde-scrollbar__track"><div class="cde-scrollbar__thumb"></div></div>
+          <button type="button" class="cde-scrollbar__arrow" tabindex="-1">▼</button>
+        </div>
+      </div>
+      <div class="cde-scrollpane spec-w-sm">
+        <ul class="cde-list" role="listbox" aria-label="Fonts" tabindex="0">
+          <li class="cde-list__item" role="option" aria-selected="false"><span>courier</span><span>10</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>helvetica</span><span>12</span></li>
+          <li class="cde-list__item" role="option" aria-selected="true"><span>lucida</span><span>12</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>lucidatypewriter</span><span>12</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>new century</span><span>14</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>palatino</span><span>14</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>symbol</span><span>12</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>times</span><span>12</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>utopia</span><span>14</span></li>
+          <li class="cde-list__item" role="option" aria-selected="false"><span>zapf dingbats</span><span>12</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">Drawn: .cde-scrollpane + .cde-scrollbar, __arrow, __track, __thumb · Native overflow: .cde-list (styled ::-webkit-scrollbar)</p>
+  </section>
+
+  <!-- RANGE -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="cde-scale">
+        <output class="cde-scale__value" for="s-vol">42</output>
+        <input class="cde-scale__input" id="s-vol" type="range" min="0" max="100" value="42" aria-label="Volume">
+        <div class="cde-scale__ticks" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+      </div>
+      <div class="cde-scale">
+        <output class="cde-scale__value" for="s-rate">Disk use 78%</output>
+        <input class="cde-scale__input" id="s-rate" type="range" min="0" max="100" value="78" disabled aria-label="Disk use">
+      </div>
+    </div>
+    <p class="spec-note">.cde-scale, __value, __input, __ticks · Motif had no progress bar; a read-only (insensitive) scale served as the gauge</p>
+  </section>
+
+  <!-- DIALOG -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="cde-dialog" role="alertdialog" aria-labelledby="d-title">
+        <div class="cde-window cde-window--active cde-window--secondary">
+          <div class="cde-window__inner">
+            <header class="cde-window__titlebar">
+              <button type="button" class="cde-window__wmenu" aria-label="Window menu"></button>
+              <h3 class="cde-window__title" id="d-title">Text Editor : Save Error</h3>
+            </header>
+            <div class="cde-dialog__body">
+              <div class="cde-dialog__icon" aria-hidden="true">⊘</div>
+              <div class="cde-dialog__content">
+                <p><strong>notes.txt was not saved because the disk is full.</strong></p>
+                <p>Delete unneeded files from /home/ops, then choose Retry.</p>
+              </div>
+            </div>
+            <hr class="cde-sep">
+            <div class="cde-dialog__actions cde-btn-row">
+              <span class="cde-btn-moat"><button type="button" class="cde-btn">Retry</button></span>
+              <button type="button" class="cde-btn">Cancel</button>
+              <button type="button" class="cde-btn">Help</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.cde-dialog (on &lt;dialog&gt; when live) › .cde-window--secondary, .cde-dialog__body, __icon, __content, __actions · default in moat, then Cancel, Help last</p>
+  </section>
+
+  <!-- TOOLBAR -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="cde-window cde-window--active spec-w-lg">
+        <div class="cde-window__inner">
+          <div class="cde-toolbar" role="toolbar" aria-label="Quick actions">
+            <button type="button" class="cde-btn cde-btn--sm">New</button>
+            <button type="button" class="cde-btn cde-btn--sm">Open…</button>
+            <span class="cde-sep--v" aria-hidden="true"></span>
+            <button type="button" class="cde-btn cde-btn--sm" aria-pressed="true">Wrap</button>
+            <span class="cde-toolbar__spacer"><span class="cde-badge cde-badge--ok">SAVED</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="cde-frontpanel-dock">
+        <aside class="cde-frontpanel" aria-label="Front Panel">
+          <div class="cde-fp__handle" aria-hidden="true"><button type="button" class="cde-fp__handle-btn" tabindex="-1"></button><div class="cde-fp__ribs"></div></div>
+          <div class="cde-fp__controls">
+            <div class="cde-fp__slot">
+              <div class="cde-fp__drawer-bar" aria-hidden="true"></div>
+              <div class="cde-fp__clock">
+                <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" fill="#d8d6d2" stroke="#5a5854" stroke-width="1.5"/><circle cx="13" cy="13" r="8" fill="#f5f4f0" stroke="#000"/><line x1="13" y1="13" x2="13" y2="8" stroke="#000" stroke-width="1.5"/><line x1="13" y1="13" x2="17" y2="14" stroke="#8c515d" stroke-width="1.5"/></svg>
+                <span>14:18</span>
+              </div>
+            </div>
+            <div class="cde-fp__slot">
+              <button type="button" class="cde-fp__drawer-btn" aria-expanded="false" aria-label="Open Mail subpanel">▲</button>
+              <button type="button" class="cde-fp__icon-btn">
+                <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="7" width="20" height="13" fill="#f5f4f0" stroke="#2a2927" stroke-width="1.5"/><path d="M3 7l10 7 10-7" fill="none" stroke="#2a2927" stroke-width="1.5"/></svg>
+                <span>Mail</span>
+              </button>
+            </div>
+            <div class="cde-fp__switcher">
+              <div class="cde-fp__side-col"><button type="button" class="cde-fp__side-btn" aria-label="Lock screen"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="6" width="10" height="7" fill="#c2a43a" stroke="#000"/><path d="M4 6V4a3 3 0 016 0v2" fill="none" stroke="#000" stroke-width="1.5"/></svg></button><span class="cde-fp__led" aria-hidden="true"></span></div>
+              <div class="cde-fp__ws-grid">
+                <button type="button" class="cde-fp__ws-btn" aria-pressed="true">One</button>
+                <button type="button" class="cde-fp__ws-btn" aria-pressed="false">Two</button>
+                <button type="button" class="cde-fp__ws-btn" aria-pressed="false">Three</button>
+                <button type="button" class="cde-fp__ws-btn" aria-pressed="false">Four</button>
+              </div>
+              <div class="cde-fp__side-col"><button type="button" class="cde-fp__side-btn" aria-label="Exit session"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="7" height="10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 7h5m-2-2 2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <p class="spec-note">.cde-toolbar, __spacer, .cde-sep--v, .cde-badge · Front Panel: .cde-frontpanel-dock, .cde-frontpanel, .cde-fp__* (slot, drawer-btn, icon-btn, clock, switcher, ws-btn)</p>
+  </section>
+
+  <!-- ICONS -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="spec-icon"><span class="cde-icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h10l3 3h13v16H3z" fill="#c2a43a" stroke="#2a2927" stroke-width="1.5"/><path d="M3 13h26" stroke="#efede9"/></svg></span>Folder</div>
+      <div class="spec-icon"><span class="cde-icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#f5f4f0" stroke="#2a2927" stroke-width="1.5"/><path d="M20 3v6h6" fill="#a2a09c" stroke="#2a2927" stroke-width="1.5"/><path d="M10 14h12M10 18h12M10 22h8" stroke="#5a5854"/></svg></span>Text File</div>
+      <div class="spec-icon"><span class="cde-icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="20" fill="#a2a09c" stroke="#2a2927" stroke-width="1.5"/><rect x="6" y="8" width="20" height="14" fill="#000"/><path d="M8 12l3 2-3 2M13 17h5" stroke="#5ce082" stroke-width="1.5" fill="none"/><rect x="10" y="26" width="12" height="3" fill="#5a5854"/></svg></span>Terminal</div>
+      <div class="spec-icon"><span class="cde-icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="16" fill="#f5f4f0" stroke="#2a2927" stroke-width="1.5"/><path d="M4 8l12 9 12-9" fill="none" stroke="#2a2927" stroke-width="1.5"/><rect x="22" y="10" width="4" height="5" fill="#8c515d"/></svg></span>Mailer</div>
+      <div class="spec-icon"><span class="cde-icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="9" fill="#f5f4f0" stroke="#2a2927" stroke-width="1.5"/><rect x="3" y="12" width="26" height="11" fill="#c2c0bc" stroke="#2a2927" stroke-width="1.5"/><rect x="8" y="19" width="16" height="10" fill="#f5f4f0" stroke="#2a2927" stroke-width="1.5"/><circle cx="25" cy="16" r="1.5" fill="#5ce082"/></svg></span>Printer</div>
+      <div class="spec-icon"><span class="cde-icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18l-2 20H9z" fill="#a2a09c" stroke="#2a2927" stroke-width="1.5"/><rect x="5" y="6" width="22" height="3" fill="#c2c0bc" stroke="#2a2927" stroke-width="1.5"/><path d="M12 13v12M16 13v12M20 13v12" stroke="#5a5854"/></svg></span>Trash</div>
+      <div class="spec-icon"><span class="cde-icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="23" fill="#f5f4f0" stroke="#2a2927" stroke-width="1.5"/><rect x="4" y="5" width="24" height="6" fill="#8c515d"/><text x="16" y="24" text-anchor="middle" font-size="11" font-weight="700" font-family="Arimo, sans-serif" fill="#000">14</text></svg></span>Calendar</div>
+      <div class="spec-icon"><span class="cde-icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#45666b" stroke="#2a2927" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-size="15" font-weight="700" font-family="Arimo, sans-serif" fill="#fff">?</text></svg></span>Help</div>
+    </div>
+    <p class="spec-note">.cde-icon (32×32, inline SVG, restrained CDE palette, dark outline)</p>
+  </section>
+
+  <!-- PATTERNS -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <dl class="cde-kv spec-w-sm">
+        <div class="cde-kv__row"><dt class="cde-kv__key">Operator Hours</dt><dd class="cde-kv__val">08:00–18:00</dd></div>
+        <div class="cde-kv__row"><dt class="cde-kv__key">Saturday</dt><dd class="cde-kv__val">10:00–14:00</dd></div>
+        <div class="cde-kv__row"><dt class="cde-kv__key">Sunday</dt><dd class="cde-kv__val">Closed</dd></div>
+      </dl>
+      <ul class="cde-pricelist spec-w-sm">
+        <li class="cde-pricelist__item"><div class="cde-pricelist__info"><span class="cde-pricelist__name">Workstation Setup</span><span class="cde-pricelist__desc">CDE install and user profiles.</span></div><span class="cde-pricelist__price">$240</span></li>
+        <li class="cde-pricelist__item"><div class="cde-pricelist__info"><span class="cde-pricelist__name">NFS Tune-Up</span><span class="cde-pricelist__desc">Automounter and export audit.</span></div><span class="cde-pricelist__price">$180</span></li>
+      </ul>
+      <address class="cde-address spec-w-sm">
+        <p class="cde-address__line"><strong>Systems Desk</strong></p>
+        <p class="cde-address__line">1200 Pearl Street, Boulder, CO 80302</p>
+        <p class="cde-address__line"><a class="cde-address__link" href="tel:+13035550194">+1 303 555 0194</a></p>
+        <p class="cde-address__line"><a class="cde-address__link" href="mailto:desk@example.com">desk@example.com</a></p>
+      </address>
+    </div>
+    <p class="spec-note">.cde-kv, __row, __key, __val · .cde-pricelist, __item, __info, __name, __desc, __price · .cde-address, __line, __link</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

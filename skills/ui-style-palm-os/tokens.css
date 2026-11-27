@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Palm OS (2003) — design tokens
+   Sampled from "Palm OS User Interface Guidelines" (PalmSource, Feb 2003).
+   Not affiliated with or endorsed by PalmSource / ACCESS.
+   Default: Color Palm OS (#330199 indigo chrome + #FFE840 text selection).
+   Set data-theme="mono" on <html> for classic monochrome PalmPilot LCD.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Color Palm OS palette [S/O] (pp. 160–161, palm-os/1..7.png) ---- */
+  --palm-backdrop: #e6e3ee;       /* [A] soft mat outside handheld screen */
+  --palm-bg: #ffffff;             /* [S/O] white LCD canvas */
+  --palm-ink: #000000;            /* [S/O] pure black ink */
+  --palm-ink-muted: #555555;      /* [A] secondary captions */
+  --palm-accent: #330199;         /* [O] exact sampled Palm OS indigo-violet */
+  --palm-on-accent: #ffffff;      /* [S/O] white text on indigo */
+  --palm-select-bg: #ffe840;      /* [S] yellow text selection highlight (p. 160–161) */
+  --palm-select-ink: #000000;     /* [S] black text on yellow selection */
+  --palm-dot: #777777;            /* [O] dotted field underlines & week grid */
+  --palm-grid: #888888;           /* [O] calendar cell borders */
+  --palm-error: #a80000;
+
+  /* ---- Typography [S]→[A] (p. 35: 9pt/12pt regular & bold) ---- */
+  --palm-font: "Pixelify Sans", "Courier New", monospace;
+  --palm-text-xs: 13px;
+  --palm-text-s: 15px;            /* 9pt regular/bold equivalent */
+  --palm-text-m: 16px;
+  --palm-text-l: 19px;            /* 12pt regular/bold equivalent */
+  --palm-text-hero: clamp(22px, 3.6vw, 30px);
+  --palm-line: 1.4;
+
+  /* ---- Metrics [O]→[A] ---- */
+  --palm-max-w: 760px;
+  --palm-pad: 12px;
+  --palm-btn-radius: 6px;         /* [O] stepped pixel-rounded button corner */
+  --palm-tab-radius: 5px;         /* [O] rounded top-right title tab */
+  --palm-dialog-border: 3px;      /* [O] thick 3px dialog border */
+}
+
+/* ---------- Monochrome PalmPilot Theme [S] (p. 160, Fig. 8.1) ---------- */
+[data-theme="mono"] {
+  --palm-backdrop: #b7c4ac;
+  --palm-bg: #d7e3cc;
+  --palm-ink: #111611;
+  --palm-ink-muted: #394439;
+  --palm-accent: #111611;
+  --palm-on-accent: #d7e3cc;
+  --palm-select-bg: #111611;
+  --palm-select-ink: #d7e3cc;
+  --palm-dot: #4b574b;
+  --palm-grid: #4b574b;
+  --palm-error: #111611;
+}

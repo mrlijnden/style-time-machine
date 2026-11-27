@@ -1,0 +1,1284 @@
+/*
+ * 2007 Microsoft Office "Fluent" UI components. Requires tokens.css.
+ * Every class is prefixed `fluent-`. Chrome (title bar, Ribbon, menus, status bar)
+ * uses the 9 pt UI font; the document page uses the Office theme fonts.
+ */
+
+/* ==================================================================
+ * 0. Base
+ * ================================================================ */
+.fluent {
+  margin: 0;
+  font-family: var(--fluent-font-ui);
+  font-size: var(--fluent-size-ui);
+  line-height: 1.3;
+  color: var(--fluent-text);
+  background: #6590cb;
+  -webkit-text-size-adjust: 100%;
+}
+.fluent *, .fluent *::before, .fluent *::after { box-sizing: border-box; }
+.fluent button, .fluent input, .fluent select, .fluent textarea { font: inherit; color: inherit; }
+.fluent button { cursor: default; }
+.fluent [hidden] { display: none !important; }
+.fluent :focus-visible { outline: none; box-shadow: var(--fluent-focus); }
+.fluent a:not([class]) { color: var(--fluent-link); text-underline-offset: 2px; }
+.fluent a:not([class]):hover { color: #002e85; }
+.fluent ::selection { background: #b3cdee; color: #000; }
+.fluent-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: -1px;
+}
+
+/* Themed scrollbars (p. 74–78): 17px track with a sunken gradient, 15px beveled thumb with grip lines */
+.fluent-scroll, html.fluent-root { scrollbar-color: #b9d0ee #e9f1fa; }
+@supports selector(::-webkit-scrollbar) {
+  .fluent-scroll, html.fluent-root { scrollbar-color: auto; }
+}
+.fluent-scroll::-webkit-scrollbar, html.fluent-root::-webkit-scrollbar { width: var(--fluent-scroll-w); height: var(--fluent-scroll-w); }
+.fluent-scroll::-webkit-scrollbar-track, html.fluent-root::-webkit-scrollbar-track {
+  background: var(--fluent-scroll-track);
+  border-left: 1px solid #c3d4eb; border-right: 1px solid #c3d4eb;
+}
+.fluent-scroll::-webkit-scrollbar-thumb, html.fluent-root::-webkit-scrollbar-thumb {
+  border: 1px solid var(--fluent-scroll-thumb-border);
+  border-radius: 3px;
+  background:
+    linear-gradient(#5a7fb6, #5a7fb6) center calc(50% - 3px) / 7px 1px no-repeat,
+    linear-gradient(#5a7fb6, #5a7fb6) center calc(50% - 1px) / 7px 1px no-repeat,
+    linear-gradient(#5a7fb6, #5a7fb6) center calc(50% + 1px) / 7px 1px no-repeat,
+    linear-gradient(#5a7fb6, #5a7fb6) center calc(50% + 3px) / 7px 1px no-repeat,
+    var(--fluent-scroll-thumb);
+  box-shadow: inset 1px 1px 0 #ffffff;
+  background-clip: padding-box;
+}
+.fluent-scroll::-webkit-scrollbar-thumb:hover, html.fluent-root::-webkit-scrollbar-thumb:hover {
+  border-color: #dbce99;
+  background:
+    linear-gradient(#8a6a2a, #8a6a2a) center calc(50% - 3px) / 7px 1px no-repeat,
+    linear-gradient(#8a6a2a, #8a6a2a) center calc(50% - 1px) / 7px 1px no-repeat,
+    linear-gradient(#8a6a2a, #8a6a2a) center calc(50% + 1px) / 7px 1px no-repeat,
+    linear-gradient(#8a6a2a, #8a6a2a) center calc(50% + 3px) / 7px 1px no-repeat,
+    linear-gradient(90deg, #fff8d8, #ffe48a 50%, #ffd54f 51%, #ffe59b);
+}
+.fluent-scroll::-webkit-scrollbar-button, html.fluent-root::-webkit-scrollbar-button { display: none; }
+.fluent-scroll::-webkit-scrollbar-corner { background: #e9f1fa; }
+
+/* ==================================================================
+ * 1. Application window: frame, title bar, Application Button, QAT
+ * ================================================================ */
+.fluent-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--fluent-frame);           /* restored-state outline (p. 64) */
+  border-radius: 6px 6px 0 0;
+  background: var(--fluent-tabstrip);
+}
+.fluent-app--maximized { border-width: 0; border-radius: 0; }
+/* Chrome (title bar + tabs + Ribbon) stays put while the document scrolls; status bar pinned to the bottom */
+.fluent-chrome { position: sticky; top: 0; z-index: 30; padding-bottom: 3px; background: var(--fluent-tabstrip); border-radius: 5px 5px 0 0; }
+.fluent-statusbar { position: sticky; bottom: 0; z-index: 25; }
+@media (max-width: 600px) { .fluent-chrome { position: relative; } }
+
+.fluent-titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--fluent-titlebar-h);
+  padding-left: 4px;
+  border-radius: 5px 5px 0 0;
+  background: var(--fluent-titlebar);
+  border-bottom: 1px solid var(--fluent-titlebar-line);   /* line separating title bar from tabs (p. 64) */
+  z-index: 3;
+}
+
+/* Application Button: round, ~36px, half in the title bar, glassy, drop shadow, orange hover, dark-orange pressed (pp. 55–58) */
+.fluent-appbtn {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: var(--fluent-appbtn-size);
+  height: var(--fluent-appbtn-size);
+  padding: 0;
+  border: 1px solid var(--fluent-appbtn-ring);
+  border-radius: 50%;
+  background: var(--fluent-appbtn-bg);
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    inset 0 -2px 3px rgba(255, 255, 255, .9),
+    0 1px 2px rgba(18, 42, 82, .55),
+    0 0 0 1px rgba(255, 255, 255, .55);
+  z-index: 6;
+  transition: background var(--fluent-fade), border-color var(--fluent-fade);
+}
+.fluent-appbtn::after {                     /* specular gloss on the upper half */
+  content: "";
+  position: absolute;
+  left: 4px; right: 4px; top: 2px; height: 15px;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  background: linear-gradient(rgba(255,255,255,.95), rgba(255,255,255,.15));
+  pointer-events: none;
+}
+.fluent-appbtn:hover { background: var(--fluent-appbtn-hover); border-color: #aba044; }
+.fluent-appbtn:active,
+.fluent-appbtn[aria-expanded="true"] { background: var(--fluent-appbtn-pressed); border-color: #896336; }
+.fluent-appbtn__logo { position: relative; display: block; width: 24px; height: 24px; margin: auto; z-index: 1; }
+
+/* Quick Access Toolbar: 22px, carved into the title bar, convex left curve around the button, rounded right end (pp. 58–61) */
+.fluent-qat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--fluent-qat-h);
+  margin-left: 20px;                       /* starts under the button; the circle is cut away below */
+  padding: 0 7px 0 calc(var(--fluent-appbtn-size) / 2 + var(--fluent-qat-gap) + 1px);
+  border: 1px solid #a0bde3;
+  border-left: 0;
+  border-radius: 0 11px 11px 0;
+  background: linear-gradient(#eaf2fd 0%, #dde9f8 45%, #cfdff5 50%, #dceaf9 100%);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(255,255,255,.7), 0 1px 0 rgba(255,255,255,.8);
+  -webkit-mask: radial-gradient(circle at 2px 50%, transparent calc(var(--fluent-appbtn-size) / 2 + var(--fluent-qat-gap) - 4px), #000 calc(var(--fluent-appbtn-size) / 2 + var(--fluent-qat-gap) - 3.5px));
+          mask: radial-gradient(circle at 2px 50%, transparent calc(var(--fluent-appbtn-size) / 2 + var(--fluent-qat-gap) - 4px), #000 calc(var(--fluent-appbtn-size) / 2 + var(--fluent-qat-gap) - 3.5px));
+}
+.fluent-qat::before {                      /* the carved arc following the Application Button */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: calc(var(--fluent-appbtn-size) + var(--fluent-qat-gap) * 2 - 6px);
+  height: calc(var(--fluent-appbtn-size) + var(--fluent-qat-gap) * 2 - 6px);
+  border: 1px solid #a0bde3;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.8);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.fluent-qat__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  transition: background var(--fluent-fade), border-color var(--fluent-fade);
+}
+.fluent-qat__btn svg { width: 16px; height: 16px; }
+.fluent-qat__btn:hover { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); transition: none; }
+.fluent-qat__btn:active { border-color: var(--fluent-pressed-border); background: var(--fluent-pressed-bg); }
+.fluent-qat__btn:disabled { opacity: .45; background: transparent; border-color: transparent; }
+/* "Customize Quick Access Toolbar" arrow: flat, borderless, ~5px from the QAT, bar-over-arrow glyph (p. 61) */
+.fluent-qat__more {
+  width: 13px;
+  height: 20px;
+  margin-left: 5px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='6' viewBox='0 0 7 6'%3E%3Cpath d='M1 .5h5' stroke='%2315428b'/%3E%3Cpath d='M1 2.5h5L3.5 5z' fill='%2315428b'/%3E%3C/svg%3E") center / 7px 6px no-repeat;
+}
+.fluent-qat__more:hover { border-color: var(--fluent-hover-border); background-color: #ffe48a; }
+.fluent-qat__more[aria-expanded="true"] { border-color: var(--fluent-pressed-border); background-color: #f9ab2d; }
+
+/* Centered "Document Name – Application Name" (p. 64–65) */
+.fluent-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 8px;
+  font-size: var(--fluent-size-ui);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  color: var(--fluent-text-docname);
+}
+.fluent-title__app { color: var(--fluent-text-group); }
+
+/* Contextual tab label in the title bar (p. 92–93) */
+.fluent-ctxlabel {
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  display: flex;
+  align-items: center;
+  padding: 3px 8px 0;
+  border-top: 4px solid #7fb441;
+  border-radius: 0;
+  font-size: var(--fluent-size-ui);
+  color: #2f4d12;
+  background: linear-gradient(rgba(226,242,207,.4), #cfe8b0);
+  white-space: nowrap;
+  box-shadow: inset 1px 0 0 rgba(255,255,255,.7), inset -1px 0 0 rgba(255,255,255,.7);
+}
+
+/* Caption buttons: monochrome, three states (p. 65) */
+.fluent-captions { display: flex; align-self: flex-start; margin-left: auto; }
+.fluent-caption {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-top: 0;
+  background: transparent;
+  color: #353f50;
+}
+.fluent-caption svg { width: 10px; height: 10px; }
+.fluent-caption:hover { border-color: #9ebad9; background: linear-gradient(#f1f7ff, #d0e2f8 50%, #c0d6f3 51%, #d7e7fb); }
+.fluent-caption:active { background: linear-gradient(#bcd2ef, #a8c3e8 50%, #94b4e0 51%, #b5cdee); }
+.fluent-caption--close:hover { border-color: #b8524d; background: linear-gradient(#f4a597, #e1543b 50%, #cc2e1a 51%, #e3804e); color: #fff; }
+
+/* ==================================================================
+ * 2. Tabs (23px flat strip, rounded selected tab joined to the Ribbon)
+ * ================================================================ */
+.fluent-tabstrip {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: var(--fluent-tabstrip-h);
+  padding: 0 var(--fluent-ribbon-inset) 0 46px;
+  background: var(--fluent-tabstrip);                 /* flat — no gradient (p. 65) */
+  z-index: 2;
+}
+.fluent-tabs { display: flex; align-items: flex-end; min-width: 0; height: 100%; gap: 1px; }
+.fluent-tab {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 22px;
+  padding: 4px 13px 0;          /* label sits low in the strip (p. 65) */
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
+  color: var(--fluent-text-ui);
+  font-size: var(--fluent-size-ui);
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+.fluent-tab:hover {             /* rounded rect, glow from base and sides to the centre (p. 68) */
+  border-color: #a9c6ea;
+  border-bottom: 1px solid #a9c6ea;
+  border-radius: 3px;
+  height: 21px;
+  margin-bottom: 1px;
+  background:
+    radial-gradient(ellipse 80% 90% at 50% 100%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+    linear-gradient(#d6e7fd, #cde1fb);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.fluent-tab[aria-selected="true"] {
+  height: 23px;
+  margin-bottom: -1px;          /* overlaps the Ribbon border: the Ribbon gradient flows into the tab */
+  padding-top: 4px;
+  border-color: #8db2e3;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--fluent-selected-tab);
+  box-shadow: inset 1px 0 0 #ffffff, inset -1px 0 0 #cfe2fa, 1px 0 1px rgba(71, 104, 151, .35);   /* side highlights + right shadow (p. 67) */
+  overflow: visible;
+  z-index: 2;
+}
+.fluent-tab[aria-selected="true"]:hover { box-shadow: inset 1px 0 0 #ffffff, inset -1px 0 0 #cfe2fa, 0 0 3px 1px rgba(255, 231, 160, .95); }
+.fluent-tab[aria-selected="true"]::before,
+.fluent-tab[aria-selected="true"]::after {            /* outward curves at the lower corners (p. 66) */
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+}
+.fluent-tab[aria-selected="true"]::before { left: -5px;  background: radial-gradient(circle at 0 0, transparent 3px, #8db2e3 3.5px, #8db2e3 4px, #e4edf9 4.5px); }
+.fluent-tab[aria-selected="true"]::after  { right: -5px; background: radial-gradient(circle at 100% 0, transparent 3px, #8db2e3 3.5px, #8db2e3 4px, #e4edf9 4.5px); }
+.fluent-tab--contextual { color: #2f4d12; background: linear-gradient(rgba(207,232,176,.0), rgba(207,232,176,.85)); border-radius: 0; }
+.fluent-tab--contextual[aria-selected="true"] { background: linear-gradient(#ffffff, #f1f9e6 40%, #e4edf9); }
+.fluent-help {
+  display: grid;
+  place-items: center;
+  width: 18px; height: 18px;
+  margin: 0 0 2px auto;
+  padding: 0;
+  border: 1px solid #2d5fa8;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #9dc4f5, #2f6fcf 60%, #1b4f9f);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+  color: #fff;
+  font: 700 11px/1 var(--fluent-font-ui);
+}
+.fluent-help:hover { filter: brightness(1.12); }
+
+/* ==================================================================
+ * 3. Ribbon, groups, Dialog Box Launcher
+ * ================================================================ */
+.fluent-ribbon {
+  position: relative;
+  margin: 0 var(--fluent-ribbon-inset);          /* never reaches the window sides (p. 69) */
+  border: 1px solid var(--fluent-ribbon-border);
+  border-radius: var(--fluent-radius-ribbon);    /* rounded corners (p. 70) */
+  background: var(--fluent-ribbon-bg);
+  box-shadow: 0 1px 2px rgba(31, 66, 120, .45), inset 0 1px 0 #ffffff;   /* floats over the workspace (p. 70) */
+  z-index: 1;
+}
+.fluent-ribbon__panel {
+  display: flex;
+  align-items: stretch;
+  gap: var(--fluent-group-gap);
+  height: var(--fluent-ribbon-h);
+  padding: 3px 3px 3px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.fluent-ribbon__panel::-webkit-scrollbar { display: none; }
+.fluent-ribbon--minimized .fluent-ribbon__panel { display: none; }
+.fluent-ribbon--minimized { height: 4px; }
+.fluent-ribbon--minimized .fluent-ribbon__panel.is-popped {     /* shown over the workspace when a tab is clicked */
+  display: flex;
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  border: 1px solid var(--fluent-ribbon-border);
+  border-radius: var(--fluent-radius-ribbon);
+  background: var(--fluent-ribbon-bg);
+  box-shadow: 0 3px 6px rgba(0,0,0,.35);
+}
+
+.fluent-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  border: 1px solid var(--fluent-group-border-dark);          /* carved: dark + light line (p. 71) */
+  border-radius: var(--fluent-radius-group);
+  background: var(--fluent-ribbon-bg);                         /* same gradient as the Ribbon (p. 72) */
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 1px 0 var(--fluent-group-border-light), 1px 0 0 rgba(255,255,255,.5);
+  transition: background var(--fluent-fade);
+}
+.fluent-group:hover { background: var(--fluent-group-hover-bg); }   /* only the hovered group brightens (p. 73) */
+.fluent-group__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 2px 3px 0;
+}
+.fluent-group__label {
+  position: relative;
+  flex: 0 0 var(--fluent-group-label-h);
+  height: var(--fluent-group-label-h);
+  margin: 0 1px 1px;
+  padding: 0 18px;
+  border-radius: 0 0 2px 2px;
+  background: var(--fluent-group-label-bg);                    /* flat strip, full width (p. 72–73) */
+  color: var(--fluent-text-group);
+  font-size: var(--fluent-size-ui-small);
+  font-weight: 400;
+  line-height: 15px;
+  text-align: center;
+  white-space: nowrap;
+  transition: background var(--fluent-fade);
+}
+.fluent-group:hover .fluent-group__label { background: var(--fluent-group-label-hover); }
+/* Dialog Box Launcher: 15×15, lower-right corner, diagonal arrow (p. 74) */
+.fluent-launcher {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  width: var(--fluent-launcher);
+  height: var(--fluent-launcher);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9'%3E%3Cpath d='M1.5 7.5V1.5h6' fill='none' stroke='%23fff' stroke-width='1'/%3E%3Cpath d='M.5 6.5V.5h6' fill='none' stroke='%23668bb4' stroke-width='1'/%3E%3Cpath d='M3.5 3.5l4 4M4.5 7.5h3v-3' fill='none' stroke='%23668bb4' stroke-width='1'/%3E%3C/svg%3E") center / 9px 9px no-repeat;
+}
+.fluent-launcher:hover { border-color: var(--fluent-hover-border); background-color: #ffe48a; }
+.fluent-launcher:active { border-color: var(--fluent-pressed-border); background-color: #f9ab2d; }
+
+/* Collapsed group (Ribbon resizing, p. 38): one large button that drops the group down */
+.fluent-group__collapsed { display: none; }
+@media (max-width: 760px) {
+  .fluent-group--collapsible > .fluent-group__body,
+  .fluent-group--collapsible > .fluent-group__label,
+  .fluent-group--collapsible > .fluent-launcher { display: none; }
+  .fluent-group--collapsible.is-open > .fluent-launcher { display: block; }
+  .fluent-group--collapsible > .fluent-group__collapsed { display: flex; }
+  .fluent-group--collapsible { border-color: transparent; background: transparent; box-shadow: none; }
+  .fluent-group--collapsible.is-open > .fluent-group__body,
+  .fluent-group--collapsible.is-open > .fluent-group__label { display: flex; }
+}
+.fluent-group__collapsed {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 62px;
+  height: 100%;
+  padding: 3px 2px 0;
+  border: 1px solid var(--fluent-group-border-dark);
+  border-radius: var(--fluent-radius-group);
+  background: var(--fluent-ribbon-bg);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+  color: var(--fluent-text);
+  font-size: var(--fluent-size-ui);
+  line-height: 13px;
+  text-align: center;
+}
+.fluent-group__collapsed:hover { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); }
+.fluent-group__collapsed[aria-expanded="true"] { border-color: var(--fluent-pressed-border); background: var(--fluent-pressed-bg); }
+.fluent-group__collapsed-icon {
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  margin-bottom: 3px;
+  border: 1px solid #a3bde0;
+  border-radius: 3px;
+  background: linear-gradient(#ffffff, #dce8f7);
+}
+.fluent-group__collapsed-icon svg { width: 16px; height: 16px; }
+.fluent-group--collapsible.is-open {
+  position: absolute;
+  left: var(--pop-left, 4px);
+  top: calc(100% - 2px);
+  min-height: calc(var(--fluent-ribbon-h) - 6px);
+  border-color: var(--fluent-ribbon-border);
+  background: var(--fluent-ribbon-bg);
+  box-shadow: 2px 3px 5px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.55);
+  z-index: 20;
+}
+.fluent-group--collapsible.is-open > .fluent-group__collapsed { display: none; }
+.fluent-group--collapsible.is-open > .fluent-group__label { display: block; }
+
+/* ==================================================================
+ * 4. Ribbon controls: large, small, stacks, button groups, split, combo, check
+ * ================================================================ */
+.fluent-btn-large,
+.fluent-btn-small {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: var(--fluent-radius-ctl);
+  background: transparent;
+  color: var(--fluent-text);
+  font-size: var(--fluent-size-ui);
+  text-decoration: none;
+  transition: background var(--fluent-fade), border-color var(--fluent-fade);
+}
+.fluent-btn-large {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 42px;
+  max-width: 74px;
+  height: 66px;
+  padding: 2px 3px 0;
+  line-height: 13px;
+  text-align: center;
+}
+.fluent-btn-large > svg { flex: 0 0 auto; width: var(--fluent-icon-large); height: var(--fluent-icon-large); margin-bottom: 2px; }
+.fluent-btn-small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--fluent-small-ctl-h);
+  padding: 0 4px 0 3px;
+  line-height: 1;
+  white-space: nowrap;             /* small labels never wrap (p. 32) */
+}
+.fluent-btn-small > svg { flex: 0 0 auto; width: var(--fluent-icon-small); height: var(--fluent-icon-small); }
+.fluent-btn-large:hover, .fluent-btn-small:hover { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); transition: none; }
+.fluent-btn-large:active, .fluent-btn-small:active { border-color: var(--fluent-pressed-border); background: var(--fluent-pressed-bg); }
+.fluent-btn-large[aria-pressed="true"], .fluent-btn-small[aria-pressed="true"] { border-color: var(--fluent-checked-border); background: var(--fluent-checked-bg); }
+.fluent-btn-large[aria-pressed="true"]:hover, .fluent-btn-small[aria-pressed="true"]:hover { background: var(--fluent-checked-hover-bg); }
+.fluent-btn-large:disabled, .fluent-btn-small:disabled,
+.fluent-btn-large[aria-disabled="true"], .fluent-btn-small[aria-disabled="true"] {
+  color: var(--fluent-text-disabled); border-color: transparent; background: transparent;
+}
+.fluent-btn-large:disabled > svg, .fluent-btn-small:disabled > svg,
+.fluent-btn-large[aria-disabled="true"] > svg, .fluent-btn-small[aria-disabled="true"] > svg { filter: grayscale(1) opacity(.45); }
+/* Dropdown arrow: below the label of large controls, after the label of small ones (p. 31) */
+.fluent-arrow {
+  display: inline-block;
+  width: 5px; height: 3px;
+  margin: 3px auto 0;
+  background: conic-gradient(from -45deg at 50% 100%, #3c4f6b 90deg, transparent 0);
+  vertical-align: middle;
+}
+.fluent-btn-small .fluent-arrow { margin: 1px 0 0 1px; }
+
+.fluent-stack {                 /* three vertically stacked small controls (p. 29) */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  height: 66px;
+}
+.fluent-stack--two { justify-content: space-around; }   /* two vertically distributed controls (p. 30) */
+.fluent-row { display: flex; align-items: center; gap: 3px; height: var(--fluent-small-ctl-h); }
+
+.fluent-btngroup {              /* "button group" such as Bold/Italic/Underline (p. 30) */
+  display: inline-flex;
+  height: 22px;
+  border: 1px solid #a7c0de;
+  border-radius: 3px;
+  background: linear-gradient(#f4f8fd 0%, #e3edf8 45%, #d6e4f4 50%, #e5eff9 100%);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+.fluent-btngroup > button {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 3px;
+  border: 1px solid transparent;
+  border-right-color: #b9cde6;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fluent-text);
+}
+.fluent-btngroup > button:last-child { border-right-color: transparent; }
+.fluent-btngroup > button svg { width: 16px; height: 16px; }
+.fluent-btngroup > button:hover { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); }
+.fluent-btngroup > button:active { border-color: var(--fluent-pressed-border); background: var(--fluent-pressed-bg); }
+.fluent-btngroup > button[aria-pressed="true"] { border-color: var(--fluent-checked-border); background: var(--fluent-checked-bg); }
+
+/* Ribbon combo box / select: #eaf2fb at rest, white when hovered/active, #abc1de outline (observed) */
+.fluent-combo, .fluent-select {
+  height: 21px;
+  min-width: 0;
+  padding: 0 18px 0 4px;
+  border: 1px solid var(--fluent-field-border);
+  border-radius: 0;
+  background:
+    linear-gradient(var(--fluent-field-border), var(--fluent-field-border)) right 13px top 0 / 1px 100% no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #3c4f6b 90deg, transparent 0) right 4px center / 5px 3px no-repeat,
+    var(--fluent-field-bg);
+  color: var(--fluent-text);
+  font-size: var(--fluent-size-ui);
+  -webkit-appearance: none;
+          appearance: none;
+}
+.fluent-combo:hover, .fluent-combo:focus, .fluent-select:hover, .fluent-select:focus {
+  background:
+    linear-gradient(var(--fluent-hover-border), var(--fluent-hover-border)) right 13px top 0 / 1px 100% no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #3c4f6b 90deg, transparent 0) right 4px center / 5px 3px no-repeat,
+    linear-gradient(90deg, #ffffff calc(100% - 14px), #ffe48a 0);
+}
+.fluent-select { height: 23px; background-color: #ffffff; }
+.fluent-select:not(:hover):not(:focus) {
+  background:
+    linear-gradient(var(--fluent-field-border), var(--fluent-field-border)) right 13px top 0 / 1px 100% no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #3c4f6b 90deg, transparent 0) right 4px center / 5px 3px no-repeat,
+    #ffffff;
+}
+
+/* In-Ribbon gallery with stacked up / down / more arrows (pp. 95–101) */
+.fluent-gallery {
+  display: flex;
+  height: 58px;
+  margin-top: 2px;
+  border: 1px solid #a7c0de;
+  border-radius: 2px;
+  background: #ffffff;
+}
+.fluent-gallery__items {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  overflow: hidden;
+}
+.fluent-gallery__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 52px;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 2px;
+  border: 1px solid #d5dfec;
+  border-radius: 0;
+  background: #ffffff;
+  font-size: var(--fluent-size-ui-small);
+  line-height: 12px;
+  color: var(--fluent-text);
+}
+.fluent-gallery__item:hover { border: 2px solid #ffbd69; padding: 1px; background: #fffbea; }
+.fluent-gallery__item[aria-pressed="true"] { border: 2px solid #f29536; padding: 1px; background: linear-gradient(#fff3dd, #ffe0a8); }
+.fluent-gallery__swatch { display: block; width: 100%; height: 22px; margin-bottom: 3px; }
+.fluent-gallery__grid { display: grid; grid-template-columns: repeat(3, 76px); gap: 2px; padding: 4px; background: #ffffff; }
+.fluent-gallery__grid .fluent-gallery__item { width: 76px; }
+.fluent-gallery__nav { display: flex; flex-direction: column; width: 15px; border-left: 1px solid #a7c0de; }
+.fluent-gallery__nav button {
+  flex: 1 1 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #c4d5eb;
+  background: linear-gradient(90deg, #eef4fb, #dbe6f4);
+}
+.fluent-gallery__nav button:last-child { border-bottom: 0; }
+.fluent-gallery__nav button:hover { background: var(--fluent-hover-bg); }
+.fluent-gallery__nav button:active { background: var(--fluent-pressed-bg); }
+.fluent-gallery__nav button:disabled { opacity: .45; background: linear-gradient(90deg, #eef4fb, #dbe6f4); }
+.fluent-gallery__nav svg { display: block; width: 7px; height: 5px; margin: auto; }
+
+/* Checkbox & radio (Office/Vista themed, 13px, #abc1de outline, gradient well, navy tick — observed) */
+.fluent-check, .fluent-radio {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border: 1px solid var(--fluent-field-border);
+  background: linear-gradient(135deg, #cacfd5, #eceef1 70%, #ffffff);
+  box-shadow: inset 0 0 0 1px #f4f4f4, inset 0 0 0 2px var(--fluent-check-inner);
+  -webkit-appearance: none;
+          appearance: none;
+  vertical-align: -2px;
+}
+.fluent-radio { border-radius: 50%; }
+.fluent-check:hover, .fluent-radio:hover { border-color: #e9b85a; box-shadow: inset 0 0 0 1px #fff6d9, inset 0 0 0 2px #f2c66c; }
+.fluent-check:checked {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9'%3E%3Cpath d='M1.3 4.6l2.2 2.3L7.8 1.4' fill='none' stroke='%234a6b96' stroke-width='1.8'/%3E%3C/svg%3E") center / 9px 9px no-repeat,
+    linear-gradient(135deg, #cacfd5, #eceef1 70%, #ffffff);
+}
+.fluent-radio:checked {
+  background: radial-gradient(circle, #8fb0dc 0, #4a6b96 2.5px, rgba(74,107,150,0) 3.2px), linear-gradient(135deg, #cacfd5, #eceef1 70%, #ffffff);
+}
+.fluent-check:disabled, .fluent-radio:disabled { opacity: .5; }
+
+/* ==================================================================
+ * 5. Application Menu (two panes, p. 11–16)
+ * ================================================================ */
+.fluent-appmenu {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 456px;
+  max-width: calc(100vw - 8px);
+  padding: 19px 4px 4px;
+  border: 1px solid #7a95bd;
+  border-radius: 3px;
+  background: var(--fluent-appmenu-frame);
+  box-shadow: 3px 3px 6px rgba(0,0,0,.35);
+  z-index: 40;
+}
+.fluent-appmenu__panes {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  border: 1px solid #a3aebe;
+  background: var(--fluent-menu-bg);
+}
+.fluent-appmenu__left { display: flex; flex-direction: column; padding: 2px; border-right: 1px solid #c5c4c8; background: var(--fluent-menu-bg); }
+.fluent-appmenu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 6px 0 4px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--fluent-text);
+  font-size: var(--fluent-size-ui);
+  text-align: left;
+  text-decoration: none;
+}
+.fluent-appmenu__item svg { flex: 0 0 auto; width: 32px; height: 32px; }
+.fluent-appmenu__item:hover, .fluent-appmenu__item:focus-visible, .fluent-appmenu__item[aria-expanded="true"] { box-shadow: none; border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); }
+.fluent-appmenu__item--sub::after {
+  content: "";
+  margin-left: auto;
+  border: 3.5px solid transparent;
+  border-left: 4px solid #3c4f6b;
+  border-right: 0;
+}
+.fluent-appmenu__sep { height: 1px; margin: 2px 2px 2px 44px; background: var(--fluent-menu-sep); box-shadow: 0 1px 0 #ffffff; }
+.fluent-appmenu__right { min-width: 0; padding: 4px 6px; background: var(--fluent-appmenu-right); }
+.fluent-appmenu__heading {
+  margin: 0 -2px 4px;
+  padding: 2px 2px 4px;
+  border-bottom: 1px solid var(--fluent-menu-sep);
+  color: var(--fluent-text-menu);
+  font-size: var(--fluent-size-ui);
+  font-weight: 700;
+}
+.fluent-appmenu__recent {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 3px 4px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--fluent-text);
+  text-align: left;
+  text-decoration: none;
+  font-size: var(--fluent-size-ui);
+}
+.fluent-appmenu__recent:hover, .fluent-appmenu__recent:focus-visible, .fluent-appmenu__rich:focus-visible { box-shadow: none; }
+.fluent-appmenu__recent:hover, .fluent-appmenu__recent:focus-visible { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); }
+.fluent-appmenu__recent u { flex: 0 0 auto; }
+.fluent-appmenu__recent span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fluent-appmenu__rich { display: flex; gap: 8px; align-items: flex-start; padding: 4px; border: 1px solid transparent; border-radius: 2px; }
+.fluent-appmenu__rich:hover { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); }
+.fluent-appmenu__rich strong { display: block; color: var(--fluent-text); }
+.fluent-appmenu__rich small { display: block; color: #4c4c4c; font-size: var(--fluent-size-ui); }
+.fluent-appmenu__foot { display: flex; justify-content: flex-end; gap: 6px; padding-top: 4px; }
+
+/* ==================================================================
+ * 6. Drop-down menus & Enhanced ScreenTips & KeyTips & Mini Toolbar
+ * ================================================================ */
+.fluent-menu {
+  position: absolute;
+  min-width: 190px;
+  padding: 1px;
+  border: 1px solid var(--fluent-menu-border);
+  background:
+    linear-gradient(90deg, var(--fluent-menu-icon-col) 0 25px, #e2e3e3 25px 26px, #ffffff 26px 27px, var(--fluent-menu-bg) 27px);
+  box-shadow: 2px 2px 4px rgba(0,0,0,.3);
+  font-size: var(--fluent-size-ui);
+  z-index: 45;
+}
+.fluent-menu__heading {
+  margin: -1px -1px 1px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--fluent-menu-sep);
+  background: var(--fluent-menu-heading);
+  color: var(--fluent-text-menu);
+  font-weight: 700;
+}
+.fluent-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 22px;
+  padding: 0 16px 0 33px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--fluent-text-menu);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fluent-menu__item svg { position: absolute; left: 4px; top: 2px; width: 16px; height: 16px; }
+.fluent-menu__item:hover, .fluent-menu__item:focus-visible { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); box-shadow: none; }
+.fluent-menu__item[aria-checked="true"]::before {     /* orange-boxed check mark in the icon gutter (observed) */
+  content: "";
+  position: absolute;
+  left: 2px; top: 1px;
+  width: 18px; height: 18px;
+  border: 1px solid #f29536;
+  border-radius: 2px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5l2.4 2.6L8.6 1.8' fill='none' stroke='%2315428b' stroke-width='1.7'/%3E%3C/svg%3E") center / 10px no-repeat,
+    linear-gradient(#ffe6a8, #fcc15e);
+}
+.fluent-menu__item:disabled { color: var(--fluent-text-disabled); background: transparent; border-color: transparent; }
+.fluent-menu__sep { height: 1px; margin: 2px 0 2px 30px; background: var(--fluent-menu-sep); }
+
+/* Enhanced ScreenTip: fixed 210 / 318px widths, ≥50px tall, bold title + (shortcut), 8px-indented description, F1 footer (pp. 115–118) */
+.fluent-screentip {
+  position: absolute;
+  width: var(--fluent-tip-width);
+  min-height: 50px;
+  padding: 5px 8px 6px;
+  border: 1px solid var(--fluent-tip-border);
+  border-radius: 2px;
+  background: var(--fluent-tip-bg);
+  box-shadow: 2px 2px 3px rgba(0,0,0,.3);
+  color: var(--fluent-tip-ink);
+  font-size: var(--fluent-size-ui);
+  line-height: 1.3;
+  pointer-events: none;
+  z-index: 60;
+}
+.fluent-screentip--image { width: var(--fluent-tip-width-image); }
+.fluent-screentip__title { margin: 0; font-weight: 700; color: #4c4c4c; }
+.fluent-screentip__body { display: flex; gap: 8px; margin: 10px 0 0 8px; }
+.fluent-screentip__body p { margin: 0; }
+.fluent-screentip__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px -8px -6px;
+  padding: 5px 8px;
+  border-top: 1px solid #9eb6d4;
+  box-shadow: inset 0 1px 0 #ffffff;
+  font-weight: 700;
+}
+.fluent-screentip__foot::before {
+  content: "?";
+  display: grid;
+  place-items: center;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #9dc4f5, #2f6fcf 60%, #1b4f9f);
+  color: #fff;
+  font-size: 9px;
+}
+
+.fluent-keytip {
+  position: absolute;
+  min-width: 15px;
+  padding: 0 3px;
+  border: 1px solid #767676;
+  border-radius: 2px;
+  background: linear-gradient(#ffffff, #dde3ea);
+  box-shadow: 1px 1px 2px rgba(0,0,0,.3);
+  color: #000;
+  font: 400 11px/14px var(--fluent-font-ui);
+  text-align: center;
+  pointer-events: none;
+  z-index: 70;
+}
+
+/* Mini Toolbar: appears ~11px above the pointer, translucent until approached (pp. 107–111) */
+.fluent-minibar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #a5b9d4;
+  border-radius: 2px;
+  background: linear-gradient(#fbfcfe, #e7eef8 50%, #dce6f4 51%, #eaf1fa);
+  box-shadow: 2px 2px 4px rgba(0,0,0,.25);
+  z-index: 55;
+}
+.fluent-minibar .fluent-btn-small { height: 22px; }
+
+/* ==================================================================
+ * 7. Workspace, document page and its Office-theme typography
+ * ================================================================ */
+.fluent-workspace {
+  position: relative;
+  padding: 14px 18px 22px;
+  background:
+    radial-gradient(ellipse 120% 60% at 0% 100%, rgba(255,255,255,.0) 60%, rgba(255,255,255,.18) 60.4%, rgba(255,255,255,0) 64%) 0 0 / 100% 420px no-repeat,
+    var(--fluent-workspace) 0 0 / 100% 900px no-repeat,
+    #6590cb;
+}
+.fluent-page {
+  width: 794px;                    /* A4 at 96 dpi */
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 72px 76px 40px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #5b7395, 3px 3px 0 1px rgba(30, 50, 90, .25);
+  font-family: var(--fluent-font-body);
+  font-size: var(--fluent-size-body);
+  line-height: var(--fluent-line);
+  color: var(--fluent-text);
+  zoom: var(--fluent-zoom, 1);
+}
+.fluent-page--web { width: 100%; max-width: 1100px; }
+.fluent-doc p { margin: 0 0 13px; }
+.fluent-doc ul { margin: 0 0 13px; padding-left: 24px; }
+.fluent-doc li { margin-bottom: 3px; }
+/* Word 2007 "Title" style */
+.fluent-doc-title {
+  margin: 0 0 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--fluent-accent1);
+  font-family: var(--fluent-font-head);
+  font-size: var(--fluent-size-h1);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: .01em;
+  color: var(--fluent-text-title);
+}
+/* "Subtitle" style */
+.fluent-doc-subtitle {
+  margin: 0 0 16px;
+  font-family: var(--fluent-font-head);
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: .02em;
+  color: var(--fluent-accent1-text);
+}
+/* "Heading 1" / "Heading 2" styles */
+.fluent-doc h2, .fluent-doc-h1 {
+  margin: 30px 0 10px;
+  font-family: var(--fluent-font-head);
+  font-size: var(--fluent-size-h2);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--fluent-text-heading);
+}
+.fluent-doc h3, .fluent-doc-h2 {
+  margin: 16px 0 6px;
+  font-family: var(--fluent-font-head);
+  font-size: var(--fluent-size-h3);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--fluent-accent1-text);
+}
+.fluent-doc mark, .fluent-mark { background: #ffff00; color: inherit; }
+.fluent-flash { animation: fluent-flash 1.4s ease-out; }
+@keyframes fluent-flash { 0% { background: #ffe48a; } 100% { background: transparent; } }
+
+/* (c) Hero: Title + Subtitle on the left, a Word "sidebar" text box of facts on the right */
+.fluent-hero { display: grid; grid-template-columns: minmax(0, 1fr) 238px; gap: 26px; align-items: start; }
+.fluent-hero__aside {
+  padding: 10px 12px 4px;
+  border: 1px solid var(--fluent-accent1);
+  border-left-width: 5px;
+  background: var(--fluent-accent1-light);
+  font-size: 14px;
+}
+.fluent-hero__aside h2 { margin: 0 0 6px; font-size: 16px; color: var(--fluent-theme-text2); }
+
+/* (a) Key–value rows: right tab stop with dot leader */
+.fluent-kv { margin: 0 0 10px; }
+.fluent-kv > div { display: flex; align-items: baseline; gap: 4px; padding: 1px 0; }
+.fluent-kv dt { flex: 0 0 auto; margin: 0; }
+.fluent-kv dd { flex: 0 0 auto; margin: 0; font-variant-numeric: tabular-nums; }
+.fluent-kv > div::after { content: none; }
+.fluent-kv dt::after { content: ""; }
+.fluent-kv > div > .fluent-kv__leader { flex: 1 1 auto; min-width: 12px; border-bottom: 1px dotted #6f7f99; transform: translateY(-3px); }
+.fluent-kv .is-today { font-weight: 700; color: var(--fluent-theme-text2); }
+
+/* (b) Price list: item + description, dot leader, price at body size */
+.fluent-pricelist, .fluent-doc .fluent-pricelist { margin: 0 0 14px; padding: 0; list-style: none; }
+.fluent-pricelist__row, .fluent-doc .fluent-pricelist__row { margin: 0; padding: 7px 0 8px; border-bottom: 1px solid #b8cce4; }
+.fluent-pricelist__row:first-child { border-top: 2px solid var(--fluent-accent1); }
+.fluent-pricelist__head { display: flex; align-items: baseline; gap: 6px; }
+.fluent-pricelist__name, .fluent-doc .fluent-pricelist__name { margin: 0; font-family: var(--fluent-font-body); font-size: var(--fluent-size-body); font-weight: 700; color: var(--fluent-theme-text2); }
+.fluent-pricelist__leader { flex: 1 1 auto; min-width: 16px; border-bottom: 1px dotted #6f7f99; transform: translateY(-3px); }
+.fluent-pricelist__price { flex: 0 0 auto; font-size: var(--fluent-size-body); font-weight: 700; font-variant-numeric: tabular-nums; }
+.fluent-pricelist__desc { margin: 2px 0 0; color: #333; }
+.fluent-pricelist__row.is-preview { background: #fff6d6; outline: 1px dashed #e0a43a; }
+
+/* Table: Word 2007 "Medium Shading 1 – Accent 1" */
+.fluent-table-wrap { max-width: 100%; overflow-x: auto; margin-bottom: 14px; }
+.fluent-table { width: 100%; border-collapse: collapse; border: 1px solid #7ba0cd; font-size: 14px; }
+.fluent-table th, .fluent-table td { padding: 4px 8px; text-align: left; vertical-align: top; }
+.fluent-table thead th { background: #3a6ba8; /* accent 1 darkened for 5:1 white text (adapted) */ color: #fff; font-weight: 700; border: 1px solid #7ba0cd; }
+.fluent-table tbody th { font-weight: 700; }
+.fluent-table tbody tr:nth-child(odd) { background: var(--fluent-accent1-band); }
+.fluent-table tbody tr { border-bottom: 1px solid #7ba0cd; }
+.fluent-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* (d) Address block */
+.fluent-address {
+  font-style: normal;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--fluent-accent1);
+  background: #f3f7fb;
+}
+.fluent-address a { color: var(--fluent-link); }
+
+/* Word page footer (document) */
+.fluent-docfooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 34px;
+  padding-top: 5px;
+  border-top: 1px solid var(--fluent-accent1);
+  color: #595959;
+  font-size: 12px;
+}
+
+/* ==================================================================
+ * 8. Forms inside the document / dialogs
+ * ================================================================ */
+.fluent-form { margin: 0; }
+.fluent-legend { margin: 0 0 10px; font-size: 13px; color: #4c4c4c; }
+.fluent-req { color: var(--fluent-error); font-weight: 700; }
+.fluent-section {                 /* dialog section header: bold text with a rule (Word Options) */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 8px;
+  padding: 0;
+  border: 0;
+  font-family: var(--fluent-font-ui);
+  font-size: var(--fluent-size-ui);
+  font-weight: 700;
+  color: var(--fluent-text-menu);
+}
+.fluent-section::after { content: ""; flex: 1 1 auto; height: 1px; background: #c5c5c5; box-shadow: 0 1px 0 #fff; }
+.fluent-field-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 10px; align-items: start; margin-bottom: 8px; }
+.fluent-label { padding-top: 4px; font-family: var(--fluent-font-ui); font-size: var(--fluent-size-ui); color: var(--fluent-text); }
+.fluent-field {
+  width: 100%;
+  min-height: 23px;
+  padding: 2px 5px;
+  border: 1px solid var(--fluent-field-border);
+  border-radius: 0;
+  background: #ffffff;
+  font-family: var(--fluent-font-ui);
+  font-size: var(--fluent-size-ui);
+  color: var(--fluent-text);
+}
+textarea.fluent-field { min-height: 70px; resize: vertical; line-height: 1.35; }
+.fluent-field:hover { border-color: #7da2ce; }
+.fluent-field:focus { border-color: #4b80c6; box-shadow: none; outline: none; }
+.fluent-field:focus-visible { box-shadow: 0 0 0 1px #4b80c6; }
+.fluent-field:disabled { background: #f4f4f4; color: var(--fluent-text-disabled); }
+input.fluent-field[type="date"], input.fluent-field[type="time"], input.fluent-field[type="datetime-local"] { min-height: 23px; }
+.fluent-field[aria-invalid="true"] { border-color: var(--fluent-error); background: #fff7f7; }
+.fluent-error {                    /* inline error: small red "x" bullet + text, ScreenTip-like */
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  margin: 3px 0 0;
+  color: var(--fluent-error);
+  font-family: var(--fluent-font-ui);
+  font-size: var(--fluent-size-ui);
+}
+.fluent-error::before {
+  content: "\00d7";
+  flex: 0 0 13px;
+  display: grid;
+  place-items: center;
+  width: 13px; height: 13px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #f59a8a, #d0231c 60%, #a1110b);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+.fluent-error:empty { display: none; }
+/* (f) Option groups: enforced gap after the group */
+.fluent-options { display: flex; flex-direction: column; gap: 5px; margin: 2px 0 var(--fluent-space-group); padding: 0; border: 0; }
+.fluent-options--inline { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
+.fluent-option { display: flex; align-items: center; gap: 6px; font-family: var(--fluent-font-ui); font-size: var(--fluent-size-ui); }
+.fluent-options + * { margin-top: 0; }
+
+/* Push buttons in dialogs, menus' footers and the page (Office 2007 style) */
+.fluent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 75px;
+  height: 23px;
+  padding: 0 10px;
+  border: 1px solid #7e91ad;
+  border-radius: 2px;
+  background: linear-gradient(#f5f9ff 0%, #e4edfa 45%, #d4e2f6 50%, #e3edfb 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.8);
+  color: var(--fluent-text);
+  font-family: var(--fluent-font-ui);
+  font-size: var(--fluent-size-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--fluent-fade), border-color var(--fluent-fade);
+}
+.fluent-btn svg { width: 16px; height: 16px; }
+.fluent-btn:hover { border-color: #c2a26e; background: var(--fluent-hover-bg); transition: none; }
+.fluent-btn:active { border-color: #8b6b3a; background: var(--fluent-pressed-bg); }
+.fluent-btn--default { border-color: #3c5d93; box-shadow: inset 0 0 0 1px #9fc3f0; }
+.fluent-btn:disabled { color: var(--fluent-text-disabled); border-color: #b5bfcc; background: #eef1f5; box-shadow: none; }
+.fluent-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.fluent-buttons--start { justify-content: flex-start; }
+
+/* ==================================================================
+ * 9. Dialog box & alert (frame in the Office title-bar gradient)
+ * ================================================================ */
+.fluent-dialog {
+  width: min(440px, calc(100% - 24px));
+  max-width: none;
+  padding: 0;
+  border: 1px solid var(--fluent-frame);
+  border-radius: 6px 6px 3px 3px;
+  background: #e4ecf7;
+  box-shadow: 0 6px 18px rgba(0, 20, 60, .45);
+  color: var(--fluent-text);
+  font-family: var(--fluent-font-ui);
+  font-size: var(--fluent-size-ui);
+}
+.fluent-dialog--wide { width: min(560px, calc(100% - 24px)); }
+.fluent-dialog::backdrop { background: rgba(30, 50, 90, .25); }
+.fluent-dialog__titlebar {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 2px 0 8px;
+  background: var(--fluent-titlebar);
+  border-bottom: 1px solid var(--fluent-titlebar-line);
+}
+.fluent-dialog__title { flex: 1 1 auto; margin: 0; font-size: var(--fluent-size-ui); font-weight: 400; color: var(--fluent-text-ui); }
+.fluent-dialog__body { margin: 4px; padding: 10px 12px 12px; border: 1px solid #a3bde0; background: linear-gradient(#ffffff, #f3f7fc 70%, #e8f0fa); }
+.fluent-alert__row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.fluent-alert__icon { flex: 0 0 32px; width: 32px; height: 32px; }
+.fluent-alert__msg { margin: 0; font-size: var(--fluent-size-ui); line-height: 1.45; }
+.fluent-alert__msg strong { display: block; margin-bottom: 4px; color: var(--fluent-text-menu); font-size: 13px; }
+
+/* ==================================================================
+ * 10. Status bar with view buttons and zoom slider (pp. 78–79)
+ * ================================================================ */
+.fluent-statusbar {
+  display: flex;
+  align-items: stretch;
+  height: var(--fluent-status-h);
+  border-top: 1px solid #5b79ab;
+  color: var(--fluent-status-ink);
+  font-size: var(--fluent-size-ui-small);
+}
+.fluent-statusbar__left {
+  display: flex;
+  align-items: center;                /* one row, vertically centred */
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--fluent-status-left);
+  box-shadow: inset 0 1px 0 #ffffff;
+  white-space: nowrap;
+}
+.fluent-statusbar__item { padding: 0 9px; border-right: 1px solid #9cb6da; box-shadow: 1px 0 0 #ffffff; line-height: 20px; }
+.fluent-statusbar__right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 14px 0 6px;
+  border-left: 1px solid #7896c3;
+  background:
+    radial-gradient(circle, #6a87b4 0.8px, transparent 1.2px) right 2px bottom 2px / 4px 4px no-repeat,
+    radial-gradient(circle, #6a87b4 0.8px, transparent 1.2px) right 6px bottom 2px / 4px 4px no-repeat,
+    radial-gradient(circle, #6a87b4 0.8px, transparent 1.2px) right 2px bottom 6px / 4px 4px no-repeat,
+    var(--fluent-status-right);
+  box-shadow: inset 0 1px 0 #d6e6fb;
+  white-space: nowrap;
+}
+.fluent-viewbtn {
+  display: grid;
+  place-items: center;
+  width: 22px; height: 19px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+}
+.fluent-viewbtn svg { width: 14px; height: 14px; }
+.fluent-viewbtn:hover { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); }
+.fluent-viewbtn[aria-pressed="true"] { border-color: var(--fluent-checked-border); background: var(--fluent-checked-bg); }
+.fluent-zoom { display: flex; align-items: center; gap: 3px; margin-left: 6px; }
+.fluent-zoom__value { min-width: 34px; padding: 0 3px; border: 0; background: transparent; color: var(--fluent-status-ink); font-size: var(--fluent-size-ui-small); text-align: right; }
+.fluent-zoom__step {
+  display: grid; place-items: center;
+  width: 15px; height: 15px; padding: 0;
+  border: 1px solid #5d7db0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #ffffff, #d4e3f7 60%, #a9c3e7);
+  color: #1f3f74;
+  font: 700 12px/1 var(--fluent-font-ui);
+}
+.fluent-zoom__step:hover { border-color: #c2a26e; background: radial-gradient(circle at 50% 30%, #fffbe0, #ffd54f); }
+.fluent-zoom__slider {
+  width: 104px;
+  height: 15px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+          appearance: none;
+}
+.fluent-zoom__slider::-webkit-slider-runnable-track {
+  height: 15px;
+  background:
+    linear-gradient(#2c4b7c, #2c4b7c) center / 1px 7px no-repeat,
+    linear-gradient(#2c4b7c, #2c4b7c) center / 100% 1px no-repeat;
+  box-shadow: none;
+}
+.fluent-zoom__slider::-moz-range-track { height: 1px; background: #2c4b7c; }
+.fluent-zoom__slider::-webkit-slider-thumb {
+  width: 9px; height: 13px; margin-top: 1px;
+  border: 1px solid #2c4b7c;
+  border-radius: 1px 1px 4px 4px / 1px 1px 6px 6px;
+  background: linear-gradient(#ffffff, #c9dbf3);
+  -webkit-appearance: none;
+          appearance: none;
+}
+.fluent-zoom__slider::-moz-range-thumb { width: 8px; height: 12px; border: 1px solid #2c4b7c; border-radius: 1px 1px 4px 4px; background: linear-gradient(#ffffff, #c9dbf3); }
+.fluent-zoom__slider:hover::-webkit-slider-thumb { background: linear-gradient(#fffbe0, #ffd54f); }
+
+/* ==================================================================
+ * 10b. Static states, drop-down list, menu extras, selected table row
+ * ================================================================ */
+/* Pressed push button drawn statically (same as :active) */
+.fluent-btn--pressed { border-color: #8b6b3a; background: var(--fluent-pressed-bg); }
+/* Ribbon control whose drop-down is open stays pressed-orange (p. 31) */
+.fluent-btn-large[aria-expanded="true"], .fluent-btn-small[aria-expanded="true"] { border-color: var(--fluent-pressed-border); background: var(--fluent-pressed-bg); }
+/* Menu drawn in the flow (under its control, or in documentation) instead of floating */
+.fluent-menu--inline { position: relative; z-index: auto; }
+/* Keyboard shortcut, right-aligned in grey; submenu arrow at the right edge */
+.fluent-menu__shortcut { margin-left: auto; padding-left: 24px; color: #4c4c4c; }
+.fluent-menu__item:disabled .fluent-menu__shortcut { color: var(--fluent-text-disabled); }
+.fluent-menu__item--sub::after {
+  content: "";
+  position: absolute;
+  right: 6px; top: 50%;
+  margin-top: -4px;
+  border: 4px solid transparent;
+  border-left: 4px solid #3c4f6b;
+  border-right: 0;
+}
+/* Open list of a combo box / select: white, grey menu border, orange highlight on the current item */
+.fluent-dropdown {
+  min-width: 140px;
+  margin: 0;
+  padding: 1px;
+  list-style: none;
+  border: 1px solid var(--fluent-menu-border);
+  background: #ffffff;
+  box-shadow: 2px 2px 4px rgba(0,0,0,.3);
+  font-size: var(--fluent-size-ui);
+}
+.fluent-dropdown__option {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--fluent-text);
+  white-space: nowrap;
+}
+.fluent-dropdown__option:hover,
+.fluent-dropdown__option[aria-selected="true"] { border-color: var(--fluent-hover-border); background: var(--fluent-hover-bg); }
+.fluent-dropdown__option[aria-disabled="true"] { color: var(--fluent-text-disabled); background: transparent; border-color: transparent; }
+/* Selected table row: Word's light-blue selection tint */
+.fluent-table tbody tr[aria-selected="true"] { background: #a8c6ef; box-shadow: inset 0 0 0 1px #6f97cf; }
+
+/* ==================================================================
+ * 11. Responsive
+ * ================================================================ */
+@media (max-width: 860px) {
+  .fluent-page { padding: 44px 40px 30px; }
+  .fluent-hero { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (max-width: 600px) {
+  .fluent-workspace { padding: 8px 6px 14px; }
+  .fluent-page { padding: 24px 18px 20px; zoom: 1; }
+  .fluent-doc-title { font-size: 28px; }
+  .fluent-tab { padding-left: 7px; padding-right: 7px; }
+  .fluent-tabstrip { padding-left: 44px; }
+  .fluent-field-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .fluent-field, .fluent-select, .fluent-combo { font-size: 16px; }
+  .fluent-btn { height: 30px; }
+  .fluent-statusbar__item--wide, .fluent-zoom__slider, .fluent-viewbtn { display: none; }
+  .fluent-appmenu__panes { grid-template-columns: minmax(0, 1fr); }
+  .fluent-appmenu__right { border-top: 1px solid #c5c4c8; }
+  .fluent-title__doc, .fluent-title__dash { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fluent *, .fluent *::before, .fluent *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+  .fluent-titlebar, .fluent-tabstrip, .fluent-ribbon, .fluent-statusbar { display: none; }
+  .fluent-workspace { background: none; padding: 0; }
+  .fluent-page { box-shadow: none; width: auto; padding: 0; }
+}

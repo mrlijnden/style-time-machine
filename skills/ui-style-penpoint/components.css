@@ -1,0 +1,1652 @@
+/* ==========================================================================
+   GO PenPoint OS (1991) — Component Library
+   Built strictly on tokens.css (--pen-*). Prefix: .pen-*
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.pen {
+  margin: 0;
+  padding: var(--pen-space-5) var(--pen-space-4) var(--pen-space-6);
+  background-color: var(--pen-desk);
+  background-image: var(--pen-stipple-12);
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-base);
+  line-height: var(--pen-leading-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scoped bare links only — never leak onto component classes */
+body.pen a:not([class]) {
+  color: var(--pen-ink);
+  text-decoration: none;
+  border-bottom: 1.5px dotted var(--pen-ink);
+}
+
+body.pen a:not([class]):hover {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+body.pen :focus-visible {
+  outline: var(--pen-focus-ring);
+  outline-offset: var(--pen-focus-offset);
+}
+
+/* ---------- Outer Desktop & Notebook Shell ---------- */
+
+.pen-desktop {
+  max-width: var(--pen-notebook-max);
+  margin: 0 auto;
+}
+
+.pen-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pen-tab-width);
+  align-items: start;
+}
+
+/* Main Notebook Frame (Figure 1, p. 12; Figure 96, p. 181) */
+.pen-notebook {
+  position: relative;
+  background: var(--pen-paper);
+  border-top: 1px dotted var(--pen-ink);
+  border-left: 1px dotted var(--pen-ink);
+  border-right: var(--pen-edge-thickness) solid transparent;
+  border-bottom: var(--pen-edge-thickness) solid transparent;
+  /* Crisp 50% stippled stacked-page thickness on right & bottom */
+  background-clip: padding-box;
+  box-shadow:
+    inset -1px 0 0 var(--pen-ink),
+    inset 0 -1px 0 var(--pen-ink);
+}
+
+.pen-notebook::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(var(--pen-edge-thickness) * -1);
+  bottom: calc(var(--pen-edge-thickness) * -1);
+  width: var(--pen-edge-thickness);
+  background-color: var(--pen-paper);
+  background-image: var(--pen-stipple-50);
+  border-right: 1px solid var(--pen-ink);
+  pointer-events: none;
+}
+
+.pen-notebook::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: calc(var(--pen-edge-thickness) * -1);
+  bottom: calc(var(--pen-edge-thickness) * -1);
+  height: var(--pen-edge-thickness);
+  background-color: var(--pen-paper);
+  background-image: var(--pen-stipple-50);
+  border-bottom: 1px solid var(--pen-ink);
+  pointer-events: none;
+}
+
+/* Bottom centered solid black Notebook grip (Figure 1, shot_1) */
+.pen-notebook__grip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--pen-edge-thickness) * -1 - 1px);
+  transform: translateX(-50%);
+  width: 40px;
+  height: 5px;
+  background: var(--pen-ink);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Title Line & Page Turn Control (<1>) ---------- */
+
+.pen-titleline {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 36px;
+  padding: var(--pen-space-1) var(--pen-space-3);
+  border-bottom: 1px dotted var(--pen-ink);
+  background: var(--pen-paper);
+}
+
+.pen-titleline__left {
+  display: flex;
+  align-items: center;
+  gap: var(--pen-space-2);
+  font-size: var(--pen-text-xs);
+  font-family: var(--pen-font-mono);
+  color: var(--pen-grey-dark);
+}
+
+.pen-titleline__title {
+  margin: 0;
+  font-size: var(--pen-text-md);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pen-titleline__turn {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--pen-font-mono);
+  font-size: var(--pen-text-sm);
+}
+
+.pen-titleline__arrow {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--pen-ink);
+  font-family: var(--pen-font-mono);
+  font-size: var(--pen-text-md);
+  line-height: 1;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+.pen-titleline__arrow:hover:not(:disabled) {
+  border-color: var(--pen-ink);
+  background-image: var(--pen-stipple-25);
+}
+
+.pen-titleline__arrow:active:not(:disabled) {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+.pen-titleline__arrow:disabled {
+  color: var(--pen-grey-light);
+  cursor: default;
+}
+
+.pen-titleline__num {
+  min-width: 1.5ch;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ---------- Menu Line & Tap-Tap Menus (Ch. 5, shot_3) ---------- */
+
+.pen-menubar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pen-space-1);
+  padding: 3px var(--pen-space-3) 4px;
+  background: var(--pen-paper);
+  /* Classic PenPoint double dotted line beneath Menu Line (shot_1, Fig. 96) */
+  border-bottom: 1px dotted var(--pen-ink);
+  box-shadow: 0 2px 0 var(--pen-paper), 0 3px 0 0 transparent;
+}
+
+.pen-menubar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  border-bottom: 1px dotted var(--pen-ink);
+  pointer-events: none;
+}
+
+.pen-menubar__wrap {
+  position: relative;
+}
+
+.pen-menubar__btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-sm);
+  font-weight: 400;
+  padding: 4px 10px;
+  min-height: 30px;
+  cursor: pointer;
+}
+
+.pen-menubar__btn:hover {
+  border-bottom: 1px dotted var(--pen-ink);
+}
+
+/* Active open menu heading gets 50% stippled rectangle (shot_3) */
+.pen-menubar__btn[aria-expanded="true"] {
+  background-color: var(--pen-paper);
+  background-image: var(--pen-stipple-50);
+  font-weight: 700;
+  color: var(--pen-ink);
+  text-shadow:
+    1px 0 0 var(--pen-paper),
+    -1px 0 0 var(--pen-paper),
+    0 1px 0 var(--pen-paper),
+    0 -1px 0 var(--pen-paper);
+}
+
+.pen-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  min-width: 196px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--pen-paper);
+  border: var(--pen-border-hair);
+  box-shadow: var(--pen-shadow-menu);
+}
+
+.pen-menu[hidden] {
+  display: none;
+}
+
+/* In-flow menu: a pop-up checklist or menu drawn open where it is anchored,
+   without absolute positioning (docs, specimens, a pop-up under its field) */
+.pen-menu--inline {
+  position: static;
+  margin-top: 4px;
+}
+
+.pen-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pen-space-3);
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-sm);
+  text-align: left;
+  padding: 6px 14px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.pen-menu__item:hover:not(:disabled) {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+.pen-menu__item:disabled {
+  color: var(--pen-disabled);
+  cursor: default;
+}
+
+.pen-menu__sep {
+  margin: 5px 10px;
+  border: 0;
+  border-top: 1px dotted var(--pen-ink);
+}
+
+/* Checklists inside menus (shot_3: single dotted line = exclusive, double = multi) */
+.pen-menu__group {
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pen-menu__check {
+  display: grid;
+  grid-template-columns: 24px 8px 1fr;
+  align-items: center;
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-sm);
+  text-align: left;
+  padding: 5px 12px 5px 8px;
+  min-height: 30px;
+  cursor: pointer;
+}
+
+.pen-menu__check:hover {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+.pen-menu__mark {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.pen-menu__bar {
+  align-self: stretch;
+  justify-self: center;
+  width: 1px;
+  border-left: 1.5px dotted currentColor;
+}
+
+.pen-menu__group--multi .pen-menu__bar {
+  width: 5px;
+  border-left: 1.5px dotted currentColor;
+  border-right: 1.5px dotted currentColor;
+}
+
+/* ---------- Protruding Right-Edge Notebook Tabs (Figure 1, shot_1) ---------- */
+
+.pen-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 42px; /* Aligns just beneath Title Line, like Figure 1 */
+  position: relative;
+  z-index: 3;
+}
+
+.pen-tab {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pen-tab-width);
+  min-height: 88px;
+  padding: 12px 4px;
+  margin-left: -1px;
+  background: var(--pen-paper);
+  color: var(--pen-ink);
+  border: 1px solid var(--pen-ink);
+  border-left: 1px solid var(--pen-ink);
+  border-radius: 0 var(--pen-radius-tab) var(--pen-radius-tab) 0;
+  box-shadow: var(--pen-shadow-tab);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-xs);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  cursor: pointer;
+}
+
+.pen-tab:hover {
+  background-image: var(--pen-stipple-12);
+}
+
+.pen-tab[aria-selected="true"] {
+  font-weight: 700;
+  margin-left: calc(var(--pen-edge-thickness) * -1 - 1px);
+  width: calc(var(--pen-tab-width) + var(--pen-edge-thickness));
+  padding-left: calc(4px + var(--pen-edge-thickness));
+  border-left: 0;
+  background: var(--pen-paper);
+  background-image: none;
+  box-shadow: 2px 2px 0 var(--pen-ink);
+  z-index: 4;
+}
+
+/* ---------- Work Area & Scroll Margin (Figure 15 & Figure 96) ---------- */
+
+.pen-workarea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-top: 4px; /* Breathing room below double-dotted Menu Line */
+}
+
+.pen-page {
+  padding: var(--pen-space-5) var(--pen-space-6);
+  min-width: 0;
+}
+
+.pen-page[hidden] {
+  display: none;
+}
+
+/* PenPoint Scroll Margin — no inner divider border (p. 32: preserves paper look) */
+.pen-scrollmargin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 22px;
+  padding: 10px 4px;
+  user-select: none;
+}
+
+.pen-scrollmargin[hidden] {
+  display: none;
+}
+
+.pen-scrollmargin__arrow {
+  appearance: none;
+  background: var(--pen-paper);
+  border: 0;
+  padding: 0;
+  width: 14px;
+  height: 16px;
+  color: var(--pen-ink);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pen-scrollmargin__arrow:hover {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+.pen-scrollmargin__track {
+  position: relative;
+  flex: 1;
+  width: 4px;
+  margin: 4px 0;
+  background-image: var(--pen-stipple-50);
+  border-left: 1px dotted var(--pen-ink);
+  border-right: 1px dotted var(--pen-ink);
+}
+
+.pen-scrollmargin__thumb {
+  position: absolute;
+  top: 8%;
+  left: -2px;
+  width: 8px;
+  height: 36px;
+  background: var(--pen-paper);
+  background-image: var(--pen-stipple-75);
+  border: 1px solid var(--pen-ink);
+}
+
+/* Subtle native scrollbar styling for inner scroll panes */
+.pen-scrollpane {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px dotted var(--pen-ink);
+  padding: var(--pen-space-2) var(--pen-space-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--pen-ink) var(--pen-paper);
+}
+
+.pen-scrollpane::-webkit-scrollbar {
+  width: 10px;
+}
+
+.pen-scrollpane::-webkit-scrollbar-track {
+  background: var(--pen-paper);
+  border-left: 1px dotted var(--pen-ink);
+}
+
+.pen-scrollpane::-webkit-scrollbar-thumb {
+  background-color: var(--pen-ink);
+  border: 2px solid var(--pen-paper);
+}
+
+/* ---------- Cork Margin (Figure 96, p. 181–182) ---------- */
+
+.pen-cork {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pen-space-2);
+  padding: var(--pen-space-2) var(--pen-space-4);
+  border-top: 1px dotted var(--pen-ink);
+  margin-top: 2px;
+  background: var(--pen-paper);
+}
+
+.pen-cork::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  border-top: 1px dotted var(--pen-ink);
+}
+
+.pen-cork[hidden] {
+  display: none;
+}
+
+.pen-cork__label {
+  font-size: var(--pen-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: var(--pen-space-1);
+}
+
+.pen-cork__chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  background: var(--pen-paper);
+  color: var(--pen-ink);
+  border: 1px dotted var(--pen-ink);
+  border-radius: var(--pen-radius-pill);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-xs);
+  cursor: pointer;
+}
+
+.pen-cork__chip:hover {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+  border-style: solid;
+}
+
+/* ---------- Bottom Bookshelf Bar (Figure 1, p. 12, shot_1) ---------- */
+
+.pen-bookshelf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--pen-space-2) var(--pen-space-4);
+  padding: var(--pen-space-3) var(--pen-space-3) var(--pen-space-1);
+  margin-top: var(--pen-edge-thickness);
+  margin-right: var(--pen-tab-width);
+}
+
+.pen-bookshelf__item {
+  appearance: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 58px;
+  padding: 4px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pen-bookshelf__item:hover {
+  background: var(--pen-paper);
+  border: 1px dotted var(--pen-ink);
+}
+
+.pen-bookshelf__item:active,
+.pen-bookshelf__item[aria-pressed="true"] {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+.pen-bookshelf__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.pen-bookshelf__label {
+  line-height: 1.1;
+}
+
+/* ---------- 1-Bit Monochrome Icon Treatment (Ch. 11, p. 98) ---------- */
+
+.pen-icon {
+  display: inline-block;
+  width: var(--pen-icon-sm);
+  height: var(--pen-icon-sm);
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  vertical-align: middle;
+}
+
+.pen-icon--lg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Buttons & Hyperlink Controls (Ch. 4, pp. 22–25) ---------- */
+
+/* Stippled Grey Command Line at bottom of Option Sheets & Notes (Fig. 2, 36, 52) */
+.pen-cmdbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--pen-space-3);
+  padding: var(--pen-space-3) var(--pen-space-4);
+  background-color: var(--pen-grey-light);
+  background-image: var(--pen-stipple-25);
+  border-top: 1px solid var(--pen-ink);
+}
+
+.pen-cmdbar--center {
+  justify-content: center;
+}
+
+.pen-cmdbar--start {
+  justify-content: flex-start;
+}
+
+/* Raised Pill Button on Grey Command Line (Figure 2, p. 22) */
+.pen-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 16px;
+  border-radius: var(--pen-radius-pill);
+  border: 1px solid var(--pen-ink);
+  background-color: var(--pen-paper);
+  background-image: var(--pen-stipple-12);
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--pen-paper),
+    inset -1.5px -1.5px 0 var(--pen-ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.pen-btn:hover:not(:disabled) {
+  background-image: none;
+  background-color: var(--pen-paper);
+}
+
+.pen-btn:active:not(:disabled) {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+  box-shadow: none;
+}
+
+/* Pressed state drawn statically (docs, specimens): same inversion as :active */
+.pen-btn.is-pressed {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+  box-shadow: none;
+}
+
+.pen-btn:disabled {
+  color: var(--pen-disabled);
+  border-style: dotted;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Primary/Default command button: bold double-weight rim */
+.pen-btn--default {
+  font-weight: 700;
+  border-width: 2px;
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--pen-paper),
+    inset -1.5px -1.5px 0 var(--pen-ink),
+    0 0 0 1px var(--pen-paper);
+}
+
+/* Outlined Hyperlink Button on White Paper (Figure 3, p. 23) */
+.pen-btn--outline {
+  background: var(--pen-paper);
+  background-image: none;
+  border: 1.5px dotted var(--pen-ink);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.pen-btn--outline:hover:not(:disabled) {
+  border-style: solid;
+  background-image: var(--pen-stipple-12);
+}
+
+.pen-btn--outline:active:not(:disabled) {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+/* Square Button with Long Label (Figure 5, p. 24) */
+.pen-btn--square {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  padding: 4px 2px;
+  font-weight: 400;
+  justify-content: flex-start;
+}
+
+.pen-btn--square::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex: none;
+  background: var(--pen-paper);
+  border: 1px solid var(--pen-ink);
+  box-shadow: 2px 2px 0 var(--pen-ink);
+}
+
+.pen-btn--square:hover:not(:disabled)::before {
+  background-image: var(--pen-stipple-50);
+}
+
+.pen-btn--square:active:not(:disabled)::before {
+  background: var(--pen-ink);
+  box-shadow: none;
+}
+
+/* Half-Outlined Button inside running text (Figure 4, p. 23) */
+.pen-link-btn {
+  appearance: none;
+  display: inline;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px dotted var(--pen-ink);
+  border-right: 1.5px dotted var(--pen-ink);
+  border-bottom-right-radius: var(--pen-radius-half);
+  padding: 0 7px 1px 1px;
+  margin: 0 2px;
+  color: var(--pen-ink);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pen-link-btn:hover {
+  border-bottom-style: solid;
+  border-right-style: solid;
+  background-image: var(--pen-stipple-12);
+}
+
+.pen-link-btn:active {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+/* Button row on white paper (right-aligned by default; add --start for left) */
+.pen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--pen-space-3);
+  margin-top: var(--pen-space-5);
+}
+
+.pen-actions--start {
+  justify-content: flex-start;
+}
+
+/* ---------- Content Pattern (c): Hero / Site Header + Side Facts ---------- */
+
+.pen-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.95fr);
+  gap: var(--pen-space-5);
+  align-items: start;
+  padding-bottom: var(--pen-space-5);
+  margin-bottom: var(--pen-space-5);
+  border-bottom: 1px dotted var(--pen-ink);
+}
+
+.pen-hero__main {
+  min-width: 0;
+}
+
+.pen-hero__title {
+  margin: 0 0 var(--pen-space-2);
+  font-size: var(--pen-text-xl);
+  font-weight: 700;
+  line-height: var(--pen-leading-tight);
+  letter-spacing: -0.01em;
+}
+
+.pen-hero__lead {
+  margin: 0 0 var(--pen-space-3);
+  font-size: var(--pen-text-base);
+  line-height: var(--pen-leading-base);
+}
+
+.pen-hero__facts {
+  border: 1px dotted var(--pen-ink);
+  padding: var(--pen-space-3) var(--pen-space-4);
+  background: var(--pen-paper);
+  box-shadow: 2px 2px 0 var(--pen-ink);
+}
+
+.pen-hero__facts-title {
+  margin: 0 0 var(--pen-space-2);
+  padding-bottom: 4px;
+  border-bottom: 1px dotted var(--pen-ink);
+  font-size: var(--pen-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Sections & Table of Contents (Figure 1, p. 12) ---------- */
+
+.pen-section {
+  margin-top: var(--pen-space-5);
+}
+
+.pen-section:first-child {
+  margin-top: 0;
+}
+
+.pen-section__title {
+  margin: 0 0 var(--pen-space-3);
+  padding-bottom: 4px;
+  border-bottom: 1px dotted var(--pen-ink);
+  font-size: var(--pen-text-lg);
+  font-weight: 700;
+  line-height: var(--pen-leading-tight);
+}
+
+.pen-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pen-toc__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pen-space-2);
+  padding: 5px 4px;
+}
+
+.pen-toc__item--doc {
+  padding-left: 28px;
+}
+
+.pen-toc__btn {
+  appearance: none;
+  display: flex;
+  align-items: baseline;
+  gap: var(--pen-space-2);
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 3px 4px;
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-base);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pen-toc__btn:hover {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+.pen-toc__item--section .pen-toc__name {
+  font-weight: 700;
+}
+
+.pen-toc__leader {
+  flex: 1;
+  border-bottom: 1px dotted currentColor;
+  min-width: 24px;
+  margin: 0 6px;
+}
+
+.pen-toc__page {
+  font-family: var(--pen-font-mono);
+  font-size: var(--pen-text-base);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Content Pattern (a): Key-Value Rows (Book p. 58) ---------- */
+
+.pen-kv {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pen-kv__row {
+  display: grid;
+  grid-template-columns: minmax(110px, var(--pen-label-col)) minmax(0, 1fr);
+  gap: var(--pen-space-3);
+  align-items: baseline;
+}
+
+.pen-kv--compact .pen-kv__row {
+  grid-template-columns: minmax(84px, 102px) minmax(0, 1fr);
+  gap: var(--pen-space-2);
+  font-size: var(--pen-text-sm);
+}
+
+.pen-kv__key {
+  margin: 0;
+  font-weight: 700;
+  text-align: left; /* PenPoint p. 58: BOTH columns left-justified */
+}
+
+.pen-kv__val {
+  margin: 0;
+}
+
+/* ---------- Content Pattern (b): Price List (Body-Size Prices) ---------- */
+
+.pen-pricelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--pen-space-4);
+}
+
+.pen-pricelist__item {
+  padding-bottom: var(--pen-space-3);
+  border-bottom: 1px dotted var(--pen-ink);
+}
+
+.pen-pricelist__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pen-pricelist__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pen-space-2);
+}
+
+.pen-pricelist__name {
+  font-size: var(--pen-text-base);
+  font-weight: 700;
+}
+
+.pen-pricelist__leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--pen-ink);
+  min-width: 20px;
+}
+
+/* Prices MUST be body size, never caption size */
+.pen-pricelist__price {
+  font-family: var(--pen-font-mono);
+  font-size: var(--pen-text-base);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pen-pricelist__desc {
+  margin: 4px 0 0;
+  font-size: var(--pen-text-sm);
+  color: var(--pen-grey-dark);
+}
+
+/* ---------- Content Pattern (d): Semantic Address Block ---------- */
+
+.pen-address {
+  font-style: normal;
+  border: 1px dotted var(--pen-ink);
+  padding: var(--pen-space-4);
+  background: var(--pen-paper);
+  display: grid;
+  gap: 6px;
+}
+
+.pen-address__name {
+  font-weight: 700;
+  font-size: var(--pen-text-md);
+}
+
+.pen-address__link {
+  color: var(--pen-ink);
+  font-family: var(--pen-font-mono);
+  font-size: var(--pen-text-sm);
+  text-decoration: none;
+  border-bottom: 1.5px dotted var(--pen-ink);
+  justify-self: start;
+}
+
+.pen-address__link:hover {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+/* ---------- Form Controls (Ch. 4, 6; Patterns e & f) ---------- */
+
+.pen-form {
+  display: grid;
+  gap: var(--pen-space-4);
+}
+
+.pen-form__legend {
+  margin: 0;
+  font-size: var(--pen-text-sm);
+  color: var(--pen-grey-dark);
+}
+
+.pen-req {
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+/* Standard Two-Column Left-Justified Row (Book p. 58) */
+.pen-field-row {
+  display: grid;
+  grid-template-columns: var(--pen-label-col) minmax(0, 1fr);
+  gap: var(--pen-space-3);
+  align-items: baseline;
+}
+
+.pen-field-row--top {
+  align-items: start;
+}
+
+.pen-label {
+  font-size: var(--pen-text-sm);
+  font-weight: 700;
+  text-align: left;
+  padding-top: 4px;
+}
+
+.pen-field-col {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Fill-in Field: crisp dotted baseline underline (Figure 23, p. 38) */
+.pen-field,
+input[type="text"].pen-field,
+input[type="email"].pen-field,
+input[type="tel"].pen-field,
+input[type="date"].pen-field,
+input[type="time"].pen-field,
+input[type="datetime-local"].pen-field,
+textarea.pen-field {
+  width: 100%;
+  background: transparent;
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-md); /* 16px prevents mobile Safari zoom */
+  line-height: 1.4;
+  padding: 4px 2px 3px;
+  border: 0;
+  border-bottom: 1.5px dotted var(--pen-ink);
+  border-radius: 0;
+}
+
+textarea.pen-field,
+.pen-field--boxed {
+  border: 1px dotted var(--pen-ink);
+  padding: 8px 10px;
+  background: var(--pen-paper);
+}
+
+.pen-field:focus {
+  outline: none;
+  border-bottom: 2px solid var(--pen-ink);
+}
+
+textarea.pen-field:focus,
+.pen-field--boxed:focus {
+  border: 2px solid var(--pen-ink);
+}
+
+.pen-field[aria-invalid="true"] {
+  border-bottom: 2px solid var(--pen-ink);
+  background: var(--pen-error-bg);
+}
+
+.pen-field:disabled {
+  color: var(--pen-disabled);
+  border-bottom-color: var(--pen-disabled);
+}
+
+/* Inline validation error (Pattern e) */
+.pen-error {
+  margin: 2px 0 0;
+  font-size: var(--pen-text-sm);
+  font-weight: 600;
+  color: var(--pen-ink);
+  padding: 3px 8px;
+  border-left: 3px solid var(--pen-ink);
+  background: var(--pen-error-bg);
+}
+
+.pen-error[hidden] {
+  display: none;
+}
+
+/* Overwrite Field: individual U-shaped dotted character-comb boxes (Fig. 22, p. 37) */
+.pen-comb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.pen-comb__cell {
+  width: 30px;
+  height: 32px;
+  text-align: center;
+  font-family: var(--pen-font-mono);
+  font-size: var(--pen-text-md);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--pen-ink);
+  background: var(--pen-paper);
+  border: 0;
+  border-left: 1px dotted var(--pen-ink);
+  border-bottom: 1.5px dotted var(--pen-ink);
+  padding: 0;
+}
+
+.pen-comb__cell:last-child {
+  border-right: 1px dotted var(--pen-ink);
+}
+
+.pen-comb__cell:focus {
+  outline: none;
+  border-bottom: 2px solid var(--pen-ink);
+  background: var(--pen-error-bg);
+}
+
+.pen-comb__sep {
+  padding: 0 5px;
+  font-family: var(--pen-font-mono);
+  font-weight: 700;
+}
+
+/* Pop-up Checklist (Figure 9, p. 27; Figure 36, p. 51) */
+.pen-popup-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.pen-popup-select::before {
+  content: "▸";
+  position: absolute;
+  left: 2px;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.pen-popup-select select {
+  appearance: none;
+  background: transparent;
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-md);
+  border: 0;
+  border-bottom: 1.5px dotted var(--pen-ink);
+  padding: 4px 12px 3px 20px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.pen-popup-select select:focus {
+  outline: none;
+  border-bottom: 2px solid var(--pen-ink);
+}
+
+/* Pattern (f): PenPoint Checklists (Single = 1 dotted line; Multi = 2 dotted lines) */
+.pen-checklist {
+  margin: 0 0 var(--pen-group-gap);
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 2px;
+}
+
+/* Enforced documented spacing after option groups even inside a grid */
+.pen-field-row:has(.pen-checklist) {
+  margin-bottom: calc(var(--pen-group-gap) - var(--pen-space-4));
+}
+
+.pen-checklist__opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 10px minmax(0, 1fr);
+  align-items: center;
+  min-height: 28px;
+  cursor: pointer;
+  font-size: var(--pen-text-sm);
+}
+
+.pen-checklist__opt input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.pen-checklist__mark {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  visibility: hidden;
+}
+
+.pen-checklist__opt input:checked + .pen-checklist__mark {
+  visibility: visible;
+}
+
+.pen-checklist__opt input:focus-visible ~ .pen-checklist__text {
+  outline: var(--pen-focus-ring);
+  outline-offset: 2px;
+}
+
+.pen-checklist__bar {
+  align-self: stretch;
+  justify-self: center;
+  width: 1px;
+  border-left: 1.5px dotted var(--pen-ink);
+}
+
+.pen-checklist--multi .pen-checklist__bar {
+  width: 5px;
+  border-left: 1.5px dotted var(--pen-ink);
+  border-right: 1.5px dotted var(--pen-ink);
+}
+
+.pen-checklist__text {
+  padding: 2px 4px;
+}
+
+.pen-checklist__opt:hover .pen-checklist__text {
+  text-decoration: underline dotted;
+}
+
+/* Unavailable choice: greyed text, no checkmark tap (p. 45: disable, don't hide) */
+.pen-checklist__opt:has(input:disabled) {
+  color: var(--pen-disabled);
+  cursor: default;
+}
+
+.pen-checklist__opt:has(input:disabled) .pen-checklist__bar {
+  border-color: var(--pen-disabled);
+}
+
+/* Standalone Dotted Checkbox (Figure 11, p. 28) */
+.pen-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pen-space-2);
+  font-size: var(--pen-text-sm);
+  min-height: 30px;
+  cursor: pointer;
+  margin-bottom: var(--pen-group-gap);
+}
+
+.pen-checkbox input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+  border: 1.5px dotted var(--pen-ink);
+  background: var(--pen-paper);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pen-checkbox input:checked::after {
+  content: "✓";
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pen-ink);
+}
+
+.pen-checkbox:has(input:disabled) {
+  color: var(--pen-disabled);
+  cursor: default;
+}
+
+.pen-checkbox input:disabled {
+  border-color: var(--pen-disabled);
+  cursor: default;
+}
+
+/* ---------- Boxed List / Palette (Figure 13, p. 29; shot_4) ---------- */
+
+.pen-boxed-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pen-space-2);
+}
+
+.pen-boxed-opt {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pen-space-2);
+  padding: 6px 10px;
+  background: var(--pen-paper);
+  color: var(--pen-ink);
+  border: 1px dotted var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-sm);
+  cursor: pointer;
+}
+
+.pen-boxed-opt[aria-pressed="true"] {
+  border: 2px solid var(--pen-ink);
+  font-weight: 700;
+}
+
+.pen-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--pen-ink);
+  flex: none;
+}
+
+.pen-swatch--0 { background: var(--pen-paper); }
+.pen-swatch--25 { background-color: var(--pen-paper); background-image: var(--pen-stipple-25); }
+.pen-swatch--50 { background-color: var(--pen-paper); background-image: var(--pen-stipple-50); }
+.pen-swatch--100 { background: var(--pen-ink); }
+
+/* ---------- Pen Gestures Quick-Card (Ch. 3, p. 17) ---------- */
+
+.pen-gestures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--pen-space-2);
+}
+
+.pen-gesture {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--pen-space-2);
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--pen-paper);
+  color: var(--pen-ink);
+  border: 1px dotted var(--pen-ink);
+  text-align: left;
+  font-family: var(--pen-font-sans);
+  cursor: pointer;
+}
+
+.pen-gesture:hover {
+  border-style: solid;
+  box-shadow: 2px 2px 0 var(--pen-ink);
+}
+
+.pen-gesture__glyph {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--pen-ink);
+  font-family: var(--pen-font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pen-gesture__name {
+  display: block;
+  font-size: var(--pen-text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pen-gesture__desc {
+  display: block;
+  font-size: var(--pen-text-xs);
+  color: var(--pen-grey-dark);
+  line-height: 1.25;
+}
+
+/* ---------- Monochrome Data Table ---------- */
+
+.pen-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pen-text-sm);
+}
+
+.pen-table th,
+.pen-table td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px dotted var(--pen-ink);
+}
+
+.pen-table th {
+  font-weight: 700;
+  border-bottom: 2px solid var(--pen-ink);
+}
+
+.pen-table td:last-child,
+.pen-table th:last-child {
+  text-align: right;
+  font-family: var(--pen-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Option Sheet & Confirmation Note (<dialog>) ---------- */
+
+.pen-sheet,
+.pen-note {
+  padding: 0;
+  width: min(460px, calc(100% - 24px));
+  background: var(--pen-paper);
+  color: var(--pen-ink);
+  border: 4px solid transparent;
+  /* Stippled bezel ring shows through the transparent border (Fig. 36, Fig. 52) */
+  background-color: var(--pen-paper);
+  background-image: var(--pen-stipple-50);
+  background-origin: border-box;
+  outline: 1px solid var(--pen-ink);
+  box-shadow: 5px 5px 0 var(--pen-ink);
+  overflow: visible;
+}
+
+.pen-sheet::backdrop,
+.pen-note::backdrop {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+/* Stippled outer bezel ring like Figure 36 & Figure 52 */
+.pen-sheet__frame,
+.pen-note__frame {
+  position: relative;
+  background: var(--pen-paper);
+  border: 1px solid var(--pen-ink);
+}
+
+/* Diagonal peel/close corner at top-left (shot_2, shot_4) */
+.pen-peel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(135deg, var(--pen-grey-light) 0 48%, var(--pen-ink) 48% 54%, transparent 54%);
+  cursor: pointer;
+}
+
+.pen-peel:hover {
+  background: linear-gradient(135deg, var(--pen-ink) 0 50%, transparent 50%);
+}
+
+.pen-sheet__hdr,
+.pen-note__hdr {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 32px;
+  border-bottom: 1px dotted var(--pen-ink);
+  font-size: var(--pen-text-md);
+  font-weight: 600;
+}
+
+.pen-sheet__hdr::after,
+.pen-note__hdr::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  border-bottom: 1px dotted var(--pen-ink);
+}
+
+/* Confirmation & Error Notes use italic header: "Note from PenPoint..." (Fig. 52) */
+.pen-note__hdr {
+  justify-content: flex-start;
+  padding-left: 16px;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.pen-sheet__cat {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dotted var(--pen-ink);
+  color: var(--pen-ink);
+  font-family: var(--pen-font-sans);
+  font-size: var(--pen-text-md);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 1px 4px;
+}
+
+.pen-sheet__body {
+  padding: var(--pen-space-5) var(--pen-space-5) var(--pen-space-4);
+}
+
+.pen-note__msg {
+  margin: 0;
+  padding: var(--pen-space-5);
+  font-size: var(--pen-text-base);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ---------- Quiet Document Footer ---------- */
+
+.pen-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--pen-space-2);
+  padding: var(--pen-space-2) var(--pen-space-4);
+  border-top: 1px dotted var(--pen-ink);
+  font-size: var(--pen-text-xs);
+  color: var(--pen-grey-dark);
+}
+
+/* ---------- Responsive Adaptation (Tablet -> Mobile) ---------- */
+
+@media (max-width: 720px) {
+  body.pen {
+    padding: var(--pen-space-2);
+  }
+
+  /* Protruding right tabs become a horizontal top binder tab strip on phones */
+  .pen-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pen-tabs {
+    order: -1;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-top: 0;
+    padding-left: 4px;
+    gap: 3px;
+  }
+
+  .pen-tab {
+    writing-mode: horizontal-tb;
+    width: auto;
+    min-height: 36px;
+    padding: 6px 12px;
+    margin-left: 0;
+    margin-bottom: -1px;
+    border-radius: var(--pen-radius-tab) var(--pen-radius-tab) 0 0;
+    border-bottom: 1px solid var(--pen-ink);
+    box-shadow: 1px -1px 0 var(--pen-ink);
+    white-space: nowrap;
+  }
+
+  .pen-tab[aria-selected="true"] {
+    width: auto;
+    margin-left: 0;
+    padding-left: 12px;
+    border-left: 1px solid var(--pen-ink);
+    border-bottom: 1px solid var(--pen-paper);
+    box-shadow: none;
+  }
+
+  .pen-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pen-page {
+    padding: var(--pen-space-4);
+  }
+
+  .pen-field-row,
+  .pen-kv__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .pen-bookshelf {
+    margin-right: 0;
+    gap: var(--pen-space-2);
+  }
+
+  .pen-titleline__left {
+    display: none;
+  }
+
+  .pen-titleline {
+    grid-template-columns: 1fr auto;
+  }
+
+  .pen-titleline__title {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

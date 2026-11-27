@@ -1,0 +1,179 @@
+/*
+ * Windows 95 design tokens
+ * Built from "The Windows Interface Guidelines for Software Design" (Microsoft, 1995).
+ * See SOURCES.md for where every value came from (stated / observed / convention / derived).
+ *
+ * Naming follows the guide's own system-colour vocabulary:
+ *   button face, button highlight, button shadow, window frame, highlight, ...
+ */
+
+:root {
+  /* ---------------------------------------------------------------
+   * 1. System colours (the default "Windows Standard" scheme)
+   * ------------------------------------------------------------- */
+  --w95-face: #c0c0c0;            /* button face: surfaces, dialogs, menus, toolbars */
+  --w95-highlight: #ffffff;       /* button highlight: lit bevel edge */
+  --w95-shadow: #808080;          /* button shadow: shaded bevel edge */
+  --w95-frame: #000000;           /* window frame: darkest bevel edge, outlines */
+
+  --w95-window: #ffffff;          /* interior of fields, lists, documents */
+  --w95-window-text: #000000;     /* text on window and face */
+  --w95-gray-text: #808080;       /* unavailable (disabled) text: engraved shadow colour */
+
+  --w95-select: #000080;          /* system highlight: selected items, menu tracking */
+  --w95-select-text: #ffffff;     /* highlighted text */
+
+  --w95-title: #000080;           /* active title bar */
+  --w95-title-text: #ffffff;
+  --w95-title-inactive: #808080;  /* inactive title bar */
+  --w95-title-inactive-text: #c0c0c0;
+
+  --w95-desktop: #008080;         /* default desktop teal; use as page backdrop */
+  --w95-desktop-text: #ffffff;    /* 4.77:1 on teal */
+  --w95-tooltip: #ffffe1;         /* tooltip / info background */
+  --w95-link: #000080;            /* web addition: links in body copy (navy, underlined) */
+  --w95-link-visited: #800080;    /* web addition: standard 16-colour purple */
+
+  /* 16-colour VGA accents, for sparing use (icons, charts, status) */
+  --w95-maroon: #800000;
+  --w95-green: #008000;
+  --w95-olive: #808000;
+  --w95-purple: #800080;
+  --w95-red: #ff0000;
+  --w95-yellow: #ffff00;
+  --w95-blue: #0000ff;
+  --w95-teal: #008080;
+
+  /* Dither used for option-set buttons and scroll-bar tracks:
+     a 1px checkerboard of button face and button highlight. */
+  --w95-dither: conic-gradient(
+      var(--w95-highlight) 0 25%, var(--w95-face) 0 50%,
+      var(--w95-highlight) 0 75%, var(--w95-face) 0) 0 0 / 2px 2px;
+
+  /* ---------------------------------------------------------------
+   * 2. Border styles (Visual Design chapter, "Basic Border Styles")
+   *    Each is a stack of 1px inset box-shadows, outer ring first.
+   *    Light comes from the upper left.
+   * ------------------------------------------------------------- */
+
+  /* Window border = raised outer (face / frame) + raised inner (highlight / shadow).
+     Windows, menus, scroll arrows, panels. */
+  --w95-bevel-window:
+    inset -1px -1px var(--w95-frame),
+    inset 1px 1px var(--w95-face),
+    inset -2px -2px var(--w95-shadow),
+    inset 2px 2px var(--w95-highlight);
+
+  /* Button up = raised outer button (highlight / frame) + raised inner button (face / shadow).
+     The top-left colours of the two rings are swapped compared with the window border. */
+  --w95-bevel-button:
+    inset -1px -1px var(--w95-frame),
+    inset 1px 1px var(--w95-highlight),
+    inset -2px -2px var(--w95-shadow),
+    inset 2px 2px var(--w95-face);
+
+  /* Button down = sunken outer button (frame / highlight) + sunken inner button (shadow / face).
+     Also used for read-only areas. Pair with a 1px down-right label shift. */
+  --w95-bevel-button-pressed:
+    inset -1px -1px var(--w95-highlight),
+    inset 1px 1px var(--w95-frame),
+    inset -2px -2px var(--w95-face),
+    inset 2px 2px var(--w95-shadow);
+
+  /* Default button: the normal button bevel wrapped in an extra 1px window-frame ring
+     ("bold outline"). */
+  --w95-bevel-button-default:
+    inset 0 0 0 1px var(--w95-frame),
+    inset -2px -2px var(--w95-frame),
+    inset 2px 2px var(--w95-highlight),
+    inset -3px -3px var(--w95-shadow),
+    inset 3px 3px var(--w95-face);
+
+  --w95-bevel-button-default-pressed:
+    inset 0 0 0 1px var(--w95-frame),
+    inset 0 0 0 2px var(--w95-shadow);
+
+  /* Field = sunken outer (shadow / highlight) + sunken inner (frame / face).
+     Text boxes, check boxes, list boxes, drop-downs, wells, work areas. */
+  --w95-bevel-field:
+    inset -1px -1px var(--w95-highlight),
+    inset 1px 1px var(--w95-shadow),
+    inset -2px -2px var(--w95-face),
+    inset 2px 2px var(--w95-frame);
+
+  /* Status field = sunken outer only. Status-bar panes, live read-only values. */
+  --w95-bevel-status:
+    inset -1px -1px var(--w95-highlight),
+    inset 1px 1px var(--w95-shadow);
+
+  /* Grouping = sunken outer + raised inner: an etched line.
+     Group boxes, menu separators, horizontal rules. */
+  --w95-bevel-group:
+    inset -1px -1px var(--w95-highlight),
+    inset 1px 1px var(--w95-shadow),
+    inset -2px -2px var(--w95-shadow),
+    inset 2px 2px var(--w95-highlight);
+
+  /* Thin raised edge (raised inner only) for toolbar buttons on hover-less flat bars. */
+  --w95-bevel-thin: inset -1px -1px var(--w95-shadow), inset 1px 1px var(--w95-highlight);
+  --w95-bevel-thin-pressed: inset -1px -1px var(--w95-highlight), inset 1px 1px var(--w95-shadow);
+
+  /* ---------------------------------------------------------------
+   * 3. Typography
+   *    Original: MS Sans Serif 8pt everywhere; title bar 8pt bold.
+   *    8pt at 96 dpi = 10.67px. Substitutes are freely licensed.
+   * ------------------------------------------------------------- */
+  --w95-font-ui: "Arimo", Arial, "Liberation Sans", "Helvetica Neue", Helvetica, sans-serif;
+  --w95-font-mono: "Cousine", "Courier New", "Liberation Mono", monospace;
+
+  --w95-text-ui: 11px;        /* faithful 8pt: chrome, menus, labels, status bar */
+  --w95-text-ui-web: 13px;    /* recommended on the web for controls/labels */
+  --w95-text-body: 15px;      /* long-form reading copy on websites */
+  --w95-text-heading: 20px;   /* page/section headings (bold, never larger than ~2x body) */
+  --w95-text-display: 28px;   /* one hero line at most */
+  --w95-weight-regular: 400;
+  --w95-weight-bold: 700;     /* title bars, default menu item, emphasis only */
+  --w95-leading-ui: 1.25;
+  --w95-leading-body: 1.5;
+
+  /* ---------------------------------------------------------------
+   * 4. Dialog units -> pixels
+   *    1 horizontal DLU = 1/4 average char width; 1 vertical DLU = 1/8 char height.
+   *    For 8pt MS Sans Serif at 96 dpi the base units are 6 x 13 px, so
+   *    1 hDLU = 1.5px and 1 vDLU = 1.625px.
+   * ------------------------------------------------------------- */
+  --w95-dlu-x: 1.5px;
+  --w95-dlu-y: 1.625px;
+
+  --w95-space-margin: 11px;       /* 7 DLU: window/dialog edge to content (10.5 x 11.4px) */
+  --w95-space-control: 6px;       /* 4 DLU: minimum gap between controls (6 x 6.5px) */
+  --w95-space-related: 3px;       /* label-to-control and tight pairs (~2 DLU) */
+  --w95-space-group: 16px;        /* web addition: gap between groups / sections */
+  --w95-space-section: 32px;      /* web addition: between page sections */
+
+  --w95-control-height: 23px;     /* 14 vDLU: single-line controls, command buttons */
+  --w95-button-width: 75px;       /* 50 hDLU: minimum command-button width (convention) */
+  --w95-toolbar-button: 24px 22px;/* stated: 24 x 22 px small toolbar button */
+  --w95-toolbar-button-lg: 32px 30px;
+  --w95-check-size: 13px;         /* check box / option button glyph box */
+  --w95-titlebar-height: 18px;    /* observed */
+  --w95-caption-button: 16px 14px;/* observed: minimise / maximise / close */
+  --w95-scrollbar: 16px;          /* observed: scroll bar width and arrow buttons */
+  --w95-menu-item-pad: 3px 20px 3px 20px; /* observed: room for check mark left, arrow right */
+  --w95-dialog-max-w: 395px;      /* 263 DLU, guide maximum for secondary windows */
+
+  /* ---------------------------------------------------------------
+   * 5. Focus
+   *    Dotted 1px rectangle, at least 1px clear of the content it marks.
+   * ------------------------------------------------------------- */
+  --w95-focus-color: var(--w95-frame);
+  --w95-focus-style: dotted;
+  --w95-focus-width: 1px;
+  --w95-focus-inset: -4px;        /* inside a command button */
+
+  /* ---------------------------------------------------------------
+   * 6. Shape and motion
+   * ------------------------------------------------------------- */
+  --w95-radius: 0;                /* everything is square */
+  --w95-transition: 0s;           /* state changes are instant */
+}

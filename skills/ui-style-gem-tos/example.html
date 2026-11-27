@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taktwerk MIDI &amp; Synth Lab — Atari GEM / TOS Demo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page layout grid only (unprefixed classes are strictly layout helpers) */
+  .desk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (min-width: 820px) {
+    .desk-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 520px) {
+    .field-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .bench-note {
+    margin: 0 0 10px;
+    font-size: var(--gem-text-s);
+  }
+  .unfold-box {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--gem-border);
+  }
+</style>
+</head>
+<body class="gem">
+<a class="gem-skip" href="#main">Skip to studio workspace</a>
+
+<!-- Top GEM Menu Bar (Desk / App title in ALL CAPS + File, Bench, Catalog, Options, Help) -->
+<header class="gem-menubar" role="banner">
+  <nav aria-label="GEM menu bar">
+    <ul class="gem-menubar__list" role="menubar">
+      <li class="gem-menubar__item" role="none">
+        <button class="gem-menubar__trigger gem-menubar__trigger--desk" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-desk">TAKTWERK</button>
+        <ul class="gem-menu" id="menu-desk" role="menu" hidden>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" data-open-alert="about"><span>About Taktwerk…</span></button></li>
+          <li role="separator" class="gem-menu__sep"></li>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" id="menu-toggle-mono"><span>SM124 Mono Mode</span><span class="gem-menu__key">^M</span></button></li>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" data-open-alert="midi"><span>MIDI Clock Check…</span></button></li>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" disabled aria-disabled="true"><span>Floppy Format…</span></button></li>
+        </ul>
+      </li>
+      <li class="gem-menubar__item" role="none">
+        <button class="gem-menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-file">File</button>
+        <ul class="gem-menu" id="menu-file" role="menu" hidden>
+          <li role="none"><a class="gem-menu__item" role="menuitem" href="#intake-dialog"><span>New Repair Ticket…</span><span class="gem-menu__key">^N</span></a></li>
+          <li role="none"><a class="gem-menu__item" role="menuitem" href="#services-win"><span>Open Rate Sheet</span><span class="gem-menu__key">^O</span></a></li>
+          <li role="separator" class="gem-menu__sep"></li>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" disabled aria-disabled="true"><span>Save Patch Dump</span><span class="gem-menu__key">^S</span></button></li>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" data-open-alert="print"><span>Print Work Order…</span><span class="gem-menu__key">^P</span></button></li>
+        </ul>
+      </li>
+      <li class="gem-menubar__item" role="none">
+        <button class="gem-menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-bench">Bench</button>
+        <ul class="gem-menu" id="menu-bench" role="menu" hidden>
+          <li role="none"><a class="gem-menu__item" role="menuitem" href="#studio-win"><span>Overview &amp; Queue</span></a></li>
+          <li role="none"><a class="gem-menu__item" role="menuitem" href="#services-win"><span>Calibration &amp; Rates</span></a></li>
+          <li role="none"><a class="gem-menu__item" role="menuitem" href="#contact-win"><span>Berlin Workshop</span></a></li>
+        </ul>
+      </li>
+      <li class="gem-menubar__item" role="none">
+        <button class="gem-menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-options">Options</button>
+        <ul class="gem-menu" id="menu-options" role="menu" hidden>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" data-theme-set="color"><span>TOS Color Desktop</span></button></li>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" data-theme-set="mono"><span>SM124 Monochrome</span></button></li>
+        </ul>
+      </li>
+      <li class="gem-menubar__item" role="none">
+        <button class="gem-menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-help">Help</button>
+        <ul class="gem-menu gem-menu--right" id="menu-help" role="menu" hidden>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" data-open-alert="help"><span>Bench Intake Rules…</span><span class="gem-menu__key">Help</span></button></li>
+          <li role="none"><button class="gem-menu__item" type="button" role="menuitem" data-open-alert="stop"><span>Shipping Warning…</span></button></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+  <span class="gem-menubar__meta" id="menubar-mode">TOS 1.04 · 31250 BAUD MIDI</span>
+</header>
+
+<main class="gem-desktop" id="main">
+  <!-- Classic Atari GEM Desktop Icons (clickable shortcuts) -->
+  <div class="gem-desktop-icons" role="listbox" aria-label="Desktop drives and programs">
+    <button class="gem-icon" type="button" role="option" aria-selected="true" data-jump="#studio-win">
+      <span class="gem-icon__glyph" aria-hidden="true">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="22" height="18"/>
+          <rect x="6" y="2" width="14" height="7"/>
+          <rect x="8" y="13" width="10" height="7"/>
+          <line x1="15" y1="15" x2="15" y2="18"/>
+        </svg>
+      </span>
+      <span class="gem-icon__label">A:\BENCH</span>
+    </button>
+    <button class="gem-icon" type="button" role="option" aria-selected="false" data-jump="#services-win">
+      <span class="gem-icon__glyph" aria-hidden="true">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 5h8l2 3h12v12H2z"/>
+          <line x1="6" y1="14" x2="20" y2="14"/>
+        </svg>
+      </span>
+      <span class="gem-icon__label">RATES.INF</span>
+    </button>
+    <button class="gem-icon" type="button" role="option" aria-selected="false" data-jump="#intake-dialog">
+      <span class="gem-icon__glyph" aria-hidden="true">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="22" height="16"/>
+          <line x1="6" y1="8" x2="20" y2="8"/>
+          <line x1="6" y1="13" x2="14" y2="13"/>
+        </svg>
+      </span>
+      <span class="gem-icon__label">BOOK.PRG</span>
+    </button>
+    <button class="gem-icon" type="button" role="option" aria-selected="false" data-jump="#contact-win">
+      <span class="gem-icon__glyph" aria-hidden="true">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="13" cy="11" r="8"/>
+          <circle cx="9" cy="11" r="1.2" fill="currentColor"/>
+          <circle cx="13" cy="7" r="1.2" fill="currentColor"/>
+          <circle cx="17" cy="11" r="1.2" fill="currentColor"/>
+          <circle cx="11" cy="14" r="1.2" fill="currentColor"/>
+          <circle cx="15" cy="14" r="1.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="gem-icon__label">MIDI_LAB</span>
+    </button>
+  </div>
+
+  <!-- Primary GEM Window: Hero + Side Facts + Live Bench Queue -->
+  <section class="gem-window" id="studio-win" aria-labelledby="hero-heading">
+    <div class="gem-window__titlebar">
+      <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Show bench info" data-open-alert="about">×</button>
+      <div class="gem-window__titlewrap">
+        <span class="gem-window__title">C:\TAKTWERK\STUDIO.PRG</span>
+      </div>
+      <button class="gem-winbtn gem-winbtn--right" type="button" id="hero-shade-btn" aria-label="Toggle studio window shade" aria-expanded="true">△</button>
+      <button class="gem-winbtn gem-winbtn--right" type="button" id="theme-toggle-btn" aria-label="Toggle SM124 Monochrome mode" aria-pressed="false">◇</button>
+    </div>
+
+    <div class="gem-window__info">
+      <span>640×400 STUDIO BENCH · 6 ACTIVE UNITS · 0.1 ms MIDI JITTER TOLERANCE</span>
+      <span id="bench-clock">BERLIN KREUZBERG · OPEN TUE–SAT</span>
+    </div>
+
+    <div class="gem-toolbar" role="toolbar" aria-label="Quick studio tools">
+      <div class="gem-toolbar__group">
+        <a class="gem-toolbar__btn is-active" href="#studio-win">Bench</a>
+        <a class="gem-toolbar__btn" href="#services-win">Rates</a>
+        <a class="gem-toolbar__btn" href="#intake-dialog">Book</a>
+        <a class="gem-toolbar__btn" href="#contact-win">Contact</a>
+      </div>
+      <div class="gem-toolbar__group">
+        <button class="gem-toolbar__btn" type="button" id="toolbar-color-btn" aria-pressed="true">Color TOS</button>
+        <button class="gem-toolbar__btn" type="button" id="toolbar-mono-btn" aria-pressed="false">SM124 Mono</button>
+      </div>
+    </div>
+
+    <div class="gem-window__frame" id="hero-frame">
+      <div class="gem-window__body">
+        <!-- (c) Hero with Side Facts: <h1> lives in body; titlebar carries path chrome -->
+        <div class="gem-hero">
+          <div class="gem-hero__main">
+            <h1 class="gem-hero__title" id="hero-heading">Taktwerk MIDI &amp; Synth Lab</h1>
+            <p class="gem-hero__lead">Component-level repair, voice-card calibration, and MIDI timing diagnostics for Atari ST sequencers, 1980s analog polysynths, and hardware drum machines in Berlin-Kreuzberg.</p>
+            <div class="gem-actions gem-actions--start">
+              <a class="gem-btn gem-btn--default" href="#intake-dialog"><u>B</u>ook Bench…</a>
+              <a class="gem-btn" href="#services-win"><u>R</u>ates</a>
+              <button class="gem-btn" type="button" data-open-alert="midi"><u>T</u>est Alert</button>
+            </div>
+          </div>
+
+          <!-- Side facts stack immediately under headline on mobile -->
+          <aside class="gem-hero__facts" aria-label="Workshop hours and bench status">
+            <h2 class="gem-hero__facts-title">Bench Hours &amp; Queue</h2>
+            <dl class="gem-kv">
+              <dt>Tue – Fri</dt>
+              <dd>11:00 – 19:00</dd>
+              <dt>Saturday</dt>
+              <dd>12:00 – 16:00</dd>
+              <dt>Sun – Mon</dt>
+              <dd>Closed</dd>
+              <dt>Lead Time</dt>
+              <dd>7 – 10 workdays</dd>
+              <dt>Bench Load</dt>
+              <dd>75% (6 / 8 slots)</dd>
+            </dl>
+            <div class="gem-progress" aria-label="Current bench capacity: 75 percent">
+              <div class="gem-progress__bar">
+                <div class="gem-progress__fill" style="width: 75%;"></div>
+              </div>
+              <div class="gem-progress__ticks" aria-hidden="true">
+                <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Authentic GEM Vertical Slider Rail (gem-3.png) -->
+      <div class="gem-vslider" aria-hidden="true">
+        <span class="gem-slider__arrow">↑</span>
+        <span class="gem-slider__track"><span class="gem-slider__thumb"></span></span>
+        <span class="gem-slider__arrow">↓</span>
+      </div>
+      <!-- Authentic GEM Horizontal Slider Rail + Sizer -->
+      <div class="gem-hslider" aria-hidden="true">
+        <span class="gem-slider__arrow">←</span>
+        <span class="gem-slider__track"><span class="gem-slider__thumb"></span></span>
+        <span class="gem-slider__arrow">→</span>
+      </div>
+      <div class="gem-sizer" aria-hidden="true">◿</div>
+    </div>
+  </section>
+
+  <!-- Two-Column Workspace: Services & Directory Window + Double-Framed Intake Dialog -->
+  <div class="desk-grid">
+    <!-- Window 2: Services, Price List & Bench Directory -->
+    <section class="gem-window" id="services-win" aria-labelledby="services-title">
+      <div class="gem-window__titlebar">
+        <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Rate sheet note" data-open-alert="help">×</button>
+        <div class="gem-window__titlewrap">
+          <h2 class="gem-window__title" id="services-title">C:\TAKTWERK\RATES_AND_BENCH.INF</h2>
+        </div>
+        <button class="gem-winbtn gem-winbtn--right" type="button" aria-label="Print rate sheet" data-open-alert="print">◇</button>
+      </div>
+      <div class="gem-window__info">
+        <span>41280 bytes in 2 views · EUR incl. 19% VAT</span>
+        <span>WARRANTY: 12 MO</span>
+      </div>
+
+      <div class="gem-window__frame">
+        <div class="gem-window__body">
+          <div class="gem-tabs" role="tablist" aria-label="Workshop rate views">
+            <button class="gem-tab" type="button" role="tab" id="tab-rates" aria-selected="true" aria-controls="panel-rates">Service Rates</button>
+            <button class="gem-tab" type="button" role="tab" id="tab-bench" aria-selected="false" aria-controls="panel-bench">Active Bench (DIR)</button>
+          </div>
+
+          <!-- (b) Price List: body-size prices (--gem-text-m), tabular alignment -->
+          <div class="gem-tabpanel" id="panel-rates" role="tabpanel" aria-labelledby="tab-rates">
+            <ul class="gem-pricelist">
+              <li class="gem-pricelist__item">
+                <span class="gem-pricelist__name">Bench Diagnostic &amp; Estimate</span>
+                <span class="gem-pricelist__price">€65</span>
+                <p class="gem-pricelist__desc">Oscilloscope power-rail check, MIDI optocoupler test, and itemized parts quote. Credited toward repair.</p>
+              </li>
+              <li class="gem-pricelist__item">
+                <span class="gem-pricelist__name">Atari ST MIDI &amp; PSU Overhaul</span>
+                <span class="gem-pricelist__price">€140</span>
+                <p class="gem-pricelist__desc">Full Mitsumi/SR98 power-supply recap, 6850 ACIA &amp; DIN-5 port service, and TOS 1.04 ROM socket verify.</p>
+              </li>
+              <li class="gem-pricelist__item">
+                <span class="gem-pricelist__name">Analog Polysynth Calibration</span>
+                <span class="gem-pricelist__price">€210</span>
+                <p class="gem-pricelist__desc">VCO/VCF scaling across 5 octaves, CEM/SSM voice chip matching, and keybed busbar cleaning.</p>
+              </li>
+              <li class="gem-pricelist__item">
+                <span class="gem-pricelist__name">Sequencer Battery &amp; SRAM Service</span>
+                <span class="gem-pricelist__price">€95</span>
+                <p class="gem-pricelist__desc">SysEx patch backup, coin-cell holder conversion, and corroded trace restoration.</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Classic GEM Directory Listing Table -->
+          <div class="gem-tabpanel" id="panel-bench" role="tabpanel" aria-labelledby="tab-bench" hidden>
+            <p class="bench-note">Click any bench file to inspect test notes:</p>
+            <div class="gem-scrollbox">
+              <table class="gem-table" aria-label="Active instruments on the repair bench">
+                <thead>
+                  <tr>
+                    <th scope="col">UNIT</th>
+                    <th scope="col">JOB</th>
+                    <th scope="col" class="gem-num">STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="bench-rows">
+                  <tr class="is-selected" data-note="Atari 1040STF: Recapped PSU + replaced U202 optocoupler. Passed 4-hour Notator SL sync soak.">
+                    <td>1040STF.SYS</td>
+                    <td>PSU + MIDI</td>
+                    <td class="gem-num">READY</td>
+                  </tr>
+                  <tr data-note="Roland Juno-106: Replaced voice chips #2 and #5 with matched clones; calibrating chorus clock.">
+                    <td>JUNO106.VOC</td>
+                    <td>Voice IC</td>
+                    <td class="gem-num">75%</td>
+                  </tr>
+                  <tr data-note="Akai MPC60: Installing crisp backlit LCD and verifying 3.5-inch floppy alignment.">
+                    <td>MPC60_OS.DSK</td>
+                    <td>Drive + LCD</td>
+                    <td class="gem-num">50%</td>
+                  </tr>
+                  <tr data-note="Oberheim Matrix-6: Awaiting replacement 5V regulator and membrane switch ribbon.">
+                    <td>MATRIX6.MEM</td>
+                    <td>Panel Bus</td>
+                    <td class="gem-num">WAIT</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="gem-status" id="bench-detail" aria-live="polite">
+              Atari 1040STF: Recapped PSU + replaced U202 optocoupler. Passed 4-hour Notator SL sync soak.
+            </div>
+          </div>
+        </div>
+
+        <div class="gem-vslider" aria-hidden="true">
+          <span class="gem-slider__arrow">↑</span>
+          <span class="gem-slider__track"><span class="gem-slider__thumb" style="top:18%;height:48%;"></span></span>
+          <span class="gem-slider__arrow">↓</span>
+        </div>
+        <div class="gem-hslider" aria-hidden="true">
+          <span class="gem-slider__arrow">←</span>
+          <span class="gem-slider__track"><span class="gem-slider__thumb" style="left:0;width:72%;"></span></span>
+          <span class="gem-slider__arrow">→</span>
+        </div>
+        <div class="gem-sizer" aria-hidden="true">◿</div>
+      </div>
+    </section>
+
+    <!-- Double-Ruled GEM Dialog Box: Repair Intake Form (AES OUTLINED) -->
+    <section class="gem-dialog-panel" id="intake-dialog" aria-labelledby="intake-title">
+      <div class="gem-dialog-panel__inner">
+        <div class="gem-dialog-panel__hdr">
+          <h2 class="gem-dialog-panel__title" id="intake-title">Book a Bench Repair</h2>
+          <span class="gem-menu__key">FORM #04</span>
+        </div>
+
+        <!-- (e) Required field legend -->
+        <p class="gem-req-legend"><span class="gem-req" aria-hidden="true">*</span> Required field. Press <strong>OK</strong> to submit intake ticket.</p>
+
+        <form id="repair-form" novalidate>
+          <div class="field-row">
+            <div class="gem-field">
+              <label class="gem-label" for="client-name">Your Name <span class="gem-req" aria-hidden="true">*</span></label>
+              <input class="gem-input gem-input--line" id="client-name" name="name" type="text" required autocomplete="name" placeholder="e.g. Katja Brenner" aria-describedby="err-name">
+              <span class="gem-error" id="err-name" role="alert">Enter your full name for the bench tag.</span>
+            </div>
+
+            <div class="gem-field">
+              <label class="gem-label" for="client-email">Email <span class="gem-req" aria-hidden="true">*</span></label>
+              <input class="gem-input gem-input--line" id="client-email" name="email" type="email" required autocomplete="email" placeholder="studio@example.de" aria-describedby="err-email">
+              <span class="gem-error" id="err-email" role="alert">Enter a valid email address for the quote.</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="gem-field">
+              <label class="gem-label" for="gear-model">Instrument Model <span class="gem-req" aria-hidden="true">*</span></label>
+              <input class="gem-input" id="gear-model" name="model" type="text" required placeholder="Atari 1040STF, Juno-60, TR-808…" aria-describedby="err-model">
+              <span class="gem-error" id="err-model" role="alert">Specify the hardware model to service.</span>
+            </div>
+
+            <div class="gem-field">
+              <label class="gem-label" for="service-type">Service Class</label>
+              <span class="gem-select-wrap">
+                <select class="gem-select" id="service-type" name="service">
+                  <option value="diag">Diagnostic &amp; Estimate (€65)</option>
+                  <option value="atari">Atari ST MIDI &amp; PSU (€140)</option>
+                  <option value="cal">Analog Synth Calibration (€210)</option>
+                  <option value="sram">Battery &amp; SRAM Service (€95)</option>
+                </select>
+              </span>
+            </div>
+          </div>
+
+          <!-- (f) Option Groups: Radio group & Checkbox group with enforced 14px bottom gap -->
+          <fieldset class="gem-group">
+            <legend class="gem-group__legend">Priority &amp; Fault Scope</legend>
+            <div class="gem-options gem-options--inline" role="radiogroup" aria-label="Turnaround priority">
+              <label class="gem-option"><input class="gem-radio" type="radio" name="priority" value="standard" checked> Standard (7–10 days)</label>
+              <label class="gem-option"><input class="gem-radio" type="radio" name="priority" value="tour"> Tour Rush (+€45)</label>
+            </div>
+
+            <div class="gem-options">
+              <label class="gem-option"><input class="gem-check" type="checkbox" name="scope" value="midi" checked> MIDI IN/OUT timing or optocoupler fault</label>
+              <label class="gem-option"><input class="gem-check" type="checkbox" name="scope" value="psu"> Power supply hum, ripple, or recap needed</label>
+              <label class="gem-option"><input class="gem-check" type="checkbox" name="scope" value="backup"> Archive existing SRAM patches to SysEx</label>
+            </div>
+
+            <div class="gem-field">
+              <label class="gem-label" for="dropoff-date">Preferred Drop-Off Date</label>
+              <input class="gem-input" id="dropoff-date" name="dropoff" type="date">
+            </div>
+          </fieldset>
+
+          <!-- GEM Unfolding Dialog Section (Compendium Ch. 11: "Options >>" / "<< Options") -->
+          <div class="gem-actions gem-actions--start" style="margin-top:0;margin-bottom:8px;">
+            <button class="gem-btn gem-btn--compact" type="button" id="unfold-btn" aria-expanded="false" aria-controls="unfold-panel">Options &gt;&gt;</button>
+          </div>
+          <div class="unfold-box" id="unfold-panel" hidden>
+            <div class="gem-field">
+              <label class="gem-label" for="voltage-seg">Mains Voltage</label>
+              <div class="gem-seg" id="voltage-seg" role="group" aria-label="Mains voltage">
+                <button class="gem-seg__btn" type="button" aria-pressed="true" data-volt="230V">230V EU</button>
+                <button class="gem-seg__btn" type="button" aria-pressed="false" data-volt="115V">115V US</button>
+                <button class="gem-seg__btn" type="button" aria-pressed="false" data-volt="100V">100V JP</button>
+              </div>
+            </div>
+            <div class="gem-field">
+              <label class="gem-label" for="fault-notes">Fault Symptoms &amp; Notes</label>
+              <textarea class="gem-textarea" id="fault-notes" name="notes" placeholder="Describe intermittent voices, stuck notes, or prior modifications…"></textarea>
+            </div>
+          </div>
+
+          <!-- GEM Standard Button Order: OK (3px default), Cancel, Help -->
+          <div class="gem-actions">
+            <button class="gem-btn gem-btn--default" type="submit"><u>O</u>K</button>
+            <button class="gem-btn" type="reset" id="reset-btn"><u>C</u>ancel</button>
+            <button class="gem-btn" type="button" data-open-alert="help"><u>H</u>elp</button>
+          </div>
+
+          <div class="gem-status" id="form-result" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Window 3: Contact, Semantic <address> & Lab Specs -->
+  <section class="gem-window gem-window--inactive" id="contact-win" aria-labelledby="contact-title">
+    <div class="gem-window__titlebar">
+      <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Shipping warning" data-open-alert="stop">×</button>
+      <div class="gem-window__titlewrap">
+        <h2 class="gem-window__title" id="contact-title">C:\TAKTWERK\CONTACT.TXT</h2>
+      </div>
+      <button class="gem-winbtn gem-winbtn--right" type="button" aria-label="About Taktwerk" data-open-alert="about">◇</button>
+    </div>
+    <div class="gem-window__body">
+      <div class="desk-grid">
+        <!-- (d) Semantic <address> with full selectable tel: and mailto: -->
+        <div>
+          <address class="gem-address">
+            <p><strong>Taktwerk MIDI &amp; Synth Lab</strong></p>
+            <p>Oranienstraße 184, Hinterhof 2. OG<br>10999 Berlin-Kreuzberg, Germany</p>
+            <p>Phone: <a href="tel:+49306128490">+49 30 6128 490</a></p>
+            <p>Email: <a href="mailto:bench@taktwerk-berlin.de">bench@taktwerk-berlin.de</a></p>
+          </address>
+        </div>
+        <div>
+          <dl class="gem-kv">
+            <dt>U-Bahn</dt>
+            <dd>U1 / U3 / U8 Kottbusser Tor</dd>
+            <dt>Drop-off</dt>
+            <dd>Ground-floor freight lift</dd>
+            <dt>Test Rig</dt>
+            <dd>Atari 1040STF + Tektronix 2465</dd>
+            <dt>Payment</dt>
+            <dd>SEPA, EC-Karte, or Cash</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Classic GEM Desktop Status Footer -->
+<footer class="gem-footer">
+  <span>TAKTWERK.PRG · Berlin-Kreuzberg · Inspired by Atari GEM / TOS (1985–1989)</span>
+  <span>Phone: <a href="tel:+49306128490">+49 30 6128 490</a> · <a href="mailto:bench@taktwerk-berlin.de">bench@taktwerk-berlin.de</a></span>
+</footer>
+
+<!-- Authentic GEM Modal Alert Box (<dialog>, no Closer, 1-bit icon, OK/Cancel/Help) -->
+<dialog class="gem-alert" id="gem-alert-dialog" aria-labelledby="alert-heading">
+  <div class="gem-alert__titlebar">
+    <span class="gem-window__title" id="alert-titlebar">TAKTWERK</span>
+  </div>
+  <div class="gem-alert__outer">
+    <div class="gem-alert__inner">
+      <div class="gem-alert__row">
+        <div class="gem-alert__icon" id="alert-icon" aria-hidden="true"></div>
+        <p class="gem-alert__msg" id="alert-body"><strong id="alert-heading">Notice</strong><span id="alert-text"></span></p>
+      </div>
+      <form method="dialog" class="gem-actions">
+        <button class="gem-btn gem-btn--default" value="ok"><u>O</u>K</button>
+        <button class="gem-btn" value="cancel" id="alert-cancel-btn"><u>C</u>ancel</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  // --- Theme switcher (TOS Color Green vs SM124 Monochrome) ---
+  const colorBtn = document.getElementById("toolbar-color-btn");
+  const monoBtn = document.getElementById("toolbar-mono-btn");
+  const headerToggle = document.getElementById("theme-toggle-btn");
+  const modeLabel = document.getElementById("menubar-mode");
+
+  function setTheme(mode) {
+    const isMono = mode === "mono";
+    if (isMono) root.setAttribute("data-theme", "mono");
+    else root.removeAttribute("data-theme");
+    colorBtn.setAttribute("aria-pressed", String(!isMono));
+    monoBtn.setAttribute("aria-pressed", String(isMono));
+    headerToggle.setAttribute("aria-pressed", String(isMono));
+    modeLabel.textContent = isMono ? "SM124 640×400 MONO · 71Hz" : "TOS 1.04 · 31250 BAUD MIDI";
+  }
+
+  colorBtn.addEventListener("click", () => setTheme("color"));
+  monoBtn.addEventListener("click", () => setTheme("mono"));
+  headerToggle.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "mono" ? "color" : "mono"));
+  document.getElementById("menu-toggle-mono").addEventListener("click", () => {
+    setTheme(root.getAttribute("data-theme") === "mono" ? "color" : "mono");
+    closeAllMenus();
+  });
+  document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setTheme(btn.getAttribute("data-theme-set"));
+      closeAllMenus();
+    });
+  });
+
+  // --- GEM Pull-down Menus ---
+  const triggers = Array.from(document.querySelectorAll(".gem-menubar__trigger"));
+  function closeAllMenus() {
+    triggers.forEach((t) => {
+      t.setAttribute("aria-expanded", "false");
+      const m = document.getElementById(t.getAttribute("aria-controls"));
+      if (m) m.hidden = true;
+    });
+  }
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasOpen = trigger.getAttribute("aria-expanded") === "true";
+      closeAllMenus();
+      if (!wasOpen) {
+        trigger.setAttribute("aria-expanded", "true");
+        document.getElementById(trigger.getAttribute("aria-controls")).hidden = false;
+      }
+    });
+  });
+  document.addEventListener("click", closeAllMenus);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllMenus(); });
+
+  // --- Desktop Icons Selection & Navigation ---
+  const deskIcons = Array.from(document.querySelectorAll(".gem-icon"));
+  deskIcons.forEach((icon) => {
+    icon.addEventListener("click", () => {
+      deskIcons.forEach((i) => i.setAttribute("aria-selected", "false"));
+      icon.setAttribute("aria-selected", "true");
+      const target = document.querySelector(icon.getAttribute("data-jump"));
+      if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+    });
+  });
+
+  // --- Window Shade (Iconifier toggle) ---
+  const shadeBtn = document.getElementById("hero-shade-btn");
+  const heroFrame = document.getElementById("hero-frame");
+  shadeBtn.addEventListener("click", () => {
+    const open = shadeBtn.getAttribute("aria-expanded") === "true";
+    shadeBtn.setAttribute("aria-expanded", String(!open));
+    heroFrame.hidden = open;
+  });
+
+  // --- Tabs (Rates vs Active Bench DIR) ---
+  const tabs = Array.from(document.querySelectorAll(".gem-tab"));
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute("aria-selected", String(active));
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !active;
+      });
+    });
+  });
+
+  // --- Directory Row Selection ---
+  const benchRows = Array.from(document.querySelectorAll("#bench-rows tr"));
+  const benchDetail = document.getElementById("bench-detail");
+  benchRows.forEach((row) => {
+    row.style.cursor = "pointer";
+    row.addEventListener("click", () => {
+      benchRows.forEach((r) => r.classList.remove("is-selected"));
+      row.classList.add("is-selected");
+      benchDetail.textContent = row.getAttribute("data-note");
+    });
+  });
+
+  // --- Unfolding Dialog ("Options >>" / "<< Options") ---
+  const unfoldBtn = document.getElementById("unfold-btn");
+  const unfoldPanel = document.getElementById("unfold-panel");
+  unfoldBtn.addEventListener("click", () => {
+    const expanded = unfoldBtn.getAttribute("aria-expanded") === "true";
+    unfoldBtn.setAttribute("aria-expanded", String(!expanded));
+    unfoldPanel.hidden = expanded;
+    unfoldBtn.textContent = expanded ? "Options >>" : "<< Options";
+  });
+
+  // --- Segmented Voltage Radio Tiles ---
+  const voltBtns = Array.from(document.querySelectorAll("#voltage-seg .gem-seg__btn"));
+  voltBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      voltBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    });
+  });
+
+  // --- GEM Alert Box (Icons: Diamond !, Triangle ?, Octagon STOP) ---
+  const alertDialog = document.getElementById("gem-alert-dialog");
+  const alertIcon = document.getElementById("alert-icon");
+  const alertHeading = document.getElementById("alert-heading");
+  const alertText = document.getElementById("alert-text");
+  const alertCancel = document.getElementById("alert-cancel-btn");
+
+  const ICONS = {
+    note: '<svg width="40" height="40" viewBox="0 0 40 40"><polygon points="20,2 38,20 20,38 2,20" fill="#000"/><polygon points="20,5 35,20 20,35 5,20" fill="none" stroke="#fff" stroke-width="2"/><rect x="18" y="11" width="4" height="12" fill="#fff"/><rect x="18" y="26" width="4" height="4" fill="#fff"/></svg>',
+    question: '<svg width="40" height="40" viewBox="0 0 40 40"><polygon points="3,5 37,5 20,37" fill="#000"/><polygon points="7,8 33,8 20,33" fill="none" stroke="#fff" stroke-width="2"/><text x="20" y="23" text-anchor="middle" fill="#fff" font-family="monospace" font-weight="700" font-size="16">?</text></svg>',
+    stop: '<svg width="40" height="40" viewBox="0 0 40 40"><polygon points="12,3 28,3 37,12 37,28 28,37 12,37 3,28 3,12" fill="#000"/><polygon points="13,6 27,6 34,13 34,27 27,34 13,34 6,27 6,13" fill="none" stroke="#fff" stroke-width="2"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-family="monospace" font-weight="700" font-size="10">STOP</text></svg>'
+  };
+
+  const ALERTS = {
+    about: { icon: "note", title: "Taktwerk MIDI & Synth Lab", text: "Bench software v1.04. Atari ST MIDI diagnostics and vintage synthesizer calibration in Berlin-Kreuzberg.", cancel: false },
+    midi: { icon: "question", title: "MIDI Clock Verification", text: "Connect MIDI OUT to bench port A before starting a 31,250 baud jitter sweep?", cancel: true },
+    print: { icon: "question", title: "Print Work Order", text: "No GDOS printer detected on parallel port. Open browser print preview instead?", cancel: true },
+    help: { icon: "note", title: "Bench Intake Guidelines", text: "Bring power cable and any loose knobs. Unmarked packages cannot be booked onto the bench.", cancel: false },
+    stop: { icon: "stop", title: "Shipping Warning", text: "Cannot accept unpadded parcel shipments. Double-box analog keyboards with 6 cm corner foam.", cancel: false }
+  };
+
+  function openAlert(kind) {
+    const cfg = ALERTS[kind] || ALERTS.about;
+    alertIcon.innerHTML = ICONS[cfg.icon];
+    alertHeading.textContent = cfg.title;
+    alertText.textContent = cfg.text;
+    alertCancel.hidden = !cfg.cancel;
+    if (typeof alertDialog.showModal === "function") alertDialog.showModal();
+    else alertDialog.setAttribute("open", "");
+  }
+
+  document.querySelectorAll("[data-open-alert]").forEach((el) => {
+    el.addEventListener("click", () => {
+      closeAllMenus();
+      openAlert(el.getAttribute("data-open-alert"));
+    });
+  });
+
+  // --- Form Validation (aria-invalid + aria-describedby inline errors) ---
+  const form = document.getElementById("repair-form");
+  const resultBox = document.getElementById("form-result");
+  const requiredFields = [
+    { el: document.getElementById("client-name"), err: document.getElementById("err-name"), check: (v) => v.trim().length > 0 },
+    { el: document.getElementById("client-email"), err: document.getElementById("err-email"), check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    { el: document.getElementById("gear-model"), err: document.getElementById("err-model"), check: (v) => v.trim().length > 0 }
+  ];
+
+  function validateField(item) {
+    const ok = item.check(item.el.value);
+    item.el.setAttribute("aria-invalid", ok ? "false" : "true");
+    item.err.classList.toggle("is-visible", !ok);
+    return ok;
+  }
+
+  requiredFields.forEach((item) => {
+    item.el.addEventListener("input", () => {
+      if (item.el.getAttribute("aria-invalid") === "true") validateField(item);
+    });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let firstBad = null;
+    requiredFields.forEach((item) => {
+      if (!validateField(item) && !firstBad) firstBad = item.el;
+    });
+    if (firstBad) {
+      resultBox.hidden = true;
+      firstBad.focus();
+      return;
+    }
+    const model = document.getElementById("gear-model").value.trim();
+    resultBox.hidden = false;
+    resultBox.textContent = `Ticket #TW-894 logged for ${model}. Confirmation sent to ${document.getElementById("client-email").value.trim()}.`;
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", () => {
+    requiredFields.forEach((item) => {
+      item.el.removeAttribute("aria-invalid");
+      item.err.classList.remove("is-visible");
+    });
+    resultBox.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

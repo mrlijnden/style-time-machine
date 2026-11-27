@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEM / Atari TOS — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Sheet on white; every stage sits on the GEM desktop stipple (tokens only). */
+  .spec-sheet { background: var(--gem-surface); color: var(--gem-ink); }
+  .spec-head h1 { margin: 0 0 4px; font-family: var(--gem-font-display); font-size: var(--gem-text-hero); font-weight: 600; }
+  .spec-head p { margin: 0; font-size: var(--gem-text-s); }
+  .spec-stage {
+    border: var(--gem-border-w) solid var(--gem-border);
+    background-color: var(--gem-desktop-bg);
+    background-image:
+      linear-gradient(45deg, var(--gem-desktop-dot) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--gem-desktop-dot) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--gem-desktop-dot) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--gem-desktop-dot) 75%);
+    background-size: 4px 4px;
+    background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  }
+  html.spec-only .spec-stage { border: 0; }
+  .spec-w { width: min(100%, 400px); flex: 0 1 400px; }
+  .spec-wide { width: 100%; flex: 1 1 100%; }
+  .spec-scroll { height: 150px; width: min(100%, 360px); }
+  .spec-scroll p { margin: 0 0 10px; padding: 0 10px; }
+  .spec-scroll p:first-child { padding-top: 10px; }
+  #menu .spec-stage { min-height: 260px; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .spec-stack { display: grid; gap: 10px; }
+  .spec-window-body-tall { min-height: 120px; }
+</style>
+</head>
+<body class="gem">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>GEM / Atari TOS</h1>
+    <p>Digital Research GEM on the Atari ST, 1985–1989. Sharp 1-bit boxes, stippled title bars, 3px default buttons, black/white inversion.</p>
+  </header>
+
+  <!-- 1. Window -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <section class="gem-window spec-w" aria-labelledby="w1-title">
+        <div class="gem-window__titlebar">
+          <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Close">×</button>
+          <div class="gem-window__titlewrap"><h3 class="gem-window__title" id="w1-title">A:\BENCH\</h3></div>
+          <button class="gem-winbtn gem-winbtn--right" type="button" aria-label="Iconify">△</button>
+          <button class="gem-winbtn gem-winbtn--right" type="button" aria-label="Full">◇</button>
+        </div>
+        <div class="gem-window__info"><span>14 items · 212 304 bytes</span><span>Active</span></div>
+        <div class="gem-window__frame">
+          <div class="gem-window__body spec-window-body-tall">Active window: stippled title bar with a white title cutout, closer at left, iconifier and fuller at right.</div>
+          <div class="gem-vslider" aria-hidden="true"><span class="gem-slider__arrow">↑</span><span class="gem-slider__track"><span class="gem-slider__thumb"></span></span><span class="gem-slider__arrow">↓</span></div>
+          <div class="gem-hslider" aria-hidden="true"><span class="gem-slider__arrow">←</span><span class="gem-slider__track"><span class="gem-slider__thumb"></span></span><span class="gem-slider__arrow">→</span></div>
+          <div class="gem-sizer" aria-hidden="true">◿</div>
+        </div>
+      </section>
+      <section class="gem-window gem-window--inactive spec-w" aria-labelledby="w2-title">
+        <div class="gem-window__titlebar">
+          <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Close">×</button>
+          <div class="gem-window__titlewrap"><h3 class="gem-window__title" id="w2-title">C:\PATCHES\</h3></div>
+          <button class="gem-winbtn gem-winbtn--right" type="button" aria-label="Full">◇</button>
+        </div>
+        <div class="gem-window__info"><span>3 items</span><span>Inactive</span></div>
+        <div class="gem-window__body spec-window-body-tall">Inactive window: the title bar stipple clears to plain white.</div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-window, --inactive, __titlebar, __titlewrap, __title, __info, __frame, __body, .gem-winbtn, --closer, --right, .gem-vslider, .gem-hslider, .gem-sizer</p>
+  </section>
+
+  <!-- 2. Buttons -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <section class="gem-dialog-panel">
+        <div class="gem-dialog-panel__inner spec-stack">
+          <div class="spec-row">
+            <button class="gem-btn gem-btn--default" type="button"><u>O</u>K</button>
+            <button class="gem-btn" type="button"><u>C</u>ancel</button>
+            <button class="gem-btn" type="button" disabled>Help</button>
+            <button class="gem-btn is-selected" type="button">Pressed</button>
+            <button class="gem-btn gem-btn--compact" type="button">Compact</button>
+          </div>
+          <div class="spec-row">
+            <div class="gem-seg" role="group" aria-label="Drive">
+              <button class="gem-seg__btn" type="button" aria-pressed="true">A</button>
+              <button class="gem-seg__btn" type="button" aria-pressed="false">B</button>
+              <button class="gem-seg__btn" type="button" aria-pressed="false">C</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-btn, --default (3px), --compact, .is-selected / :active (inverted), :disabled · radio tiles .gem-seg, __btn[aria-pressed] · rows .gem-actions (centred; --start, --end, --stack)</p>
+  </section>
+
+  <!-- 3. Fields -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <section class="gem-dialog-panel spec-w">
+        <div class="gem-dialog-panel__inner">
+          <p class="gem-req-legend"><span class="gem-req">*</span> Required field.</p>
+          <div class="gem-field">
+            <label class="gem-label" for="f-empty">Owner</label>
+            <input class="gem-input" id="f-empty" type="text">
+          </div>
+          <div class="gem-field">
+            <label class="gem-label" for="f-filled">Instrument</label>
+            <input class="gem-input" id="f-filled" type="text" value="Oberheim OB-8">
+          </div>
+          <div class="gem-field">
+            <label class="gem-label" for="f-line">Serial (edit field)</label>
+            <input class="gem-input gem-input--line" id="f-line" type="text" value="OB8-02291">
+          </div>
+          <div class="gem-field">
+            <label class="gem-label" for="f-err">Phone <span class="gem-req">*</span></label>
+            <input class="gem-input" id="f-err" type="tel" required aria-invalid="true" aria-describedby="f-err-msg">
+            <span class="gem-error is-visible" id="f-err-msg">Enter a phone number so the bench can call you.</span>
+          </div>
+          <div class="gem-field">
+            <label class="gem-label" for="f-dis">Ticket no.</label>
+            <input class="gem-input" id="f-dis" type="text" value="Assigned on save" disabled>
+          </div>
+          <div class="gem-field">
+            <label class="gem-label" for="f-date">Drop-off date</label>
+            <input class="gem-input" id="f-date" type="date" value="1987-03-14">
+          </div>
+          <div class="gem-field">
+            <label class="gem-label" for="f-ta">Fault description</label>
+            <textarea class="gem-textarea" id="f-ta">Voice 3 drifts flat after warm-up.</textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-field, .gem-label, .gem-input, --line, .gem-textarea, .gem-req, .gem-req-legend, .gem-error.is-visible, [aria-invalid], :disabled</p>
+  </section>
+
+  <!-- 4. Checkboxes -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <section class="gem-dialog-panel">
+        <div class="gem-dialog-panel__inner">
+          <div class="gem-options">
+            <label class="gem-option"><input class="gem-check" type="checkbox"> Return by courier</label>
+            <label class="gem-option"><input class="gem-check" type="checkbox" checked> MIDI timing test</label>
+            <label class="gem-option"><input class="gem-check" type="checkbox" disabled> Loan unit (none free)</label>
+            <label class="gem-option"><input class="gem-check" type="checkbox" checked disabled> Safety check (always)</label>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-options, .gem-option, .gem-check (crossed box) · GEM draws no mixed state</p>
+  </section>
+
+  <!-- 5. Radios -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <section class="gem-dialog-panel spec-w">
+        <div class="gem-dialog-panel__inner">
+          <fieldset class="gem-group">
+            <legend class="gem-group__legend">Service</legend>
+            <div class="gem-options">
+              <label class="gem-option"><input class="gem-radio" type="radio" name="svc" checked> Standard</label>
+              <label class="gem-option"><input class="gem-radio" type="radio" name="svc"> Express</label>
+              <label class="gem-option"><input class="gem-radio" type="radio" name="svc" disabled> Same day (full)</label>
+            </div>
+            <div class="gem-field">
+              <label class="gem-label" for="r-next">Notes</label>
+              <input class="gem-input" id="r-next" type="text">
+            </div>
+          </fieldset>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-group, __legend, .gem-options (--inline), .gem-radio · gap to next field = --gem-group-gap (14px)</p>
+  </section>
+
+  <!-- 6. Select -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <section class="gem-dialog-panel">
+        <div class="gem-dialog-panel__inner spec-stack">
+          <div class="gem-field">
+            <label class="gem-label" for="s-volt">Mains voltage</label>
+            <span class="gem-select-wrap"><select class="gem-select" id="s-volt"><option>230V EU</option><option>115V US</option><option>100V JP</option></select></span>
+          </div>
+          <ul class="gem-menu gem-menu--popup" role="listbox" aria-label="Mains voltage (open)">
+            <li role="none"><button class="gem-menu__item" type="button" role="option" aria-checked="true"><span>230V EU</span></button></li>
+            <li role="none"><button class="gem-menu__item" type="button" role="option"><span>115V US</span></button></li>
+            <li role="none"><button class="gem-menu__item" type="button" role="option"><span>100V JP</span></button></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-select-wrap, .gem-select · open list: .gem-menu.gem-menu--popup, __item[aria-checked="true"] (✓ on current option)</p>
+  </section>
+
+  <!-- 7. Menu -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <header class="gem-menubar spec-wide">
+        <ul class="gem-menubar__list" role="menubar">
+          <li class="gem-menubar__item" role="none"><button class="gem-menubar__trigger gem-menubar__trigger--desk" type="button" role="menuitem" aria-expanded="false">DESK</button></li>
+          <li class="gem-menubar__item" role="none">
+            <button class="gem-menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="true" aria-controls="spec-m-file">File</button>
+            <ul class="gem-menu" id="spec-m-file" role="menu">
+              <li role="none"><button class="gem-menu__item" type="button" role="menuitem"><span>New Ticket…</span><span class="gem-menu__key">^N</span></button></li>
+              <li role="none"><button class="gem-menu__item" type="button" role="menuitem"><span>Open…</span><span class="gem-menu__key">^O</span></button></li>
+              <li role="separator" class="gem-menu__sep"></li>
+              <li role="none"><button class="gem-menu__item" type="button" role="menuitem" disabled aria-disabled="true"><span>Save</span><span class="gem-menu__key">^S</span></button></li>
+              <li role="none"><button class="gem-menu__item" type="button" role="menuitem"><span>Export</span><span class="gem-menu__arrow" aria-hidden="true">▶</span></button></li>
+              <li role="separator" class="gem-menu__sep"></li>
+              <li role="none"><button class="gem-menu__item" type="button" role="menuitem"><span>Quit</span><span class="gem-menu__key">^Q</span></button></li>
+            </ul>
+          </li>
+          <li class="gem-menubar__item" role="none"><button class="gem-menubar__trigger" type="button" role="menuitem" aria-expanded="false">Bench</button></li>
+          <li class="gem-menubar__item" role="none"><button class="gem-menubar__trigger" type="button" role="menuitem" aria-expanded="false">Options</button></li>
+        </ul>
+        <span class="gem-menubar__meta">TOS 1.04</span>
+      </header>
+    </div>
+    <p class="spec-note">.gem-menubar, __list, __item, __trigger (--desk), __meta, .gem-menu, __item, __key, __arrow, __sep · open title = [aria-expanded="true"] inverted</p>
+  </section>
+
+  <!-- 8. Tabs -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <section class="gem-window spec-w" aria-labelledby="t-title">
+        <div class="gem-window__titlebar">
+          <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Close">×</button>
+          <div class="gem-window__titlewrap"><h3 class="gem-window__title" id="t-title">RATES.INF</h3></div>
+        </div>
+        <div class="gem-window__body">
+          <div class="gem-tabs" role="tablist" aria-label="Rate views">
+            <button class="gem-tab" type="button" role="tab" aria-selected="true" aria-controls="t-p1" id="t-1">Synths</button>
+            <button class="gem-tab" type="button" role="tab" aria-selected="false" id="t-2">Drums</button>
+            <button class="gem-tab" type="button" role="tab" aria-selected="false" id="t-3">Computers</button>
+          </div>
+          <div class="gem-tabpanel" role="tabpanel" id="t-p1" aria-labelledby="t-1">Voice-card calibration, key contact cleaning and MIDI retrofits for polysynths.</div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-tabs, .gem-tab[aria-selected="true"], .gem-tabpanel</p>
+  </section>
+
+  <!-- 9. List -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <section class="gem-window spec-w" aria-labelledby="l-title">
+        <div class="gem-window__titlebar">
+          <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Close">×</button>
+          <div class="gem-window__titlewrap"><h3 class="gem-window__title" id="l-title">C:\QUEUE\</h3></div>
+        </div>
+        <div class="gem-window__body gem-window__body--flush">
+          <table class="gem-table">
+            <thead><tr><th>Name</th><th>Status</th><th class="gem-num">Size</th></tr></thead>
+            <tbody>
+              <tr><td>OB8.TKT</td><td>Diagnosis</td><td class="gem-num">1 204</td></tr>
+              <tr class="is-selected"><td>JUNO60.TKT</td><td>On bench</td><td class="gem-num">2 880</td></tr>
+              <tr><td>TR707.TKT</td><td>Parts due</td><td class="gem-num">960</td></tr>
+              <tr><td>MEGA2.TKT</td><td>Testing</td><td class="gem-num">3 412</td></tr>
+              <tr><td>DX7.TKT</td><td>Ready</td><td class="gem-num">1 776</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-table, th, tr.is-selected (inverted), .gem-num</p>
+  </section>
+
+  <!-- 10. Scrollbar -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <section class="gem-window spec-w" aria-labelledby="sc-title">
+        <div class="gem-window__titlebar">
+          <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Close">×</button>
+          <div class="gem-window__titlewrap"><h3 class="gem-window__title" id="sc-title">README.TXT</h3></div>
+          <button class="gem-winbtn gem-winbtn--right" type="button" aria-label="Full">◇</button>
+        </div>
+        <div class="gem-window__frame">
+          <div class="gem-window__body spec-window-body-tall">GEM window sliders: arrow boxes, a stippled rail and a white elevator sized to the visible fraction.</div>
+          <div class="gem-vslider" aria-hidden="true"><span class="gem-slider__arrow">↑</span><span class="gem-slider__track"><span class="gem-slider__thumb"></span></span><span class="gem-slider__arrow">↓</span></div>
+          <div class="gem-hslider" aria-hidden="true"><span class="gem-slider__arrow">←</span><span class="gem-slider__track"><span class="gem-slider__thumb"></span></span><span class="gem-slider__arrow">→</span></div>
+          <div class="gem-sizer" aria-hidden="true">◿</div>
+        </div>
+      </section>
+      <div class="gem-scrollbox spec-scroll" tabindex="0" aria-label="Scrolling notes">
+        <p>Native scrolling pane styled with a stippled track and white thumb.</p>
+        <p>Bench intake runs Tuesday to Saturday. Bring the power supply and any MIDI cables with the instrument.</p>
+        <p>Every unit gets a safety check before it is opened. Calibration results are printed on the work order.</p>
+        <p>Parts that must be ordered extend the lead time; we call before ordering anything over €40.</p>
+        <p>Unclaimed instruments are kept for 90 days.</p>
+      </div>
+    </div>
+    <p class="spec-note">.gem-vslider / .gem-hslider (__arrow, __track, __thumb), .gem-sizer · native: .gem-scrollbox</p>
+  </section>
+
+  <!-- 11. Range -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <section class="gem-dialog-panel spec-w">
+        <div class="gem-dialog-panel__inner">
+          <div class="gem-field">
+            <label class="gem-label" for="rg-1">Key velocity</label>
+            <input class="gem-range" id="rg-1" type="range" min="0" max="127" value="64">
+          </div>
+          <div class="gem-field">
+            <label class="gem-label" for="rg-2">Tuning (locked)</label>
+            <input class="gem-range" id="rg-2" type="range" min="0" max="100" value="30" disabled>
+          </div>
+          <div class="gem-progress" role="progressbar" aria-label="Bench capacity" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <div class="gem-progress__bar"><div class="gem-progress__fill" style="width: 75%;"></div></div>
+            <div class="gem-progress__ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-range (slider) · .gem-progress, __bar, __fill (width = value), __ticks</p>
+  </section>
+
+  <!-- 12. Dialog -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <dialog class="gem-alert gem-alert--static" open aria-labelledby="d-head">
+        <div class="gem-alert__titlebar"><span class="gem-window__title">TAKTWERK</span></div>
+        <div class="gem-alert__outer">
+          <div class="gem-alert__inner">
+            <div class="gem-alert__row">
+              <div class="gem-alert__icon" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 40 40"><polygon points="3,5 37,5 20,37" fill="currentColor"/><polygon points="7,8 33,8 20,33" fill="none" stroke="#fff" stroke-width="2"/><rect x="18" y="12" width="4" height="9" fill="#fff"/><rect x="18" y="23" width="4" height="4" fill="#fff"/></svg>
+              </div>
+              <p class="gem-alert__msg"><strong id="d-head">Discard ticket?</strong>The repair ticket has not been saved. Discarding it cannot be undone.</p>
+            </div>
+            <div class="gem-actions">
+              <button class="gem-btn" type="button"><u>D</u>iscard</button>
+              <button class="gem-btn gem-btn--default" type="button"><u>C</u>ancel</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+      <section class="gem-dialog-panel spec-w" aria-labelledby="dp-title">
+        <div class="gem-dialog-panel__inner">
+          <div class="gem-dialog-panel__hdr"><h3 class="gem-dialog-panel__title" id="dp-title">Print Work Order</h3></div>
+          <p>Double-ruled AES dialog box. Exit buttons centred, positive first.</p>
+          <div class="gem-actions">
+            <button class="gem-btn gem-btn--default" type="button"><u>O</u>K</button>
+            <button class="gem-btn" type="button"><u>C</u>ancel</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-alert (--static + [open] here), __titlebar, __outer, __inner, __row, __icon, __msg · .gem-dialog-panel, __inner, __hdr, __title · destructive: Cancel is default</p>
+  </section>
+
+  <!-- 13. Toolbar -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <section class="gem-window spec-wide" aria-labelledby="tb-title">
+        <div class="gem-window__titlebar">
+          <button class="gem-winbtn gem-winbtn--closer" type="button" aria-label="Close">×</button>
+          <div class="gem-window__titlewrap"><h3 class="gem-window__title" id="tb-title">STUDIO.PRG</h3></div>
+          <button class="gem-winbtn gem-winbtn--right" type="button" aria-label="Full">◇</button>
+        </div>
+        <div class="gem-toolbar" role="toolbar" aria-label="Studio tools">
+          <div class="gem-toolbar__group">
+            <button class="gem-toolbar__btn is-active" type="button">Bench</button>
+            <button class="gem-toolbar__btn" type="button">Rates</button>
+            <button class="gem-toolbar__btn" type="button">Book</button>
+          </div>
+          <div class="gem-toolbar__group">
+            <button class="gem-toolbar__btn" type="button" aria-pressed="true">Color</button>
+            <button class="gem-toolbar__btn" type="button" aria-pressed="false">Mono</button>
+          </div>
+        </div>
+        <div class="gem-window__body">Window toolbar: stippled strip with joined tool buttons. The menu bar (see Menu) is the primary navigation.</div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-toolbar, __group, __btn (.is-active / [aria-pressed="true"])</p>
+  </section>
+
+  <!-- 14. Icons -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="gem-desktop-icons">
+        <button class="gem-icon" type="button" aria-selected="true">
+          <span class="gem-icon__glyph" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="22" height="18"/><rect x="6" y="2" width="14" height="7"/><rect x="8" y="13" width="10" height="7"/></svg></span>
+          <span class="gem-icon__label">FLOPPY A</span>
+        </button>
+        <button class="gem-icon" type="button">
+          <span class="gem-icon__glyph" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="22" height="12"/><line x1="5" y1="14" x2="9" y2="14"/><circle cx="20" cy="12" r="1.5" fill="currentColor"/></svg></span>
+          <span class="gem-icon__label">HARD C</span>
+        </button>
+        <button class="gem-icon" type="button">
+          <span class="gem-icon__glyph" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h8l2 3h12v12H2z"/></svg></span>
+          <span class="gem-icon__label">PATCHES</span>
+        </button>
+        <button class="gem-icon" type="button">
+          <span class="gem-icon__glyph" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h10l4 4v14H6z"/><line x1="9" y1="10" x2="17" y2="10"/><line x1="9" y1="14" x2="17" y2="14"/></svg></span>
+          <span class="gem-icon__label">NOTES.TXT</span>
+        </button>
+        <button class="gem-icon" type="button">
+          <span class="gem-icon__glyph" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="20" height="16"/><line x1="3" y1="8" x2="23" y2="8"/><rect x="7" y="11" width="5" height="5"/></svg></span>
+          <span class="gem-icon__label">BENCH.PRG</span>
+        </button>
+        <button class="gem-icon" type="button">
+          <span class="gem-icon__glyph" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h12l-1 13H8z"/><line x1="5" y1="5" x2="21" y2="5"/><line x1="11" y1="3" x2="15" y2="3"/><line x1="11" y1="10" x2="11" y2="17"/><line x1="15" y1="10" x2="15" y2="17"/></svg></span>
+          <span class="gem-icon__label">TRASH</span>
+        </button>
+      </div>
+    </div>
+    <p class="spec-note">.gem-desktop-icons, .gem-icon[aria-selected="true"], __glyph (1-bit inline SVG, currentColor), __label (white strip on the desktop)</p>
+  </section>
+
+  <!-- 15. Patterns -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <section class="gem-window spec-w" aria-labelledby="p1-title">
+        <div class="gem-window__titlebar"><div class="gem-window__titlewrap"><h3 class="gem-window__title" id="p1-title">Bench Hours</h3></div></div>
+        <div class="gem-window__body">
+          <dl class="gem-kv">
+            <dt>Tue – Fri</dt><dd>11:00 – 19:00</dd>
+            <dt>Saturday</dt><dd>12:00 – 16:00</dd>
+            <dt>Sun – Mon</dt><dd>Closed</dd>
+          </dl>
+        </div>
+      </section>
+      <section class="gem-window spec-w" aria-labelledby="p2-title">
+        <div class="gem-window__titlebar"><div class="gem-window__titlewrap"><h3 class="gem-window__title" id="p2-title">Rates</h3></div></div>
+        <div class="gem-window__body">
+          <ul class="gem-pricelist">
+            <li class="gem-pricelist__item"><span class="gem-pricelist__name">Diagnostic</span><span class="gem-pricelist__price">€65</span><p class="gem-pricelist__desc">Oscilloscope check and written estimate.</p></li>
+            <li class="gem-pricelist__item"><span class="gem-pricelist__name">Voice calibration</span><span class="gem-pricelist__price">€140</span><p class="gem-pricelist__desc">All voice cards, tuning and filter tracking.</p></li>
+            <li class="gem-pricelist__item"><span class="gem-pricelist__name">MIDI retrofit</span><span class="gem-pricelist__price">€220</span><p class="gem-pricelist__desc">Kit, fitting and timing test.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="gem-window spec-w" aria-labelledby="p3-title">
+        <div class="gem-window__titlebar"><div class="gem-window__titlewrap"><h3 class="gem-window__title" id="p3-title">Contact</h3></div></div>
+        <div class="gem-window__body">
+          <address class="gem-address">
+            <p>Taktwerk Synth Lab<br>Wiener Straße 12, 10999 Berlin</p>
+            <p>Phone: <a href="tel:+49306128490">+49 30 6128 490</a></p>
+            <p>Email: <a href="mailto:bench@taktwerk-berlin.de">bench@taktwerk-berlin.de</a></p>
+          </address>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gem-kv (dt/dd), .gem-pricelist, __item, __name, __price (body size), __desc, .gem-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

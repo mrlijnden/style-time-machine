@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac OS X Aqua — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  .spec-stage { background: var(--aqua-desktop); }
+  .spec-head { display: grid; gap: 4px; }
+  .spec-col { display: grid; gap: 12px; align-content: start; width: min(100%, 340px); }
+  .spec-col--start { justify-items: start; }
+  .spec-win { width: min(100%, 360px); }
+  .spec-wide { width: min(100%, 520px); }
+  .spec-menuhost { width: 100%; min-width: 420px; min-height: 300px; }
+  .spec-sheethost { min-height: 190px; }
+  .spec-scrollbox { width: min(100%, 300px); height: 160px; }
+  .spec-scrollbox p { margin: 0 0 10px; }
+  .spec-scrollbox-h { width: min(100%, 300px); }
+  .spec-scrollbox-h p { width: 640px; margin: 0; padding: 8px; }
+  .spec-icons { display: flex; flex-wrap: wrap; gap: 8px 4px; }
+  .spec-tools { display: flex; flex-wrap: wrap; gap: 4px; }
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+</style>
+</head>
+<body class="aqua">
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9ccd1"/><stop offset=".55" stop-color="#a5a9b0"/><stop offset="1" stop-color="#e8eaee"/></linearGradient>
+    <linearGradient id="g-metal-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dbe0"/><stop offset="1" stop-color="#6d7178"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc0f5"/><stop offset=".48" stop-color="#2f72d6"/><stop offset=".52" stop-color="#2a67cc"/><stop offset="1" stop-color="#a6e0fd"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8f"/><stop offset=".5" stop-color="#d8261c"/><stop offset="1" stop-color="#ff8d6b"/></linearGradient>
+    <linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e7ec"/></linearGradient>
+    <linearGradient id="g-folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4defa"/><stop offset=".5" stop-color="#7eaee8"/><stop offset="1" stop-color="#5a8fd6"/></linearGradient>
+    <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d39a"/><stop offset="1" stop-color="#b9813c"/></linearGradient>
+    <radialGradient id="g-gloss" cx=".5" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <symbol id="i-app" viewBox="0 0 64 64">
+      <circle cx="32" cy="33" r="25" fill="none" stroke="#5c6068" stroke-width="7.5" stroke-dasharray="4.2 3.65"/>
+      <circle cx="32" cy="33" r="25" fill="none" stroke="url(#g-metal)" stroke-width="6" stroke-dasharray="3.6 4.25" stroke-dashoffset="-.3"/>
+      <circle cx="32" cy="33" r="21" fill="url(#g-metal)" stroke="#6b6f77"/>
+      <circle cx="32" cy="33" r="15.5" fill="#f3f4f6" stroke="#9a9ea6"/>
+      <g stroke="url(#g-metal-dark)" stroke-width="4.5" stroke-linecap="round"><path d="M32 33V18"/><path d="M32 33l14.3 4.6"/><path d="M32 33l-14.3 4.6"/><path d="M32 33l8.8 12.1"/><path d="M32 33l-8.8 12.1"/></g>
+      <circle cx="32" cy="33" r="8" fill="url(#g-blue)" stroke="#1d4c94"/>
+      <ellipse cx="32" cy="29.5" rx="5" ry="2.6" fill="#fff" opacity=".8"/>
+      <ellipse cx="32" cy="20" rx="16" ry="7" fill="url(#g-gloss)" opacity=".7"/>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="url(#g-paper)" stroke="#6c6c6c"/><path d="M10 1v3h3" fill="#ddd" stroke="#6c6c6c"/><path d="M5 7h6M5 9h6M5 11h4" stroke="#9aa6b8"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 32 32"><path d="M24.5 3.5a7 7 0 0 0-7.6 9.4L4.6 25.2a2.8 2.8 0 0 0 4 4l12.3-12.3a7 7 0 0 0 9.4-7.6l-4.4 4.4-4.4-1.2-1.2-4.4z" fill="url(#g-metal)" stroke="#555a62" stroke-linejoin="round"/><circle cx="6.8" cy="27" r="1.2" fill="#555a62"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 32 32"><circle cx="7" cy="21" r="6" fill="none" stroke="#3a3f47" stroke-width="2"/><circle cx="25" cy="21" r="6" fill="none" stroke="#3a3f47" stroke-width="2"/><path d="M7 21l5-10h11l2 10M12 11l4 10 7-10M16 21h-9M11 8h4M22 7l1 4" fill="none" stroke="url(#g-red)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="url(#g-blue)" stroke="#1d4c94"/><circle cx="16" cy="16" r="10.5" fill="url(#g-paper)" stroke="#5d7fae"/><path d="M16 9v7l5 3" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="7" rx="9" ry="4" fill="url(#g-gloss)"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 30s-9-9.6-9-16a9 9 0 0 1 18 0c0 6.4-9 16-9 16z" fill="url(#g-red)" stroke="#8a160f"/><circle cx="16" cy="14" r="3.4" fill="#fff" stroke="#8a160f"/><ellipse cx="14" cy="8" rx="5" ry="2.6" fill="#fff" opacity=".55"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="24" rx="2" fill="url(#g-paper)" stroke="#6c6c6c"/><path d="M4 7a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v5H4z" fill="url(#g-red)" stroke="#8a160f"/><text x="16" y="24.5" font-family="Lucida Grande, Verdana, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#222">17</text><path d="M9 3v5M23 3v5" stroke="#555" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="1.5" fill="url(#g-paper)" stroke="#6c6c6c"/><path d="M3.5 8l12.5 9 12.5-9" fill="none" stroke="#7c8696" stroke-width="1.4"/><rect x="21" y="10" width="5" height="5" fill="url(#g-blue)" stroke="#1d4c94" stroke-width=".6"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="18" rx="3" fill="url(#g-metal)" stroke="#555a62"/><path d="M11 9l2-3h6l2 3" fill="#c8cbd0" stroke="#555a62"/><circle cx="16" cy="18" r="6.4" fill="#2b2f36" stroke="#555a62"/><circle cx="16" cy="18" r="3.8" fill="url(#g-blue)"/><circle cx="14.6" cy="16.4" r="1.2" fill="#fff" opacity=".85"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 32 32"><path d="M7 8h18l-2 21H9z" fill="rgba(230,235,240,.75)" stroke="#6c7078"/><path d="M10.5 10l1 17M14 10l.5 17M18 10l-.5 17M21.5 10l-1 17M8 14h16M8.5 19h15M9 24h14" stroke="#8a9099" stroke-width=".8"/><ellipse cx="16" cy="8" rx="9.5" ry="2.2" fill="url(#g-metal)" stroke="#6c7078"/></symbol>
+    <symbol id="i-disk" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="22" rx="3" fill="url(#g-metal)" stroke="#5c6068"/><rect x="6" y="30" width="36" height="4" rx="1" fill="#8c9098"/><circle cx="38" cy="32" r="1.2" fill="#6cf06c"/><path d="M8 18h32" stroke="#fff" opacity=".8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 48 48"><path d="M4 12a2 2 0 0 1 2-2h12l3 3h21a2 2 0 0 1 2 2v23a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="url(#g-folder)" stroke="#3f6eaa"/><path d="M4 17h40" stroke="#e9f3ff"/><ellipse cx="22" cy="20" rx="17" ry="3" fill="#fff" opacity=".35"/></symbol>
+  </defs>
+</svg>
+
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1 class="aqua-h1">Mac OS X Aqua</h1>
+    <p>Apple, 2001 (10.0–10.1, brushed metal from 10.2). Pinstripes, gel capsules and traffic lights, all in 13 px Lucida Grande.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <section class="aqua-window spec-win" aria-labelledby="w1">
+        <div class="aqua-window__titlebar"><div class="aqua-window__controls"><button type="button" class="aqua-window__light aqua-window__light--close" aria-label="Close window"></button><button type="button" class="aqua-window__light aqua-window__light--min" aria-label="Minimize window"></button><button type="button" class="aqua-window__light aqua-window__light--zoom" aria-label="Zoom window"></button></div><span class="aqua-window__title" id="w1"><svg class="aqua-window__proxy" aria-hidden="true"><use href="#i-doc"/></svg>Active Window</span><button type="button" class="aqua-window__pill" aria-pressed="true" aria-label="Hide toolbar"></button></div>
+        <div class="aqua-window__body"><p>The frontmost window has coloured lights and a black title.</p></div>
+        <footer class="aqua-window__status">12 items, 4.2 GB available<span class="aqua-window__grip"></span></footer>
+      </section>
+      <section class="aqua-window aqua-window--inactive spec-win" aria-labelledby="w2">
+        <div class="aqua-window__titlebar"><div class="aqua-window__controls"><button type="button" class="aqua-window__light aqua-window__light--close" aria-label="Close window"></button><button type="button" class="aqua-window__light aqua-window__light--min" aria-label="Minimize window"></button><button type="button" class="aqua-window__light aqua-window__light--zoom" aria-label="Zoom window"></button></div><span class="aqua-window__title" id="w2">Inactive Window</span></div>
+        <div class="aqua-window__body"><p>Behind it, every control loses its colour.</p></div>
+      </section>
+      <section class="aqua-window aqua-window--textured spec-win" aria-labelledby="w3">
+        <div class="aqua-window__titlebar"><div class="aqua-window__controls"><button type="button" class="aqua-window__light aqua-window__light--close" aria-label="Close window"></button><button type="button" class="aqua-window__light aqua-window__light--min" aria-label="Minimize window"></button><button type="button" class="aqua-window__light aqua-window__light--zoom" aria-label="Zoom window"></button></div><span class="aqua-window__title" id="w3">Textured (10.2)</span></div>
+        <div class="aqua-window__body"><div class="aqua-lcd"><strong>Now Playing</strong>Track 3 of 12</div></div>
+      </section>
+    </div>
+    <p class="spec-note">.aqua-window, --inactive, --textured, __titlebar, __controls, __light--close/--min/--zoom, __title, __proxy, __pill, __body, __status, __grip, .aqua-lcd</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="aqua-buttons aqua-buttons--start">
+        <button type="button" class="aqua-btn">Cancel</button>
+        <button type="button" class="aqua-btn aqua-btn--default">Save</button>
+        <button type="button" class="aqua-btn" disabled>Disabled</button>
+        <button type="button" class="aqua-btn is-pressed">Pressed</button>
+      </div>
+      <div class="aqua-buttons aqua-buttons--start">
+        <button type="button" class="aqua-btn aqua-btn--small">Small</button>
+        <button type="button" class="aqua-btn aqua-btn--small aqua-btn--default">Small Default</button>
+      </div>
+      <div class="aqua-window__titlebar" aria-label="Window buttons"><div class="aqua-window__controls"><button type="button" class="aqua-window__light aqua-window__light--close" aria-label="Close window"></button><button type="button" class="aqua-window__light aqua-window__light--min" aria-label="Minimize window"></button><button type="button" class="aqua-window__light aqua-window__light--zoom" aria-label="Zoom window"></button></div><button type="button" class="aqua-window__pill" aria-pressed="true" aria-label="Hide toolbar"></button></div>
+    </div>
+    <p class="spec-note">.aqua-btn, --default (pulses), --small, .is-pressed, :disabled, .aqua-buttons (--start / --center), .aqua-window__light, .aqua-window__pill</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <form class="aqua-form spec-wide" novalidate>
+        <p class="aqua-legend">Fields marked <span class="aqua-req">*</span> are required.</p>
+        <div class="aqua-form-row"><label class="aqua-label" for="f1">Name:</label><input class="aqua-field" id="f1" placeholder="Your name"></div>
+        <div class="aqua-form-row"><label class="aqua-label" for="f2">Bike:</label><input class="aqua-field" id="f2" value="1986 Miyata 610"></div>
+        <div class="aqua-form-row"><label class="aqua-label" for="f3">Email:<span class="aqua-req">*</span></label><div><input class="aqua-field" id="f3" type="email" required aria-invalid="true" aria-describedby="f3-err" value="dana@"><p class="aqua-error" id="f3-err">Enter a complete email address.</p></div></div>
+        <div class="aqua-form-row"><label class="aqua-label" for="f4">Ticket:</label><input class="aqua-field" id="f4" value="#2187" disabled></div>
+        <div class="aqua-form-row"><label class="aqua-label" for="f5">Drop-off:</label><input class="aqua-field" id="f5" type="date" value="2001-10-23"></div>
+        <div class="aqua-form-row"><label class="aqua-label" for="f6">Notes:</label><textarea class="aqua-field" id="f6" rows="3">Creaks when climbing.</textarea></div>
+      </form>
+    </div>
+    <p class="spec-note">.aqua-form, .aqua-form-row, .aqua-label, .aqua-field (input, date, textarea), .aqua-legend, .aqua-req, .aqua-error + aria-invalid</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="aqua-options">
+        <label class="aqua-option"><input class="aqua-check" type="checkbox">Show icon preview</label>
+        <label class="aqua-option"><input class="aqua-check" type="checkbox" checked>Keep arranged by name</label>
+        <label class="aqua-option"><input class="aqua-check" type="checkbox" aria-checked="mixed">Some items selected</label>
+        <label class="aqua-option"><input class="aqua-check" type="checkbox" disabled>Disabled option</label>
+        <label class="aqua-option"><input class="aqua-check" type="checkbox" checked disabled>Disabled and checked</label>
+      </div>
+    </div>
+    <p class="spec-note">.aqua-options, .aqua-option, .aqua-check (:checked, [aria-checked="mixed"], :disabled)</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <form class="aqua-form spec-wide">
+        <div class="aqua-form-row aqua-form-row--top"><span class="aqua-label">Service:</span>
+          <div class="aqua-options" role="radiogroup" aria-label="Service">
+            <label class="aqua-option"><input class="aqua-radio" type="radio" name="r" checked>Tune-up</label>
+            <label class="aqua-option"><input class="aqua-radio" type="radio" name="r">Full overhaul</label>
+            <label class="aqua-option"><input class="aqua-radio" type="radio" name="r" disabled>Frame repair (booked out)</label>
+          </div>
+        </div>
+        <div class="aqua-form-row"><label class="aqua-label" for="r4">Phone:</label><input class="aqua-field" id="r4" type="tel"></div>
+      </form>
+    </div>
+    <p class="spec-note">.aqua-radio inside .aqua-options[role=radiogroup]; 8 px between items, 16 px before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-col--start">
+        <label class="aqua-label" for="s1">Bike type:</label>
+        <select class="aqua-popup" id="s1"><option>Road</option><option>Touring</option><option>Mountain</option></select>
+        <select class="aqua-popup" aria-label="Disabled pop-up" disabled><option>Disabled</option></select>
+      </div>
+      <ul class="aqua-menu aqua-menu--popup" role="listbox" aria-label="Bike type (open)">
+        <li role="none"><span class="aqua-menu__item" role="option" aria-selected="false">Mountain</span></li>
+        <li role="none"><span class="aqua-menu__item" role="option" aria-checked="true" aria-selected="true">Road</span></li>
+        <li role="none"><span class="aqua-menu__item" role="option" aria-selected="false">Touring</span></li>
+        <li role="none"><span class="aqua-menu__item" role="option" aria-disabled="true">Tandem</span></li>
+      </ul>
+    </div>
+    <p class="spec-note">.aqua-popup on &lt;select&gt; · open list: .aqua-menu.aqua-menu--popup with the current item checked</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <div class="spec-menuhost">
+        <nav class="aqua-menubar" aria-label="Menu bar">
+          <ul class="aqua-menubar__list">
+            <li class="aqua-menubar__item"><button type="button" class="aqua-menubar__title" aria-label="Shop menu"><span class="aqua-menubar__orb" aria-hidden="true"></span></button></li>
+            <li class="aqua-menubar__item"><button type="button" class="aqua-menubar__title aqua-menubar__title--app">Halcyon</button></li>
+            <li class="aqua-menubar__item">
+              <button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="true" aria-controls="m-file">File</button>
+              <ul class="aqua-menu" id="m-file" role="menu">
+                <li role="none"><button type="button" class="aqua-menu__item" role="menuitem">New Booking<span class="aqua-menu__key">⌘N</span></button></li>
+                <li role="none"><button type="button" class="aqua-menu__item" role="menuitem">Open…<span class="aqua-menu__key">⌘O</span></button></li>
+                <li role="none"><button type="button" class="aqua-menu__item aqua-menu__item--sub" role="menuitem" aria-haspopup="menu">Open Recent</button></li>
+                <li class="aqua-menu__gap" role="separator"></li>
+                <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" aria-disabled="true">Close<span class="aqua-menu__key">⌘W</span></button></li>
+                <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" aria-checked="true">Show Toolbar</button></li>
+                <li class="aqua-menu__gap" role="separator"></li>
+                <li role="none"><button type="button" class="aqua-menu__item" role="menuitem">Print…<span class="aqua-menu__key">⌘P</span></button></li>
+              </ul>
+            </li>
+            <li class="aqua-menubar__item"><button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false">Edit</button></li>
+            <li class="aqua-menubar__item"><button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false">Go</button></li>
+          </ul>
+          <div class="aqua-menubar__status"><span>Tue 9:41 AM</span></div>
+        </nav>
+      </div>
+    </div>
+    <p class="spec-note">.aqua-menubar, __title (--app), __orb, __status · .aqua-menu, __item (--sub, aria-disabled, aria-checked), __key, __gap (blank-space separator)</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="spec-wide">
+        <div class="aqua-tabs" role="tablist" aria-label="Service type">
+          <button type="button" class="aqua-tab" role="tab" aria-selected="true" aria-controls="tp1">Repairs</button>
+          <button type="button" class="aqua-tab" role="tab" aria-selected="false" tabindex="-1">Frame Building</button>
+          <button type="button" class="aqua-tab" role="tab" aria-selected="false" tabindex="-1">Wheels</button>
+        </div>
+        <div class="aqua-tabpane" role="tabpanel" id="tp1"><p>Tabs sit centred on the blue accent bar that runs across the pane.</p></div>
+      </div>
+    </div>
+    <p class="spec-note">.aqua-tabs, .aqua-tab[aria-selected], .aqua-tabpane</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="aqua-table-wrap aqua-listbox aqua-scroll spec-wide">
+        <table class="aqua-table">
+          <thead><tr><th scope="col">Ticket</th><th scope="col">Bike</th><th scope="col">Work</th><th scope="col" aria-sort="ascending">Ready</th></tr></thead>
+          <tbody>
+            <tr aria-selected="true"><td>#2187</td><td>1986 Miyata 610</td><td>Full overhaul</td><td>Today</td></tr>
+            <tr><td>#2190</td><td>Long Haul Trucker</td><td>Wheel build</td><td>Wed</td></tr>
+            <tr><td>#2191</td><td>Commuter</td><td>Tune-up</td><td>Wed</td></tr>
+            <tr><td>#F-047</td><td>Randonneur</td><td>Brazing</td><td>Oct 30</td></tr>
+            <tr><td>#2194</td><td>Bridgestone MB-2</td><td>Bar tape</td><td>Fri</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="spec-note">.aqua-table-wrap.aqua-listbox, .aqua-table, th[aria-sort], tr[aria-selected="true"]</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="aqua-listbox aqua-scroll spec-scrollbox" tabindex="0" aria-label="Scrolling text">
+        <div class="aqua-window__body"><p>Aqua scrollers are blue pinstriped gel capsules.</p><p>Both arrows sit together at the bottom of the track.</p><p>In an inactive window the scroller turns white-grey.</p><p>Scroll to see the thumb move along the track.</p><p>The end.</p></div>
+      </div>
+      <div class="aqua-listbox aqua-scroll spec-scrollbox-h" tabindex="0" aria-label="Horizontal scrolling text"><p>A horizontal scroll bar puts both arrows at the right end of the track, the same way.</p></div>
+    </div>
+    <p class="spec-note">.aqua-scroll (WebKit pseudo-elements; Firefox gets scrollbar-color)</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <label class="aqua-label" for="g1">Dock size:</label>
+        <div><input class="aqua-slider" id="g1" type="range" min="0" max="100" value="40"><div class="aqua-slider__ticks" aria-hidden="true"><span>Small</span><span>Large</span></div></div>
+      </div>
+      <div class="spec-col">
+        <div class="aqua-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Copying"><span class="aqua-progress__fill" style="--value:60%"></span></div>
+        <div class="aqua-progress aqua-progress--indeterminate" role="progressbar" aria-label="Working"><span class="aqua-progress__fill"></span></div>
+        <div class="aqua-progress aqua-progress--small" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="Small"><span class="aqua-progress__fill" style="--value:30%"></span></div>
+      </div>
+    </div>
+    <p class="spec-note">.aqua-slider, .aqua-slider__ticks · .aqua-progress, __fill (--value), --indeterminate, --small</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="aqua-alert aqua-alert--untitled" role="alertdialog" aria-labelledby="d-msg" aria-describedby="d-info">
+        <div class="aqua-window__titlebar"></div>
+        <div class="aqua-alert__body">
+          <svg class="aqua-alert__icon" aria-hidden="true"><use href="#i-app"/></svg>
+          <p class="aqua-alert__msg" id="d-msg">Do you want to save the changes you made to this booking?</p>
+          <p class="aqua-alert__info" id="d-info">Your changes will be lost if you don’t save them.</p>
+          <div class="aqua-buttons"><button type="button" class="aqua-btn aqua-buttons__alt">Don’t Save</button><button type="button" class="aqua-btn">Cancel</button><button type="button" class="aqua-btn aqua-btn--default">Save</button></div>
+        </div>
+      </div>
+      <section class="aqua-window spec-wide" aria-labelledby="w4">
+        <div class="aqua-window__titlebar"><div class="aqua-window__controls"><button type="button" class="aqua-window__light aqua-window__light--close" aria-label="Close window"></button><button type="button" class="aqua-window__light aqua-window__light--min" aria-label="Minimize window"></button><button type="button" class="aqua-window__light aqua-window__light--zoom" aria-label="Zoom window"></button></div><span class="aqua-window__title" id="w4">untitled</span></div>
+        <div class="aqua-window__body aqua-window__body--content spec-sheethost"></div>
+        <div class="aqua-sheet-host">
+          <div class="aqua-sheet" role="alertdialog" aria-labelledby="sh-msg">
+            <svg class="aqua-sheet__icon" aria-hidden="true"><use href="#i-app"/></svg>
+            <p class="aqua-sheet__msg" id="sh-msg">Close this window?</p>
+            <p class="aqua-sheet__info">A sheet drops from the title bar and blocks only its window.</p>
+            <div class="aqua-buttons"><button type="button" class="aqua-btn">Cancel</button><button type="button" class="aqua-btn aqua-btn--default">Close</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.aqua-alert.aqua-alert--untitled, __body, __icon, __msg, __info · .aqua-sheet-host, .aqua-sheet · buttons: alternate far left, Cancel, default far right</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <section class="aqua-window spec-wide" aria-labelledby="w5">
+        <div class="aqua-window__titlebar"><div class="aqua-window__controls"><button type="button" class="aqua-window__light aqua-window__light--close" aria-label="Close window"></button><button type="button" class="aqua-window__light aqua-window__light--min" aria-label="Minimize window"></button><button type="button" class="aqua-window__light aqua-window__light--zoom" aria-label="Zoom window"></button></div><span class="aqua-window__title" id="w5">Halcyon Bike Works</span><button type="button" class="aqua-window__pill" aria-pressed="true" aria-label="Hide toolbar"></button></div>
+        <nav class="aqua-window__toolbar" aria-label="Toolbar">
+          <a class="aqua-tool" href="#toolbar"><svg aria-hidden="true"><use href="#i-clock"/></svg>Hours</a>
+          <a class="aqua-tool" href="#toolbar"><svg aria-hidden="true"><use href="#i-wrench"/></svg>Services</a>
+          <a class="aqua-tool" href="#toolbar"><svg aria-hidden="true"><use href="#i-pin"/></svg>Visit</a>
+          <span class="aqua-tool__sep"></span>
+          <button type="button" class="aqua-tool"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book</button>
+        </nav>
+        <div class="aqua-window__body aqua-window__body--content"></div>
+      </section>
+      <nav class="aqua-dock aqua-dock--inline" aria-label="Dock">
+        <ul class="aqua-dock__shelf">
+          <li class="aqua-dock__item is-running"><button type="button" class="aqua-dock__btn" aria-label="Halcyon Bike Works"><svg aria-hidden="true"><use href="#i-app"/></svg></button><span class="aqua-dock__label" aria-hidden="true">Halcyon</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+          <li class="aqua-dock__item is-running"><button type="button" class="aqua-dock__btn" aria-label="Book"><svg aria-hidden="true"><use href="#i-cal"/></svg></button><span class="aqua-dock__label" aria-hidden="true">Book</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+          <li class="aqua-dock__item"><a class="aqua-dock__btn" href="#toolbar" aria-label="Mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a><span class="aqua-dock__label" aria-hidden="true">Mail</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+          <li class="aqua-dock__divider"></li>
+          <li class="aqua-dock__item"><button type="button" class="aqua-dock__btn" aria-label="Trash"><svg aria-hidden="true"><use href="#i-trash"/></svg></button><span class="aqua-dock__label" aria-hidden="true">Trash</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="spec-note">.aqua-window__toolbar, .aqua-tool, .aqua-tool__sep · .aqua-dock (--inline here; fixed to the bottom on a page), __shelf, __item.is-running, __btn, __label, __running, __divider</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="spec-icons">
+        <a class="aqua-desktop-icon" href="#icons"><svg aria-hidden="true"><use href="#i-disk"/></svg><span>Halcyon HD</span></a>
+        <a class="aqua-desktop-icon" href="#icons"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Frames</span></a>
+        <a class="aqua-desktop-icon" href="#icons"><svg aria-hidden="true"><use href="#i-app"/></svg><span>Halcyon</span></a>
+        <a class="aqua-desktop-icon" href="#icons"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Trash</span></a>
+      </div>
+      <div class="spec-tools">
+        <span class="aqua-tool"><svg aria-hidden="true"><use href="#i-clock"/></svg>Clock</span>
+        <span class="aqua-tool"><svg aria-hidden="true"><use href="#i-cal"/></svg>Calendar</span>
+        <span class="aqua-tool"><svg aria-hidden="true"><use href="#i-mail"/></svg>Mail</span>
+        <span class="aqua-tool"><svg aria-hidden="true"><use href="#i-cam"/></svg>Camera</span>
+      </div>
+    </div>
+    <p class="spec-note">.aqua-desktop-icon (48 px, white bold label) · .aqua-tool (32 px toolbar icons) · photo-illustrative inline SVG</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <section class="aqua-window spec-wide" aria-labelledby="w6">
+        <div class="aqua-window__titlebar"><div class="aqua-window__controls"><button type="button" class="aqua-window__light aqua-window__light--close" aria-label="Close window"></button><button type="button" class="aqua-window__light aqua-window__light--min" aria-label="Minimize window"></button><button type="button" class="aqua-window__light aqua-window__light--zoom" aria-label="Zoom window"></button></div><span class="aqua-window__title" id="w6">Visit</span></div>
+        <div class="aqua-window__body">
+          <h2 class="aqua-h2">Opening Hours</h2>
+          <dl class="aqua-kv"><dt>Tue–Fri</dt><dd>10 AM – 6 PM</dd><dt>Saturday</dt><dd>9 AM – 4 PM</dd><dt>Sun–Mon</dt><dd>Closed</dd></dl>
+          <hr class="aqua-separator">
+          <h2 class="aqua-h2">Repairs</h2>
+          <ul class="aqua-pricelist aqua-listbox">
+            <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Safety Check</span><span class="aqua-pricelist__price">$35</span><span class="aqua-pricelist__desc">Brakes, tyres and headset looked over in 20 minutes.</span></li>
+            <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Standard Tune-Up</span><span class="aqua-pricelist__price">$85</span><span class="aqua-pricelist__desc">Gears and brakes adjusted, wheels trued.</span></li>
+            <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Full Overhaul</span><span class="aqua-pricelist__price">$240</span><span class="aqua-pricelist__desc">Stripped to the frame and rebuilt.</span></li>
+          </ul>
+          <hr class="aqua-separator">
+          <div class="aqua-group"><h3 class="aqua-group__title">Address</h3><div class="aqua-group__box">
+            <address class="aqua-address"><span>418 Seabright Ave</span><span>Santa Cruz, CA 95062</span><a href="tel:+18315550142">+1 (831) 555-0142</a><a href="mailto:shop@halcyonbikeworks.example">shop@halcyonbikeworks.example</a></address>
+          </div></div>
+        </div>
+        <footer class="aqua-window__status aqua-footer">© 2026 Halcyon Bike Works · 418 Seabright Ave<span class="aqua-window__grip"></span></footer>
+      </section>
+    </div>
+    <p class="spec-note">.aqua-kv, .aqua-pricelist (__row, __name, __price, __desc), .aqua-group, .aqua-address, .aqua-separator, .aqua-footer</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

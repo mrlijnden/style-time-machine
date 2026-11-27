@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Sony Ericsson feature-phone UI (UI Rulebook, 2009) — design tokens
+   Derived from the "Sony Ericsson UI Rulebook" (October 2008, published 2009)
+   for Java Platform 8 (JP-8) phones such as the G705.
+   Native screen: QVGA 240 x 320 portrait. This kit renders it at 1.5x
+   (360 x 480 CSS px) on desktop and full-width on phones.
+   Not affiliated with or endorsed by Sony, Ericsson or Sony Ericsson.
+   [S] = stated in the Rulebook  [O] = observed/sampled from its screenshots
+   [A] = adapted for the web
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Signika:wght@300;400;600&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Scale: 1 native QVGA pixel = 1.5 CSS px [A] ---- */
+  --se-px: 1.5px;
+  --se-screen-w: 360px;            /* 240 native [S] p. 6 */
+  --se-screen-h: 480px;            /* 320 native [S] p. 6 */
+
+  /* ---- Fonts ---- */
+  --se-font: "Signika", "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Rulebook p. 6: 18 Regular for LSK/RSK + secondary row text,
+     20 Bold / 20 Regular for MSK, titles, main list elements.
+     Translated to web sizes for a 1.5x screen [A]. */
+  --se-fs-main: 24px;              /* main list rows, titles */
+  --se-fs-title: 24px;
+  --se-fs-msk: 21px;               /* bold */
+  --se-fs-side: 18px;              /* LSK / RSK */
+  --se-fs-secondary: 17px;         /* second row of a two-row item */
+  --se-fs-body: 18px;              /* paragraphs, help texts */
+  --se-fs-status: 13px;            /* clock in status bar */
+  --se-fs-big: 44px;               /* standby clock */
+
+  /* ---- Chrome metrics (native px x 1.5) [O] from pp. 22–33 ---- */
+  --se-status-h: 30px;             /* ~20 native */
+  --se-title-h: 46px;              /* ~31 native */
+  --se-tabs-h: 40px;               /* ~27 native, icon tabs (p. 25 "Sounds & alerts") */
+  --se-softkey-h: 42px;            /* ~27 native */
+  --se-row-h: 44px;                /* ~28 native single-row list item */
+  --se-row2-h: 70px;               /* two-row / expanded item */
+  --se-gutter: 6px;                /* text inset from screen edge (~4 native) */
+  --se-hl-inset: 3px;              /* highlight bar inset from the edge */
+  --se-scroll-w: 6px;              /* right-edge scroll indicator (~4 native) */
+  --se-radius-hl: 4px;             /* rounded highlight bar */
+  --se-radius-pop: 3px;            /* popups / dialogs */
+  --se-grid-cell: 104px;           /* main menu 3 x 4 icon grid cell */
+  --se-icon: 52px;                 /* main menu icon */
+  --se-icon-sm: 22px;              /* list icon */
+  --se-group-gap: 14px;            /* gap after an option group [A] */
+
+  /* ---- Neutral surfaces [O] ---- */
+  --se-white: #ffffff;
+  --se-ink: #262626;               /* list text, sampled #1f1f1f–#2e2e2e */
+  --se-ink-soft: #4a4a4a;          /* secondary rows */
+  --se-ink-title: #5c5c5c;         /* title-bar text (sampled ~#858585, darkened for AA) [A] */
+  --se-ink-disabled: #8f8f8f;      /* inactive option-menu items (p. 23) */
+  --se-ink-softkey: #2f2f2f;       /* sampled */
+
+  --se-status-top: #ffffff;
+  --se-status-bot: #ececec;        /* sampled #f7f7f7 mid */
+  --se-title-top: #ffffff;
+  --se-title-mid: #f1f1f1;
+  --se-title-bot: #cbcbcb;         /* sampled #d9d9d9 lower edge */
+  --se-title-rule: #b9b9b9;
+  --se-content-top: #f8f8f8;       /* sampled content gradient #f7f7f7 → #d4d4d4 */
+  --se-content-bot: #d6d6d6;
+  --se-softkey-top: #ffffff;
+  --se-softkey-bot: #e2e2e2;
+  --se-softkey-rule: #b8b8b8;      /* sampled */
+  --se-bezel: #0d0d0d;             /* glass edge around the screen */
+
+  /* ---- Highlight bar ("lime gloss") [O] sampled from pp. 22–25 ---- */
+  --se-hl-top: #dcf7a6;            /* light gloss row #c8f080/#baed6c */
+  --se-hl-mid: #b2ea55;            /* sampled #abe84c */
+  --se-hl-low: #78c22a;            /* lower half of the gel, below the gloss line */
+  --se-hl-bot: #66b822;            /* sampled #59b014 / #72ce2f */
+  --se-hl-edge: #5a9a2c;           /* sampled outline #579b2c */
+  --se-hl-ink: #083b00;            /* sampled #034100–#0a4300 */
+  --se-hl-gloss: rgba(255, 255, 255, 0.55);
+
+  /* ---- Popups, dialogs, overlay [O] p. 22, 31–33 ---- */
+  --se-pop-top: #ffffff;
+  --se-pop-bot: #e3e3e3;
+  --se-pop-border: #8a8a8a;        /* sampled #9d9f9e / #7f7f7f */
+  --se-pop-ink: #4d4d4d;           /* dialog message text */
+  --se-dim: rgba(150, 152, 152, 0.62); /* background veil behind overlays (p. 18) */
+  --se-rule: #9a9a9a;              /* short separator in list dialogs (p. 33) */
+
+  /* ---- Scroll indicator [O] ---- */
+  --se-scroll-track: #e1e1e1;
+  --se-scroll-thumb: #727272;
+
+  /* ---- Tabs [O] p. 25 ---- */
+  --se-tab-idle-top: #e6e6e6;
+  --se-tab-idle-bot: #c4c4c4;
+  --se-tab-active: #ffffff;
+  --se-tab-edge: #9b9b9b;
+
+  /* ---- Status icons [O] ---- */
+  --se-signal: #2f74c8;            /* blurred sample #6891bf–#729edb, saturated */
+  --se-battery: #4fb52a;           /* sampled #67aa37–#92cf68 */
+
+  /* ---- Fields [O] p. 28 ---- */
+  --se-field-bg: #ffffff;
+  --se-field-border: #8c8c8c;
+  --se-field-inner: #d8d8d8;
+
+  /* ---- Feedback ---- */
+  --se-error: #b3121b;             /* [A] inline errors; the phone used dialogs */
+  --se-error-bg: #fff1f1;
+  --se-progress: #8fd236;          /* diagonal-stripe progress (p. 26) */
+
+  /* ---- Wallpaper (standby) [A] theme artwork, original ---- */
+  --se-wall-1: #0b1f3a;
+  --se-wall-2: #123b5a;
+  --se-wall-3: #3fd18a;
+  --se-wall-4: #9ef2c0;
+  --se-wall-ink: #ffffff;
+
+  /* ---- Handset body (desktop only) [O] G705 renders p. 4, 22 ---- */
+  --se-body-1: #2a2a2a;
+  --se-body-2: #050505;
+  --se-key-metal: #c9b98a;
+  --se-key-metal-dark: #6f6446;
+  --se-page-bg-1: #e9e4dc;
+  --se-page-bg-2: #c9c0b3;
+
+  --se-focus: #1f5fbf;             /* [A] keyboard focus ring outside the screen */
+}
+
+/* ---- Theme: "Amber" — the orange highlight used in camera/landscape views (p. 16) ---- */
+[data-se-theme="amber"] {
+  --se-hl-top: #fff0a8;
+  --se-hl-mid: #ffd23a;
+  --se-hl-low: #f6b400;
+  --se-hl-bot: #e39a00;
+  --se-hl-edge: #b07400;
+  --se-hl-ink: #3a2400;
+}
+
+/* ---- Theme: "Nordlys night" — dark wallpaper theme (SE themes recoloured all chrome) ---- */
+[data-se-theme="night"] {
+  color-scheme: dark;
+  --se-ink: #f2f6f4;
+  --se-ink-soft: #c6d3cf;
+  --se-ink-title: #e2ebe8;
+  --se-ink-disabled: #7f8f8b;
+  --se-ink-softkey: #f2f6f4;
+  --se-status-top: #1d2b38;
+  --se-status-bot: #0f1922;
+  --se-title-top: #3a4c5c;
+  --se-title-mid: #22303d;
+  --se-title-bot: #131d26;
+  --se-title-rule: #05090d;
+  --se-content-top: #10263a;
+  --se-content-bot: #07131d;
+  --se-softkey-top: #3a4c5c;
+  --se-softkey-bot: #131d26;
+  --se-softkey-rule: #05090d;
+  --se-pop-top: #2b3a48;
+  --se-pop-bot: #16212b;
+  --se-pop-border: #5f7385;
+  --se-pop-ink: #e6eeeb;
+  --se-dim: rgba(0, 0, 0, 0.55);
+  --se-rule: #5f7385;
+  --se-scroll-track: #1c2a36;
+  --se-scroll-thumb: #8aa0b2;
+  --se-tab-idle-top: #33424f;
+  --se-tab-idle-bot: #1b2630;
+  --se-tab-active: #43586a;
+  --se-tab-edge: #05090d;
+  --se-field-bg: #0c1a26;
+  --se-field-border: #6f8496;
+  --se-field-inner: #05090d;
+  --se-error: #ff8a8a;
+  --se-error-bg: #3a1418;
+  --se-signal: #6fb2ff;
+}

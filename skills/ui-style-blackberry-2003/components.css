@@ -1,0 +1,494 @@
+/* ==========================================================================
+   BlackBerry Wireless Handheld (1.0, 2003) — components. Requires tokens.css.
+   No rounded cards, no blurred shadows, no 3D bevels (per guide p. 10).
+   ========================================================================== */
+
+.bb03 {
+  margin: 0;
+  background: var(--bb03-backdrop);
+  color: var(--bb03-ink);
+  font-family: var(--bb03-font);
+  font-size: var(--bb03-text-m);
+  line-height: var(--bb03-line);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+.bb03 *, .bb03 *::before, .bb03 *::after { box-sizing: border-box; }
+.bb03 a:not([class]) { color: var(--bb03-blue-rule); text-underline-offset: 2px; }
+.bb03-address a { color: var(--bb03-blue-rule); text-underline-offset: 2px; }
+.bb03 a:focus-visible, .bb03 button:focus-visible, .bb03 input:focus-visible, .bb03 select:focus-visible, .bb03 textarea:focus-visible {
+  outline: 2px solid var(--bb03-blue);
+  outline-offset: 1px;
+}
+
+.bb03-skip { position: absolute; left: -9999px; }
+.bb03-skip:focus {
+  position: fixed; left: 8px; top: 8px; z-index: 100;
+  padding: 4px 8px; background: var(--bb03-invert-bg); color: var(--bb03-invert-ink);
+  text-decoration: none;
+}
+
+/* ---------- LCD Viewport Screen ---------- */
+.bb03-screen {
+  max-width: var(--bb03-screen-max);
+  margin: 0 auto;
+  min-height: 100%;
+  background: var(--bb03-bg);
+  border-left: 1px solid var(--bb03-frame-edge);
+  border-right: 1px solid var(--bb03-frame-edge);
+}
+@media (max-width: 600px) {
+  .bb03 { background: var(--bb03-bg); }
+  .bb03-screen { border: 0; }
+}
+
+/* ---------- Non-Scrolling Status Banner [O] (pp. 22, 33, img-023) ---------- */
+.bb03-banner {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--bb03-bg);
+}
+.bb03-banner__top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 8px;
+  padding: 5px var(--bb03-pad-x) 4px;
+  background: linear-gradient(180deg, var(--bb03-banner-top) 0%, var(--bb03-banner-mid) 100%);
+  border-bottom: 1px solid var(--bb03-banner-line);
+  font-family: var(--bb03-font-clock);
+  color: var(--bb03-blue-bright);
+}
+.bb03-banner__left { display: flex; align-items: flex-end; gap: 8px; font-size: 11px; }
+.bb03-banner__center {
+  text-align: center;
+  padding: 0 12px 1px;
+  border-left: 1px solid var(--bb03-banner-line);
+  border-right: 1px solid var(--bb03-banner-line);
+  background: linear-gradient(180deg, var(--bb03-bg) 0%, var(--bb03-banner-mid) 100%);
+}
+.bb03-banner__date { display: block; font-size: 11px; letter-spacing: 0.04em; line-height: 1.1; }
+.bb03-banner__clock { display: block; font-size: 20px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.05; }
+.bb03-banner__clock small { font-size: 12px; margin-left: 2px; }
+.bb03-banner__right { display: flex; align-items: flex-end; justify-content: flex-end; gap: 6px; font-size: 11px; }
+/* Signal / Battery stepped bars drawn cleanly in CSS */
+.bb03-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.bb03-bars i { display: block; width: 3px; background: var(--bb03-blue-bright); font-style: normal; }
+.bb03-bars i:nth-child(1) { height: 4px; }
+.bb03-bars i:nth-child(2) { height: 6px; }
+.bb03-bars i:nth-child(3) { height: 8px; }
+.bb03-bars i:nth-child(4) { height: 10px; }
+.bb03-bars i:nth-child(5) { height: 12px; }
+.bb03-bars--rev i:nth-child(1) { height: 12px; }
+.bb03-bars--rev i:nth-child(2) { height: 10px; }
+.bb03-bars--rev i:nth-child(3) { height: 8px; }
+.bb03-bars--rev i:nth-child(4) { height: 6px; }
+.bb03-bars--rev i:nth-child(5) { height: 4px; }
+/* Signature horizontal cobalt gradient bar fading smoothly to white at edges [O] */
+.bb03-banner__bar {
+  height: 10px;
+  background: linear-gradient(90deg, var(--bb03-bg) 0%, var(--bb03-blue) 14%, var(--bb03-blue-bright) 50%, var(--bb03-blue) 86%, var(--bb03-bg) 100%);
+}
+[data-theme="mono"] .bb03-banner__bar { height: 3px; background: var(--bb03-ink); }
+
+/* ---------- Screen Title Bar [O] (pp. 11, 22, 24, 32) ---------- */
+.bb03-titlebar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px var(--bb03-pad-x);
+  background: linear-gradient(180deg, var(--bb03-title-top) 0%, var(--bb03-title-mid) 55%, var(--bb03-bg) 100%);
+  border-bottom: 1px solid var(--bb03-blue-rule);
+}
+.bb03-titlebar__title {
+  margin: 0;
+  font-size: var(--bb03-text-l);
+  font-weight: 700;
+  color: var(--bb03-title-ink);
+  letter-spacing: 0.01em;
+}
+.bb03-titlebar__actions { display: flex; align-items: center; gap: 6px; }
+.bb03-titlebar__menu-btn {
+  padding: 2px 10px;
+  border: 1px solid var(--bb03-blue-rule);
+  background: var(--bb03-blue);
+  color: var(--bb03-on-blue);
+  font: inherit; font-size: var(--bb03-text-s); font-weight: 600;
+  cursor: pointer;
+}
+.bb03-titlebar__menu-btn:hover, .bb03-titlebar__menu-btn:focus-visible {
+  background: var(--bb03-gold); color: var(--bb03-gold-ink); border-color: var(--bb03-ink);
+}
+.bb03-titlebar__nav { display: flex; flex-wrap: wrap; gap: 2px; }
+.bb03-titlebar__link {
+  padding: 2px 7px;
+  font-size: var(--bb03-text-s);
+  color: var(--bb03-title-ink);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.bb03-titlebar__link:hover, .bb03-titlebar__link[aria-current="true"] {
+  background: var(--bb03-invert-bg);
+  color: var(--bb03-invert-ink);
+}
+
+/* ---------- Section Heading Band (sub-screen title) ---------- */
+.bb03-subbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 3px var(--bb03-pad-x);
+  background: linear-gradient(180deg, var(--bb03-title-top) 0%, var(--bb03-bg) 100%);
+  border-top: 1px solid var(--bb03-ink);
+  border-bottom: 1px solid var(--bb03-blue-rule);
+}
+.bb03-subbar__title {
+  margin: 0;
+  font-size: var(--bb03-text-m);
+  font-weight: 700;
+  color: var(--bb03-title-ink);
+}
+.bb03-subbar__meta { font-size: var(--bb03-text-s); color: var(--bb03-title-ink); }
+
+/* ---------- Live Find Prefix Bar [O] (pp. 22, 33: "Find: K_") ---------- */
+.bb03-find {
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px var(--bb03-pad-x);
+  background: linear-gradient(180deg, var(--bb03-title-top) 0%, var(--bb03-bg) 100%);
+  border-bottom: 1px solid var(--bb03-blue-rule);
+  color: var(--bb03-title-ink);
+  font-weight: 600;
+}
+.bb03-find__input {
+  flex: 1; min-width: 0;
+  border: 0; background: transparent;
+  color: var(--bb03-title-ink);
+  font: inherit; font-weight: 600;
+  padding: 2px 0;
+}
+.bb03-find__input::placeholder { color: var(--bb03-ink-muted); font-weight: 400; }
+
+/* ---------- Hero ---------- */
+.bb03-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 1px solid var(--bb03-ink);
+}
+@media (min-width: 640px) {
+  .bb03-hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .bb03-hero__aside { border-left: 1px solid var(--bb03-ink); }
+}
+.bb03-hero__intro { padding: 10px var(--bb03-pad-x) 12px; }
+.bb03-hero__headline { margin: 0 0 6px; font-size: var(--bb03-text-hero); font-weight: 700; line-height: 1.1; }
+.bb03-hero__lede { margin: 0 0 10px; font-size: var(--bb03-text-m); }
+
+/* ---------- List View [O] (pp. 22, 33: full-width solid black invert) ---------- */
+.bb03-list { margin: 0; padding: 0; list-style: none; }
+.bb03-list__item {
+  display: grid;
+  grid-template-columns: 20px 60px minmax(0, 1.1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--bb03-row-h);
+  padding: 4px var(--bb03-pad-x);
+  border: 0;
+  border-bottom: 1px dotted #c8cce0;
+  background: var(--bb03-bg);
+  color: var(--bb03-ink);
+  font: inherit; text-align: left; text-decoration: none;
+  cursor: pointer;
+}
+.bb03-list__item:hover,
+.bb03-list__item:focus-visible,
+.bb03-list__item[aria-current="true"],
+.bb03-list__item[aria-selected="true"] {
+  background: var(--bb03-invert-bg);
+  color: var(--bb03-invert-ink);
+  outline: none;
+}
+.bb03-list__icon { width: 16px; height: 14px; display: inline-block; flex: none; }
+.bb03-list__time { font-size: var(--bb03-text-s); white-space: nowrap; }
+.bb03-list__from { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb03-list__subj { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 520px) {
+  .bb03-list__item { grid-template-columns: 18px 50px minmax(0, 1fr); }
+  .bb03-list__subj { grid-column: 2 / -1; font-size: var(--bb03-text-s); }
+}
+
+/* ---------- Details View [O] (p. 23: From/Subject + blue rule + block cursor + ▲▼) ---------- */
+.bb03-details {
+  position: relative;
+  padding: 8px 26px 10px var(--bb03-pad-x);
+  background: var(--bb03-bg);
+}
+.bb03-details__hdr {
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--bb03-blue-rule);
+  font-size: var(--bb03-text-m);
+}
+.bb03-details__hdr strong { font-weight: 700; }
+.bb03-details__body p { margin: 0 0 8px; }
+.bb03-details__body p:last-of-type { margin-bottom: 4px; }
+/* Solid black block cursor [O] (p. 23) */
+.bb03-details__cursor {
+  display: inline-block; width: 8px; height: 15px;
+  background: var(--bb03-ink); vertical-align: -2px;
+}
+/* Scroll availability triangles top-right / bottom-right [O] (p. 23) */
+.bb03-details__up, .bb03-details__down,
+.bb03-details__scroll-up, .bb03-details__scroll-down {
+  position: absolute; right: 7px; font-size: 10px; line-height: 1; color: var(--bb03-ink); user-select: none;
+}
+.bb03-details__up, .bb03-details__scroll-up { top: 8px; }
+.bb03-details__down, .bb03-details__scroll-down { bottom: 8px; }
+
+/* ---------- Composed Calendar / Schedule View [O] (p. 23, img-009) ---------- */
+.bb03-cal { background: var(--bb03-bg); }
+.bb03-cal__hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  padding: 3px var(--bb03-pad-x);
+  background: linear-gradient(180deg, var(--bb03-title-top) 0%, var(--bb03-bg) 100%);
+  border-bottom: 1px solid var(--bb03-blue-rule);
+  color: var(--bb03-title-ink);
+  font-size: var(--bb03-text-s); font-weight: 600;
+}
+.bb03-cal__days { display: inline-flex; border: 1px solid var(--bb03-blue-rule); background: var(--bb03-bg); }
+.bb03-cal__day {
+  min-width: 18px; padding: 0 3px; text-align: center;
+  border-left: 1px solid var(--bb03-blue-rule);
+  color: var(--bb03-title-ink); font-size: 12px; line-height: 1.4;
+}
+.bb03-cal__day:first-child { border-left: 0; }
+.bb03-cal__day.is-active { background: var(--bb03-invert-bg); color: var(--bb03-invert-ink); font-weight: 700; }
+.bb03-cal__row {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 3px var(--bb03-pad-x);
+  border-bottom: 1px dotted var(--bb03-ink);
+  font-size: var(--bb03-text-s);
+}
+.bb03-cal__row:last-child { border-bottom: 0; }
+.bb03-cal__time {
+  min-width: 62px; padding: 0 4px;
+  font-weight: 600; white-space: nowrap;
+}
+.bb03-cal__time.is-active { background: var(--bb03-invert-bg); color: var(--bb03-invert-ink); }
+
+/* ---------- Options / Key-Value View [O] (p. 24, img-010) ---------- */
+.bb03-options { margin: 0; padding: 0; }
+.bb03-options__row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 4px var(--bb03-pad-x);
+  border-bottom: 1px dotted #c8cce0;
+}
+.bb03-options__row:last-child { border-bottom: 1px solid var(--bb03-ink); }
+.bb03-options__label { color: var(--bb03-ink); }
+.bb03-options__value {
+  margin: 0; padding: 0 4px; text-align: right; font-weight: 600;
+}
+.bb03-options__row:hover .bb03-options__value,
+.bb03-options__value.is-active {
+  background: var(--bb03-invert-bg); color: var(--bb03-invert-ink);
+}
+
+/* ---------- Price List ---------- */
+.bb03-pricelist { margin: 0; padding: 0; list-style: none; }
+.bb03-pricelist > li {
+  padding: 6px var(--bb03-pad-x);
+  border-bottom: 1px solid var(--bb03-ink);
+}
+.bb03-pricelist > li:hover { background: var(--bb03-title-mid); }
+.bb03-pricelist__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.bb03-pricelist__name { margin: 0; font-size: var(--bb03-text-m); font-weight: 700; }
+.bb03-pricelist__price {
+  font-size: var(--bb03-text-m); font-weight: 700; white-space: nowrap;
+  padding: 0 5px; background: var(--bb03-invert-bg); color: var(--bb03-invert-ink);
+}
+.bb03-pricelist__desc { margin: 2px 0 0; font-size: var(--bb03-text-s); color: var(--bb03-ink-muted); }
+
+/* ---------- Trackwheel Pop-Up Menu [O] (pp. 28–29, img-020) ---------- */
+.bb03-menu {
+  position: fixed; top: 56px; right: 12px; left: auto; bottom: auto;
+  margin: 0; padding: 2px 0;
+  width: 210px; max-width: 85vw;
+  border: 1px solid var(--bb03-blue-deep);
+  background: var(--bb03-blue);
+  color: var(--bb03-on-blue);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+/* In-flow menu for documentation / static previews (same panel, no fixed position) */
+.bb03-menu--static { position: relative; top: auto; right: auto; display: block; }
+.bb03-menu::backdrop { background: rgba(0, 0, 0, 0.2); }
+.bb03-menu__list { margin: 0; padding: 0; list-style: none; }
+.bb03-menu__item {
+  display: block; width: 100%;
+  padding: 4px 10px;
+  border: 0; background: transparent;
+  color: var(--bb03-on-blue);
+  font: inherit; font-size: var(--bb03-text-m); text-align: left; text-decoration: none;
+  cursor: pointer;
+}
+.bb03-menu__item:hover,
+.bb03-menu__item:focus-visible,
+.bb03-menu__item.is-default {
+  background: var(--bb03-gold);
+  color: var(--bb03-gold-ink);
+  outline: none;
+}
+.bb03-menu__sep {
+  height: 0; margin: 2px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Notification Dialogs [O] (pp. 26–27, img-013..018) ---------- */
+.bb03-dialog {
+  width: min(90vw, 320px);
+  padding: 12px 14px;
+  border: 1px solid var(--bb03-blue-deep);
+  background: var(--bb03-blue);
+  color: var(--bb03-on-blue);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+.bb03-dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+.bb03-dialog__head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 10px;
+}
+.bb03-dialog__badge {
+  flex: none; display: inline-grid; place-items: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--bb03-on-blue); color: var(--bb03-blue-deep);
+  font-weight: 700; font-size: 16px; line-height: 1;
+}
+.bb03-dialog__msg { margin: 0; font-size: var(--bb03-text-m); line-height: 1.25; }
+.bb03-dialog__choices {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  margin: 0;
+}
+.bb03-dialog__choice {
+  min-width: 96px; padding: 2px 12px;
+  border: 1px solid transparent;
+  background: transparent; color: var(--bb03-on-blue);
+  font: inherit; font-size: var(--bb03-text-m);
+  cursor: pointer;
+}
+.bb03-dialog__choice.is-default,
+.bb03-dialog__choice:hover,
+.bb03-dialog__choice:focus-visible {
+  border-color: var(--bb03-on-blue);
+  outline: none;
+}
+
+/* ---------- Forms, Fields, ChoiceField, GaugeField ---------- */
+.bb03-form { padding: 10px var(--bb03-pad-x) 12px; }
+.bb03-field-row { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+@media (min-width: 540px) {
+  .bb03-field-row--inline { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: baseline; gap: 8px; }
+}
+.bb03-label { font-weight: 600; font-size: var(--bb03-text-s); }
+.bb03-required { color: var(--bb03-blue-rule); margin-left: 2px; }
+.bb03-field,
+.bb03 input[type="date"], .bb03 input[type="time"] {
+  width: 100%; min-height: 32px; padding: 4px 6px;
+  border: 1px solid var(--bb03-ink); border-radius: 0;
+  background: var(--bb03-bg); color: var(--bb03-ink);
+  font: inherit; font-size: var(--bb03-text-m);
+}
+textarea.bb03-field { min-height: 84px; resize: vertical; }
+.bb03-field:focus { background: var(--bb03-title-mid); outline: 2px solid var(--bb03-ink); outline-offset: -1px; }
+.bb03-field:disabled { border-color: var(--bb03-ink-muted); background: var(--bb03-title-mid); color: var(--bb03-ink-muted); }
+.bb03-field[aria-invalid="true"] { border-color: var(--bb03-error); background: #fff0f0; }
+.bb03-error { margin: 2px 0 0; font-size: var(--bb03-text-s); color: var(--bb03-error); font-weight: 600; }
+.bb03-error[hidden] { display: none; }
+
+/* ChoiceField [O] (p. 25, img-011) */
+.bb03-choice {
+  width: 100%; min-height: 32px; padding: 3px 6px;
+  border: 1px solid var(--bb03-ink); border-radius: 0;
+  background: var(--bb03-bg); color: var(--bb03-ink);
+  font: inherit; font-size: var(--bb03-text-m);
+}
+.bb03-choice:focus { background: var(--bb03-invert-bg); color: var(--bb03-invert-ink); }
+.bb03-choice:disabled { border-color: var(--bb03-ink-muted); color: var(--bb03-ink-muted); }
+/* Open ChoiceField list (p. 25): boxed white list, current option inverted */
+.bb03-choice-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--bb03-ink); background: var(--bb03-bg); }
+.bb03-choice-list__opt { padding: 2px 6px; font-size: var(--bb03-text-m); cursor: pointer; }
+.bb03-choice-list__opt[aria-selected="true"], .bb03-choice-list__opt:hover { background: var(--bb03-invert-bg); color: var(--bb03-invert-ink); }
+
+/* CheckBoxField & RadioButtonField */
+.bb03-fieldset { border: 1px solid var(--bb03-ink); margin: 0 0 12px; padding: 6px 8px; }
+.bb03-fieldset legend { padding: 0 4px; font-weight: 700; font-size: var(--bb03-text-s); color: var(--bb03-title-ink); }
+.bb03-option { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; min-height: 28px; cursor: pointer; font-size: var(--bb03-text-s); }
+.bb03-check, .bb03-radio {
+  appearance: none; -webkit-appearance: none;
+  width: 14px; height: 14px; margin: 0;
+  border: 1px solid var(--bb03-ink); background: var(--bb03-bg);
+  display: inline-grid; place-content: center; cursor: pointer;
+}
+.bb03-radio { border-radius: 50%; }
+.bb03-check:checked::before { content: "×"; font-weight: 700; font-size: 14px; line-height: 1; color: var(--bb03-ink); }
+.bb03-radio:checked::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--bb03-ink); }
+.bb03-check:disabled, .bb03-radio:disabled { border-color: var(--bb03-ink-muted); background: var(--bb03-title-mid); cursor: default; }
+.bb03-check:disabled::before { color: var(--bb03-ink-muted); }
+.bb03-radio:disabled::before { background: var(--bb03-ink-muted); }
+.bb03-option:has(:disabled) { color: var(--bb03-ink-muted); cursor: default; }
+
+/* GaugeField [S] (pp. 30–31) */
+.bb03-gauge-wrap { display: flex; align-items: center; gap: 8px; }
+.bb03-gauge {
+  flex: 1; height: 14px; border: 1px solid var(--bb03-ink); background: var(--bb03-bg);
+  position: relative; overflow: hidden;
+}
+.bb03-gauge__fill {
+  display: block; height: 100%;
+  background: repeating-linear-gradient(90deg, var(--bb03-blue) 0 8px, var(--bb03-bg) 8px 10px);
+}
+.bb03-range { width: 100%; accent-color: var(--bb03-blue); }
+
+/* Buttons (used sparingly per p. 30) */
+.bb03-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.bb03-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--bb03-ink); border-radius: 0;
+  background: var(--bb03-bg); color: var(--bb03-ink);
+  font: inherit; font-size: var(--bb03-text-m); font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.bb03-btn--default { border-width: 2px; background: var(--bb03-blue); color: var(--bb03-on-blue); border-color: var(--bb03-blue-deep); }
+.bb03-btn:hover, .bb03-btn:active, .bb03-btn.is-pressed { background: var(--bb03-invert-bg); color: var(--bb03-invert-ink); border-color: var(--bb03-ink); }
+
+.bb03-btn:disabled { border-color: var(--bb03-ink-muted); background: var(--bb03-bg); color: var(--bb03-ink-muted); cursor: default; }
+
+/* ---------- Home Screen Ribbon [A] (application icons; the platform's primary navigation) ----------
+   Icons sit on the white LCD in a grid; the focused one is boxed in cobalt and its
+   name shows on a strip at the bottom of the screen. */
+.bb03-home { padding: 6px var(--bb03-pad-x) 0; background: var(--bb03-bg); }
+.bb03-home__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.bb03-home__app {
+  display: grid; place-items: center; width: 100%; height: 44px; padding: 0;
+  border: 1px solid transparent; background: transparent; color: var(--bb03-ink); cursor: pointer;
+}
+.bb03-home__app svg, .bb03-icon { width: 32px; height: 32px; shape-rendering: crispEdges; }
+.bb03-home__app:hover, .bb03-home__app:focus-visible, .bb03-home__app[aria-current="true"] {
+  background: var(--bb03-blue); border-color: var(--bb03-blue-deep); outline: none;
+}
+.bb03-home__label {
+  margin: 6px calc(-1 * var(--bb03-pad-x)) 0; padding: 3px var(--bb03-pad-x);
+  border-top: 1px solid var(--bb03-blue-rule);
+  background: linear-gradient(180deg, var(--bb03-title-mid) 0%, var(--bb03-bg) 100%);
+  color: var(--bb03-title-ink); font-weight: 700; text-align: center;
+}
+
+/* Address & Footer */
+.bb03-address { padding: 8px var(--bb03-pad-x); font-style: normal; font-size: var(--bb03-text-s); line-height: 1.5; }
+.bb03-footer {
+  padding: 6px var(--bb03-pad-x);
+  border-top: 1px solid var(--bb03-blue-rule);
+  background: var(--bb03-title-mid);
+  font-size: var(--bb03-text-xs);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+
+/* Pixel Art Thumbnail Strip */
+.bb03-thumb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px var(--bb03-pad-x); }
+@media (max-width: 520px) { .bb03-thumb-grid { grid-template-columns: 1fr; } }
+.bb03-thumb { border: 1px solid var(--bb03-ink); padding: 4px; background: var(--bb03-bg); }
+.bb03-thumb__art { height: 72px; border: 1px solid var(--bb03-ink); margin-bottom: 4px; }
+.bb03-thumb__title { font-weight: 700; font-size: var(--bb03-text-s); }
+.bb03-thumb__meta { font-size: var(--bb03-text-xs); color: var(--bb03-ink-muted); }

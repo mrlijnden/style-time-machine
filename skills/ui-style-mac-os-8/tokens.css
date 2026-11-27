@@ -1,0 +1,138 @@
+/* =====================================================================
+   Mac OS 8 "Platinum" (1997) design tokens
+   Inspired by the Mac OS 8 Human Interface Guidelines (Apple, 1997).
+   Not affiliated with or endorsed by Apple.
+
+   S = stated in the guide text      O = observed (read off the guide's
+   embedded screenshots pixel-by-pixel)   A = approximated / web adaptation
+   See SOURCES.md for page references.
+   ===================================================================== */
+
+:root {
+  color-scheme: light; /* Platinum has no dark variant; keep it light. */
+
+  /* --- Size multiplier -------------------------------------------------
+     The guide measures everything in 72-dpi screen pixels. On modern
+     screens 12px UI text is too small, so sizes and gaps are multiplied
+     by --scale. Bevel lines are NEVER scaled: they stay 1px.          A */
+  --scale: 1.25;
+
+  /* --- Platinum grey ramp (all O, exact hex from the guide's bitmaps) -- */
+  --plat-white: #ffffff;   /* highlights, document content, field fill   */
+  --plat-100:   #eeeeee;   /* tab pane, empty scroll track, raised panes  */
+  --plat-200:   #dddddd;   /* THE platinum surface: dialogs, menus, buttons */
+  --plat-300:   #cccccc;   /* window frame + title bar face, inactive tab */
+  --plat-400:   #bbbbbb;
+  --plat-500:   #aaaaaa;   /* scroll track, lower button bevel            */
+  --plat-600:   #999999;   /* frame inner shadow, menu bar bottom shade   */
+  --plat-700:   #888888;   /* bevel shadow, etched lines, disabled text   */
+  --plat-750:   #777777;   /* title-bar pinstripe dark line, deep shadow  */
+  --plat-800:   #666666;   /* pressed button face, inactive title text    */
+  --plat-850:   #555555;   /* inactive window outline                     */
+  --plat-900:   #444444;   /* pressed-state inner shadow                  */
+  --plat-950:   #222222;   /* close-box outline, menu drop shadow         */
+  --plat-black: #000000;   /* outlines, text, content border              */
+
+  /* --- Accent: the default "lavender" (focus ring stated lavender, S;
+         hex values O) ---------------------------------------------------- */
+  --accent-focus:     #6666cc;  /* keyboard focus ring                     O */
+  --accent-highlight: #333399;  /* menu / list selection fill              O */
+  --accent-highlight-text: #ffffff;
+  --accent-tint:      #ccccff;  /* soft selection, image-well selection    O */
+  /* determinate progress bar cylinder, top -> bottom                      O */
+  --accent-ramp-1: #4948a9;
+  --accent-ramp-2: #7e7dd6;
+  --accent-ramp-3: #adacff;
+  --accent-ramp-4: #d7d7ff;
+  --accent-ramp-5: #f1f1f1;
+  --accent-ramp-6: #0e0c68;
+  /* scroll box (thumb) in lavender – translated from the guide's green
+     example accent onto the lavender ramp                                 A */
+  --accent-thumb:       #9999ff;
+  --accent-thumb-light: #ccccff;
+  --accent-thumb-dark:  #6666cc;
+  --accent-thumb-grip:  #333399;
+
+  /* --- Alert accent (movable alert title stripes / frame)               O */
+  --alert-stripe: #ff6666;
+  --alert-frame:  #ffcccc;
+  --alert-edge:   #ff9999;
+
+  /* --- Semantic roles -------------------------------------------------- */
+  --surface:        var(--plat-200);  /* dialog / panel body              */
+  --surface-raised: var(--plat-100);  /* tab pane, group-box background   */
+  --surface-frame:  var(--plat-300);  /* window frame, title bar          */
+  --surface-content:var(--plat-white);/* document content, text fields    */
+  --desktop:        #5b6b94;          /* page background behind windows.
+                                         Era-typical desktop blue-grey;
+                                         NOT from the guide               A */
+  --text:           var(--plat-black);
+  --text-dim:       var(--plat-850);  /* secondary text that must pass AA
+                                         (#666 on #ddd is only 4.2:1)     A */
+  --text-disabled:  var(--plat-700);  /* disabled only (exempt from AA)   O */
+  --link:           var(--accent-highlight);
+  --text-error:     #a00000;          /* inline field errors; 6.4:1 on #ddd,
+                                         8.4:1 on white. Web addition    A */
+  --line:           var(--plat-black);
+  --etch-dark:      var(--plat-700);  /* separator / group box dark line  O */
+  --etch-light:     var(--plat-white);/* separator / group box light line O */
+  --bevel-light:    var(--plat-white);
+  --bevel-shadow:   var(--plat-600);
+
+  /* --- Typography ------------------------------------------------------
+     Original: Charcoal 12 (system font, metrics = Chicago 12) and the
+     small system font (metrics = Geneva 10; Geneva 9 retired).          S
+     Web: free substitutes only. Never embed Charcoal or Chicago.       A */
+  --font-system: "Chivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-system-weight: 700;
+  --font-small: Geneva, Verdana, "DejaVu Sans", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: Monaco, "Menlo", "DejaVu Sans Mono", Consolas, monospace;
+  --font-pixel: "Pixelify Sans", var(--font-system); /* optional, headings only */
+
+  --size-system: calc(12px * var(--scale));  /* 15px  controls, titles, menus */
+  --size-small:  calc(10px * var(--scale));  /* 12.5px labels, captions        */
+  --size-body:   15px;                       /* long reading text (A)         */
+  --size-h1:     clamp(26px, 5vw, 40px);     /* A – the guide has no web headings */
+  --size-h2:     calc(14px * var(--scale));
+  --line-system: calc(16px * var(--scale));  /* Chicago 12 line = 16px      S */
+  --line-body:   1.5;
+
+  /* --- Spacing (stated pixel rules × --scale) -------------------------- */
+  --space-1:  calc(1px  * var(--scale));
+  --space-min:calc(4px  * var(--scale)); /* min gap between clickables / to edge S */
+  --space-gap:calc(6px  * var(--scale)); /* preferred gap, leaves room for focus  S */
+  --space-label: calc(5px * var(--scale)); /* label → control                    S */
+  --space-btn-stack: calc(10px * var(--scale)); /* vertically stacked buttons    S */
+  --space-btn-row:   calc(12px * var(--scale)); /* side-by-side buttons; button to dialog edge S */
+  --space-group:     calc(16px * var(--scale)); /* between groups of controls    S */
+  --space-gb-side:   calc(10px * var(--scale)); /* group box inner sides/bottom  S */
+  --space-gb-top:    calc(12px * var(--scale)); /* group box inner top           S */
+  --space-dialog:    calc(12px * var(--scale)); /* dialog content inset (A, from button-edge rule) */
+  --space-section:   calc(32px * var(--scale)); /* web page section rhythm (A)   */
+
+  /* --- Control metrics (× --scale) ------------------------------------- */
+  --h-button:   calc(20px * var(--scale)); /* push button height                S */
+  --w-button:   calc(58px * var(--scale)); /* OK / Cancel width                 S */
+  --pad-button: calc(8px  * var(--scale)); /* min text inset each side          S */
+  --ring-default: 3px;                     /* default ring outset (not scaled)  S */
+  --h-field:    calc(22px * var(--scale)); /* edit text field                   S */
+  --h-popup:    calc(20px * var(--scale)); /* pop-up menu button                S */
+  --h-control:  calc(18px * var(--scale)); /* checkbox / radio clickable row    S */
+  --size-check: calc(12px * var(--scale)); /* checkbox square / radio circle    S */
+  --h-progress: calc(12px * var(--scale)); /* progress bar                      S */
+  --h-titlebar: calc(19px * var(--scale)); /* minimum title bar                 S */
+  --h-menubar:  calc(20px * var(--scale)); /* menu bar                          O */
+  --h-menuitem: calc(16px * var(--scale)); /* menu item row                     O */
+  --w-scrollbar: 16px;                     /* scroll bar incl. lines            O */
+  --size-tool:  calc(22px * var(--scale)); /* tool palette bevel button         S */
+
+  /* --- Shape ------------------------------------------------------------ */
+  --radius-button: 4px;    /* push button corners                        O */
+  --radius-tab:    4px;    /* tab top corners                            O */
+  --radius-menubar: 6px;   /* anti-aliased top corners of the menu bar  S/O */
+  --border: 1px solid var(--line);
+
+  /* --- Motion: Platinum is instant. Feedback = state change, not tween. */
+  --motion: 0ms;           /* A */
+  --press-flash: 125ms;    /* keyboard-activated button flash: 8 ticks ≈ 1/8 s S */
+}

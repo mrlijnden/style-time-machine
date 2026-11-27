@@ -1,0 +1,88 @@
+/* ==========================================================================
+   DECwindows XUI (Digital Equipment Corporation, 1988) — design tokens
+   Derived from "XUI Style Guide" (AA-MG20A-TE, VMS Version 5.1, Dec 1988).
+   Not affiliated with Digital Equipment Corporation, Compaq, or HPE.
+   Default: 1988 1-bit monochrome workstation look (#FFFFFF / #000000).
+   Set data-theme="color" on <html> for the VAXstation GPX color variant.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Monochrome 1988 palette [O] (Figures 2-1 – 6-13) ---- */
+  --xui-bg: #ffffff;
+  --xui-surface: #ffffff;
+  --xui-surface-alt: #f5f5f5;
+  --xui-ink: #000000;
+  --xui-ink-dim: #666666;
+  --xui-invert-bg: #000000;
+  --xui-invert-ink: #ffffff;
+  --xui-border: #000000;
+  --xui-rule-dot: #000000;
+  --xui-shadow: #000000;
+  --xui-stipple-a: #bfbfbf;
+  --xui-stipple-b: #ffffff;
+  --xui-dim-bg: #e6e6e6;
+
+  /* ---- Semantic accents [S]/[A] (Figure 7-2 cursor notes + WCAG web) ---- */
+  --xui-accent: #000000;
+  --xui-error: #b00000;
+  --xui-error-bg: #fff3f3;
+  --xui-focus: #000000;
+
+  /* ---- Typography [S]→[A] (Helvetica → IBM Plex Sans; Courier → IBM Plex Mono) ---- */
+  --xui-font: "IBM Plex Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
+  --xui-mono: "IBM Plex Mono", "Liberation Mono", Courier, monospace;
+  --xui-text-xs: 12px;
+  --xui-text-s: 13px;
+  --xui-text-m: 14px;
+  --xui-text-l: 16px;
+  --xui-text-hero: clamp(22px, 3vw, 28px);
+  --xui-line: 1.45;
+  --xui-line-tight: 1.2;
+
+  /* ---- Geometry & spacing [O]/[S] ---- */
+  --xui-max-w: 1040px;
+  --xui-radius: 0px;
+  --xui-border-w: 1px;
+  --xui-frame-w: 2px;
+  --xui-titlebar-h: 28px;
+  --xui-menubar-h: 28px;
+  --xui-scrollbar-w: 18px;
+  --xui-control-size: 14px;
+  --xui-pad-s: 8px;
+  --xui-pad-m: 14px;
+  --xui-pad-l: 20px;
+  --xui-gap-s: 6px;
+  --xui-gap-m: 12px;
+  --xui-gap-l: 18px;
+  --xui-group-gap: 16px;
+  --xui-btn-min-w: 84px;
+  --xui-btn-h: 30px;
+
+  /* ---- Stepped 1-bit pixel drop shadows [O] (Figure 3-6, 5-4) ---- */
+  --xui-btn-shadow: 1px 1px 0 var(--xui-shadow), 2px 2px 0 var(--xui-shadow), 3px 3px 0 var(--xui-shadow);
+  --xui-menu-shadow: 1px 1px 0 var(--xui-shadow), 2px 2px 0 var(--xui-shadow);
+}
+
+/* ---------- Optional VAXstation GPX Color Workstation Variant ---------- */
+/* Honors Section 1.4.3 ("Use Color Judiciously" — user-customizable colors) */
+[data-theme="color"] {
+  --xui-bg: #eef2f5;
+  --xui-surface: #f7f9fa;
+  --xui-surface-alt: #e6edf2;
+  --xui-ink: #0f1c26;
+  --xui-ink-dim: #5a6c7a;
+  --xui-invert-bg: #1e4266;
+  --xui-invert-ink: #ffffff;
+  --xui-border: #172b3d;
+  --xui-rule-dot: #172b3d;
+  --xui-shadow: #172b3d;
+  --xui-stipple-a: #537087;
+  --xui-stipple-b: #68859c;
+  --xui-dim-bg: #dce4ea;
+  --xui-accent: #1e4266;
+  --xui-focus: #1e4266;
+}

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Mac OS X "Aqua" (Apple, 2001: Mac OS X 10.0 / 10.1) — design tokens
+   Derived from "Aqua Human Interface Guidelines" (Apple Computer, Oct 2001),
+   with the optional textured (brushed-metal) window taken from the June 2002
+   edition. Colours are sampled from the guide's own screenshots ([M] = measured,
+   [S] = stated in the guide, [A] = approximated). See SOURCES.md.
+   Inspired by Aqua; not affiliated with or endorsed by Apple.
+   No fonts are embedded: Lucida Grande is referenced only if the visitor has it.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Type [S] ch. 7 & 13 ("Fonts") --------------------------------- */
+  --aqua-font: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Geneva, Verdana, system-ui, sans-serif;
+  --aqua-font-mono: Monaco, "Andale Mono", Menlo, Consolas, monospace;
+  --aqua-size-system: 13px;   /* system font: 13-pt Lucida Grande Regular */
+  --aqua-size-emph: 13px;     /* emphasized system font = 13-pt Bold */
+  --aqua-size-small: 11px;    /* small system font */
+  --aqua-size-label: 10px;    /* label font (icon/toolbar labels, versions) */
+  --aqua-size-app-title: 14px;/* application name in About window, 14-pt Bold */
+  --aqua-size-list: 12px;     /* scrolling-list text, 12 pt */
+  --aqua-size-display: 24px;  /* [A] web-only: page <h1>; Aqua had no display size */
+  --aqua-line-system: 16px;   /* 16 pt base-to-base for 13-pt message text */
+  --aqua-line-small: 13px;    /* 13 pt base-to-base for 11-pt informative text */
+  --aqua-line-list: 19px;     /* scrolling list: 19 pt baseline to baseline */
+
+  /* ---- Ink ------------------------------------------------------------ */
+  --aqua-ink: #000000;
+  --aqua-ink-soft: #4c4c4c;        /* [A] secondary text; 8.8:1 on white */
+  --aqua-ink-dim: #808080;         /* [M] dimmed menu items & inactive title */
+  --aqua-ink-disabled: #9a9a9a;    /* [M] disabled control label */
+  --aqua-ink-on-blue: #ffffff;     /* text on menu/list highlight */
+  --aqua-link: #1c4fb4;            /* [A] in-content link (web addition) */
+  --aqua-error: #b0141b;           /* [A] inline error text, 6.6:1 on white */
+
+  /* ---- Desktop -------------------------------------------------------- */
+  --aqua-desktop: #cadaea;         /* [M] 10.1 solid "Aqua Blue" desktop (img 4) */
+  --aqua-desktop-deep: #3f6fb6;    /* [A] swirl wallpaper deep tone */
+  --aqua-desktop-light: #a9c4e4;   /* [A] swirl wallpaper mid tone */
+
+  /* ---- Pinstripes: 4px period sampled from window & menu bar [M] ---- */
+  --aqua-stripe-1: #ffffff;
+  --aqua-stripe-2: #f0f0f0;
+  --aqua-stripe-3: #e6e6e6;
+  --aqua-stripe-4: #efefef;
+  --aqua-pinstripe: repeating-linear-gradient(to bottom,
+      var(--aqua-stripe-1) 0 1px, var(--aqua-stripe-2) 1px 2px,
+      var(--aqua-stripe-3) 2px 3px, var(--aqua-stripe-4) 3px 4px);
+  /* menu bar: same rhythm, very slightly cooler and lighter [M] */
+  --aqua-pinstripe-menu: repeating-linear-gradient(to bottom,
+      rgba(253, 255, 255, .94) 0 2px, rgba(244, 247, 246, .94) 2px 3px,
+      rgba(231, 234, 233, .94) 3px 4px);
+  /* title bar: pinstripe over a faint light-to-mid grey ramp [M] */
+  --aqua-titlebar-bg:
+      repeating-linear-gradient(to bottom, rgba(255,255,255,.55) 0 2px, rgba(0,0,0,.035) 2px 4px),
+      linear-gradient(to bottom, #fbfbfb 0%, #ececec 50%, #e2e2e2 100%);
+
+  /* ---- Surfaces ------------------------------------------------------- */
+  --aqua-content: #ffffff;         /* [M] document/list content */
+  --aqua-pane: #e9e9e9;            /* [M] tab pane / group box fill (img 2) */
+  --aqua-pane-line: #a8a8a8;       /* [M] tab pane & group box edge */
+  --aqua-hairline: #a2a2a2;        /* [M] title-bar bottom edge */
+  --aqua-separator: #c7c7c7;       /* [A] list-header separators */
+  --aqua-list-header: linear-gradient(to bottom, #ffffff 0%, #ececec 50%, #dedede 51%, #f2f2f2 100%);
+
+  /* ---- Highlight blue (menus, list selection, focus) ------------------ */
+  --aqua-highlight: #3875d7;       /* [M] selected menu title / row (p. 49) */
+  --aqua-highlight-gel: linear-gradient(to bottom, #6b9ce8 0%, #3f7ddb 50%, #2d6dd4 51%, #3a7fdf 100%);
+  --aqua-selection: #b5d5ff;       /* [M] text selection (Fig 7-27) */
+  --aqua-selection-inactive: #d4d4d4; /* [M] selection in inactive view (img 4) */
+  --aqua-focus-ring: rgba(76, 140, 230, .75); /* [M] soft blue focus halo, Fig 7-27 */
+  --aqua-focus-error: rgba(214, 40, 40, .55); /* [A] web-only invalid halo */
+
+  /* ---- Gel: blue ("Aqua") — default button, scroller, selected tab [M] */
+  --aqua-blue-edge: #1d4c94;
+  --aqua-blue-edge-bottom: #5b86b5;
+  --aqua-blue-gel: linear-gradient(to bottom,
+      #4f8de4 0%, #2f70da 42%, #1d5fd2 52%, #3585e4 68%, #74c2f6 86%, #b4edff 100%);
+  --aqua-blue-gel-pressed: linear-gradient(to bottom,
+      #4b7fd0 0%, #2a5fbf 38%, #154bab 50%, #2565c6 62%, #4b98e0 82%, #80c8f4 100%);
+  /* ---- Gel: clear (graphite-white) — every non-default button [M] ------ */
+  --aqua-clear-edge: #6b6b6b;
+  --aqua-clear-edge-bottom: #8e8e8e;
+  --aqua-clear-gel: linear-gradient(to bottom,
+      #c4c4c4 0%, #d3d3d3 42%, #c9c9c9 52%, #dadada 66%, #f1f1f1 86%, #ffffff 100%);
+  /* glossy top highlight laid over every gel (the "lickable" capsule) */
+  --aqua-gloss: linear-gradient(to bottom, rgba(255,255,255,.97) 0%, rgba(255,255,255,.7) 50%, rgba(255,255,255,.38) 100%);
+  /* inactive-window controls lose colour (p. 78) */
+  --aqua-inactive-gel: linear-gradient(to bottom, #f4f4f4 0%, #e6e6e6 50%, #e0e0e0 51%, #f0f0f0 100%);
+
+  /* ---- Window controls ("traffic lights") [M] img 4 ------------------- */
+  --aqua-close-1: #c0392e;  --aqua-close-2: #ea766d;  --aqua-close-3: #fec3bf;  --aqua-close-ring: #6a2a24;
+  --aqua-min-1:   #d4941c;  --aqua-min-2:   #f9c14a;  --aqua-min-3:   #fffdac;  --aqua-min-ring:   #6d5418;
+  --aqua-zoom-1:  #5f9e36;  --aqua-zoom-2:  #98da52;  --aqua-zoom-3:  #e0ffaf;  --aqua-zoom-ring:  #2f4a1f;
+  --aqua-off-1:   #c9c9c9;  --aqua-off-2:   #e7e7e7;  --aqua-off-3:   #fbfbfb;  --aqua-off-ring:   #8a8a8a;
+
+  /* ---- Textured / brushed metal (June 2002 edition, Fig 5-4) [A] ------ */
+  --aqua-metal:
+      repeating-linear-gradient(to bottom, rgba(255,255,255,.18) 0 1px, rgba(0,0,0,.035) 1px 2px, rgba(255,255,255,.06) 2px 3px, rgba(0,0,0,.05) 3px 5px, rgba(255,255,255,.1) 5px 6px),
+      repeating-linear-gradient(to right, rgba(0,0,0,.025) 0 3px, rgba(255,255,255,.04) 3px 7px, rgba(0,0,0,.02) 7px 9px),
+      linear-gradient(to bottom, #d6d6d6 0%, #bfbfbf 45%, #b3b3b3 100%);
+  --aqua-metal-edge: #7d7d7d;
+  --aqua-lcd: linear-gradient(to bottom, #e9eed8 0%, #d7dfbf 100%); /* [M] iTunes display */
+  --aqua-lcd-ink: #2a2f22;
+
+  /* ---- Progress (Fig 7-25) -------------------------------------------- */
+  --aqua-progress-track: linear-gradient(to bottom, #f2f2f2 0%, #dcdcdc 45%, #e9e9e9 70%, #fbfbfb 100%);
+  --aqua-progress-fill: linear-gradient(to bottom, #a9cdf6 0%, #5f9ae6 45%, #3f84e0 55%, #8cc6f5 100%);
+
+  /* ---- Metrics [S] ch. 7 & 8 ------------------------------------------ */
+  --aqua-menubar-h: 22px;      /* [M] img 4, p. 44 */
+  --aqua-titlebar-h: 22px;     /* [M] Fig 5-1 */
+  --aqua-btn-h: 20px;          /* push button height, fixed */
+  --aqua-btn-h-small: 17px;
+  --aqua-btn-cap: 14px;        /* end caps 14px; text sits between them */
+  --aqua-btn-cap-small: 10px;
+  --aqua-btn-min: 69px;        /* standard width of OK / Cancel */
+  --aqua-field-h: 22px;        /* text input field, 3px inner shadow */
+  --aqua-field-h-small: 19px;
+  --aqua-popup-h: 20px;
+  --aqua-check: 14px;          /* 18x18 incl. shadow -> 14px drawn box */
+  --aqua-tab-h: 23px;          /* tab height; small 20 */
+  --aqua-tab-pad: 12px;        /* text-to-tab-edge, each side */
+  --aqua-tab-accent: 6px;      /* accent bar height */
+  --aqua-placard-h: 15px;      /* placards / status strips */
+  --aqua-scroll: 15px;         /* scroll bar width [M] */
+  --aqua-light: 14px;          /* traffic-light diameter [M] */
+  --aqua-icon-toolbar: 32px;   /* toolbar icon 32x32 recommended */
+  --aqua-icon-app: 64px;       /* About-window / alert app icon */
+
+  /* spacing: everything on a 2px grid [S] p. 143 */
+  --aqua-space-2: 2px;
+  --aqua-space-4: 4px;
+  --aqua-space-8: 8px;          /* label->control; stacked checkboxes/radios */
+  --aqua-space-12: 12px;        /* between buttons; stacked fields; tab top inset */
+  --aqua-space-16: 16px;        /* subgroups; group-box inner inset */
+  --aqua-space-20: 20px;        /* window edge -> controls; between groups */
+  --aqua-space-24: 24px;        /* alert left/right margin */
+
+  /* ---- Radii & shadows ------------------------------------------------ */
+  --aqua-radius-window: 6px;    /* [M] rounded top corners of title bar */
+  --aqua-radius-pill: 999px;    /* push buttons, scrollers */
+  --aqua-radius-popup: 5px;     /* [M] pop-up menu body */
+  --aqua-radius-tab: 6px;
+  --aqua-radius-check: 3px;
+  --aqua-shadow-window: 0 12px 28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.25);
+  --aqua-shadow-window-inactive: 0 6px 16px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.2);
+  --aqua-shadow-menu: 0 6px 14px rgba(0,0,0,.35);
+  --aqua-shadow-control: 0 1px 2px rgba(0,0,0,.3);
+  --aqua-shadow-field: inset 0 1px 0 #737373, inset 0 2px 0 #c0c0c0, inset 0 3px 0 #efefef;
+
+  /* ---- Motion --------------------------------------------------------- */
+  --aqua-pulse: 1.6s;           /* [A] default-button pulse period */
+  --aqua-sheet-in: 260ms;       /* [A] sheet drop from title bar */
+}

@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Samsung Gear "Next Gear" round UI (Tizen wearable, 2015) — design tokens
+   Source: "The Gear UI Design Guidelines" (draft D21A, 8 May 2015), Samsung.
+   Not affiliated with or endorsed by Samsung Electronics.
+   [S] = stated in the guide, [O] = pixel-sampled from guide figures,
+   [A] = web adaptation / approximation.
+
+   Geometry: the guide designs for a 360×360 px round screen. Every size in
+   this kit is written in *device pixels* and multiplied by --gear-u, so the
+   whole watch scales as one object (330 px on phones, 440–480 px on desktop).
+   Set data-theme="light" on the .gear-screen (or <html>) for the "Light blue"
+   system theme (p. 26).
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75..100,300..600&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Scale: one device pixel of the 360×360 round screen [S p. 34] ---- */
+  --gear-d: min(330px, calc(100vw - 60px));   /* rendered screen diameter [A] */
+  --gear-u: calc(var(--gear-d) / 360);        /* 1 device px */
+  --gear-bezel-w: 14px;                       /* rotating bezel ring width [A] */
+
+  /* ---- Dark blue system theme (Next Gear default) [S p. 26] ---- */
+  --gear-point: #0096ff;           /* [S] point colour: titles, sub-text, arcs */
+  --gear-point-soft: #2db4ff;      /* [O] anti-aliased glyph tone of X / ✓ icons (p. 45) */
+  --gear-black: #000000;           /* [S] background */
+  --gear-btn: #002d4c;             /* [S] button (normal) — bottom arc button */
+  --gear-btn-pressed: #004a80;     /* [S] button (pressed) */
+  --gear-list-pressed: #0096ff;    /* [S] list focus BG (pressed) */
+  --gear-on-pressed: #ffffff;      /* [S] text on pressed list focus */
+
+  /* Radial screen glow behind content [O] (pp. 43–52) */
+  --gear-glow-1: #0a3a52;          /* [O] centre */
+  --gear-glow-2: #03263a;          /* [O] ~35% radius */
+  --gear-glow-3: #01131d;          /* [O] ~65% radius */
+  --gear-glow-4: #00070b;          /* [O] rim */
+  --gear-popup-glow: #022c3c;      /* [O] pop-up centre (p. 45) */
+
+  --gear-pill: rgba(120, 175, 210, 0.13);  /* [O] focused-list capsule (#0a2430 on #000f15, p. 50) */
+  --gear-field: rgba(160, 200, 225, 0.16); /* [O] "Tap to enter text" capsule (pp. 40, 52) */
+  --gear-side-btn: #03395a;        /* [O] pop-up lens buttons (p. 44/45: #043c5d / #003d62) */
+  --gear-side-btn-edge: #0b5a86;   /* [O] lighter inner rim of lens buttons */
+
+  /* Text [S p. 29 table "Font properties … Next Gear"] */
+  --gear-text: #ffffff;            /* [S] 255:255:255 default / list 1-line / body */
+  --gear-text-dim: #8a979e;        /* [O] non-focused list rows (#738087 sampled) */
+  --gear-text-60: rgba(255, 255, 255, 0.6); /* [S] No_item, opacity 60% */
+  --gear-sub: #0096ff;             /* [S] Basic list_Sub_2line 0:150:255 */
+  --gear-group: #ff9000;           /* [S] Basic list_group index 255:144:0 */
+  --gear-popup-title: #0096ff;     /* [S] Pop-up_title 0:150:255 */
+
+  /* Controls [O] (pp. 50–55) */
+  --gear-green: #74be10;           /* [O] checkbox / radio dot / switch ON */
+  --gear-green-dim: #467915;       /* [O] small / unfocused checkbox */
+  --gear-switch-off: #56636b;      /* [O≈] switch OFF disc (p. 55) */
+  --gear-ring: #d7dde0;            /* [O] radio outer ring */
+  --gear-indicator: #f97b2f;       /* [O] picker position marker (p. 56) */
+  --gear-tick: #8b8b8b;            /* [O] picker rim ticks (p. 56) */
+  --gear-more-disc: #ffffff;       /* [O] centre action of Circular More Menu (p. 49) */
+  --gear-more-side: #4a4864;       /* [O] side actions of Circular More Menu (p. 49) */
+  --gear-error: #ff9000;           /* [A] errors reuse the guide's orange accent */
+
+  /* Device chrome (outside the screen) [A] */
+  --gear-desk: #15171a;
+  --gear-desk-2: #22262b;
+  --gear-case: #2a2d31;
+  --gear-case-hi: #6d737a;
+  --gear-bezel: #16181a;
+  --gear-bezel-tick: #33373c;
+  --gear-strap: #101214;
+  --gear-caption: #9aa3a9;
+
+  /* ---- Typography [S pp. 28–30] ---- */
+  /* Samsung Condensed / Samsung Sans are proprietary → Open Sans at a condensed
+     width (OFL variable font, wdth axis 75–100) — same humanist Tizen-era feel. */
+  --gear-font: "Open Sans", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --gear-stretch: 80%;                         /* [A] matches Samsung Condensed set width */
+  --gear-fs-tiny: calc(24 * var(--gear-u));    /* [S] Tiny 24 — sub-text, group index, no-item */
+  --gear-fs-small: calc(28 * var(--gear-u));   /* [S] Small 28 */
+  --gear-fs-medium: calc(32 * var(--gear-u));  /* [S] Medium 32 — body, buttons, pop-ups */
+  --gear-fs-large: calc(36 * var(--gear-u));   /* [S] Large 36 — list 1-line, default */
+  --gear-fs-title: calc(30 * var(--gear-u));   /* [S] Action bar_title 30 Medium */
+  --gear-fs-clock: calc(96 * var(--gear-u));   /* [O] watch-face numerals */
+  --gear-fw-light: 300;                        /* [S] Light — almost everything */
+  --gear-fw-regular: 400;                      /* [S] Regular — toast */
+  --gear-fw-medium: 500;                       /* [S] Medium — titles */
+  --gear-lh: 1.18;
+
+  /* ---- Metrics in device px [S]/[O] ---- */
+  --gear-row-h: calc(130 * var(--gear-u));     /* [S] list item height 130 px (p. 50) */
+  --gear-pill-h: calc(108 * var(--gear-u));    /* [O] focus capsule height */
+  --gear-title-pad: calc(56 * var(--gear-u));  /* [O] top of screen → title */
+  --gear-side-pad: calc(40 * var(--gear-u));   /* [O] body text inset from rim */
+  --gear-bottom-h: calc(86 * var(--gear-u));   /* [O] bottom arc button height (pp. 47, 56) */
+  --gear-arc-w: calc(5 * var(--gear-u));       /* [O] scroll bar / progress arc stroke */
+  --gear-thumb: calc(202 * var(--gear-u));     /* [S] GridView centre thumbnail 202×202 */
+  --gear-thumb-edge: calc(164 * var(--gear-u));/* [S] GridView edge thumbnail 164×164 */
+  --gear-gap-group: calc(28 * var(--gear-u));  /* [A] gap after an option group */
+  --gear-detent: 15deg;                        /* [S] 24 bezel increments of 15° (p. 22) */
+
+  --gear-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gear-dur: 260ms;
+  --gear-toast-ms: 2000;                        /* [S] toast shows 2 s (p. 45) */
+}
+
+@media (min-width: 420px) {
+  :root { --gear-d: 360px; --gear-bezel-w: 22px; }
+}
+@media (min-width: 900px) {
+  :root { --gear-d: 440px; --gear-bezel-w: 34px; }
+}
+@media (min-width: 1200px) and (min-height: 760px) {
+  :root { --gear-d: 480px; }
+}
+
+/* "Light blue" system theme [S p. 26] */
+[data-theme="light"] {
+  color-scheme: light;
+  --gear-point: #368cc9;
+  --gear-point-soft: #368cc9;
+  --gear-black: #fafafa;
+  --gear-btn: #5eb0d5;
+  --gear-btn-pressed: #aad5e5;
+  --gear-glow-1: #ffffff;
+  --gear-glow-2: #fafafa;
+  --gear-glow-3: #f1f4f6;
+  --gear-glow-4: #e3e8eb;
+  --gear-popup-glow: #ffffff;
+  --gear-pill: rgba(54, 140, 201, 0.14);
+  --gear-field: rgba(54, 140, 201, 0.12);
+  --gear-side-btn: #5eb0d5;
+  --gear-side-btn-edge: #8cc8e3;
+  --gear-text: #333333;            /* [S] 51:51:51 list text on light theme */
+  --gear-text-dim: #7d858a;
+  --gear-text-60: rgba(51, 51, 51, 0.6);
+  --gear-sub: #368cc9;
+  --gear-popup-title: #368cc9;
+  --gear-ring: #9aa6ad;
+  --gear-switch-off: #b3bcc1;
+  --gear-error: #c25e00;
+}

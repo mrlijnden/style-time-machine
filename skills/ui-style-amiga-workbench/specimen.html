@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amiga Workbench 2.0 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Sheet on the light menu-bar pen; stages sit on the grey Workbench screen (tokens only). */
+  .spec-sheet { background: var(--amiga-white); color: var(--amiga-ink); }
+  .spec-head h1 { margin: 0 0 4px; font-family: var(--amiga-font-ui); font-size: var(--amiga-text-hero); }
+  .spec-head p { margin: 0; font-size: var(--amiga-text-s); }
+  .spec-stage { background: var(--amiga-bg); border: 2px solid var(--amiga-shadow); }
+  html.spec-only .spec-stage { border: 0; }
+  .spec-w { width: min(100%, 440px); flex: 0 1 440px; }
+  .spec-wide { width: 100%; flex: 1 1 100%; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .spec-stack { display: grid; gap: 12px; }
+  .spec-scroll { height: 150px; overflow: auto; padding: 10px; background: var(--amiga-field-bg); }
+  .spec-scroll p { margin: 0 0 10px; }
+  .spec-list { height: 132px; }
+  #menu .spec-stage { min-height: 280px; align-content: flex-start; }
+</style>
+</head>
+<body class="amiga">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-close" viewBox="0 0 18 16"><rect x="6" y="3" width="6" height="10" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="g-zoom" viewBox="0 0 18 16"><rect x="2" y="2" width="14" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="3" width="6" height="5" fill="currentColor"/></symbol>
+  <symbol id="g-depth" viewBox="0 0 18 16"><rect x="2" y="2" width="9" height="8" fill="#ffffff" stroke="#000000" stroke-width="1.4"/><rect x="7" y="6" width="9" height="8" fill="#000000" stroke="#000000" stroke-width="1.2"/></symbol>
+  <symbol id="g-size" viewBox="0 0 12 12"><path d="M10 2v8H2" fill="none" stroke="#000000" stroke-width="2"/><path d="M10 6v4H6" fill="none" stroke="#ffffff" stroke-width="1.5"/></symbol>
+  <symbol id="g-cycle" viewBox="0 0 18 18"><path d="M13 7V4H5v10h8v-3m0 2l-3-3m3 3l3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+</svg>
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Amiga Workbench 2.0</h1>
+    <p>Commodore, 1990–1991. Four pens ($AAA, $000, $FFF, $68B), upper-left lit 3-D bevels, blue active window frames, stippled ghosting.</p>
+  </header>
+
+  <!-- 1. Window -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-labelledby="w1">
+        <div class="amiga-window__bar">
+          <button type="button" class="amiga-sysbtn amiga-sysbtn--close" aria-label="Close window"><svg aria-hidden="true"><use href="#g-close"/></svg></button>
+          <span class="amiga-window__title" id="w1">DH0:Broadcast</span>
+          <button type="button" class="amiga-sysbtn amiga-sysbtn--zoom" aria-label="Zoom window"><svg aria-hidden="true"><use href="#g-zoom"/></svg></button>
+          <button type="button" class="amiga-sysbtn amiga-sysbtn--depth" aria-label="Depth"><svg aria-hidden="true"><use href="#g-depth"/></svg></button>
+        </div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">Active window: blue frame, close gadget left, zoom and depth gadgets right.</div>
+          <div class="amiga-window__foot"><span>4 items, 82% free</span><span class="amiga-window__size" aria-hidden="true"><svg width="12" height="12"><use href="#g-size"/></svg></span></div>
+        </div>
+      </section>
+      <section class="amiga-window amiga-window--inactive spec-w" aria-labelledby="w2">
+        <div class="amiga-window__bar">
+          <button type="button" class="amiga-sysbtn amiga-sysbtn--close" aria-label="Close window"><svg aria-hidden="true"><use href="#g-close"/></svg></button>
+          <span class="amiga-window__title" id="w2">RAM Disk</span>
+          <button type="button" class="amiga-sysbtn amiga-sysbtn--zoom" aria-label="Zoom window"><svg aria-hidden="true"><use href="#g-zoom"/></svg></button>
+          <button type="button" class="amiga-sysbtn amiga-sysbtn--depth" aria-label="Depth"><svg aria-hidden="true"><use href="#g-depth"/></svg></button>
+        </div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">Inactive window: grey frame.</div>
+          <div class="amiga-window__foot"><span>2 items</span><span class="amiga-window__size" aria-hidden="true"><svg width="12" height="12"><use href="#g-size"/></svg></span></div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-window, --inactive, --zipped, __bar, __title, __frame, __body, __foot, __size, .amiga-sysbtn--close / --zoom / --depth</p>
+  </section>
+
+  <!-- 2. Buttons -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <section class="amiga-window" aria-label="Action gadgets">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Gadgets</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body spec-stack">
+            <div class="spec-row">
+              <button type="button" class="amiga-btn amiga-btn--primary"><u>S</u>ave</button>
+              <button type="button" class="amiga-btn"><u>U</u>se</button>
+              <button type="button" class="amiga-btn" disabled><u>P</u>rint</button>
+              <button type="button" class="amiga-btn" aria-pressed="true">Pressed</button>
+              <button type="button" class="amiga-btn"><u>C</u>ancel</button>
+            </div>
+            <div class="spec-row">
+              <button type="button" class="amiga-cycle"><span class="amiga-cycle__glyph" aria-hidden="true"><svg><use href="#g-cycle"/></svg></span><span class="amiga-cycle__val">PAL 50 Hz</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-btn, --primary (inner double bevel), [aria-pressed="true"] / :active (recessed blue), :disabled (ghosted) · .amiga-cycle (cycle gadget) · row .amiga-actions (positive left, Cancel right; --start)</p>
+  </section>
+
+  <!-- 3. Fields -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-label="Text gadgets">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Booking</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">
+            <p class="amiga-legend">Fields marked <span class="amiga-req">*</span> are required.</p>
+            <div class="amiga-field-row"><label class="amiga-label" for="f1">Company</label><input class="amiga-field" id="f1" type="text"></div>
+            <div class="amiga-field-row"><label class="amiga-label" for="f2">Project</label><input class="amiga-field" id="f2" type="text" value="Harbour Lights titles"></div>
+            <div class="amiga-field-row">
+              <label class="amiga-label" for="f3">Name <span class="amiga-req">*</span></label>
+              <input class="amiga-field" id="f3" type="text" required aria-invalid="true" aria-describedby="f3-e">
+              <p class="amiga-error" id="f3-e">[!] Enter a name so we can confirm the booking.</p>
+            </div>
+            <div class="amiga-field-row"><label class="amiga-label" for="f4">Job number</label><input class="amiga-field" id="f4" type="text" value="Assigned on save" disabled></div>
+            <div class="amiga-field-row"><label class="amiga-label" for="f5">Session date</label><input class="amiga-field" id="f5" type="date" value="1991-03-12"></div>
+            <div class="amiga-field-row"><label class="amiga-label" for="f6">Notes</label><textarea class="amiga-field" id="f6">Overscan-safe titles, 4 colours.</textarea></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-field-row, .amiga-label, .amiga-field (text, date, textarea), .amiga-req, .amiga-legend, .amiga-error ([!] strip), [aria-invalid], :disabled (ghosted row)</p>
+  </section>
+
+  <!-- 4. Checkboxes -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <section class="amiga-window" aria-label="Check boxes">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Options</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">
+            <div class="amiga-optgroup__items">
+              <label class="amiga-option"><input class="amiga-check" type="checkbox"><span>Create Icons?</span></label>
+              <label class="amiga-option"><input class="amiga-check" type="checkbox" checked><span>Genlock</span></label>
+              <label class="amiga-option"><input class="amiga-check" type="checkbox" disabled><span>Interlace</span></label>
+              <label class="amiga-option"><input class="amiga-check" type="checkbox" checked disabled><span>Overscan</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-option, .amiga-check (wide raised box, chunky tick), disabled = ghosted · no mixed state</p>
+  </section>
+
+  <!-- 5. Radios -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-label="Radio buttons">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Medium</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">
+            <fieldset class="amiga-optgroup">
+              <legend class="amiga-optgroup__legend">Master tape</legend>
+              <div class="amiga-optgroup__items">
+                <label class="amiga-option"><input class="amiga-radio" type="radio" name="m" checked><span>Betacam SP</span></label>
+                <label class="amiga-option"><input class="amiga-radio" type="radio" name="m"><span>U-matic</span></label>
+                <label class="amiga-option"><input class="amiga-radio" type="radio" name="m" disabled><span>1-inch C</span></label>
+              </div>
+            </fieldset>
+            <div class="amiga-field-row"><label class="amiga-label" for="r1">Reel label</label><input class="amiga-field" id="r1" type="text"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-optgroup, __legend, __items (--row), .amiga-radio (chamfered; selected recesses with blue block) · gap to next field = --amiga-group-gap (16px)</p>
+  </section>
+
+  <!-- 6. Select -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-label="Cycle gadget">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Screen Mode</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body spec-stack">
+            <div class="amiga-field-row">
+              <span class="amiga-label" id="cy">Sync</span>
+              <button type="button" class="amiga-cycle" aria-labelledby="cy cyv"><span class="amiga-cycle__glyph" aria-hidden="true"><svg><use href="#g-cycle"/></svg></span><span class="amiga-cycle__val" id="cyv">PAL 50 Hz (704×576)</span></button>
+            </div>
+            <div class="amiga-field-row">
+              <label class="amiga-label" for="s1">Format</label>
+              <select class="amiga-select" id="s1"><option>Hi-Res Interlace</option><option>Lo-Res</option><option>Super Hi-Res</option></select>
+            </div>
+            <p class="spec-na">No open list: a cycle gadget steps to the next value on each click (Shift+click goes back). Long choices use a scrolling list, see List.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-cycle, __glyph, __val · native .amiga-select drawn in the cycle idiom</p>
+  </section>
+
+  <!-- 7. Menu -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <header class="amiga-menubar spec-wide" aria-label="Screen bar">
+        <div class="amiga-menubar__left">
+          <span class="amiga-menubar__brand">Workbench</span>
+          <nav class="amiga-menubar__nav" aria-label="Menus">
+            <div class="amiga-menu-wrap">
+              <button type="button" class="amiga-menubar__btn" aria-expanded="true" aria-controls="sm1">Project</button>
+              <ul class="amiga-menu" id="sm1">
+                <li><button type="button" class="amiga-menu__item">New <span class="amiga-menu__key"><span class="amiga-menu__amiga">A</span>N</span></button></li>
+                <li><button type="button" class="amiga-menu__item">Open... <span class="amiga-menu__key"><span class="amiga-menu__amiga">A</span>O</span></button></li>
+                <li class="amiga-menu__sep" role="separator"></li>
+                <li><button type="button" class="amiga-menu__item" disabled>Save <span class="amiga-menu__key"><span class="amiga-menu__amiga">A</span>S</span></button></li>
+                <li><button type="button" class="amiga-menu__item">Presets <span class="amiga-menu__sub" aria-hidden="true">»</span></button></li>
+                <li><button type="button" class="amiga-menu__item amiga-menu__item--toggle" role="menuitemcheckbox" aria-checked="true">Create Icons?</button></li>
+                <li class="amiga-menu__sep" role="separator"></li>
+                <li><button type="button" class="amiga-menu__item">Quit <span class="amiga-menu__key"><span class="amiga-menu__amiga">A</span>Q</span></button></li>
+              </ul>
+            </div>
+            <div class="amiga-menu-wrap"><button type="button" class="amiga-menubar__btn" aria-expanded="false">Edit</button></div>
+            <div class="amiga-menu-wrap"><button type="button" class="amiga-menubar__btn" aria-expanded="false">Settings</button></div>
+          </nav>
+        </div>
+        <div class="amiga-menubar__right">
+          <span class="amiga-menubar__mem">981848 graphics mem</span>
+          <button type="button" class="amiga-sysbtn amiga-sysbtn--screen" aria-label="Screen depth"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="2" y="2" width="10" height="8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="6" y="6" width="10" height="8" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        </div>
+      </header>
+      <nav class="amiga-mobnav spec-wide" aria-label="Quick links (narrow screens)">
+        <a class="amiga-mobnav__link" href="#window">Workshop</a>
+        <a class="amiga-mobnav__link" href="#tabs">Rates</a>
+        <a class="amiga-mobnav__link" href="#fields">Booking</a>
+      </nav>
+    </div>
+    <p class="spec-note">.amiga-menubar (screen title bar), __left, __brand, __nav, __btn[aria-expanded], __right, __mem, .amiga-menu-wrap, .amiga-menu, __item, --toggle (✓ when checked), __key (+ __amiga), __sub (»), __sep, :disabled (ghosted) · below 700px the menus give way to .amiga-mobnav</p>
+  </section>
+
+  <!-- 8. Tabs -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-label="Tabs">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Rates.iff</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">
+            <div class="amiga-tabs">
+              <div class="amiga-tabs__list" role="tablist">
+                <button type="button" class="amiga-tabs__tab" role="tab" aria-selected="true" id="tb1" aria-controls="tp1">Rates</button>
+                <button type="button" class="amiga-tabs__tab" role="tab" aria-selected="false">Presets</button>
+                <button type="button" class="amiga-tabs__tab" role="tab" aria-selected="false">Palette</button>
+              </div>
+              <div class="amiga-tabs__panel" role="tabpanel" id="tp1" aria-labelledby="tb1">Title sequences, genlock overlays and pixel logos, billed per finished minute.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-tabs, __list, __tab[aria-selected="true"], __panel (raised tabs are a web adaptation)</p>
+  </section>
+
+  <!-- 9. List -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-label="Scrolling list">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Presets</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">
+            <div class="amiga-scrollpane">
+              <ul class="amiga-list" role="listbox" aria-label="Presets">
+                <li><button type="button" class="amiga-list__item" role="option" aria-selected="false"><span>PAL Lo-Res</span></button></li>
+                <li><button type="button" class="amiga-list__item" role="option" aria-selected="true"><span>PAL Hi-Res Interlace</span></button></li>
+                <li><button type="button" class="amiga-list__item" role="option" aria-selected="false"><span>NTSC Hi-Res</span></button></li>
+                <li><button type="button" class="amiga-list__item" role="option" aria-selected="false"><span>Super Hi-Res</span></button></li>
+                <li><button type="button" class="amiga-list__item" role="option" aria-selected="false"><span>Productivity</span></button></li>
+              </ul>
+              <div class="amiga-scrollbar" aria-hidden="true">
+                <div class="amiga-scrollbar__box"><div class="amiga-scrollbar__thumb"></div></div>
+                <button type="button" class="amiga-scrollbar__arrow" tabindex="-1">▲</button>
+                <button type="button" class="amiga-scrollbar__arrow" tabindex="-1">▼</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="amiga-window spec-w" aria-label="Table">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Standards</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">
+            <div class="amiga-table-wrap">
+              <table class="amiga-table">
+                <thead><tr><th>Standard</th><th>Lines</th><th>Rate</th></tr></thead>
+                <tbody>
+                  <tr><td>PAL</td><td>625</td><td>50 Hz</td></tr>
+                  <tr><td>NTSC</td><td>525</td><td>60 Hz</td></tr>
+                  <tr><td>SECAM</td><td>625</td><td>50 Hz</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-scrollpane, .amiga-list, __item[aria-selected="true"] (blue) · .amiga-table-wrap, .amiga-table (blue header)</p>
+  </section>
+
+  <!-- 10. Scrollbar -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-label="Scroll gadget">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Read Me</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">
+            <div class="amiga-scrollpane">
+              <div class="amiga-display spec-list">Proportional scroll gadget: recessed trough, blue knob sized to the visible fraction, both arrows stacked at the bottom.</div>
+              <div class="amiga-scrollbar" aria-hidden="true">
+                <div class="amiga-scrollbar__box"><div class="amiga-scrollbar__thumb"></div></div>
+                <button type="button" class="amiga-scrollbar__arrow" tabindex="-1">▲</button>
+                <button type="button" class="amiga-scrollbar__arrow" tabindex="-1">▼</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="amiga-window spec-w" aria-label="Native scrolling">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Native</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body">
+            <div class="spec-scroll" tabindex="0" aria-label="Scrolling text">
+              <p>Native scrollbars inside .amiga get the 18px beveled treatment where the browser allows.</p>
+              <p>Bring your edit decision list on floppy; we keep a copy on DH0: for the session.</p>
+              <p>Genlock tests run before every booking, so colour bars are ready when you arrive.</p>
+              <p>Masters are written to tape and checked against the off-air monitor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-scrollbar, __box, __thumb, __arrow · native ::-webkit-scrollbar styled under .amiga</p>
+  </section>
+
+  <!-- 11. Range -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-label="Sliders">
+        <div class="amiga-window__bar"><span class="amiga-window__title">Palette</span></div>
+        <div class="amiga-window__frame">
+          <div class="amiga-window__body spec-stack">
+            <div class="amiga-well">
+              <div class="amiga-slider-row"><label class="amiga-label" for="sl1">Red</label><input class="amiga-slider" id="sl1" type="range" min="0" max="15" value="6"><span class="amiga-display">6/15</span></div>
+              <div class="amiga-slider-row"><label class="amiga-label" for="sl2">Green</label><input class="amiga-slider" id="sl2" type="range" min="0" max="15" value="8"><span class="amiga-display">8/15</span></div>
+              <div class="amiga-slider-row"><label class="amiga-label" for="sl3">Blue</label><input class="amiga-slider" id="sl3" type="range" min="0" max="15" value="11" disabled><span class="amiga-display">11/15</span></div>
+            </div>
+            <div class="amiga-gauge" role="meter" aria-label="Disk used" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><div class="amiga-gauge__fill" style="width: 82%;"></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-well, .amiga-slider-row, .amiga-slider, .amiga-display, :disabled (ghosted row) · .amiga-gauge, __fill (disk fuel gauge)</p>
+  </section>
+
+  <!-- 12. Dialog -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <dialog class="amiga-requester amiga-requester--static" open aria-labelledby="rq">
+        <div class="amiga-window__bar">
+          <span class="amiga-window__title" id="rq">Copperbar Video</span>
+          <button type="button" class="amiga-sysbtn amiga-sysbtn--depth" aria-label="Requester depth"><svg aria-hidden="true"><use href="#g-depth"/></svg></button>
+        </div>
+        <div class="amiga-requester__body">
+          <p class="amiga-requester__msg">Booking.doc has been changed.<br>Discard the changes or keep editing?</p>
+          <div class="amiga-actions">
+            <div class="amiga-actions__group"><button type="button" class="amiga-btn amiga-btn--primary"><u>D</u>iscard</button></div>
+            <button type="button" class="amiga-btn"><u>C</u>ancel</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.amiga-requester (--static + [open] here), __body, __msg · positive choice lower left, Cancel lower right · requesters carry no icon</p>
+  </section>
+
+  <!-- 13. Toolbar -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-wide amiga-display">No toolbar in Workbench 2.0: commands live in the screen title bar's menus (see Menu) and in each window's gadgets. The screen title bar is the primary navigation; below 700px the skill adds a strip of jump buttons.</p>
+      <header class="amiga-menubar spec-wide" aria-label="Screen bar">
+        <div class="amiga-menubar__left">
+          <span class="amiga-menubar__brand">Workbench</span>
+          <nav class="amiga-menubar__nav" aria-label="Menus">
+            <div class="amiga-menu-wrap"><button type="button" class="amiga-menubar__btn" aria-expanded="false">Workbench</button></div>
+            <div class="amiga-menu-wrap"><button type="button" class="amiga-menubar__btn" aria-expanded="false">Window</button></div>
+            <div class="amiga-menu-wrap"><button type="button" class="amiga-menubar__btn" aria-expanded="false">Icons</button></div>
+            <div class="amiga-menu-wrap"><button type="button" class="amiga-menubar__btn" aria-expanded="false">Tools</button></div>
+          </nav>
+        </div>
+        <div class="amiga-menubar__right"><span class="amiga-menubar__mem">2097152 other mem</span></div>
+      </header>
+      <nav class="amiga-mobnav spec-wide" aria-label="Quick links">
+        <a class="amiga-mobnav__link" href="#window">Workshop</a>
+        <a class="amiga-mobnav__link" href="#tabs">Rates</a>
+        <a class="amiga-mobnav__link" href="#fields">Booking</a>
+        <a class="amiga-mobnav__link" href="#patterns">Contact</a>
+      </nav>
+    </div>
+    <p class="spec-note">.amiga-menubar (screen title bar, primary navigation) · .amiga-mobnav, __link (shown below 700px only)</p>
+  </section>
+
+  <!-- 14. Icons -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <section class="amiga-icons" aria-label="Workbench icons">
+        <button type="button" class="amiga-icon" aria-pressed="true"><span class="amiga-icon__box"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="4" y="4" width="36" height="22" fill="#aaaaaa" stroke="#000000" stroke-width="2"/><rect x="8" y="8" width="28" height="14" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><rect x="16" y="13" width="12" height="4" fill="#6688bb" stroke="#000000" stroke-width="1.5"/></svg></span><span class="amiga-icon__label">DH0</span></button>
+        <button type="button" class="amiga-icon" aria-pressed="false"><span class="amiga-icon__box"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="10" y="3" width="24" height="24" fill="#ffffff" stroke="#000000" stroke-width="2"/><rect x="14" y="3" width="16" height="9" fill="#6688bb" stroke="#000000" stroke-width="1.5"/><rect x="16" y="16" width="12" height="8" fill="#000000"/><rect x="19" y="18" width="4" height="4" fill="#ffffff"/></svg></span><span class="amiga-icon__label">Workbench</span></button>
+        <button type="button" class="amiga-icon" aria-pressed="false"><span class="amiga-icon__box"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M6 8h12l3 3h17v15H6z" fill="#6688bb" stroke="#000000" stroke-width="2"/><rect x="6" y="13" width="32" height="13" fill="#aaaaaa" stroke="#000000" stroke-width="2"/></svg></span><span class="amiga-icon__label">Utilities</span></button>
+        <button type="button" class="amiga-icon" aria-pressed="false"><span class="amiga-icon__box"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="6" y="5" width="32" height="20" fill="#ffffff" stroke="#000000" stroke-width="2"/><line x1="10" y1="10" x2="34" y2="10" stroke="#000000" stroke-width="2"/><line x1="10" y1="15" x2="28" y2="15" stroke="#6688bb" stroke-width="2"/><line x1="10" y1="20" x2="24" y2="20" stroke="#000000" stroke-width="2"/></svg></span><span class="amiga-icon__label">Booking.doc</span></button>
+        <button type="button" class="amiga-icon" aria-pressed="false"><span class="amiga-icon__box"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="8" y="3" width="28" height="24" fill="#aaaaaa" stroke="#000000" stroke-width="2"/><rect x="12" y="7" width="20" height="10" fill="#000000"/><polyline points="13,15 18,11 22,14 27,9 31,12" fill="none" stroke="#6688bb" stroke-width="2"/><rect x="14" y="21" width="16" height="3" fill="#ffffff" stroke="#000000"/></svg></span><span class="amiga-icon__label">Shell</span></button>
+        <button type="button" class="amiga-icon" aria-pressed="false"><span class="amiga-icon__box"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="13" y="3" width="18" height="4" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><path d="M11 8h22l-2 19H13z" fill="#aaaaaa" stroke="#000000" stroke-width="2"/><line x1="18" y1="11" x2="18" y2="24" stroke="#000000" stroke-width="1.5"/><line x1="22" y1="11" x2="22" y2="24" stroke="#6688bb" stroke-width="1.5"/><line x1="26" y1="11" x2="26" y2="24" stroke="#000000" stroke-width="1.5"/></svg></span><span class="amiga-icon__label">Trashcan</span></button>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-icons, .amiga-icon[aria-pressed="true"] (recessed blue, inverted label), __box (raised bevel tile), __label · 4-pen SVG art</p>
+  </section>
+
+  <!-- 15. Patterns -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <section class="amiga-window spec-w" aria-labelledby="p1">
+        <div class="amiga-window__bar"><h3 class="amiga-window__title" id="p1">Hours</h3></div>
+        <div class="amiga-window__frame"><div class="amiga-window__body">
+          <dl class="amiga-kv">
+            <div><dt>Mon – Fri</dt><dd>09:00 – 18:00</dd></div>
+            <div><dt>Saturday</dt><dd>10:00 – 14:00</dd></div>
+            <div><dt>Sunday</dt><dd>Closed</dd></div>
+          </dl>
+        </div></div>
+      </section>
+      <section class="amiga-window spec-w" aria-labelledby="p2">
+        <div class="amiga-window__bar"><h3 class="amiga-window__title" id="p2">Rates</h3></div>
+        <div class="amiga-window__frame"><div class="amiga-window__body">
+          <ul class="amiga-pricelist">
+            <li><div class="amiga-pricelist__head"><h4 class="amiga-pricelist__name">Title sequence</h4><span class="amiga-pricelist__price">£480</span></div><p class="amiga-pricelist__desc">Up to 60 seconds, PAL master on Betacam SP.</p></li>
+            <li><div class="amiga-pricelist__head"><h4 class="amiga-pricelist__name">Lower thirds</h4><span class="amiga-pricelist__price">£120</span></div><p class="amiga-pricelist__desc">Set of ten name straps with genlock key.</p></li>
+            <li><div class="amiga-pricelist__head"><h4 class="amiga-pricelist__name">Pixel logo</h4><span class="amiga-pricelist__price">£260</span></div><p class="amiga-pricelist__desc">Hand-drawn in 16 colours, two revisions.</p></li>
+          </ul>
+        </div></div>
+      </section>
+      <section class="amiga-window spec-w" aria-labelledby="p3">
+        <div class="amiga-window__bar"><h3 class="amiga-window__title" id="p3">Contact</h3></div>
+        <div class="amiga-window__frame"><div class="amiga-window__body">
+          <address class="amiga-address">
+            <p>Copperbar Video, 14 Stokes Croft, Bristol BS1 3PR</p>
+            <p>Phone: <a href="tel:+441179460321">+44 117 946 0321</a></p>
+            <p>Email: <a href="mailto:studio@copperbar.example">studio@copperbar.example</a></p>
+          </address>
+        </div></div>
+      </section>
+    </div>
+    <p class="spec-note">.amiga-kv (div &gt; dt + dd), .amiga-pricelist, __head, __name, __price (recessed badge, body size), __desc, .amiga-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

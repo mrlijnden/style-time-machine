@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Surface tabletop — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+  .spec-sheet { grid-template-columns: minmax(0, 1fr); }
+  .spec-note { overflow-wrap: anywhere; }
+  .spec-head p { margin: 6px 0 0; color: var(--srf-ink-on-stage-muted); }
+  .spec-stage { position: relative; background-color: var(--srf-stage); background-image: var(--srf-grain); background-blend-mode: soft-light; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; align-items: center; }
+  .spec-table { padding: 72px 76px; gap: 36px; min-height: 300px; }
+  .spec-card { width: 340px; max-width: 100%; }
+  .spec-card--wide { width: 480px; }
+  .spec-flat .srf-btns, .spec-flat { margin-top: 0; }
+  .spec-menu-stage { flex-direction: column; align-items: flex-start; }
+  .spec-menu-stage .srf-menu { margin: 250px 0 10px 130px; }
+  .spec-dim { background-color: #141518; justify-content: center; }
+  .spec-flush { padding: 0; overflow: hidden; }
+  .spec-flush > * { flex: 1 1 100%; min-width: 0; }
+  .spec-map { display: block; width: 100%; height: 100%; }
+  .spec-scrollbox { max-height: 200px; }
+  .spec-iconrow { gap: 18px; flex-wrap: wrap; }
+  @media (max-width: 700px) { .spec-table { padding: 56px 20px; } .spec-menu-stage .srf-menu { margin-left: 120px; } }
+</style>
+</head>
+<body class="srf">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1 class="srf-stage-label">Microsoft Surface tabletop</h1>
+    <p>Microsoft, 2008 · dark grained stage, rotated ScatterView cards, glossy corner access points, white-glow pressed states.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-table">
+      <button class="srf-access srf-access--local srf-access--tl" type="button" aria-label="Open the launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+      <button class="srf-access srf-access--local srf-access--tr" type="button" aria-label="Open the launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+      <button class="srf-access srf-access--local srf-access--bl" type="button" aria-label="Open the launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+      <button class="srf-access srf-access--local srf-access--br" type="button" aria-label="Open the launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+      <article class="srf-item spec-card" style="--srf-angle:-2.5deg; --srf-angle-m:-1deg">
+        <div class="srf-card srf-card--teal">
+          <header class="srf-card__head">
+            <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 27s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14z"/><circle cx="15" cy="13" r="3"/></svg>
+            <h3 class="srf-card__title">Resting card</h3>
+            <button class="srf-card__close" type="button" aria-label="Put this card back">×</button>
+          </header>
+          <div class="srf-card__body"><p>A ScatterView item lying on the table at any angle, with a soft shadow.</p></div>
+          <footer class="srf-card__foot"><a class="srf-card__foot-link" href="#window">Map</a></footer>
+        </div>
+      </article>
+      <article class="srf-item is-active spec-card" style="--srf-angle:3deg; --srf-angle-m:1deg">
+        <div class="srf-card srf-card--wine">
+          <header class="srf-card__head">
+            <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11"/><path d="M15 4v22M4 15h22M15 4c-6 6-6 16 0 22M15 4c6 6 6 16 0 22"/></svg>
+            <h3 class="srf-card__title">Touched card</h3>
+            <button class="srf-card__close" type="button" aria-label="Put this card back">×</button>
+          </header>
+          <div class="srf-card__body"><p>While touched it grows slightly and floats up with a larger shadow.</p></div>
+        </div>
+        <button class="srf-item__rotate" type="button" aria-label="Turn this card"></button>
+      </article>
+      <article class="srf-item spec-card" style="--srf-angle:-1deg" aria-disabled="true">
+        <div class="srf-card srf-card--blue">
+          <header class="srf-card__head"><h3 class="srf-card__title">Disabled item</h3></header>
+          <div class="srf-card__body"><p>Darkened when it cannot be used.</p></div>
+        </div>
+      </article>
+    </div>
+    <p class="spec-note">.srf-access--local (×4 corners) · .srf-item (rotated via --srf-angle; .is-active; [aria-disabled]) › .srf-card (--teal/--wine/--blue…) › __head, __icon, __title, __close, __body, __foot · no title bars or inactive windows</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="srf-btns srf-btns--start spec-flat">
+        <button class="srf-btn" type="button">Clear my answers</button>
+        <button class="srf-btn srf-btn--primary" type="button">Send my request</button>
+        <button class="srf-btn is-pressed" type="button">Pressed</button>
+        <button class="srf-btn" type="button" disabled>Not available</button>
+        <button class="srf-btn srf-btn--round" type="button" aria-label="Zoom in"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5l5 5M7 10h6M10 7v6"/></svg></button>
+        <button class="srf-btn srf-btn--round is-pressed" type="button" aria-label="Zoom out"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5l5 5M7 10h6"/></svg></button>
+      </div>
+    </div>
+    <p class="spec-note">.srf-btns (right-aligned; --start) › .srf-btn, .srf-btn--primary, .srf-btn.is-pressed (white face + glow), :disabled, .srf-btn--round</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="srf-card srf-card--green spec-card spec-card--wide">
+        <header class="srf-card__head"><h3 class="srf-card__title">Find a map</h3></header>
+        <div class="srf-card__body">
+          <p class="srf-legend">Fields with <span class="srf-req">*</span> need an answer</p>
+          <div class="srf-field-row"><label class="srf-label" for="f-place">Place</label><input class="srf-field" id="f-place" placeholder="Where is the map of?"></div>
+          <div class="srf-field-row"><label class="srf-label" for="f-name">Your name</label><input class="srf-field" id="f-name" value="Inês Duarte"></div>
+          <div class="srf-field-row"><label class="srf-label" for="f-email">Email<span class="srf-req" aria-hidden="true">*</span></label><input class="srf-field" id="f-email" type="email" value="ines@" required aria-invalid="true" aria-describedby="f-email-err"><p class="srf-error" id="f-email-err">This email address looks incomplete</p></div>
+          <div class="srf-field-row"><label class="srf-label" for="f-ref">Reference</label><input class="srf-field" id="f-ref" value="MR-0042" disabled></div>
+          <div class="srf-field-row"><label class="srf-label" for="f-date">Visit on</label><input class="srf-field" id="f-date" type="date" value="2008-06-14"></div>
+          <div class="srf-field-row"><label class="srf-label" for="f-msg">What you remember</label><textarea class="srf-field" id="f-msg">A sea chart of the Tagus, about 1760.</textarea></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.srf-legend, .srf-field-row › .srf-label (+ .srf-req) + .srf-field (text, email, date, textarea, :disabled, aria-invalid) + .srf-error</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="srf-card spec-card">
+        <div class="srf-card__body">
+          <fieldset class="srf-options">
+            <legend>Also tell me about</legend>
+            <label class="srf-option"><input class="srf-check" type="checkbox"> New arrivals</label>
+            <label class="srf-option"><input class="srf-check" type="checkbox" checked> Framing the map</label>
+            <label class="srf-option"><input class="srf-check" type="checkbox" disabled> Auctions (none planned)</label>
+            <label class="srf-option"><input class="srf-check" type="checkbox" checked disabled> Gallery news</label>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">fieldset.srf-options › label.srf-option › input.srf-check (unchecked, :checked, :disabled; :active = white glow)</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="srf-card spec-card">
+        <div class="srf-card__body">
+          <fieldset class="srf-options srf-options--inline">
+            <legend>Century</legend>
+            <label class="srf-option"><input class="srf-radio" type="radio" name="c"> 1600s</label>
+            <label class="srf-option"><input class="srf-radio" type="radio" name="c" checked> 1700s</label>
+            <label class="srf-option"><input class="srf-radio" type="radio" name="c" disabled> 1500s</label>
+          </fieldset>
+          <div class="srf-field-row"><label class="srf-label" for="r-next">Region</label><input class="srf-field" id="r-next" placeholder="Lisbon"></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">fieldset.srf-options(--inline) › label.srf-option › input.srf-radio · 18px (--srf-gap-group) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="srf-card spec-card">
+        <div class="srf-card__body">
+          <div class="srf-field-row"><label class="srf-label" for="s-city">City</label><select class="srf-select" id="s-city"><option>Lisbon</option><option>Porto</option><option>Funchal</option></select></div>
+          <ul class="srf-list" role="listbox" aria-label="City">
+            <li class="srf-list__item" role="option" aria-selected="true">Lisbon</li>
+            <li class="srf-list__item" role="option" aria-selected="false">Porto</li>
+            <li class="srf-list__item" role="option" aria-selected="false">Funchal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">select.srf-select (closed) · no pop-up list in the SDK: choices are shown in place as a .srf-list listbox</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-menu-stage">
+      <p class="spec-na">No menu bar: the Launcher replaces it (see Toolbar). Objects carry an element menu of large pill items; no shortcuts, separators or submenus.</p>
+      <div class="srf-menu srf-menu--static">
+        <ul class="srf-menu__items" id="m1">
+          <li><button class="srf-menu__item" type="button">Keep the Tagus chart</button></li>
+          <li><button class="srf-menu__item" type="button">Ask about framing</button></li>
+          <li><button class="srf-menu__item" type="button" disabled>Reserve (sold)</button></li>
+          <li><button class="srf-menu__item" type="button">Find a different map…</button></li>
+        </ul>
+        <button class="srf-menu__handle" type="button" aria-expanded="true" aria-controls="m1" aria-label="More for this card"><span></span></button>
+      </div>
+    </div>
+    <p class="spec-note">.srf-menu.srf-menu--static › .srf-menu__items › .srf-menu__item (:disabled) + .srf-menu__handle[aria-expanded="true"]</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="srf-card srf-card--teal spec-card">
+        <header class="srf-card__head"><h3 class="srf-card__title">Plan Chest</h3></header>
+        <div class="srf-card__body">
+          <div class="srf-tabs" role="tablist" aria-label="Sort the catalogue">
+            <button class="srf-tab" role="tab" aria-selected="true" aria-controls="tp1" type="button">By region</button>
+            <button class="srf-tab" role="tab" aria-selected="false" type="button">By century</button>
+          </div>
+          <div class="srf-tabpanel" id="tp1" role="tabpanel">
+            <p>Seven drawers of charts, sorted by coast.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.srf-tabs › .srf-tab[aria-selected="true"] (white with the card colour underline) + .srf-tabpanel</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="srf-card srf-card--teal spec-card">
+        <div class="srf-card__body">
+          <ul class="srf-list" role="listbox" aria-label="Regions">
+            <li class="srf-list__item" role="option" aria-selected="true" tabindex="0">Lisbon city plans <span class="srf-list__meta">34 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="false">Tagus and Setúbal <span class="srf-list__meta">21 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="false">Algarve coast <span class="srf-list__meta">18 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="false">Madeira and Azores <span class="srf-list__meta">12 maps</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="srf-card srf-card--blue spec-card">
+        <div class="srf-card__body">
+          <table class="srf-datatable">
+            <tr><th>From</th><th>To</th><th class="is-num">Min</th></tr>
+            <tr><td>Chiado</td><td>Gallery</td><td class="is-num">4</td></tr>
+            <tr><td>Rossio</td><td>Gallery</td><td class="is-num">9</td></tr>
+            <tr><td>Cais do Sodré</td><td>Gallery</td><td class="is-num">12</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">ul.srf-list[role=listbox] › .srf-list__item[aria-selected="true"] + .srf-list__meta · table.srf-datatable (.is-num)</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="srf-card spec-card">
+        <div class="srf-card__body">
+          <ul class="srf-list srf-scroll spec-scrollbox" role="listbox" aria-label="Centuries" tabindex="0">
+            <li class="srf-list__item" role="option" aria-selected="false">1500s <span class="srf-list__meta">9 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="false">1600s <span class="srf-list__meta">26 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="true">1700s <span class="srf-list__meta">48 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="false">1800s <span class="srf-list__meta">29 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="false">1900s <span class="srf-list__meta">11 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="false">Celestial <span class="srf-list__meta">5 maps</span></li>
+            <li class="srf-list__item" role="option" aria-selected="false">Reproductions <span class="srf-list__meta">40 maps</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.srf-scroll: 2px dark track, 7px white thumb (glows on press)</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="srf-card spec-card">
+        <div class="srf-card__body">
+          <label class="srf-label" for="rg">Frame width</label>
+          <div class="srf-slider-row"><input class="srf-slider" id="rg" type="range" min="30" max="140" step="10" value="70"><output for="rg">70 cm</output></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.srf-slider-row › input.srf-slider + output (thumb grows ×1.6 and turns white while pressed) · no progress bar in the SDK</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-dim">
+      <div class="srf-dialog" role="dialog" aria-labelledby="d-t">
+        <h2 class="srf-dialog__title" id="d-t">Done for now</h2>
+        <p class="srf-dialog__msg">Pick up where you left off, or tidy the table for the next visitor</p>
+        <div class="srf-dialog__choices">
+          <button class="srf-dialog__choice" type="button"><span class="srf-dialog__thumb"><svg class="spec-map" viewBox="0 0 240 180" aria-hidden="true"><rect width="240" height="180" fill="#3f434c"/><rect x="24" y="30" width="90" height="64" fill="#e8dcc0" transform="rotate(-6 69 62)"/><rect x="120" y="70" width="96" height="70" fill="#d9c9a3" transform="rotate(5 168 105)"/><path d="M40 60q20-14 40 0t40 4" stroke="#7a5d2e" stroke-width="3" fill="none" transform="rotate(-6 69 62)"/></svg></span>Continue my activity</button>
+          <button class="srf-dialog__choice" type="button"><span class="srf-dialog__thumb"><svg class="spec-map" viewBox="0 0 240 180" aria-hidden="true"><rect width="240" height="180" fill="#3f434c"/><path d="M0 0h40a40 40 0 0 1-40 40zM240 0h-40a40 40 0 0 0 40 40zM0 180h40a40 40 0 0 0-40-40zM240 180h-40a40 40 0 0 1 40-40z" fill="#8d9094"/></svg></span>Start a new experience</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.srf-dialog (a &lt;dialog&gt; in pages) › __title, __msg, __choices › .srf-dialog__choice + __thumb · two large picture choices, no icon or OK/Cancel row</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-flush">
+      <div class="srf-launcher srf-launcher--inline" role="dialog" aria-label="Launcher">
+        <div class="srf-launcher__ribbon">
+          <button class="srf-launcher__app" type="button"><span class="srf-launcher__name">Meridian</span><span class="srf-launcher__icon"><svg viewBox="0 0 200 160" aria-hidden="true"><rect x="20" y="20" width="160" height="120" fill="#e8dcc0" stroke="#fff" stroke-width="6"/><path d="M40 90q30-40 60-10t60-20" stroke="#7a5d2e" stroke-width="5" fill="none"/></svg></span></button>
+          <button class="srf-launcher__app is-center" type="button"><span class="srf-launcher__name">Prints</span><span class="srf-launcher__icon"></span><span class="srf-launcher__preview"><svg class="spec-map" viewBox="0 0 320 220" aria-hidden="true"><rect width="320" height="220" fill="#3f434c"/><rect x="30" y="34" width="120" height="86" fill="#e8dcc0" transform="rotate(-5 90 77)"/><rect x="170" y="60" width="120" height="90" fill="#d9c9a3" transform="rotate(4 230 105)"/><rect x="90" y="130" width="110" height="70" fill="#efe6d0" transform="rotate(-2 145 165)"/></svg></span><span class="srf-launcher__desc">Maps on the table today, with prices</span></button>
+          <button class="srf-launcher__app" type="button"><span class="srf-launcher__name">Visit Us</span><span class="srf-launcher__icon"><svg viewBox="0 0 200 160" aria-hidden="true"><rect x="20" y="20" width="160" height="120" fill="#d9c9a3" stroke="#fff" stroke-width="6"/><circle cx="100" cy="74" r="18" fill="#c0168a"/></svg></span></button>
+        </div>
+        <button class="srf-launcher__end" type="button">I'm done</button>
+      </div>
+    </div>
+    <p class="spec-note">.srf-launcher.srf-launcher--inline › __ribbon › __app (.is-center: __preview + __desc) + __end · opened from the four .srf-access points; no toolbars</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="srf-card srf-card--orange spec-card spec-card--wide">
+        <header class="srf-card__head spec-iconrow">
+          <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11"/><path d="M15 4v22M4 15h22M15 4c-6 6-6 16 0 22M15 4c6 6 6 16 0 22"/></svg>
+          <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="6" width="20" height="18" rx="1"/><path d="M5 19l6-6 5 5 3-3 6 6"/><circle cx="19" cy="11" r="2"/></svg>
+          <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 27s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14z"/><circle cx="15" cy="13" r="3"/></svg>
+          <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="5" width="18" height="17" rx="3"/><path d="M6 15h18M10 26l2-4M20 26l-2-4"/></svg>
+          <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="13" r="8"/><path d="M19 19l7 7"/></svg>
+          <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 5h14l4 4v16H6z"/><path d="M10 12h10M10 17h10M10 22h6"/></svg>
+        </header>
+        <div class="srf-card__body"><p class="srf-card__muted">Bold 2px line glyphs, drawn inside the content they act on.</p></div>
+      </div>
+    </div>
+    <p class="spec-note">svg.srf-card__icon (white 2.2px stroke, round caps) in a card band; buttons use the same line glyphs in currentColor</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <article class="srf-item spec-card" style="--srf-angle:-1.5deg; --srf-angle-m:0deg">
+        <div class="srf-card srf-card--wine">
+          <header class="srf-card__head"><h3 class="srf-card__title">Opening Hours</h3></header>
+          <div class="srf-card__body">
+            <dl class="srf-kv">
+              <div><dt>Tue to Fri</dt><dd>11:00–19:00</dd></div>
+              <div><dt>Saturday</dt><dd>10:00–18:00</dd></div>
+              <div><dt>Sun and Mon</dt><dd>By appointment</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      <article class="srf-item spec-card" style="--srf-angle:2deg; --srf-angle-m:0deg">
+        <div class="srf-card srf-card--orange">
+          <header class="srf-card__head"><h3 class="srf-card__title">Prints</h3></header>
+          <div class="srf-card__body">
+            <ul class="srf-pricelist">
+              <li class="srf-pricelist__row"><h4 class="srf-pricelist__name">Tagus sea chart</h4><span class="srf-pricelist__price">€1,450</span><p class="srf-pricelist__desc">c. 1760, hand-coloured</p></li>
+              <li class="srf-pricelist__row"><h4 class="srf-pricelist__name">Lisbon city plan</h4><span class="srf-pricelist__price">€680</span><p class="srf-pricelist__desc">1812, after the rebuilding</p></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="srf-item spec-card" style="--srf-angle:-0.8deg; --srf-angle-m:0deg">
+        <div class="srf-card srf-card--gold">
+          <header class="srf-card__head"><h3 class="srf-card__title">Visit Meridian</h3></header>
+          <div class="srf-card__body">
+            <address class="srf-address"><span>Rua da Rosa 112</span><span>1200-389 Lisbon</span><a class="srf-address__link" href="tel:+351213555014">+351 213 555 014</a><a class="srf-address__link" href="mailto:hello@meridian.example">hello@meridian.example</a></address>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="spec-note">dl.srf-kv · ul.srf-pricelist › __row, __name, __price, __desc · address.srf-address + .srf-address__link</p>
+  </section>
+
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

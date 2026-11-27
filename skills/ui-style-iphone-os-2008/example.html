@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lark Street Coffee Roasters — iPhone OS 2 (2008) Demo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page-only helpers (unprefixed): artwork swatches, map drawing, desk caption.
+     Every control and piece of chrome comes from tokens.css / components.css. */
+  .caption { max-width: 420px; margin: 22px auto 0; font-size: 13px; line-height: 1.45; text-align: center; }
+  .caption strong { display: block; font-size: 15px; }
+  @media (max-width: 599px) { .caption { display: none; } }
+  .icon-art {
+    width: 100%; height: 100%; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 35%, #b5713f, #6b3a1c 70%);
+  }
+  .icon-art svg { width: 40px; height: 40px; fill: #f4e4c8; }
+  .t-eth { background: linear-gradient(135deg, #f1d18a, #c9772f 60%, #7d3c17); }
+  .t-col { background: linear-gradient(135deg, #e7b46a, #a5512a 55%, #4a2412); }
+  .t-hon { background: linear-gradient(135deg, #d6a06a, #8a4a28 55%, #3b1c0e); }
+  .t-house { background: linear-gradient(135deg, #b68a5a, #5d341b 55%, #24140b); }
+  .t-decaf { background: linear-gradient(135deg, #b9c2b0, #6e7a5e 55%, #2f3628); }
+  .map {
+    position: relative; height: 130px;
+    background:
+      linear-gradient(90deg, transparent 0 46%, #fff 46% 50%, transparent 50%),
+      linear-gradient(0deg, transparent 0 58%, #f7d65a 58% 63%, transparent 63%),
+      repeating-linear-gradient(90deg, transparent 0 38px, #fff 38px 41px),
+      repeating-linear-gradient(0deg, transparent 0 30px, #fff 30px 33px),
+      #e3e0d7;
+  }
+  .map__label { position: absolute; left: 8px; bottom: 6px; font-size: 11px; font-weight: 700; color: #555; }
+  .map__pin {
+    position: absolute; left: calc(48% - 9px); top: 34px; width: 18px; height: 18px;
+    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a90, #d0170b 60%, #7c0a03);
+    box-shadow: 0 1px 2px rgba(0,0,0,.5);
+  }
+  .map__pin::after { content: ""; position: absolute; left: 8px; top: 17px; width: 2px; height: 16px; background: #888; }
+  .picker-wrap { margin-top: 12px; }
+  .note-cell { padding: 10px; font-size: 15px; line-height: 1.35; }
+  .note-cell p + p { margin-top: 8px; }
+</style>
+</head>
+<body class="iph">
+<a class="iph-skip" href="#v-today-body">Skip to content</a>
+
+<div class="iph-desk">
+  <div class="iph-device">
+    <span class="iph-device__ear" aria-hidden="true"></span>
+
+    <div class="iph-screen" id="screen">
+      <!-- Status bar (gray default, Fig 6-2) -->
+      <div class="iph-statusbar" aria-hidden="true">
+        <span class="iph-statusbar__left">
+          <span class="iph-statusbar__bars"><i></i><i></i><i></i><i></i><i></i></span>
+          Carrier
+          <svg class="iph-statusbar__wifi" viewBox="0 0 15 11"><path d="M7.5 11 5.3 8.4a3.2 3.2 0 0 1 4.4 0zM3.6 6.6a5.6 5.6 0 0 1 7.8 0l1.3-1.5a7.7 7.7 0 0 0-10.4 0zM.5 3.4a10 10 0 0 1 14 0L15 2.9 13.6 1.4a12 12 0 0 0-12.2 0L0 2.9z"/></svg>
+          <span class="iph-spinner" id="net-spinner" hidden></span>
+        </span>
+        <span class="iph-statusbar__time" id="clock">4:30 PM</span>
+        <span class="iph-statusbar__right"><span class="iph-statusbar__batt"></span></span>
+      </div>
+
+      <div class="iph-views" id="views">
+
+        <!-- ===== Today (root of tab 1). Rule: the nav-bar title is the view's heading;
+             <h1> only on this root view, <h2> everywhere else. ===== -->
+        <section class="iph-view" id="v-today" data-tab="t-today" aria-labelledby="v-today-title">
+          <header class="iph-navbar">
+            <h1 class="iph-navbar__title" id="v-today-title" tabindex="-1">Lark Street<span class="iph-sr"> Coffee Roasters</span></h1>
+            <div class="iph-navbar__right">
+              <button class="iph-barbtn" type="button" data-sheet="sheet-share" aria-haspopup="dialog">Share</button>
+            </div>
+          </header>
+          <div class="iph-view__body iph-view__body--grouped" id="v-today-body">
+            <!-- (c) Hero: icon tile + name; the facts group (hours) follows immediately -->
+            <div class="iph-hero">
+              <div class="iph-hero__icon" aria-hidden="true">
+                <div class="icon-art"><svg viewBox="0 0 28 28"><path fill-rule="evenodd" d="M14 3c5.5 0 9 4.8 9 11s-3.5 11-9 11-9-4.8-9-11 3.5-11 9-11zm-.6 3.2c3 3.6-2.4 8.4.8 15.6l1.3-.5c-3-6.6 2.5-11.6-.6-15.6z"/></svg></div>
+              </div>
+              <div class="iph-hero__text">
+                <p class="iph-hero__name">Lark Street Coffee Roasters</p>
+                <p class="iph-hero__tag">Small-batch roastery · SE Portland, OR</p>
+                <p class="iph-hero__status" id="open-status">Open today</p>
+              </div>
+            </div>
+
+            <!-- (a) Key–value rows -->
+            <section class="iph-group" aria-labelledby="g-hours">
+              <h2 class="iph-group__head" id="g-hours">Hours</h2>
+              <dl class="iph-cells iph-kv">
+                <div><dt>Monday–Friday</dt><dd>6:30 AM – 6 PM</dd></div>
+                <div><dt>Saturday</dt><dd>7 AM – 5 PM</dd></div>
+                <div><dt>Sunday</dt><dd>8 AM – 3 PM</dd></div>
+              </dl>
+              <p class="iph-group__foot">We roast on Tuesdays and Fridays. Come by around ten and the whole block smells of it.</p>
+            </section>
+
+            <section class="iph-group" aria-labelledby="g-week">
+              <h2 class="iph-group__head" id="g-week">This Week</h2>
+              <ul class="iph-cells">
+                <li><button class="iph-cell iph-cell--more" type="button" data-push="v-schedule"><span class="iph-cell__label">Roast Schedule</span><span class="iph-cell__value">2 days</span></button></li>
+                <li><button class="iph-cell iph-cell--more" type="button" data-alert="alert-cupping" aria-haspopup="dialog"><span class="iph-cell__label">Saturday Cupping</span><span class="iph-cell__value">10 AM</span></button></li>
+              </ul>
+            </section>
+
+            <div class="iph-btnrow">
+              <a class="iph-rrbtn" href="tel:+15035550147">Call the Shop</a>
+              <button class="iph-rrbtn" type="button" data-goto="t-visit">Directions</button>
+            </div>
+            <div class="iph-btnrow">
+              <button class="iph-bigbtn iph-bigbtn--green" type="button" data-goto="t-order">Order Ahead</button>
+            </div>
+
+            <footer class="iph-footer">
+              <p>© 2008 Lark Street Coffee Roasters, Portland, Oregon.<br>A fictional roastery, styled after iPhone OS 2.</p>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ===== Roast Schedule (pushed from Today) ===== -->
+        <section class="iph-view" id="v-schedule" data-tab="t-today" aria-labelledby="v-schedule-title" hidden>
+          <header class="iph-navbar">
+            <div class="iph-navbar__left"><button class="iph-barbtn iph-barbtn--back" type="button" data-pop="v-today">Lark Street</button></div>
+            <h2 class="iph-navbar__title" id="v-schedule-title" tabindex="-1">Roast Schedule</h2>
+          </header>
+          <div class="iph-view__body">
+            <ul class="iph-list">
+              <li class="iph-list__section" aria-hidden="false">Tuesday</li>
+              <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Kochere</span><span class="iph-row__sub">Ethiopia · light, 12 kg</span></span><span class="iph-row__aside">7:00 AM</span></div></li>
+              <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">House Blend</span><span class="iph-row__sub">Colombia + Honduras · medium, 24 kg</span></span><span class="iph-row__aside">9:30 AM</span></div></li>
+              <li class="iph-list__section">Friday</li>
+              <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">El Paraíso</span><span class="iph-row__sub">Colombia · medium-light, 12 kg</span></span><span class="iph-row__aside">7:00 AM</span></div></li>
+              <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Night Owl Decaf</span><span class="iph-row__sub">Mexico, Swiss Water · medium, 8 kg</span></span><span class="iph-row__aside">10:15 AM</span></div></li>
+              <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Las Flores</span><span class="iph-row__sub">Honduras · medium, 12 kg</span></span><span class="iph-row__aside">Yesterday</span></div></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===== Menu (tab 2): regular table, gradient section headers, (b) price list ===== -->
+        <section class="iph-view" id="v-menu" data-tab="t-menu" aria-labelledby="v-menu-title" hidden>
+          <header class="iph-navbar">
+            <h2 class="iph-navbar__title" id="v-menu-title" tabindex="-1">Menu</h2>
+          </header>
+          <div class="iph-toolbar iph-toolbar--top">
+            <div class="iph-seg iph-seg--bar" role="group" aria-label="Show">
+              <button class="iph-seg__btn" type="button" aria-pressed="true" data-filter="all">All</button>
+              <button class="iph-seg__btn" type="button" aria-pressed="false" data-filter="drink">Drinks</button>
+              <button class="iph-seg__btn" type="button" aria-pressed="false" data-filter="bake">Bakery</button>
+            </div>
+          </div>
+          <div class="iph-view__body">
+            <ul class="iph-list" id="menu-list">
+              <li class="iph-list__section" data-kind="drink">Espresso</li>
+              <li data-kind="drink"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Espresso</span><span class="iph-price__desc">A double of the house blend, pulled short.</span></span><span class="iph-price__amount">$2.75</span></div></li>
+              <li data-kind="drink"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Cortado</span><span class="iph-price__desc">Equal parts espresso and steamed milk.</span></span><span class="iph-price__amount">$3.50</span></div></li>
+              <li data-kind="drink"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Cappuccino</span><span class="iph-price__desc">Six ounces, dense foam, no chocolate.</span></span><span class="iph-price__amount">$3.75</span></div></li>
+              <li data-kind="drink"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Latte</span><span class="iph-price__desc">Twelve ounces. Oat milk at no charge.</span></span><span class="iph-price__amount">$4.25</span></div></li>
+              <li class="iph-list__section" data-kind="drink">Brewed</li>
+              <li data-kind="drink"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Drip of the Day</span><span class="iph-price__desc">Batch-brewed every half hour.</span></span><span class="iph-price__amount">$2.25</span></div></li>
+              <li data-kind="drink"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Pour-Over</span><span class="iph-price__desc">Any single origin, brewed to order.</span></span><span class="iph-price__amount">$4.00</span></div></li>
+              <li data-kind="drink"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Cold Brew</span><span class="iph-price__desc">Steeped eighteen hours. Summer only.</span></span><span class="iph-price__amount">$3.75</span></div></li>
+              <li class="iph-list__section" data-kind="bake">Bakery</li>
+              <li data-kind="bake"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Morning Bun</span><span class="iph-price__desc">Orange zest and cardamom sugar.</span></span><span class="iph-price__amount">$3.25</span></div></li>
+              <li data-kind="bake"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Hazelnut Scone</span><span class="iph-price__desc">Oregon hazelnuts, brown butter glaze.</span></span><span class="iph-price__amount">$3.00</span></div></li>
+              <li data-kind="bake"><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Bag of Beans</span><span class="iph-price__desc">Twelve ounces, roasted this week.</span></span><span class="iph-price__amount">$15.00</span></div></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===== Beans (tab 3): search bar + plain list with thumbnails ===== -->
+        <section class="iph-view" id="v-beans" data-tab="t-beans" aria-labelledby="v-beans-title" hidden>
+          <header class="iph-navbar">
+            <h2 class="iph-navbar__title" id="v-beans-title" tabindex="-1">Beans</h2>
+          </header>
+          <div class="iph-search" role="search">
+            <label class="iph-search__box"><span class="iph-sr">Search beans</span><input class="iph-field" type="search" id="bean-search" placeholder="Search" autocomplete="off"></label>
+          </div>
+          <div class="iph-view__body">
+            <ul class="iph-list" id="bean-list">
+              <li data-name="kochere ethiopia washed jasmine lemon"><button class="iph-row iph-row--tap iph-row--more" type="button" data-bean="0"><span class="iph-row__thumb t-eth" aria-hidden="true"></span><span class="iph-row__main"><span class="iph-row__title">Kochere</span><span class="iph-row__sub">Ethiopia · jasmine, lemon, black tea</span></span></button></li>
+              <li data-name="el paraiso colombia honey red apple"><button class="iph-row iph-row--tap iph-row--more" type="button" data-bean="1"><span class="iph-row__thumb t-col" aria-hidden="true"></span><span class="iph-row__main"><span class="iph-row__title">El Paraíso</span><span class="iph-row__sub">Colombia · red apple, panela</span></span></button></li>
+              <li data-name="las flores honduras milk chocolate"><button class="iph-row iph-row--tap iph-row--more" type="button" data-bean="2"><span class="iph-row__thumb t-hon" aria-hidden="true"></span><span class="iph-row__main"><span class="iph-row__title">Las Flores</span><span class="iph-row__sub">Honduras · milk chocolate, almond</span></span></button></li>
+              <li data-name="house blend espresso"><button class="iph-row iph-row--tap iph-row--more" type="button" data-bean="3"><span class="iph-row__thumb t-house" aria-hidden="true"></span><span class="iph-row__main"><span class="iph-row__title">House Blend</span><span class="iph-row__sub">Our espresso · cocoa, dark cherry</span></span></button></li>
+              <li data-name="night owl decaf mexico swiss water"><button class="iph-row iph-row--tap iph-row--more" type="button" data-bean="4"><span class="iph-row__thumb t-decaf" aria-hidden="true"></span><span class="iph-row__main"><span class="iph-row__title">Night Owl Decaf</span><span class="iph-row__sub">Mexico · toffee, walnut</span></span></button></li>
+            </ul>
+            <p class="iph-legend" id="bean-empty" hidden>No beans match that search.</p>
+          </div>
+        </section>
+
+        <!-- ===== Bean detail (pushed from Beans) ===== -->
+        <section class="iph-view" id="v-bean" data-tab="t-beans" aria-labelledby="v-bean-title" hidden>
+          <header class="iph-navbar">
+            <div class="iph-navbar__left"><button class="iph-barbtn iph-barbtn--back" type="button" data-pop="v-beans">Beans</button></div>
+            <h2 class="iph-navbar__title" id="v-bean-title" tabindex="-1">Kochere</h2>
+            <div class="iph-navbar__right"><button class="iph-barbtn" type="button" data-sheet="sheet-share" aria-haspopup="dialog">Share</button></div>
+          </header>
+          <div class="iph-view__body iph-view__body--grouped">
+            <section class="iph-group" aria-label="Bean facts">
+              <dl class="iph-cells iph-kv" id="bean-facts"></dl>
+            </section>
+            <section class="iph-group" aria-labelledby="g-notes">
+              <h3 class="iph-group__head" id="g-notes">Tasting Notes</h3>
+              <div class="iph-cells"><div class="note-cell" id="bean-notes"></div></div>
+            </section>
+            <section class="iph-group" aria-label="Restock">
+              <ul class="iph-cells">
+                <li class="iph-cell"><label class="iph-cell__label" for="restock">Restock Alert</label>
+                  <span class="iph-switch"><input type="checkbox" role="switch" id="restock"><span class="iph-switch__track" aria-hidden="true"><span class="iph-switch__strip"><span class="iph-switch__on">ON</span><span class="iph-switch__knob"></span><span class="iph-switch__off">OFF</span></span></span></span>
+                </li>
+              </ul>
+              <p class="iph-group__foot">We send one email when the next roast is bagged.</p>
+            </section>
+            <div class="iph-btnrow">
+              <button class="iph-bigbtn iph-bigbtn--green" type="button" id="add-bean">Add to Order</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Visit (tab 4): (d) address block, map, switches ===== -->
+        <section class="iph-view" id="v-visit" data-tab="t-visit" aria-labelledby="v-visit-title" hidden>
+          <header class="iph-navbar">
+            <h2 class="iph-navbar__title" id="v-visit-title" tabindex="-1">Visit</h2>
+          </header>
+          <div class="iph-view__body iph-view__body--grouped">
+            <section class="iph-group" aria-label="Map">
+              <div class="iph-cells"><div class="map" role="img" aria-label="Map: the shop sits on SE Lark Street, one block east of the bike boulevard"><span class="map__pin"></span><span class="map__label">SE Lark St</span></div></div>
+            </section>
+            <address class="iph-address">
+              <section class="iph-group" aria-labelledby="g-contact">
+                <h3 class="iph-group__head" id="g-contact">Lark Street Coffee Roasters</h3>
+                <div class="iph-cells">
+                  <div><span class="iph-address__label">address</span><span class="iph-address__value">2140 SE Lark Street<br>Portland, OR 97214</span></div>
+                  <div><span class="iph-address__label">phone</span><span class="iph-address__value"><a href="tel:+15035550147">+1 (503) 555-0147</a></span></div>
+                  <div><span class="iph-address__label">email</span><span class="iph-address__value"><a href="mailto:hello@larkstreet.example">hello@larkstreet.example</a></span></div>
+                </div>
+              </section>
+            </address>
+            <section class="iph-group" aria-labelledby="g-shop">
+              <h3 class="iph-group__head" id="g-shop">At the Shop</h3>
+              <dl class="iph-cells iph-kv">
+                <div><dt>Seats</dt><dd>22 inside, 8 out</dd></div>
+                <div><dt>Wi-Fi</dt><dd>Free, no password</dd></div>
+                <div><dt>Bike Parking</dt><dd>Corral out front</dd></div>
+              </dl>
+            </section>
+            <section class="iph-group" aria-label="Reminders">
+              <ul class="iph-cells">
+                <li class="iph-cell"><label class="iph-cell__label" for="remind">Roast Reminder</label>
+                  <span class="iph-switch"><input type="checkbox" role="switch" id="remind" checked><span class="iph-switch__track" aria-hidden="true"><span class="iph-switch__strip"><span class="iph-switch__on">ON</span><span class="iph-switch__knob"></span><span class="iph-switch__off">OFF</span></span></span></span>
+                </li>
+              </ul>
+              <p class="iph-group__foot">Shows a note on Tuesday and Friday mornings.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- ===== Order (tab 5): form with (e) validation and (f) option groups ===== -->
+        <section class="iph-view" id="v-order" data-tab="t-order" aria-labelledby="v-order-title" hidden>
+          <header class="iph-navbar">
+            <div class="iph-navbar__left"><button class="iph-barbtn" type="button" data-sheet="sheet-clear" aria-haspopup="dialog">Clear</button></div>
+            <h2 class="iph-navbar__title" id="v-order-title" tabindex="-1">Order Ahead</h2>
+            <div class="iph-navbar__right"><button class="iph-barbtn iph-barbtn--done" type="submit" form="order-form">Send</button></div>
+          </header>
+          <div class="iph-view__body iph-view__body--grouped">
+            <form id="order-form" novalidate>
+              <p class="iph-legend">Fields marked <span class="iph-req" aria-hidden="true">*</span> are required.</p>
+
+              <section class="iph-group" aria-labelledby="g-you">
+                <h3 class="iph-group__head" id="g-you">Your Details</h3>
+                <ul class="iph-cells">
+                  <li><label class="iph-cell" for="f-name"><span class="iph-cell__label">Name<span class="iph-req" aria-hidden="true">*</span></span>
+                    <input class="iph-cell__input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Required" required aria-describedby="e-name"></label></li>
+                  <li><label class="iph-cell" for="f-phone"><span class="iph-cell__label">Phone<span class="iph-req" aria-hidden="true">*</span></span>
+                    <input class="iph-cell__input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Required" required aria-describedby="e-phone"></label></li>
+                  <li><label class="iph-cell" for="f-email"><span class="iph-cell__label">Email</span>
+                    <input class="iph-cell__input" id="f-email" name="email" type="email" autocomplete="email" placeholder="Optional" aria-describedby="e-email"></label></li>
+                </ul>
+                <p class="iph-error" id="e-name" hidden>Enter the name we should call out.</p>
+                <p class="iph-error" id="e-phone" hidden>Enter a phone number with at least 7 digits.</p>
+                <p class="iph-error" id="e-email" hidden>That email address is missing an @.</p>
+              </section>
+
+              <section class="iph-group" aria-labelledby="g-pickup">
+                <h3 class="iph-group__head" id="g-pickup">Pickup</h3>
+                <ul class="iph-cells">
+                  <li><label class="iph-cell" for="f-date"><span class="iph-cell__label">Day<span class="iph-req" aria-hidden="true">*</span></span>
+                    <input class="iph-cell__input" id="f-date" name="date" type="date" required aria-describedby="e-date"></label></li>
+                  <li><label class="iph-cell" for="f-time"><span class="iph-cell__label">Time</span>
+                    <input class="iph-cell__input" id="f-time" name="time" type="time" value="08:15" step="900"></label></li>
+                </ul>
+                <p class="iph-error" id="e-date" hidden>Choose a pickup day.</p>
+              </section>
+              <div class="iph-picker picker-wrap" aria-label="Pickup time wheels" role="group">
+                <ul class="iph-picker__col" id="pk-hour" tabindex="0" aria-label="Hour"></ul>
+                <ul class="iph-picker__col" id="pk-min" tabindex="0" aria-label="Minutes"></ul>
+                <ul class="iph-picker__col iph-picker__col--narrow" id="pk-ampm" tabindex="0" aria-label="AM or PM"></ul>
+                <span class="iph-picker__shade" aria-hidden="true"></span>
+                <span class="iph-picker__bar" aria-hidden="true"></span>
+              </div>
+
+              <fieldset class="iph-group iph-options">
+                <legend class="iph-group__head">Grind</legend>
+                <ul class="iph-cells">
+                  <li><label class="iph-cell iph-check"><input type="radio" name="grind" value="Whole Bean" checked><span class="iph-cell__label">Whole Bean</span></label></li>
+                  <li><label class="iph-cell iph-check"><input type="radio" name="grind" value="Drip"><span class="iph-cell__label">Drip</span></label></li>
+                  <li><label class="iph-cell iph-check"><input type="radio" name="grind" value="Espresso"><span class="iph-cell__label">Espresso</span></label></li>
+                  <li><label class="iph-cell iph-check"><input type="radio" name="grind" value="French Press"><span class="iph-cell__label">French Press</span></label></li>
+                </ul>
+              </fieldset>
+
+              <section class="iph-group" aria-labelledby="g-items">
+                <h3 class="iph-group__head" id="g-items">Your Order</h3>
+                <ul class="iph-cells">
+                  <li class="iph-cell"><label class="iph-cell__label" for="f-bag">Beans</label>
+                    <span class="iph-cell__value" style="flex:1"><select class="iph-select" id="f-bag" name="bag">
+                      <option>Kochere</option><option>El Paraíso</option><option>Las Flores</option><option selected>House Blend</option><option>Night Owl Decaf</option>
+                    </select></span></li>
+                  <li class="iph-cell"><label class="iph-cell__label" for="f-latte">Add a Latte</label>
+                    <span class="iph-switch"><input type="checkbox" role="switch" id="f-latte" name="latte"><span class="iph-switch__track" aria-hidden="true"><span class="iph-switch__strip"><span class="iph-switch__on">ON</span><span class="iph-switch__knob"></span><span class="iph-switch__off">OFF</span></span></span></span></li>
+                  <li class="iph-cell"><label class="iph-cell__label" for="f-bun">Morning Bun</label>
+                    <span class="iph-switch"><input type="checkbox" role="switch" id="f-bun" name="bun" checked><span class="iph-switch__track" aria-hidden="true"><span class="iph-switch__strip"><span class="iph-switch__on">ON</span><span class="iph-switch__knob"></span><span class="iph-switch__off">OFF</span></span></span></span></li>
+                  <li><label class="iph-cell" for="f-notes"><span class="iph-sr">Notes</span><textarea class="iph-cell__input" id="f-notes" name="notes" rows="3" placeholder="Notes for the bar"></textarea></label></li>
+                </ul>
+              </section>
+
+              <div class="iph-btnrow">
+                <button class="iph-bigbtn iph-bigbtn--green" type="submit">Send Order</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab bar: five or fewer tabs (p. 66) -->
+      <nav class="iph-tabbar" role="tablist" aria-label="Sections">
+        <button class="iph-tab" role="tab" id="t-today" aria-selected="true" aria-controls="v-today" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 2c-1 2 1 3 0 5h2c1-2-1-3 0-5zm5 0c-1 2 1 3 0 5h2c1-2-1-3 0-5zM4 9h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zm16 2h2a3 3 0 0 1 0 6h-2v-2h2a1 1 0 0 0 0-2h-2zM3 24h19v2H3z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Today</button>
+        <button class="iph-tab" role="tab" id="t-menu" aria-selected="false" aria-controls="v-menu" tabindex="-1" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 4h5v5H3zm7 1h15v3H10zM3 11.5h5v5H3zm7 1h15v3H10zM3 19h5v5H3zm7 1h15v3H10z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Menu</button>
+        <button class="iph-tab" role="tab" id="t-beans" aria-selected="false" aria-controls="v-beans" tabindex="-1" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 2c6 0 10 5.4 10 12s-4 12-10 12S4 20.6 4 14 8 2 14 2zm-.7 3.4c3.3 4-2.6 9.3.9 17.3l1.5-.6c-3.3-7.4 2.8-12.8-.7-17.3z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Beans<span class="iph-badge" aria-label="2 new">2</span></button>
+        <button class="iph-tab" role="tab" id="t-visit" aria-selected="false" aria-controls="v-visit" tabindex="-1" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 1a9 9 0 0 1 9 9c0 7-9 17-9 17S5 17 5 10a9 9 0 0 1 9-9zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Visit</button>
+        <button class="iph-tab" role="tab" id="t-order" aria-selected="false" aria-controls="v-order" tabindex="-1" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M10 3a4 4 0 0 1 8 0h5v24H5V3zm-1 9v2h10v-2zm0 5v2h10v-2zm0 5v2h6v-2z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Order</button>
+      </nav>
+
+      <!-- Action sheet: Share (default background, Cancel at the bottom) -->
+      <div class="iph-overlay iph-overlay--sheet" id="sheet-share" hidden>
+        <div class="iph-sheet" role="dialog" aria-modal="true" aria-label="Share">
+          <a class="iph-bigbtn" href="mailto:?subject=Lark%20Street%20Coffee%20Roasters&amp;body=2140%20SE%20Lark%20Street%2C%20Portland%2C%20OR%2097214">Mail Link to a Friend</a>
+          <button class="iph-bigbtn" type="button" data-copy="2140 SE Lark Street, Portland, OR 97214">Copy Address</button>
+          <button class="iph-bigbtn iph-bigbtn--dark" type="button" data-close>Cancel</button>
+        </div>
+      </div>
+
+      <!-- Action sheet: destructive choice in red at the TOP (Fig 7-4) -->
+      <div class="iph-overlay iph-overlay--sheet" id="sheet-clear" hidden>
+        <div class="iph-sheet" role="dialog" aria-modal="true" aria-label="Clear order">
+          <button class="iph-bigbtn iph-bigbtn--red" type="button" id="do-clear">Clear Order</button>
+          <button class="iph-bigbtn iph-bigbtn--dark" type="button" data-close>Cancel</button>
+        </div>
+      </div>
+
+      <!-- Alert: benign action → Cancel on the left, dark (p. 72) -->
+      <div class="iph-overlay iph-overlay--alert" id="alert-cupping" hidden>
+        <div class="iph-alert" role="alertdialog" aria-modal="true" aria-labelledby="ac-t" aria-describedby="ac-m">
+          <h2 class="iph-alert__title" id="ac-t">Save a Seat at the Cupping?</h2>
+          <p class="iph-alert__msg" id="ac-m">Saturday at 10 AM. Eight seats, free, about an hour.</p>
+          <div class="iph-alert__btns">
+            <button class="iph-alert__btn iph-alert__btn--dark" type="button" data-close>Not Now</button>
+            <button class="iph-alert__btn" type="button" data-close data-msg="cupping">Save Seat</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alert: single light button, message filled in by script -->
+      <div class="iph-overlay iph-overlay--alert" id="alert-info" hidden>
+        <div class="iph-alert" role="alertdialog" aria-modal="true" aria-labelledby="ai-t" aria-describedby="ai-m">
+          <h2 class="iph-alert__title" id="ai-t">Order Sent</h2>
+          <p class="iph-alert__msg" id="ai-m"></p>
+          <div class="iph-alert__btns"><button class="iph-alert__btn" type="button" data-close>OK</button></div>
+        </div>
+      </div>
+    </div>
+
+    <span class="iph-device__home" aria-hidden="true"></span>
+  </div>
+
+  <p class="caption"><strong>Lark Street Coffee Roasters</strong>A fictional Portland roastery, shown as a web app in the style of iPhone OS 2 — after Apple’s <em>iPhone Human Interface Guidelines</em> (2008). Not affiliated with Apple.</p>
+</div>
+
+<script>
+(function () {
+  var screen = document.getElementById('screen');
+  var views = document.getElementById('views');
+  var tabbar = document.querySelector('.iph-tabbar');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.iph-tab'));
+  var current = document.getElementById('v-today');
+  var lastRoot = { 't-today': 'v-today', 't-menu': 'v-menu', 't-beans': 'v-beans', 't-visit': 'v-visit', 't-order': 'v-order' };
+
+  /* ---- Clock & "open now" ---- */
+  function fmt(d) { var h = d.getHours(), m = d.getMinutes(); return ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function tick() {
+    var d = new Date(); document.getElementById('clock').textContent = fmt(d);
+    var day = d.getDay(), t = d.getHours() + d.getMinutes() / 60;
+    var hrs = day === 0 ? [8, 15, '3 PM'] : day === 6 ? [7, 17, '5 PM'] : [6.5, 18, '6 PM'];
+    document.getElementById('open-status').textContent = (t >= hrs[0] && t < hrs[1]) ? 'Open now · until ' + hrs[2] : 'Closed now · see hours';
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* ---- Views & navigation stack ---- */
+  function show(id, anim) {
+    var next = document.getElementById(id);
+    if (!next || next === current) return;
+    current.hidden = true;
+    next.hidden = false;
+    next.classList.remove('is-pushed', 'is-popped');
+    if (anim) { void next.offsetWidth; next.classList.add(anim); }
+    current = next;
+    lastRoot[next.dataset.tab] = id;
+    tabs.forEach(function (t) {
+      var on = t.id === next.dataset.tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      t.setAttribute('aria-controls', lastRoot[t.id]);
+    });
+    var title = next.querySelector('.iph-navbar__title');
+    if (title) title.focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 599px)').matches) window.scrollTo(0, 0);
+  }
+  function gotoTab(tabId) {
+    var rootId = { 't-today': 'v-today', 't-menu': 'v-menu', 't-beans': 'v-beans', 't-visit': 'v-visit', 't-order': 'v-order' }[tabId];
+    // Tapping the selected tab again pops to its root (iPhone behaviour)
+    var target = (current.dataset.tab === tabId) ? rootId : lastRoot[tabId];
+    show(target);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { gotoTab(t.id); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); gotoTab(n.id);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-push],[data-pop],[data-goto]');
+    if (!el) return;
+    if (el.dataset.push) show(el.dataset.push, 'is-pushed');
+    else if (el.dataset.pop) show(el.dataset.pop, 'is-popped');
+    else if (el.dataset.goto) gotoTab(el.dataset.goto);
+  });
+
+  /* ---- Overlays (alerts & action sheets live inside the screen) ---- */
+  var openOverlay = null, returnFocus = null;
+  function openOv(id) {
+    var ov = document.getElementById(id); if (!ov) return;
+    returnFocus = document.activeElement;
+    ov.hidden = false; openOverlay = ov;
+    views.inert = true; tabbar.inert = true;
+    var first = ov.querySelector('button, a');
+    // Alerts focus the light (safe) button; sheets focus the first choice
+    var safe = ov.querySelector('.iph-alert__btn:not(.iph-alert__btn--dark)');
+    (safe || first).focus({ preventScroll: true });
+  }
+  function closeOv() {
+    if (!openOverlay) return;
+    openOverlay.hidden = true; openOverlay = null;
+    views.inert = false; tabbar.inert = false;
+    if (returnFocus) returnFocus.focus();
+  }
+  function info(title, msg) {
+    document.getElementById('ai-t').textContent = title;
+    document.getElementById('ai-m').textContent = msg;
+    openOv('alert-info');
+  }
+  document.addEventListener('click', function (e) {
+    var opener = e.target.closest('[data-sheet],[data-alert]');
+    if (opener) { openOv(opener.dataset.sheet || opener.dataset.alert); return; }
+    var closer = e.target.closest('[data-close]');
+    if (closer) {
+      var m = closer.dataset.msg; closeOv();
+      if (m === 'cupping') setTimeout(function () { info('Seat Saved', 'See you Saturday at 10 AM. Bring a spoon if you have a favourite.'); }, 150);
+      return;
+    }
+    if (openOverlay && e.target === openOverlay && openOverlay.classList.contains('iph-overlay--sheet')) closeOv();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!openOverlay) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeOv(); }
+    if (e.key === 'Tab') {
+      var f = openOverlay.querySelectorAll('button, a'); var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var txt = b.dataset.copy;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+      closeOv(); setTimeout(function () { info('Address Copied', txt); }, 150);
+    });
+  });
+
+  /* ---- Menu filter (segmented control) ---- */
+  var segs = document.querySelectorAll('[data-filter]');
+  segs.forEach(function (s) {
+    s.addEventListener('click', function () {
+      segs.forEach(function (o) { o.setAttribute('aria-pressed', o === s); });
+      var f = s.dataset.filter;
+      document.querySelectorAll('#menu-list > li').forEach(function (li) {
+        li.hidden = !(f === 'all' || li.dataset.kind === f);
+      });
+    });
+  });
+
+  /* ---- Beans: search + detail ---- */
+  var beans = [
+    { n: 'Kochere', o: 'Yirgacheffe, Ethiopia', p: 'Washed', r: 'Light', e: '1,900 m', t: ['Jasmine first, then lemon peel and a long black-tea finish.', 'Best as a pour-over. Brew it a little cooler than you think.'] },
+    { n: 'El Paraíso', o: 'Cauca, Colombia', p: 'Honey', r: 'Medium-Light', e: '1,850 m', t: ['Red apple and panela sweetness with a round, juicy body.', 'Our most forgiving filter coffee.'] },
+    { n: 'Las Flores', o: 'Santa Bárbara, Honduras', p: 'Washed', r: 'Medium', e: '1,600 m', t: ['Milk chocolate, toasted almond, and a soft orange acidity.', 'Half of the house blend.'] },
+    { n: 'House Blend', o: 'Colombia + Honduras', p: 'Washed & Honey', r: 'Medium', e: '1,600–1,850 m', t: ['Cocoa and dark cherry, built to taste good with milk.', 'This is what comes out of the espresso machine.'] },
+    { n: 'Night Owl Decaf', o: 'Chiapas, Mexico', p: 'Swiss Water', r: 'Medium', e: '1,400 m', t: ['Toffee and walnut. Nobody guesses it is decaf.', 'Decaffeinated with water only, no solvents.'] }
+  ];
+  var curBean = 0;
+  document.querySelectorAll('[data-bean]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = beans[+b.dataset.bean]; curBean = +b.dataset.bean;
+      document.getElementById('v-bean-title').textContent = d.n;
+      var facts = document.getElementById('bean-facts'); facts.innerHTML = '';
+      [['Origin', d.o], ['Process', d.p], ['Roast', d.r], ['Elevation', d.e]].forEach(function (kv) {
+        var row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = kv[0]; dd.textContent = kv[1]; row.appendChild(dt); row.appendChild(dd); facts.appendChild(row);
+      });
+      var notes = document.getElementById('bean-notes'); notes.innerHTML = '';
+      d.t.forEach(function (s) { var p = document.createElement('p'); p.textContent = s; notes.appendChild(p); });
+      show('v-bean', 'is-pushed');
+    });
+  });
+  document.getElementById('add-bean').addEventListener('click', function () {
+    document.getElementById('f-bag').value = beans[curBean].n;
+    gotoTab('t-order');
+  });
+  document.getElementById('bean-search').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase(), any = false;
+    document.querySelectorAll('#bean-list > li').forEach(function (li) {
+      var hit = !q || li.dataset.name.indexOf(q) !== -1; li.hidden = !hit; any = any || hit;
+    });
+    document.getElementById('bean-empty').hidden = any;
+  });
+
+  /* ---- Picker wheels ↔ time field ---- */
+  var H = [], M = ['00', '15', '30', '45'], AP = ['AM', 'PM'];
+  for (var i = 1; i <= 12; i++) H.push(String(i));
+  function fill(id, arr) {
+    var ul = document.getElementById(id);
+    arr.forEach(function (v) { var li = document.createElement('li'); li.className = 'iph-picker__item'; li.textContent = v; ul.appendChild(li); });
+    return ul;
+  }
+  var cols = [fill('pk-hour', H), fill('pk-min', M), fill('pk-ampm', AP)];
+  var timeIn = document.getElementById('f-time');
+  var syncing = false;
+  function idx(ul) { return Math.max(0, Math.min(ul.children.length - 1, Math.round(ul.scrollTop / 44))); }
+  function fromWheels() {
+    if (syncing) return;
+    var h = +H[idx(cols[0])], m = M[idx(cols[1])], pm = AP[idx(cols[2])] === 'PM';
+    var h24 = (h % 12) + (pm ? 12 : 0);
+    timeIn.value = (h24 < 10 ? '0' : '') + h24 + ':' + m;
+  }
+  function toWheels() {
+    var p = (timeIn.value || '08:15').split(':'), h = +p[0], m = +p[1];
+    syncing = true;
+    cols[0].scrollTop = (((h % 12) || 12) - 1) * 44;
+    cols[1].scrollTop = Math.min(3, Math.round(m / 15)) * 44;
+    cols[2].scrollTop = (h >= 12 ? 1 : 0) * 44;
+    setTimeout(function () { syncing = false; }, 120);
+  }
+  cols.forEach(function (ul) {
+    var t; ul.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(fromWheels, 90); });
+    ul.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return; e.preventDefault(); ul.scrollTop = (idx(ul) + d) * 44;
+    });
+  });
+  timeIn.addEventListener('change', toWheels);
+  var obs = new MutationObserver(function () { if (!document.getElementById('v-order').hidden) toWheels(); });
+  obs.observe(document.getElementById('v-order'), { attributes: true, attributeFilter: ['hidden'] });
+
+  /* ---- Order form: validation & sending ---- */
+  var form = document.getElementById('order-form');
+  var dateIn = document.getElementById('f-date');
+  var tomorrow = new Date(Date.now() + 864e5);
+  dateIn.min = new Date().toISOString().slice(0, 10);
+  dateIn.value = tomorrow.toISOString().slice(0, 10);
+  function setErr(input, errId, bad) {
+    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    document.getElementById(errId).hidden = !bad;
+    return bad;
+  }
+  function check() {
+    var bad = [];
+    var name = document.getElementById('f-name'), phone = document.getElementById('f-phone'), email = document.getElementById('f-email');
+    if (setErr(name, 'e-name', !name.value.trim())) bad.push(name);
+    if (setErr(phone, 'e-phone', phone.value.replace(/\D/g, '').length < 7)) bad.push(phone);
+    if (setErr(email, 'e-email', !!email.value.trim() && email.value.indexOf('@') < 1)) bad.push(email);
+    if (setErr(dateIn, 'e-date', !dateIn.value)) bad.push(dateIn);
+    return bad;
+  }
+  form.addEventListener('input', function (e) {
+    if (e.target.getAttribute('aria-invalid') === 'true') check();
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = check();
+    if (bad.length) {
+      returnFocus = bad[0];
+      info('Can’t Send Your Order Yet', 'Add your name and a phone number so we can call out your order.');
+      returnFocus = bad[0];
+      return;
+    }
+    var spin = document.getElementById('net-spinner'); spin.hidden = false;
+    setTimeout(function () {
+      spin.hidden = true;
+      var d = new Date(dateIn.value + 'T' + (timeIn.value || '08:15'));
+      var when = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ' at ' + fmt(d);
+      info('Order Sent', 'It will be on the pickup shelf ' + when + ', under ' + document.getElementById('f-name').value.trim() + '.');
+    }, 1100);
+  });
+  document.getElementById('do-clear').addEventListener('click', function () {
+    form.reset(); dateIn.value = tomorrow.toISOString().slice(0, 10);
+    form.querySelectorAll('[aria-invalid]').forEach(function (f) { f.removeAttribute('aria-invalid'); });
+    form.querySelectorAll('.iph-error').forEach(function (p) { p.hidden = true; });
+    closeOv(); toWheels();
+  });
+})();
+</script>
+</body>
+</html>

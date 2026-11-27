@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 95 — Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Ground: labels sit on the teal desktop; control stages are a window body (button face) */
+  .spec-sheet, .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec-sheet { color: var(--w95-desktop-text); }
+  .spec-note { overflow-wrap: anywhere; opacity: .9; }
+  .spec-label { opacity: .9; }
+  .spec-head h1 { margin: 0 0 4px; font-size: 22px; }
+  .spec-head p { margin: 0; }
+  .spec-stage { background: var(--w95-face); color: var(--w95-window-text); box-shadow: var(--w95-bevel-window); }
+  .spec-stage--desk { background: transparent; box-shadow: none; padding-left: 0; }
+  .spec-col { flex: 1 1 260px; min-width: 0; max-width: 400px; }
+  .spec-stack { display: grid; gap: 8px; align-content: start; }
+  .spec-w { width: 320px; max-width: 100%; }
+  .spec-scroll { height: 130px; overflow: auto; }
+  .spec-menu { position: relative; }
+  .spec-plain { margin: 0; }
+  .spec-iconcell { display: grid; justify-items: center; gap: 4px; width: 72px; text-align: center; }
+</style>
+</head>
+<body class="w95 w95-desktop w95-scroll">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Windows 95</h1>
+    <p>Microsoft Windows 95, 1995. Grey 3D bevels, solid navy title bars, teal desktop.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desk">
+      <section class="w95-window spec-w" aria-labelledby="w1">
+        <div class="w95-titlebar">
+          <svg class="w95-titlebar-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="1" width="11" height="14" fill="#fff"/><rect x="13" y="2" width="1" height="13" fill="#808080"/><rect x="4" y="4" width="7" height="1" fill="#000080"/><rect x="4" y="7" width="7" height="1" fill="#000"/><rect x="4" y="10" width="5" height="1" fill="#000"/></svg>
+          <h3 id="w1">Notepad - README.TXT</h3>
+          <div class="w95-titlebar-controls"><button type="button" aria-label="Minimize">_</button><button type="button" aria-label="Maximize">□</button><button type="button" aria-label="Close">×</button></div>
+        </div>
+        <div class="w95-window-body">Active window: navy title bar, window bevel, caption buttons.</div>
+      </section>
+      <section class="w95-window is-inactive spec-w" aria-labelledby="w2">
+        <div class="w95-titlebar">
+          <h3 id="w2">Control Panel</h3>
+          <div class="w95-titlebar-controls"><button type="button" aria-label="Close">×</button></div>
+        </div>
+        <div class="w95-window-body">Inactive window: grey title bar.</div>
+      </section>
+    </div>
+    <p class="spec-note">.w95-window, .is-inactive, .w95-titlebar (heading as direct child), .w95-titlebar-icon, .w95-titlebar-controls, .w95-window-body</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <button type="button" class="w95-btn">Cancel</button>
+      <button type="button" class="w95-btn w95-btn--default">OK</button>
+      <button type="button" class="w95-btn" disabled>Apply</button>
+      <button type="button" class="w95-btn" aria-pressed="true">Bold</button>
+      <button type="button" class="w95-btn">Options &gt;&gt;</button>
+      <button type="button" class="w95-btn">Browse ▸</button>
+      <div class="w95-toolbar-group">
+        <button type="button" class="w95-toolbar-btn" aria-label="Cut"><svg class="w95-icon--sm" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="2" width="1" height="7"/><rect x="10" y="2" width="1" height="7"/><rect x="6" y="9" width="4" height="1"/><rect x="3" y="10" width="4" height="4" fill="#000080"/><rect x="9" y="10" width="4" height="4" fill="#000080"/><rect x="4" y="11" width="2" height="2" fill="#c0c0c0"/><rect x="10" y="11" width="2" height="2" fill="#c0c0c0"/></svg></button>
+        <button type="button" class="w95-toolbar-btn" aria-pressed="true" aria-label="Align left"><svg class="w95-icon--sm" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="1"/><rect x="2" y="6" width="8" height="1"/><rect x="2" y="9" width="12" height="1"/><rect x="2" y="12" width="8" height="1"/></svg></button>
+      </div>
+    </div>
+    <p class="spec-note">.w95-btn, --default (black ring), :disabled (engraved), [aria-pressed="true"] (dithered), unfold "&gt;&gt;", menu button "▸", .w95-toolbar-btn</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <p class="spec-plain"><span class="w95-required" aria-hidden="true">*</span> Required</p>
+        <div class="spec-stack spec-col"><label class="w95-label" for="f1">File name:</label><input id="f1" type="text" placeholder="untitled"></div>
+        <div class="spec-stack spec-col"><label class="w95-label" for="f2">Computer name:</label><input id="f2" type="text" value="OFFICE-PC"></div>
+        <div class="spec-stack spec-col"><label class="w95-label" for="f3">Email:<span class="w95-required" aria-hidden="true">*</span></label><input id="f3" type="email" value="jane@" required aria-invalid="true" aria-describedby="f3-e"><p class="w95-error" id="f3-e">Type a full address, for example jane@example.com.</p></div>
+      </div>
+      <div class="spec-stack spec-col">
+        <div class="spec-stack spec-col"><label class="w95-label" for="f4">Workgroup:</label><input id="f4" type="text" value="WORKGROUP" disabled></div>
+        <div class="spec-stack spec-col"><label class="w95-label" for="f5">Date:</label><input id="f5" type="date" value="1995-08-24"></div>
+        <div class="spec-stack spec-col"><label class="w95-label" for="f6">Comment:</label><textarea id="f6" rows="3">Shared printer in room 2.</textarea></div>
+      </div>
+    </div>
+    <p class="spec-note">.w95-label; native input / textarea inside .w95 (or .w95-field); .w95-required, [aria-invalid="true"], .w95-error; :disabled; type="date"</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <fieldset class="w95-group">
+        <legend>Effects</legend>
+        <div class="w95-choices">
+          <label class="w95-choice"><input type="checkbox"><span>Strikeout</span></label>
+          <label class="w95-choice"><input type="checkbox" checked><span>Underline</span></label>
+          <label class="w95-choice"><input type="checkbox" aria-checked="mixed"><span>Hidden (mixed)</span></label>
+          <label class="w95-choice"><input type="checkbox" disabled><span>Small caps</span></label>
+          <label class="w95-choice"><input type="checkbox" checked disabled><span>Superscript</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="spec-note">.w95-group, .w95-choices, .w95-choice; checked, aria-checked="mixed" (dithered), :disabled</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <fieldset class="w95-group">
+          <legend>Orientation</legend>
+          <div class="w95-choices">
+            <label class="w95-choice"><input type="radio" name="o" checked><span>Portrait</span></label>
+            <label class="w95-choice"><input type="radio" name="o"><span>Landscape</span></label>
+            <label class="w95-choice"><input type="radio" name="o" disabled><span>Booklet</span></label>
+          </div>
+        </fieldset>
+        <label class="w95-label" for="r-n">Copies:</label><input id="r-n" type="number" value="1">
+      </div>
+    </div>
+    <p class="spec-note">option buttons in .w95-group; 16px (--w95-space-group) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <label class="w95-label" for="s1">Font:</label>
+        <span class="w95-select-wrap"><select id="s1"><option>Arial</option><option>Courier New</option></select></span>
+        <ul class="w95-list" role="listbox" aria-label="Font list">
+          <li role="option">Arial</li>
+          <li role="option" aria-selected="true">Courier New</li>
+          <li role="option">Times New Roman</li>
+          <li role="option">Wingdings</li>
+        </ul>
+      </div>
+      <div class="spec-stack spec-col">
+        <label class="w95-label" for="s2">Size:</label>
+        <span class="w95-select-wrap"><select id="s2" disabled><option>10</option></select></span>
+      </div>
+    </div>
+    <p class="spec-note">.w95-select-wrap + native select; the dropped list is drawn with .w95-list</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col spec-menu">
+        <ul class="w95-menubar">
+          <li><button type="button" aria-expanded="true"><span class="w95-key">F</span>ile</button></li>
+          <li><button type="button"><span class="w95-key">E</span>dit</button></li>
+          <li><button type="button"><span class="w95-key">V</span>iew</button></li>
+          <li><button type="button"><span class="w95-key">H</span>elp</button></li>
+        </ul>
+        <ul class="w95-menu spec-w" role="menu">
+          <li><button type="button" role="menuitem" class="is-default"><span><span class="w95-key">O</span>pen</span></button></li>
+          <li><button type="button" role="menuitem"><span><span class="w95-key">S</span>ave</span><span>Ctrl+S</span></button></li>
+          <li><button type="button" role="menuitem"><span>Save <span class="w95-key">A</span>s...</span></button></li>
+          <li><button type="button" role="menuitem" aria-haspopup="menu"><span>Se<span class="w95-key">n</span>d To</span><span class="w95-menu-cascade" aria-hidden="true">▶</span></button></li>
+          <li class="w95-menu-separator" role="separator"></li>
+          <li><button type="button" role="menuitem" disabled><span><span class="w95-key">P</span>rint</span><span>Ctrl+P</span></button></li>
+          <li class="w95-menu-separator" role="separator"></li>
+          <li><button type="button" role="menuitem"><span>E<span class="w95-key">x</span>it</span></button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.w95-menubar (button[aria-expanded="true"]), .w95-key, .w95-menu, .is-default (bold), :disabled (engraved), shortcut column, .w95-menu-cascade, .w95-menu-separator</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <div>
+          <div class="w95-tabs" role="tablist">
+            <button type="button" class="w95-tab" role="tab" aria-selected="true">General</button>
+            <button type="button" class="w95-tab" role="tab" aria-selected="false">Sharing</button>
+            <button type="button" class="w95-tab" role="tab" aria-selected="false">Tools</button>
+          </div>
+          <div class="w95-tabpanel" role="tabpanel">Label: <b>OFFICE (C:)</b><br>Type: Local Disk</div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w95-tabs, .w95-tab[aria-selected="true"] (2px taller, merges), .w95-tabpanel</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <div class="w95-table-wrap">
+          <table class="w95-table">
+            <thead><tr><th>Name</th><th>Size</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>AUTOEXEC.BAT</td><td>1KB</td><td>MS-DOS Batch File</td></tr>
+              <tr aria-selected="true"><td>CONFIG.SYS</td><td>1KB</td><td>System file</td></tr>
+              <tr><td>README.TXT</td><td>12KB</td><td>Text Document</td></tr>
+              <tr><td>SETUP.EXE</td><td>340KB</td><td>Application</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w95-table-wrap, .w95-table (raised regular-weight headers), tr[aria-selected="true"]; simple lists use .w95-list (see Select)</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <ul class="w95-list spec-w spec-scroll" role="listbox" aria-label="Programs" tabindex="0">
+        <li role="option">Accessories</li><li role="option">Calculator</li><li role="option" aria-selected="true">Character Map</li><li role="option">Clipboard Viewer</li><li role="option">Dial-Up Networking</li><li role="option">HyperTerminal</li><li role="option">Paint</li><li role="option">Phone Dialer</li><li role="option">WordPad</li>
+      </ul>
+    </div>
+    <p class="spec-note">.w95-scroll on body or container: 16px bar, dithered track, window-bevel thumb, bevelled arrow buttons (WebKit/Blink)</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <label class="w95-label" for="rg">Keyboard repeat rate:</label>
+        <input class="w95-slider" id="rg" type="range" min="0" max="10" value="6">
+        <span class="w95-label">Copying files…</span>
+        <div class="w95-progress" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Copying"><span style="width:45%"></span></div>
+      </div>
+    </div>
+    <p class="spec-note">.w95-slider (trackbar), .w95-progress (navy blocks)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desk">
+      <dialog class="w95-dialog" open aria-labelledby="d-t" aria-describedby="d-m">
+        <div class="w95-titlebar"><h3 id="d-t">Notepad</h3><div class="w95-titlebar-controls"><button type="button" aria-label="Close">×</button></div></div>
+        <div class="w95-message">
+          <svg class="w95-message-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M15 3h2v1h1v2h1v2h1v2h1v2h1v2h1v2h1v2h1v2h1v2h1v3H4v-3h1v-2h1v-2h1v-2h1v-2h1v-2h1v-2h1V8h1V6h1V4h1z" fill="#ffff00"/><path d="M4 28h24v1H4z" fill="#000"/><rect x="15" y="10" width="2" height="10" fill="#000"/><rect x="15" y="22" width="2" height="2" fill="#000"/></svg>
+          <p id="d-m">The text in README.TXT has changed.<br><br>Do you want to save the changes?</p>
+        </div>
+        <form method="dialog" class="w95-dialog-buttons">
+          <button class="w95-btn w95-btn--default" value="yes">Yes</button>
+          <button class="w95-btn" value="no">No</button>
+          <button class="w95-btn" value="cancel">Cancel</button>
+        </form>
+      </dialog>
+    </div>
+    <p class="spec-note">.w95-dialog[open], .w95-titlebar, .w95-message, .w95-message-icon (32px), .w95-dialog-buttons (centred in message boxes; --right in dialogs)</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <div class="w95-toolbar" role="toolbar" aria-label="Formatting">
+          <button type="button" class="w95-toolbar-btn" aria-label="New"><svg class="w95-icon--sm" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="9" height="14" fill="#fff"/><rect x="12" y="4" width="1" height="11" fill="#808080"/><rect x="3" y="15" width="10" height="1" fill="#808080"/></svg></button>
+          <button type="button" class="w95-toolbar-btn" aria-label="Open"><svg class="w95-icon--sm" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="4" width="6" height="2" fill="#808000"/><rect x="1" y="6" width="13" height="8" fill="#ffff00"/><rect x="1" y="13" width="13" height="1" fill="#808000"/></svg></button>
+          <button type="button" class="w95-toolbar-btn" aria-label="Save"><svg class="w95-icon--sm" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#000080"/><rect x="4" y="2" width="8" height="5" fill="#fff"/><rect x="5" y="10" width="6" height="4" fill="#c0c0c0"/></svg></button>
+          <span class="w95-toolbar-group">
+            <button type="button" class="w95-toolbar-btn" aria-pressed="true" aria-label="Bold"><b>B</b></button>
+            <button type="button" class="w95-toolbar-btn" aria-pressed="false" aria-label="Italic"><i>I</i></button>
+            <button type="button" class="w95-toolbar-btn" aria-pressed="false" aria-label="Underline"><u>U</u></button>
+          </span>
+          <span class="w95-tooltip" role="tooltip">Bold</span>
+        </div>
+        <div class="w95-statusbar"><p>For Help, press F1</p><p class="w95-status-fixed">Ln 1, Col 1</p></div>
+      </div>
+    </div>
+    <p class="spec-note">.w95-toolbar, .w95-toolbar-group, .w95-toolbar-btn[aria-pressed="true"], .w95-tooltip, .w95-statusbar, .w95-status-fixed</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage spec-stage--desk">
+      <div class="spec-iconcell">
+        <svg class="w95-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="5" width="26" height="18" fill="#c0c0c0"/><rect x="5" y="7" width="22" height="14" fill="#008080"/><rect x="3" y="22" width="26" height="1" fill="#808080"/><rect x="10" y="24" width="12" height="2" fill="#c0c0c0"/><rect x="6" y="26" width="20" height="3" fill="#c0c0c0"/><rect x="6" y="28" width="20" height="1" fill="#808080"/></svg>
+        <span class="w95-icon-label" aria-selected="true">My Computer</span>
+      </div>
+      <div class="spec-iconcell">
+        <svg class="w95-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="7" width="12" height="3" fill="#c0c000"/><rect x="2" y="10" width="27" height="17" fill="#ffff80"/><rect x="2" y="26" width="27" height="1" fill="#808000"/><rect x="28" y="10" width="1" height="17" fill="#808000"/></svg>
+        <span class="w95-icon-label">Projects</span>
+      </div>
+      <div class="spec-iconcell">
+        <svg class="w95-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><rect x="9" y="7" width="14" height="22" fill="#c0c0c0"/><rect x="7" y="5" width="18" height="2" fill="#808080"/><rect x="13" y="3" width="6" height="2" fill="#808080"/><rect x="12" y="10" width="1" height="16" fill="#808080"/><rect x="16" y="10" width="1" height="16" fill="#808080"/><rect x="20" y="10" width="1" height="16" fill="#808080"/><rect x="22" y="7" width="1" height="22" fill="#808080"/></svg>
+        <span class="w95-icon-label">Recycle Bin</span>
+      </div>
+      <div class="spec-iconcell">
+        <svg class="w95-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="3" width="17" height="26" fill="#fff"/><rect x="24" y="5" width="1" height="24" fill="#808080"/><rect x="7" y="29" width="18" height="1" fill="#808080"/><rect x="10" y="8" width="11" height="1" fill="#000"/><rect x="10" y="11" width="11" height="1" fill="#000"/><rect x="10" y="14" width="11" height="1" fill="#000"/><rect x="10" y="17" width="7" height="1" fill="#000"/></svg>
+        <span class="w95-icon-label">Readme</span>
+      </div>
+      <div class="spec-iconcell">
+        <svg class="w95-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="12" width="24" height="12" fill="#c0c0c0"/><rect x="8" y="5" width="16" height="7" fill="#fff"/><rect x="8" y="22" width="16" height="6" fill="#fff"/><rect x="4" y="23" width="24" height="1" fill="#808080"/><rect x="23" y="15" width="3" height="2" fill="#00ff00"/></svg>
+        <span class="w95-icon-label">Printers</span>
+      </div>
+      <div class="spec-iconcell">
+        <svg class="w95-icon--sm" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="6" height="2" fill="#c0c000"/><rect x="1" y="5" width="14" height="9" fill="#ffff80"/><rect x="1" y="13" width="14" height="1" fill="#808000"/></svg>
+        <span class="w95-icon-label">16px</span>
+      </div>
+    </div>
+    <p class="spec-note">.w95-icon (32), --sm (16), --lg (48), .w95-icon-label[aria-selected="true"]; pixel drawings, light from upper left, no black outline</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <fieldset class="w95-group">
+          <legend>Opening hours</legend>
+          <dl class="w95-kv"><div><dt>Monday:</dt><dd>8:00–17:00</dd></div><div><dt>Saturday:</dt><dd>9:00–13:00</dd></div><div><dt>Sunday:</dt><dd>Closed</dd></div></dl>
+        </fieldset>
+      </div>
+      <div class="spec-stack spec-col">
+        <ul class="w95-pricelist">
+          <li><h3 class="w95-pricelist__name">Logo design</h3><span class="w95-pricelist__price">€450</span><p class="w95-pricelist__desc">Three concepts, two rounds of changes.</p></li>
+          <li><h3 class="w95-pricelist__name">Website</h3><span class="w95-pricelist__price">€1,800</span><p class="w95-pricelist__desc">Up to six pages, hand-coded.</p></li>
+        </ul>
+      </div>
+      <div class="spec-stack spec-col">
+        <address class="w95-address">Main Street 1<br>1234 AB Rotterdam<br>Phone: <a href="tel:+31101234567">010 123 4567</a><br>Email: <a href="mailto:jane@example.com">jane@example.com</a></address>
+      </div>
+    </div>
+    <p class="spec-note">.w95-kv (inside .w95-group), .w95-pricelist, __name, __price, __desc, .w95-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian Map Room — antique maps on a Surface-style tabletop</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page-layout helpers only. Unprefixed classes here never style controls or chrome. */
+    html, body { height: auto; }
+    .tabletop {
+      position: relative; z-index: 1;
+      max-width: 1300px; margin: 0 auto;
+      padding: 84px 84px 12px;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 34px 26px; align-items: start;
+    }
+    .a-hero    { grid-column: 1 / 8; grid-row: 1; }
+    .a-photo1  { grid-column: 9 / 13; grid-row: 1; margin-top: -24px; }
+    .a-photo2  { grid-column: 11 / 13; grid-row: 3; margin-top: 300px; width: 170px; }
+    .a-prices  { grid-column: 1 / 5; grid-row: 2 / span 2; margin-top: 10px; }
+    .a-stack   { grid-column: 5 / 9; grid-row: 2; justify-self: center; margin-top: 30px; }
+    .a-visit   { grid-column: 9 / 13; grid-row: 2; margin-top: 10px; }
+    .a-cat     { grid-column: 5 / 9; grid-row: 3; margin-top: -10px; }
+    .a-photo3  { grid-column: 9 / 11; grid-row: 3; margin-top: 30px; }
+    .a-form    { grid-column: 1 / 8; grid-row: 4; }
+    .a-photo4  { grid-column: 8 / 11; grid-row: 4; margin-top: 60px; margin-left: 10px; }
+    .stage-note { grid-column: 11 / 13; grid-row: 4; align-self: start; margin-top: 120px; text-align: center; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .form-grid .span-2 { grid-column: 1 / -1; }
+    .menu-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (max-width: 1100px) {
+      .tabletop { padding: 80px 40px 12px; }
+      .a-hero { grid-column: 1 / 9; }
+      .a-photo1 { grid-column: 9 / 13; margin-top: 0; }
+      .a-photo2, .a-photo3, .a-photo4, .stage-note { display: none; }
+      .a-prices { grid-column: 1 / 7; grid-row: 2 / span 2; }
+      .a-stack { grid-column: 7 / 13; grid-row: 2; }
+      .a-visit { grid-column: 7 / 13; grid-row: 3; }
+      .a-cat { grid-column: 1 / 7; grid-row: 4; margin-top: 0; }
+      .a-form { grid-column: 7 / 13; grid-row: 4 / span 2; }
+    }
+    @media (max-width: 700px) {
+      .tabletop { display: flex; flex-direction: column; gap: 22px; padding: 60px 16px 8px; }
+      .a-photo1 { order: 3; width: 72%; align-self: center; }
+      .a-hero { order: 1; }
+      .a-prices { order: 4; } .a-stack { order: 5; align-self: center; } .a-cat { order: 6; } .a-form { order: 7; } .a-visit { order: 8; }
+      .form-grid { grid-template-columns: 1fr; }
+      .tabletop > .srf-item:not(.srf-photo):not(.a-stack) { align-self: stretch; width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body class="srf">
+  <a class="srf-skip" href="#hero">Skip to the shop</a>
+
+  <!-- Access points: one in every corner, always on top -->
+  <button class="srf-access srf-access--tl" type="button" data-launch aria-label="Open the launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+  <button class="srf-access srf-access--tr" type="button" data-launch aria-label="Open the launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+  <button class="srf-access srf-access--bl" type="button" data-launch aria-label="Open the launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+  <button class="srf-access srf-access--br" type="button" data-launch aria-label="Open the launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+
+  <div class="srf-table" id="table">
+    <main class="tabletop" id="tabletop">
+
+      <!-- (c) Hero: the <h1> is the card title of this ScatterViewItem -->
+      <article class="srf-item a-hero" id="hero" style="--srf-angle:-1.6deg; --srf-angle-m:-0.6deg" data-name="Meridian">
+        <div class="srf-card srf-card--wine">
+          <header class="srf-card__head">
+            <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11"/><path d="M15 4v22M4 15h22M15 4c-6 6-6 16 0 22M15 4c6 6 6 16 0 22"/></svg>
+            <h1 class="srf-hero__title">Meridian Map Room</h1>
+          </header>
+          <div class="srf-card__body">
+            <div class="srf-hero__grid">
+              <div>
+                <p class="srf-hero__lead">Antique maps, sea charts and city views, in a small gallery up the hill in Bairro Alto, Lisbon</p>
+                <p>Pull any print towards you, turn it round, spread a few side by side. Everything on this table is for sale and every map has a story we are happy to tell</p>
+                <div class="srf-btns srf-btns--start">
+                  <button class="srf-btn srf-btn--primary" type="button" data-go="prices">Show me the prints</button>
+                  <button class="srf-btn" type="button" data-go="form">Ask us to find a map</button>
+                </div>
+              </div>
+              <!-- (a) key-value rows: opening hours -->
+              <aside class="srf-hero__facts" aria-labelledby="hours-h">
+                <h2 id="hours-h">Opening Hours</h2>
+                <dl class="srf-kv">
+                  <div><dt>Tue to Fri</dt><dd>11:00–19:00</dd></div>
+                  <div><dt>Saturday</dt><dd>10:00–18:00</dd></div>
+                  <div><dt>Sun and Mon</dt><dd>By appointment</dd></div>
+                  <div><dt>Tram 28</dt><dd>Calhariz stop, 4 min</dd></div>
+                </dl>
+              </aside>
+            </div>
+          </div>
+        </div>
+        <button class="srf-item__rotate" type="button" aria-label="Turn this card (arrow keys)"></button>
+      </article>
+
+      <!-- Photo turned to face the far side of the table (p.79) -->
+      <figure class="srf-item srf-photo a-photo1" style="--srf-angle:171deg; --srf-angle-m:2deg" data-map="1" data-name="Tagus chart">
+        <figcaption>Tagus estuary sea chart, c. 1760</figcaption>
+        <button class="srf-item__rotate" type="button" aria-label="Turn this photo (arrow keys)"></button>
+      </figure>
+      <figure class="srf-item srf-photo a-photo2" style="--srf-angle:24deg" data-map="2" aria-label="Detail of a coastal chart">
+        <button class="srf-item__rotate" type="button" aria-label="Turn this photo (arrow keys)"></button>
+      </figure>
+
+      <!-- Stack (glass pod) — switches to a Scroller -->
+      <section class="srf-item a-stack" style="--srf-angle:0deg" data-name="Lisbon charts" aria-labelledby="stack-label">
+        <div class="srf-stack" id="stack">
+          <h2 class="srf-stack__label" id="stack-label">Lisbon Charts</h2>
+          <div class="srf-stack__pile srf-scroll" id="pile">
+            <figure class="srf-photo" style="--r:-9deg; --dx:-6px" data-map="3" aria-label="Old town plan"></figure>
+            <figure class="srf-photo" style="--r:7deg; --dx:8px; --dy:4px" data-map="4" aria-label="Harbour approach"></figure>
+            <figure class="srf-photo" style="--r:-3deg" data-map="5" aria-label="River mouth survey"></figure>
+            <figure class="srf-photo" style="--r:4deg; --dy:-4px" data-map="6" aria-label="Coastal profile"></figure>
+          </div>
+          <button class="srf-stack__changer" id="changer" type="button" aria-pressed="false" aria-label="Spread the stack into a row">
+            <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="12" y="3" width="7" height="7"/><rect x="3" y="12" width="7" height="7"/><rect x="12" y="12" width="7" height="7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- (b) Price list card with an element menu -->
+      <section class="srf-item a-prices" id="prices" style="--srf-angle:2.6deg; --srf-angle-m:0.8deg" data-name="Prints">
+        <div class="srf-card srf-card--orange">
+          <header class="srf-card__head">
+            <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="6" width="20" height="18" rx="1"/><path d="M5 19l6-6 5 5 3-3 6 6"/><circle cx="19" cy="11" r="2"/></svg>
+            <h2 class="srf-card__title">Prints &amp; Prices</h2>
+            <button class="srf-card__close" type="button" aria-label="Put this card back">×</button>
+          </header>
+          <div class="srf-card__body">
+            <ul class="srf-pricelist">
+              <li class="srf-pricelist__row"><h3 class="srf-pricelist__name">Braun &amp; Hogenberg view of Lisbon</h3><span class="srf-pricelist__price">€2,900</span><p class="srf-pricelist__desc">1598, original hand colour, small margin repair</p></li>
+              <li class="srf-pricelist__row"><h3 class="srf-pricelist__name">Tagus estuary sea chart</h3><span class="srf-pricelist__price">€1,450</span><p class="srf-pricelist__desc">c. 1760, copper engraving with soundings</p></li>
+              <li class="srf-pricelist__row"><h3 class="srf-pricelist__name">Portuguese post roads</h3><span class="srf-pricelist__price">€380</span><p class="srf-pricelist__desc">1808, folding map in its original slipcase</p></li>
+              <li class="srf-pricelist__row"><h3 class="srf-pricelist__name">Archival facsimile, A2</h3><span class="srf-pricelist__price">€65</span><p class="srf-pricelist__desc">Printed in our workshop on cotton rag paper</p></li>
+              <li class="srf-pricelist__row"><h3 class="srf-pricelist__name">Conservation framing</h3><span class="srf-pricelist__price">from €120</span><p class="srf-pricelist__desc">UV glass, acid-free mount, ready in ten days</p></li>
+            </ul>
+            <div class="menu-row">
+              <span class="srf-card__muted">Touch the dots for more</span>
+              <div class="srf-menu">
+                <ul class="srf-menu__items" id="price-menu" hidden>
+                  <li><button class="srf-menu__item" type="button" data-note="We added the Tagus chart to your list">Keep the Tagus chart</button></li>
+                  <li><button class="srf-menu__item" type="button" data-note="We'll show you frame samples at the counter">Ask about framing</button></li>
+                  <li><button class="srf-menu__item" type="button" data-go="form">Find a different map</button></li>
+                </ul>
+                <button class="srf-menu__handle" type="button" aria-expanded="false" aria-controls="price-menu" aria-label="More for this card"><span></span></button>
+              </div>
+            </div>
+          </div>
+          <footer class="srf-card__foot">
+            <a class="srf-card__foot-link" href="#visit"><span>Where to find us</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 5l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M8 3v14M14 5v14"/></svg></a>
+          </footer>
+        </div>
+        <button class="srf-item__rotate" type="button" aria-label="Turn this card (arrow keys)"></button>
+      </section>
+
+      <!-- (d) Address card, flips to show directions -->
+      <section class="srf-item a-visit" id="visit" style="--srf-angle:-4deg; --srf-angle-m:-1deg" data-name="Visit us">
+        <div class="srf-flip" id="visit-flip">
+          <div class="srf-flip__inner">
+            <div class="srf-card srf-card--gold srf-flip__front">
+              <header class="srf-card__head">
+                <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 27s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14z"/><circle cx="15" cy="13" r="3"/></svg>
+                <h2 class="srf-card__title">Visit the Map Room</h2>
+              </header>
+              <div class="srf-card__body">
+                <address class="srf-address">
+                  <span><strong>Meridian Map Room</strong></span>
+                  <span>Rua da Rosa 112</span>
+                  <span>1200-389 Lisboa, Portugal</span>
+                  <a class="srf-address__link" href="tel:+351213555014">+351 213 555 014</a>
+                  <a class="srf-address__link" href="mailto:ola@meridianmaproom.example">ola@meridianmaproom.example</a>
+                </address>
+                <p class="srf-card__muted" style="margin-top:10px">Ring the brass bell if the door is shut, we are probably in the workshop at the back</p>
+              </div>
+              <footer class="srf-card__foot"><button class="srf-btn" type="button" data-flip>How to get here</button></footer>
+            </div>
+            <div class="srf-card srf-card--gold srf-flip__back" aria-hidden="true">
+              <header class="srf-card__head">
+                <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="5" width="18" height="17" rx="3"/><path d="M6 15h18M10 26l2-4M20 26l-2-4"/></svg>
+                <h2 class="srf-card__title">Getting Here</h2>
+              </header>
+              <div class="srf-card__body">
+                <table class="srf-datatable">
+                  <thead><tr><th>From</th><th>Take</th><th class="is-num">Min</th></tr></thead>
+                  <tbody>
+                    <tr><td>Baixa-Chiado</td><td>Walk uphill</td><td class="is-num">7</td></tr>
+                    <tr><td>Martim Moniz</td><td>Tram 28</td><td class="is-num">14</td></tr>
+                    <tr><td>Cais do Sodré</td><td>Bica funicular</td><td class="is-num">10</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <footer class="srf-card__foot"><button class="srf-btn" type="button" data-flip>Show the address</button></footer>
+            </div>
+          </div>
+        </div>
+        <button class="srf-item__rotate" type="button" aria-label="Turn this card (arrow keys)"></button>
+      </section>
+
+      <!-- (e)(f) Form card -->
+      <section class="srf-item a-form" id="form" style="--srf-angle:-0.8deg; --srf-angle-m:0deg" data-name="Find a map">
+        <div class="srf-card srf-card--blue">
+          <header class="srf-card__head">
+            <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="13" r="8"/><path d="M19 19l7 7"/></svg>
+            <h2 class="srf-card__title">Ask Us to Find a Map</h2>
+          </header>
+          <div class="srf-card__body">
+            <form id="find-form" novalidate>
+              <p class="srf-legend">Fields with <span class="srf-req" aria-hidden="true">*</span> need an answer</p>
+              <div class="form-grid">
+                <div class="srf-field-row">
+                  <label class="srf-label" for="f-name">Your name<span class="srf-req" aria-hidden="true">*</span></label>
+                  <input class="srf-field" id="f-name" name="name" type="text" autocomplete="name" required placeholder="So we know who to ask for">
+                  <p class="srf-error" id="f-name-err" hidden>Tell us your name so we can reply</p>
+                </div>
+                <div class="srf-field-row">
+                  <label class="srf-label" for="f-email">Email<span class="srf-req" aria-hidden="true">*</span></label>
+                  <input class="srf-field" id="f-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+                  <p class="srf-error" id="f-email-err" hidden>This email address looks incomplete</p>
+                </div>
+                <div class="srf-field-row">
+                  <label class="srf-label" for="f-region">Place on the map</label>
+                  <select class="srf-select" id="f-region" name="region">
+                    <option>Lisbon and the Tagus</option>
+                    <option>Portuguese coast</option>
+                    <option>Atlantic islands</option>
+                    <option>Brazil and Africa</option>
+                    <option>Somewhere else</option>
+                  </select>
+                </div>
+                <div class="srf-field-row">
+                  <label class="srf-label" for="f-date">When you'd like to visit</label>
+                  <input class="srf-field" id="f-date" name="date" type="date">
+                </div>
+              </div>
+
+              <fieldset class="srf-options srf-options--inline">
+                <legend>Century</legend>
+                <label class="srf-option"><input class="srf-radio" type="radio" name="century" value="16" checked> 1500s</label>
+                <label class="srf-option"><input class="srf-radio" type="radio" name="century" value="17"> 1600s</label>
+                <label class="srf-option"><input class="srf-radio" type="radio" name="century" value="18"> 1700s</label>
+                <label class="srf-option"><input class="srf-radio" type="radio" name="century" value="19"> 1800s</label>
+              </fieldset>
+
+              <fieldset class="srf-options">
+                <legend>Also tell me about</legend>
+                <label class="srf-option"><input class="srf-check" type="checkbox" name="framing" checked> Framing the map</label>
+                <label class="srf-option"><input class="srf-check" type="checkbox" name="news"> New arrivals, once a month</label>
+              </fieldset>
+
+              <div class="srf-field-row">
+                <label class="srf-label" for="f-size">Largest size your wall can take</label>
+                <div class="srf-slider-row">
+                  <input class="srf-slider" id="f-size" name="size" type="range" min="30" max="140" step="10" value="70">
+                  <output for="f-size" id="f-size-out">70 cm</output>
+                </div>
+              </div>
+
+              <div class="srf-field-row">
+                <label class="srf-label" for="f-notes">What you remember about it</label>
+                <textarea class="srf-field" id="f-notes" name="notes" placeholder="A town, a coastline, a date"></textarea>
+              </div>
+
+              <div class="srf-field-row">
+                <label class="srf-option"><input class="srf-check" id="f-agree" type="checkbox" name="agree" required> <span>Keep my details to answer this request<span class="srf-req" aria-hidden="true">*</span></span></label>
+                <p class="srf-error" id="f-agree-err" hidden>We need this to write back to you</p>
+              </div>
+
+              <div class="srf-btns">
+                <button class="srf-btn" type="reset">Clear my answers</button>
+                <button class="srf-btn srf-btn--primary" type="submit">Send my request</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <button class="srf-item__rotate" type="button" aria-label="Turn this card (arrow keys)"></button>
+      </section>
+
+      <!-- Catalogue card: tabs + SurfaceListBox -->
+      <section class="srf-item a-cat" id="catalogue" style="--srf-angle:3.5deg; --srf-angle-m:0.6deg" data-name="Catalogue">
+        <div class="srf-card srf-card--teal">
+          <header class="srf-card__head">
+            <svg class="srf-card__icon" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 5h14l4 4v16H6z"/><path d="M10 12h10M10 17h10M10 22h6"/></svg>
+            <h2 class="srf-card__title">In the Plan Chest</h2>
+          </header>
+          <div class="srf-card__body">
+            <div class="srf-tabs" role="tablist" aria-label="Sort the catalogue" style="--srf-cat: var(--srf-cat-teal)">
+              <button class="srf-tab" role="tab" id="t-region" aria-selected="true" aria-controls="p-region">By region</button>
+              <button class="srf-tab" role="tab" id="t-century" aria-selected="false" aria-controls="p-century" tabindex="-1">By century</button>
+            </div>
+            <div class="srf-tabpanel" id="p-region" role="tabpanel" aria-labelledby="t-region">
+              <ul class="srf-list srf-scroll" role="listbox" aria-label="Regions">
+                <li role="option" class="srf-list__item" aria-selected="true" tabindex="0">Lisbon city plans <span class="srf-list__meta">34 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">Tagus and Setúbal <span class="srf-list__meta">21 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">Algarve coast <span class="srf-list__meta">18 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">Madeira and Azores <span class="srf-list__meta">12 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">Cape Verde <span class="srf-list__meta">7 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">Brazilian coast <span class="srf-list__meta">15 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">Celestial charts <span class="srf-list__meta">5 maps</span></li>
+              </ul>
+            </div>
+            <div class="srf-tabpanel" id="p-century" role="tabpanel" aria-labelledby="t-century" hidden>
+              <ul class="srf-list srf-scroll" role="listbox" aria-label="Centuries">
+                <li role="option" class="srf-list__item" aria-selected="true" tabindex="0">1500s <span class="srf-list__meta">9 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">1600s <span class="srf-list__meta">26 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">1700s <span class="srf-list__meta">48 maps</span></li>
+                <li role="option" class="srf-list__item" aria-selected="false" tabindex="-1">1800s <span class="srf-list__meta">29 maps</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button class="srf-item__rotate" type="button" aria-label="Turn this card (arrow keys)"></button>
+      </section>
+
+      <figure class="srf-item srf-photo a-photo3" style="--srf-angle:-96deg" data-map="7" aria-label="Island chart">
+        <button class="srf-item__rotate" type="button" aria-label="Turn this photo (arrow keys)"></button>
+      </figure>
+      <figure class="srf-item srf-photo a-photo4" style="--srf-angle:-7deg" data-map="8" aria-label="Wind rose chart">
+        <button class="srf-item__rotate" type="button" aria-label="Turn this photo (arrow keys)"></button>
+      </figure>
+      <div class="stage-note">
+        <p class="srf-stage-label">Spread them out</p>
+        <p>Drag a card to move it, turn it with its corner ring</p>
+      </div>
+    </main>
+
+    <footer class="srf-footer">
+      <p>Meridian Map Room · Rua da Rosa 112, Lisboa · Antique maps since 1987</p>
+      <p>A style demo inspired by the 2008 Surface tabletop guidelines. Not affiliated with Microsoft</p>
+    </footer>
+  </div>
+
+  <!-- Launcher -->
+  <div class="srf-launcher srf" id="launcher" role="dialog" aria-modal="true" aria-label="Launcher" hidden>
+    <div class="srf-launcher__ribbon" id="ribbon"></div>
+    <button class="srf-launcher__end" type="button" id="end-session">I'm done</button>
+  </div>
+
+  <!-- Notification -->
+  <div class="srf-notify" id="notify" role="status" aria-live="polite">
+    <button class="srf-notify__dismiss" type="button" id="notify-dismiss" aria-label="Dismiss this message">×</button>
+    <div class="srf-notify__inner">
+      <div class="srf-notify__preview" id="notify-preview"></div>
+      <div>
+        <p class="srf-notify__title" id="notify-title">Message</p>
+        <p class="srf-notify__body" id="notify-body"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session dialog -->
+  <dialog class="srf-dialog" id="session" aria-labelledby="session-title">
+    <h2 class="srf-dialog__title" id="session-title">Done for now</h2>
+    <p class="srf-dialog__msg">Pick up where you left off, or tidy the table for the next visitor</p>
+    <form method="dialog" class="srf-dialog__choices">
+      <button class="srf-dialog__choice" value="continue"><span class="srf-dialog__thumb" data-thumb="table"></span>Continue my activity</button>
+      <button class="srf-dialog__choice" value="reset"><span class="srf-dialog__thumb" data-thumb="fresh"></span>Start a new experience</button>
+    </form>
+  </dialog>
+
+  <script>
+  (function () {
+    "use strict";
+    var desktop = window.matchMedia("(min-width: 701px)");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /* ---------- Original antique-map illustrations (generated, no images) ---------- */
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function mapSVG(seed, w, h) {
+      w = w || 400; h = h || 300;
+      var r = rng(seed * 977 + 13), s = "";
+      var paper = ["#efe0bd", "#eadbb4", "#f1e6c8", "#e7d5ab"][seed % 4];
+      s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-hidden="true">';
+      s += '<defs><radialGradient id="pg' + seed + '" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="' + paper + '"/><stop offset="1" stop-color="#c9ae7c"/></radialGradient>';
+      s += '<pattern id="hz' + seed + '" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6" stroke="#8aa3a0" stroke-width=".8"/></pattern></defs>';
+      s += '<rect width="' + w + '" height="' + h + '" fill="url(#pg' + seed + ')"/>';
+      s += '<rect width="' + w + '" height="' + h + '" fill="url(#hz' + seed + ')" opacity=".35"/>';
+      function smooth(pts) {
+        var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1), n = pts.length;
+        for (var i = 0; i < n; i++) {
+          var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+          d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+        }
+        return d + "Z";
+      }
+      var lands = 1 + Math.floor(r() * 2);
+      for (var L = 0; L < lands; L++) {
+        var cx = w * (0.15 + r() * 0.7), cy = h * (0.15 + r() * 0.7), rad = Math.min(w, h) * (0.22 + r() * 0.26), n = 54;
+        var f1 = r() * 6, f2 = r() * 6, f3 = r() * 6, base = [];
+        for (var i = 0; i < n; i++) {
+          var a = i / n * Math.PI * 2;
+          var rr = rad * (1 + 0.28 * Math.sin(a * 2 + f1) + 0.16 * Math.sin(a * 5 + f2) + 0.07 * Math.sin(a * 11 + f3) + (r() - 0.5) * 0.06);
+          base.push([cx + Math.cos(a) * rr * 1.35, cy + Math.sin(a) * rr]);
+        }
+        [1.16, 1.1, 1.05].forEach(function (k, z) {
+          var ring = base.map(function (p) { return [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k]; });
+          s += '<path d="' + smooth(ring) + '" fill="none" stroke="#557a78" stroke-width="' + (0.7 + z * 0.2) + '" opacity="' + (0.35 + z * 0.15) + '"/>';
+        });
+        s += '<path d="' + smooth(base) + '" fill="#dcc391" stroke="#5c4428" stroke-width="2.2" stroke-linejoin="round"/>';
+        var inner = base.map(function (p) { return [cx + (p[0] - cx) * 0.88, cy + (p[1] - cy) * 0.88]; });
+        s += '<path d="' + smooth(inner) + '" fill="#cfb27a" opacity=".55"/>';
+        for (var k2 = 0; k2 < 7; k2++) { var tx = cx + (r() - 0.5) * rad * 1.2, ty = cy + (r() - 0.5) * rad * 0.9; s += '<path d="M' + tx.toFixed(0) + ' ' + ty.toFixed(0) + 'l5 -8l5 8" fill="#c4a56c" stroke="#6b5232" stroke-width="1.3"/>'; }
+        var rx = cx - rad * 0.9; s += '<path d="M' + rx.toFixed(0) + ' ' + (cy + 4).toFixed(0) + ' q' + (rad * 0.4).toFixed(0) + ' -14 ' + (rad * 0.8).toFixed(0) + ' -2 t' + (rad * 0.7).toFixed(0) + ' 6" fill="none" stroke="#557a78" stroke-width="1.6"/>';
+        s += '<circle cx="' + (cx + 8).toFixed(0) + '" cy="' + (cy + 5).toFixed(0) + '" r="4" fill="#a3302a" stroke="#5c2a1c"/>';
+      }
+      var ox = w * (0.15 + r() * 0.7), oy = h * (0.2 + r() * 0.6);
+      for (var j = 0; j < 16; j++) { var b = j / 16 * Math.PI * 2; s += '<path d="M' + ox.toFixed(0) + ' ' + oy.toFixed(0) + 'L' + (ox + Math.cos(b) * w).toFixed(0) + ' ' + (oy + Math.sin(b) * w).toFixed(0) + '" stroke="' + (j % 2 ? "#3c6e6a" : "#8f2f2a") + '" stroke-width=".8" opacity=".55"/>'; }
+      s += '<g transform="translate(' + ox.toFixed(0) + ' ' + oy.toFixed(0) + ')"><circle r="16" fill="' + paper + '" stroke="#5a4428" stroke-width="2"/><path d="M0 -24L5 0L0 24L-5 0Z" fill="#5a4428"/><path d="M-24 0L0 5L24 0L0 -5Z" fill="#8f2f2a"/></g>';
+      s += '<g opacity=".9"><rect x="' + (w - 104) + '" y="' + (h - 52) + '" width="84" height="32" rx="3" fill="' + paper + '" stroke="#5a4428" stroke-width="1.5"/><path d="M' + (w - 94) + ' ' + (h - 40) + 'h64M' + (w - 94) + ' ' + (h - 32) + 'h44" stroke="#5a4428" stroke-width="2"/></g>';
+      s += '<path d="M22 ' + (h - 24) + 'h60" stroke="#5a4428" stroke-width="4" stroke-dasharray="10 10"/><path d="M22 ' + (h - 24) + 'h60" stroke="#5a4428" stroke-width="1"/>';
+      s += '<rect x="5" y="5" width="' + (w - 10) + '" height="' + (h - 10) + '" fill="none" stroke="#5a4428" stroke-width="3"/>';
+      s += '<rect x="11" y="11" width="' + (w - 22) + '" height="' + (h - 22) + '" fill="none" stroke="#5a4428" stroke-width="1.2" stroke-dasharray="10 6"/>';
+      s += '</svg>';
+      return s;
+    }
+    document.querySelectorAll("[data-map]").forEach(function (el) {
+      el.insertAdjacentHTML("afterbegin", mapSVG(+el.getAttribute("data-map")));
+    });
+
+    /* ---------- Contact halos: every touch is acknowledged ---------- */
+    document.addEventListener("pointerdown", function (e) {
+      if (reduce.matches) return;
+      var h = document.createElement("span");
+      h.className = "srf-halo";
+      h.style.left = e.clientX + "px"; h.style.top = e.clientY + "px";
+      document.body.appendChild(h);
+      setTimeout(function () { h.remove(); }, 560);
+    }, true);
+
+    /* ---------- ScatterView: move, turn, lift, settle ---------- */
+    var items = Array.prototype.slice.call(document.querySelectorAll(".srf-item"));
+    var defaults = items.map(function (el) { return el.style.getPropertyValue("--srf-angle") || "0deg"; });
+    var zTop = 10;
+    var interactive = "input, select, textarea, button, a, label, [role=option], [role=tab], .srf-stack__pile";
+
+    function angleOf(el) { return parseFloat(el.style.getPropertyValue("--srf-angle")) || 0; }
+    function lift(el) { el.classList.add("is-active"); el.style.zIndex = ++zTop; clearTimeout(el._settle); }
+    function settle(el) { clearTimeout(el._settle); el._settle = setTimeout(function () { el.classList.remove("is-active"); }, 400); }
+
+    /* Ring-light shadows: the shadow always falls toward the table centre (p.85) */
+    function shadows() {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      items.forEach(function (el) {
+        var b = el.getBoundingClientRect();
+        var dx = (vw / 2 - (b.left + b.width / 2)) / (vw / 2), dy = (vh / 2 - (b.top + b.height / 2)) / (vh / 2);
+        dx = Math.max(-1, Math.min(1, dx)) * 6; dy = Math.max(-1, Math.min(1, dy)) * 6;
+        var a = -(desktop.matches ? angleOf(el) : 0) * Math.PI / 180;
+        el.style.setProperty("--srf-sx", (dx * Math.cos(a) - dy * Math.sin(a)).toFixed(1) + "px");
+        el.style.setProperty("--srf-sy", (dx * Math.sin(a) + dy * Math.cos(a)).toFixed(1) + "px");
+      });
+    }
+    var raf = 0;
+    function queueShadows() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; shadows(); }); }
+    window.addEventListener("scroll", queueShadows, { passive: true });
+    window.addEventListener("resize", queueShadows);
+
+    items.forEach(function (el) {
+      var tx = 0, ty = 0, start = null, rot = null;
+      el.addEventListener("pointerdown", function (e) {
+        lift(el);
+        if (!desktop.matches) return;
+        if (e.target.closest(".srf-item__rotate")) {
+          var b = el.getBoundingClientRect();
+          rot = { cx: b.left + b.width / 2, cy: b.top + b.height / 2, a0: angleOf(el), p0: Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2)) };
+        } else if (e.target.closest(interactive) && !e.target.closest(".srf-card__head")) {
+          return;
+        } else {
+          start = { x: e.clientX - tx, y: e.clientY - ty };
+        }
+        el.setPointerCapture(e.pointerId);
+        el.classList.add("is-dragging");
+        e.preventDefault();
+      });
+      el.addEventListener("pointermove", function (e) {
+        if (rot) {
+          var p = Math.atan2(e.clientY - rot.cy, e.clientX - rot.cx);
+          el.style.setProperty("--srf-angle", (rot.a0 + (p - rot.p0) * 180 / Math.PI).toFixed(1) + "deg");
+          queueShadows();
+        } else if (start) {
+          tx = e.clientX - start.x; ty = e.clientY - start.y;
+          el.style.setProperty("--srf-tx", tx + "px"); el.style.setProperty("--srf-ty", ty + "px");
+          queueShadows();
+        }
+      });
+      function end() { start = null; rot = null; el.classList.remove("is-dragging"); settle(el); }
+      el.addEventListener("pointerup", end);
+      el.addEventListener("pointercancel", end);
+      el.addEventListener("focusin", function () { lift(el); });
+      el.addEventListener("focusout", function () { settle(el); });
+      var handle = el.querySelector(".srf-item__rotate");
+      if (handle) handle.addEventListener("keydown", function (e) {
+        var step = e.shiftKey ? 15 : 5;
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          el.style.setProperty("--srf-angle", (angleOf(el) + (e.key === "ArrowRight" ? step : -step)) + "deg");
+          queueShadows();
+        }
+      });
+      el._reset = function () { tx = ty = 0; };
+    });
+
+    function resetTable() {
+      items.forEach(function (el, i) {
+        el.style.setProperty("--srf-angle", defaults[i]);
+        el.style.setProperty("--srf-tx", "0px"); el.style.setProperty("--srf-ty", "0px");
+        el.style.zIndex = ""; el._reset();
+      });
+      document.getElementById("visit-flip").classList.remove("is-flipped");
+      window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+      setTimeout(shadows, 400);
+    }
+
+    function goTo(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "center" });
+      lift(el); setTimeout(function () { settle(el); }, 900);
+      var f = el.querySelector("h1, h2, input, button");
+      if (f && f.tagName !== "H1" && f.tagName !== "H2") f.focus({ preventScroll: true });
+    }
+    document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { closeMenus(); goTo(b.getAttribute("data-go")); }); });
+
+    /* ---------- Stack <-> Scroller ---------- */
+    var stack = document.getElementById("stack"), pile = document.getElementById("pile"), changer = document.getElementById("changer");
+    changer.addEventListener("click", function () {
+      var on = stack.classList.toggle("is-scroller");
+      stack.closest(".srf-item").style.zIndex = ++zTop;
+      changer.setAttribute("aria-pressed", on);
+      changer.setAttribute("aria-label", on ? "Gather the row into a stack" : "Spread the stack into a row");
+      setTimeout(queueShadows, 320);
+    });
+    pile.addEventListener("click", function (e) { /* flick the top print to the bottom */
+      if (stack.classList.contains("is-scroller")) return;
+      var top = pile.lastElementChild;
+      if (e.target.closest(".srf-photo") === top) pile.insertBefore(top, pile.firstElementChild);
+    });
+
+    /* ---------- Flip card ---------- */
+    var flip = document.getElementById("visit-flip");
+    flip.querySelectorAll("[data-flip]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var on = flip.classList.toggle("is-flipped");
+        flip.querySelector(".srf-flip__front").setAttribute("aria-hidden", on);
+        flip.querySelector(".srf-flip__back").setAttribute("aria-hidden", !on);
+        flip.querySelector(on ? ".srf-flip__back [data-flip]" : ".srf-flip__front [data-flip]").focus({ preventScroll: true });
+      });
+    });
+
+    /* ---------- Element menu ---------- */
+    function closeMenus() {
+      document.querySelectorAll(".srf-menu__handle[aria-expanded=true]").forEach(function (h) {
+        h.setAttribute("aria-expanded", "false"); document.getElementById(h.getAttribute("aria-controls")).hidden = true;
+      });
+    }
+    document.querySelectorAll(".srf-menu__handle").forEach(function (h) {
+      h.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = h.getAttribute("aria-expanded") !== "true";
+        closeMenus();
+        h.setAttribute("aria-expanded", open);
+        var list = document.getElementById(h.getAttribute("aria-controls"));
+        list.hidden = !open;
+        if (open) list.querySelector("button").focus();
+      });
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".srf-menu")) closeMenus(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(); });
+    document.querySelectorAll("[data-note]").forEach(function (b) {
+      b.addEventListener("click", function () { closeMenus(); notify("Done", b.getAttribute("data-note"), 3); });
+    });
+    document.querySelectorAll(".srf-card__close").forEach(function (b) {
+      b.addEventListener("click", function () { var it = b.closest(".srf-item"); it.style.setProperty("--srf-tx", "0px"); it.style.setProperty("--srf-ty", "0px"); it._reset(); settle(it); });
+    });
+
+    /* ---------- Tabs ---------- */
+    document.querySelectorAll(".srf-tabs").forEach(function (list) {
+      var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+      function select(t) {
+        tabs.forEach(function (x) {
+          var on = x === t;
+          x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+          document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+        });
+        t.focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { select(t); });
+        t.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]);
+          if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]);
+        });
+      });
+    });
+
+    /* ---------- List boxes ---------- */
+    document.querySelectorAll("[role=listbox]").forEach(function (lb) {
+      var opts = Array.prototype.slice.call(lb.querySelectorAll("[role=option]"));
+      function pick(o) { opts.forEach(function (x) { var on = x === o; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; }); o.focus(); }
+      opts.forEach(function (o, i) {
+        o.addEventListener("click", function () { pick(o); });
+        o.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown") { e.preventDefault(); pick(opts[Math.min(i + 1, opts.length - 1)]); }
+          if (e.key === "ArrowUp") { e.preventDefault(); pick(opts[Math.max(i - 1, 0)]); }
+        });
+      });
+    });
+
+    /* ---------- Slider readout ---------- */
+    var size = document.getElementById("f-size"), out = document.getElementById("f-size-out");
+    size.addEventListener("input", function () { out.textContent = size.value + " cm"; });
+
+    /* ---------- Notification (stays up 1 s per 5 words + 2 s, p.127) ---------- */
+    var nt = document.getElementById("notify"), ntTimer;
+    document.getElementById("notify-preview").innerHTML = mapSVG(5, 160, 120);
+    function notify(title, body) {
+      document.getElementById("notify-title").textContent = title;
+      document.getElementById("notify-body").textContent = body;
+      nt.classList.add("is-open");
+      clearTimeout(ntTimer);
+      var words = (title + " " + body).split(/\s+/).length;
+      ntTimer = setTimeout(function () { nt.classList.remove("is-open"); }, (Math.ceil(words / 5) + 2) * 1000 + 1500);
+    }
+    document.getElementById("notify-dismiss").addEventListener("click", function () { nt.classList.remove("is-open"); });
+
+    /* ---------- Form validation ---------- */
+    var form = document.getElementById("find-form");
+    function setErr(field, errId, bad) {
+      var err = document.getElementById(errId);
+      err.hidden = !bad;
+      if (bad) { field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", errId); }
+      else { field.removeAttribute("aria-invalid"); field.removeAttribute("aria-describedby"); }
+      return bad;
+    }
+    function check() {
+      var n = document.getElementById("f-name"), em = document.getElementById("f-email"), ag = document.getElementById("f-agree");
+      var bad = [];
+      if (setErr(n, "f-name-err", !n.value.trim())) bad.push(n);
+      if (setErr(em, "f-email-err", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))) bad.push(em);
+      if (setErr(ag, "f-agree-err", !ag.checked)) bad.push(ag);
+      return bad;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = check();
+      if (bad.length) { bad[0].focus(); return; }
+      notify("We have your request", "We'll write back within two working days with anything we find");
+      form.reset(); out.textContent = "70 cm";
+    });
+    form.addEventListener("reset", function () {
+      ["f-name", "f-email", "f-agree"].forEach(function (id) { setErr(document.getElementById(id), id + "-err", false); });
+    });
+    form.addEventListener("change", function (e) { if (e.target.getAttribute("aria-invalid")) check(); });
+
+    /* ---------- Launcher ---------- */
+    var apps = [
+      { id: "hero", name: "Meridian", desc: "Who we are and when the door is open", seed: 1 },
+      { id: "prices", name: "Prints", desc: "Maps on the table today, with prices", seed: 2 },
+      { id: "stack", name: "Lisbon Charts", desc: "Spread a stack of city charts into a row", seed: 3 },
+      { id: "form", name: "Find a Map", desc: "Tell us what you remember and we'll go looking", seed: 4 },
+      { id: "catalogue", name: "Plan Chest", desc: "Browse the drawers by region or century", seed: 6 },
+      { id: "visit", name: "Visit Us", desc: "Rua da Rosa 112, up the hill from Chiado", seed: 7 }
+    ];
+    var launcher = document.getElementById("launcher"), ribbon = document.getElementById("ribbon"), center = 0, opener = null;
+    apps.forEach(function (a, i) {
+      var b = document.createElement("button");
+      b.className = "srf-launcher__app"; b.type = "button"; b.dataset.i = i;
+      b.innerHTML = '<span class="srf-launcher__name">' + a.name + '</span><span class="srf-launcher__icon">' + mapSVG(a.seed, 200, 160) + '</span><span class="srf-launcher__preview">' + mapSVG(a.seed, 320, 220) + '</span><span class="srf-launcher__desc">' + a.desc + '</span>';
+      b.addEventListener("click", function () { if (i === center) launch(i); else setCenter(i, true); });
+      ribbon.appendChild(b);
+    });
+    var appBtns = Array.prototype.slice.call(ribbon.children);
+    function setCenter(i, scroll) {
+      center = Math.max(0, Math.min(apps.length - 1, i));
+      appBtns.forEach(function (b, j) { b.classList.toggle("is-center", j === center); b.setAttribute("aria-label", apps[j].name + (j === center ? ", open" : "")); });
+      if (scroll) appBtns[center].scrollIntoView({ inline: "center", block: "nearest", behavior: reduce.matches ? "auto" : "smooth" });
+      appBtns[center].focus({ preventScroll: true });
+    }
+    function openLauncher(btn) {
+      opener = btn;
+      var r = btn.getBoundingClientRect();
+      launcher.style.setProperty("--srf-launch-origin", (r.left + r.width / 2) + "px " + (r.top + r.height / 2) + "px");
+      launcher.hidden = false;
+      document.body.style.overflow = "hidden";
+      setCenter(center, true);
+    }
+    function closeLauncher() { launcher.hidden = true; document.body.style.overflow = ""; }
+    function launch(i) { closeLauncher(); goTo(apps[i].id); }
+    document.querySelectorAll("[data-launch]").forEach(function (b) {
+      b.addEventListener("click", function () { if (launcher.hidden) openLauncher(b); else { closeLauncher(); b.focus(); } });
+    });
+    launcher.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); setCenter(center + 1, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); setCenter(center - 1, true); }
+      if (e.key === "Escape") { closeLauncher(); if (opener) opener.focus(); }
+    });
+
+    /* ---------- Ending a session: two-step (I'm done -> choose) ---------- */
+    var session = document.getElementById("session");
+    document.querySelectorAll("[data-thumb]").forEach(function (t, i) { t.innerHTML = mapSVG(i ? 8 : 3, 240, 180); });
+    document.getElementById("end-session").addEventListener("click", function () { closeLauncher(); session.showModal(); });
+    session.addEventListener("close", function () {
+      if (session.returnValue === "reset") { resetTable(); notify("The table is ready", "We put every card back where it started"); }
+    });
+
+    shadows();
+  })();
+  </script>
+</body>
+</html>

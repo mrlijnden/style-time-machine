@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jane Doe — Illustrator</title>
+<meta name="description" content="Portfolio of Jane Doe, illustrator. Demo of the Windows Phone 7 Metro (2010) style skill.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page layout only. Unprefixed classes (page, sec, about, about__text,
+     art*, form-status, row*, budget*, foot) are this page's own grid and spacing and
+     are NOT part of the skill's API. Every wp-* class is listed in SKILL.md. */
+  .page { padding: 0 var(--wp-margin); max-width: 1180px; }      /* left-aligned, never centred */
+  .head { padding-top: var(--wp-gutter); }
+  .head .wp-apptitle { padding: var(--wp-gutter) var(--wp-margin) 0; }
+  .sec { padding-top: calc(var(--wp-gutter) * 4); scroll-margin-top: var(--wp-gutter); }
+  .about { display: grid; gap: calc(var(--wp-gutter) * 3); }
+  .about__text p { max-width: 34em; margin: 0 0 var(--wp-gutter); }
+  @media (min-width: 900px) { .about { grid-template-columns: 1.1fr 1fr; align-items: start; } }
+  .work-tiles { max-width: 760px; }
+  @media (min-width: 900px) { .work-tiles { grid-template-columns: repeat(3, 1fr); max-width: none; } }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .art--photo { background:
+      radial-gradient(circle at 70% 30%, #f6d27a 0 12%, transparent 12.5%),
+      linear-gradient(180deg, #2b4f6e 0 58%, #18303f 58% 64%, #0d1a22 64%); }
+  .row { display: grid; gap: calc(var(--wp-gutter) * 2); }
+  @media (min-width: 640px) { .row--2 { grid-template-columns: 1fr 1fr; } }
+  .budget { display: flex; align-items: center; gap: var(--wp-gutter); }
+  .budget output { min-width: 5.5ch; font-size: var(--wp-text-medium); }
+  .form-status:empty { display: none; }
+  .foot { padding: calc(var(--wp-gutter) * 5) 0 var(--wp-gutter); color: var(--wp-subtle); }
+  .foot p { margin: 0 0 6px; }
+</style>
+</head>
+<body class="wp">
+<a class="wp-skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <!-- Heading rule: the small ALL CAPS app title is decoration (a <p>);
+       the big lowercase panorama title is the page's real <h1>. -->
+  <p class="wp-apptitle">Jane Doe Studio</p>
+  <div class="wp-panorama">
+    <h1 class="wp-panorama__title wp-panorama__title--fit wp-turnstile" style="--wp-key-chars:8">jane doe, illustrator</h1>
+  </div>
+  <nav class="wp-pivot" aria-label="Sections">
+    <ul class="wp-pivot__list">
+      <li><a class="wp-pivot__item" href="#work" aria-current="true">work</a></li>
+      <li><a class="wp-pivot__item" href="#about">about</a></li>
+      <li><a class="wp-pivot__item" href="#rates">rates</a></li>
+      <li><a class="wp-pivot__item" href="#contact">contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Hero: lede + studio hours right under the pivot (facts first on phones). -->
+  <div class="wp-hero">
+    <p class="wp-hero__lede">Clear pictures for stories that need explaining. Editorial pieces, book covers and the occasional museum map, drawn in ink in Rotterdam.</p>
+    <div>
+      <h2 class="wp-section-title">hours</h2>
+      <dl class="wp-kv">
+        <div><dt>Mon – Thu</dt><dd>9 AM – 5 PM</dd></div>
+        <div><dt>Friday</dt><dd>9 AM – 1 PM</dd></div>
+        <div><dt>Sat &amp; Sun</dt><dd>CLOSED</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="page">
+
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <h2 class="wp-section-title" id="work-h">work</h2>
+    <ul class="wp-tiles work-tiles">
+      <li style="--i:1" class="wp-turnstile">
+        <a class="wp-tile" href="#contact">
+          <svg class="art" viewBox="0 0 173 173" aria-hidden="true">
+            <g fill="none" stroke="#fff" stroke-width="3">
+              <path d="M24 96h125M40 96V54l22-16 22 16v42M100 96V34h30v62"/>
+              <path d="M54 68h16M110 50h10M110 68h10"/>
+            </g>
+          </svg>
+          <span class="wp-tile__title">Harbour Lights<small>Editorial, 6 pieces</small></span>
+        </a>
+      </li>
+      <li style="--i:2" class="wp-turnstile">
+        <a class="wp-tile" href="#contact">
+          <span class="art art--photo" aria-hidden="true"></span>
+          <span class="wp-tile__title">The Allotment<small>Picture book, 32 pages</small></span>
+        </a>
+      </li>
+      <li style="--i:3" class="wp-turnstile">
+        <a class="wp-tile" href="#contact">
+          <span class="wp-tile__count" aria-hidden="true">12</span>
+          <span class="wp-tile__title">Night Garden<small>12 posters, exhibition</small></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec about" id="about" aria-labelledby="about-h">
+    <div class="about__text">
+      <h2 class="wp-section-title" id="about-h">about</h2>
+      <p>I work in ink and finish digitally. Clients come to me when a story needs a clear picture rather than a pretty one.</p>
+      <p>Recent clients include two newspapers, a small publisher and the city archive. <a href="#contact">Ask about availability</a></p>
+    </div>
+    <div>
+      <h2 class="wp-section-title">facts</h2>
+      <dl class="wp-kv">
+        <div><dt>Based in</dt><dd>Rotterdam</dd></div>
+        <div><dt>Turnaround</dt><dd>2–4 weeks</dd></div>
+        <div><dt>Available from</dt><dd>MAR 2027</dd></div>
+        <div><dt>Languages</dt><dd>English, Dutch</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="rates" aria-labelledby="rates-h">
+    <h2 class="wp-section-title" id="rates-h">rates</h2>
+    <ul class="wp-pricelist">
+      <li><h3 class="wp-pricelist__name">spot illustration</h3><span class="wp-pricelist__price">from €250</span><p class="wp-pricelist__desc">One small drawing for an article or product page</p></li>
+      <li><h3 class="wp-pricelist__name">editorial spread</h3><span class="wp-pricelist__price">from €900</span><p class="wp-pricelist__desc">Full or double page, two rounds of sketches</p></li>
+      <li><h3 class="wp-pricelist__name">picture book</h3><span class="wp-pricelist__price">on request</span><p class="wp-pricelist__desc">32 pages including the cover</p></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-h">
+    <h2 class="wp-section-title" id="contact-h">contact</h2>
+    <form class="wp-form" id="form" novalidate>
+      <p class="wp-hint"><span class="wp-required" aria-hidden="true">*</span> required</p>
+      <div class="row row--2">
+        <div><label class="wp-label" for="name">Name<span class="wp-required" aria-hidden="true">*</span></label><input class="wp-field" id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="wp-error" id="name-err" hidden>Add your name so Jane can reply.</p></div>
+        <div><label class="wp-label" for="email">Email<span class="wp-required" aria-hidden="true">*</span></label><input class="wp-field" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-err"><p class="wp-error" id="email-err" hidden>Add an address like name@example.com.</p></div>
+      </div>
+      <div class="row row--2">
+        <div><label class="wp-label" for="kind">Project type</label>
+          <select class="wp-select" id="kind" name="kind"><option>editorial</option><option>book cover</option><option>picture book</option><option>something else</option></select></div>
+        <div><label class="wp-label" for="deadline">Deadline</label><input class="wp-field" id="deadline" name="deadline" type="date"></div>
+      </div>
+      <div><label class="wp-label" for="msg">What do you need</label><textarea class="wp-field" id="msg" name="msg" placeholder="A few lines is plenty"></textarea></div>
+      <div>
+        <label class="wp-label" for="budget">Budget</label>
+        <div class="budget">
+          <input class="wp-slider" id="budget" name="budget" type="range" min="500" max="10000" step="500" value="3000" style="--wp-value:26%">
+          <output id="budget-out" for="budget">€3,000</output>
+        </div>
+      </div>
+      <fieldset class="wp-fieldset">
+        <legend class="wp-label">Format</legend>
+        <label class="wp-option"><input class="wp-radio" type="radio" name="format" value="print" checked> Print</label>
+        <label class="wp-option"><input class="wp-radio" type="radio" name="format" value="digital"> Digital</label>
+      </fieldset>
+      <label class="wp-toggle">
+        <span class="wp-toggle__text"><span class="wp-label">Rush job</span><span class="wp-toggle__state" aria-hidden="true"></span></span>
+        <input class="wp-toggle__input" type="checkbox" role="switch" name="rush">
+        <span class="wp-toggle__switch" aria-hidden="true"></span>
+      </label>
+      <label class="wp-option"><input class="wp-check" type="checkbox" name="news" checked> Send me the yearly newsletter</label>
+      <p class="wp-hint form-status" id="err" role="alert"></p>
+      <div class="wp-btnrow">
+        <button class="wp-btn" type="submit">send</button>
+        <button class="wp-btn" type="reset">clear</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="sec" id="visit" aria-labelledby="visit-h">
+    <h2 class="wp-section-title" id="visit-h">find us</h2>
+    <address class="wp-address">Jane Doe Studio<br>Witte de Withstraat 1<br>3012 BL Rotterdam<br><a href="tel:+31101234567">+31 10 123 4567</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+  </section>
+
+  <footer class="foot">
+    <p>© 2026 Jane Doe. Style inspired by Windows Phone 7 (2010); not affiliated with Microsoft.</p>
+  </footer>
+  </div>
+  <div class="wp-appbar-spacer" aria-hidden="true"></div>
+</main>
+
+<!-- Application bar: up to four circular icon buttons + "..." for text hints and a short menu -->
+<div class="wp-appbar" id="appbar" role="region" aria-label="Application bar">
+  <div class="wp-appbar__row">
+    <a class="wp-appbar__btn" href="#top" id="to-top" aria-label="Back to top">
+      <span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 20V6M7 12l6-6 6 6"/></svg></span>
+      <span class="wp-appbar__hint" aria-hidden="true">top</span>
+    </a>
+    <a class="wp-appbar__btn" href="#contact" aria-label="Contact">
+      <span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 8h16v11H5zM5 8l8 6 8-6"/></svg></span>
+      <span class="wp-appbar__hint" aria-hidden="true">contact</span>
+    </a>
+    <button class="wp-appbar__btn" type="button" id="theme" aria-pressed="false" aria-label="Light theme">
+      <span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="7"/><path d="M13 6v14" /><path d="M13 8a5 5 0 0 1 0 10" stroke-width="5"/></svg></span>
+      <span class="wp-appbar__hint" aria-hidden="true">theme</span>
+    </button>
+    <button class="wp-appbar__btn" type="button" id="accent" aria-label="Next accent colour, now blue">
+      <span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 6h6v6H6zM14 6h6v6h-6zM6 14h6v6H6z"/><path d="M14 14h6v6h-6z" fill="currentColor"/></svg></span>
+      <span class="wp-appbar__hint" aria-hidden="true">accent</span>
+    </button>
+    <button class="wp-appbar__more" type="button" id="more" aria-expanded="false" aria-controls="appmenu" aria-label="More">•••</button>
+  </div>
+  <ul class="wp-appbar__menu" id="appmenu">
+    <li><a class="wp-appbar__menuitem" href="#work">work</a></li>
+    <li><a class="wp-appbar__menuitem" href="#about">about</a></li>
+    <li><a class="wp-appbar__menuitem" href="#rates">rates</a></li>
+  </ul>
+</div>
+
+<dialog class="wp-dialog" id="confirm" aria-labelledby="confirm-h" aria-describedby="confirm-b">
+  <h2 class="wp-dialog__title" id="confirm-h">Send your message?</h2>
+  <p class="wp-dialog__body" id="confirm-b">Jane usually replies within two working days.</p>
+  <form method="dialog" class="wp-btnrow wp-btnrow--fill">
+    <button class="wp-btn" value="send">send</button>
+    <button class="wp-btn" value="cancel">cancel</button>
+  </form>
+</dialog>
+<div class="wp-toast" id="toast" role="status" hidden></div>
+<p class="wp-sr" id="live" aria-live="polite"></p>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var q = new URLSearchParams(location.search);
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  /* Theme: dark default, data-theme="light" for light */
+  var themeBtn = document.getElementById('theme');
+  function applyTheme(t) {
+    if (t === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+    themeBtn.setAttribute('aria-pressed', String(t === 'light'));
+  }
+  applyTheme(q.get('theme') || read('wp-theme') || 'dark');
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next); store('wp-theme', next);
+  });
+
+  /* Accent: cycles the ten theme colours via data-accent */
+  var accents = ['blue','magenta','purple','teal','lime','brown','pink','orange','red','green'];
+  var accentBtn = document.getElementById('accent'), live = document.getElementById('live');
+  function applyAccent(a) {
+    if (accents.indexOf(a) < 0) a = 'blue';
+    root.setAttribute('data-accent', a);
+    accentBtn.setAttribute('aria-label', 'Next accent colour, now ' + a);
+    return a;
+  }
+  applyAccent(q.get('accent') || read('wp-accent') || 'blue');
+  accentBtn.addEventListener('click', function () {
+    var a = accents[(accents.indexOf(root.getAttribute('data-accent')) + 1) % accents.length];
+    applyAccent(a); store('wp-accent', a); live.textContent = 'Accent colour: ' + a;
+  });
+
+  /* Application bar "..." shows text hints and the menu */
+  var bar = document.getElementById('appbar'), more = document.getElementById('more');
+  function setOpen(open) {
+    if (open) bar.setAttribute('data-open', ''); else bar.removeAttribute('data-open');
+    more.setAttribute('aria-expanded', String(open));
+  }
+  if (q.get('appbar') === 'open') setOpen(true);
+  more.addEventListener('click', function () { setOpen(!bar.hasAttribute('data-open')); });
+  bar.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) setOpen(false); });
+  document.getElementById('to-top').addEventListener('click', function (e) {
+    e.preventDefault(); scrollTo({ top: 0 }); document.querySelector('.wp-panorama__title').focus({ preventScroll: true });
+  });
+  document.querySelector('.wp-panorama__title').setAttribute('tabindex', '-1');
+
+  /* Slider fill */
+  var r = document.getElementById('budget'), out = document.getElementById('budget-out');
+  function seek() {
+    r.style.setProperty('--wp-value', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+    out.textContent = '€' + Number(r.value).toLocaleString('en');
+  }
+  r.addEventListener('input', seek); seek();
+
+  /* Form: validate, confirm in a message box, then a toast */
+  var form = document.getElementById('form'), dlg = document.getElementById('confirm'),
+      toast = document.getElementById('toast'), err = document.getElementById('err');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (f) {
+      var ok = f.checkValidity(); f.setAttribute('aria-invalid', String(!ok));
+      var m = document.getElementById(f.id + '-err'); if (m) m.hidden = ok; return !ok;
+    });
+    if (bad.length) { err.textContent = 'Some info is missing. Add your name and an email address so Jane can reply.'; bad[0].focus(); return; }
+    err.textContent = '';
+    if (dlg.showModal) dlg.showModal();
+  });
+  form.addEventListener('reset', function () { setTimeout(seek, 0); });
+  dlg.addEventListener('close', function () {
+    if (dlg.returnValue !== 'send') return;
+    form.reset(); setTimeout(seek, 0);
+    toast.innerHTML = '<strong>Message sent</strong> Jane will be in touch soon.';
+    toast.hidden = false;
+    setTimeout(function () { toast.hidden = true; }, 4000);
+  });
+
+  /* Pivot: mark the section in view */
+  var links = document.querySelectorAll('.wp-pivot__item');
+  function mark() {
+    var id = 'work';
+    ['work', 'about', 'rates', 'contact'].forEach(function (s) {
+      if (document.getElementById(s).getBoundingClientRect().top < innerHeight * 0.4) id = s;
+    });
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', mark, { passive: true }); mark();
+})();
+</script>
+</body>
+</html>

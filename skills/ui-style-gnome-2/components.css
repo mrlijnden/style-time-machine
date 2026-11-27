@@ -1,0 +1,769 @@
+/* ==========================================================================
+   GNOME 2 (HIG 1.0, 2002) — components
+   Built only on tokens.css. Every 3D edge is a 2px GTK bevel made from
+   inset box-shadows:  raised = white top/left, #969696 + #000 bottom/right;
+   sunken = #969696 + #000 top/left, #fff + bg bottom/right.  No radii.
+   ========================================================================== */
+
+/* ---------- Bevel recipes (reused below) ---------- */
+.gnome {
+  --gnome-raised: inset 1px 1px 0 var(--gnome-light), inset -1px -1px 0 var(--gnome-dark), inset -2px -2px 0 var(--gnome-mid);
+  --gnome-sunken: inset 1px 1px 0 var(--gnome-mid), inset 2px 2px 0 var(--gnome-dark), inset -1px -1px 0 var(--gnome-light);
+  --gnome-sunken-thin: inset 1px 1px 0 var(--gnome-mid), inset -1px -1px 0 var(--gnome-light);
+  --gnome-raised-thin: inset 1px 1px 0 var(--gnome-light), inset -1px -1px 0 var(--gnome-mid);
+  --gnome-prelit: inset 1px 1px 0 var(--gnome-light), inset -1px -1px 0 var(--gnome-dark), inset -2px -2px 0 var(--gnome-prelight-mid);
+  --gnome-etched: inset 1px 1px 0 var(--gnome-mid), inset -1px -1px 0 var(--gnome-light), inset 2px 2px 0 var(--gnome-light), inset -2px -2px 0 var(--gnome-mid);
+}
+
+/* ---------- Base ---------- */
+.gnome,
+.gnome *,
+.gnome *::before,
+.gnome *::after { box-sizing: border-box; }
+
+body.gnome,
+.gnome {
+  margin: 0;
+  font-family: var(--gnome-font);
+  font-size: var(--gnome-size);
+  line-height: var(--gnome-line);
+  color: var(--gnome-fg);
+  background: var(--gnome-bg);
+  -webkit-font-smoothing: auto;
+}
+
+.gnome ::selection { background: var(--gnome-sel); color: var(--gnome-sel-fg); }
+
+.gnome a:not([class]) { color: #00009c; text-decoration: underline; }
+.gnome a:not([class]):visited { color: #551a8b; }
+.gnome a:not([class]):hover { color: var(--gnome-sel); }
+
+.gnome [hidden] { display: none !important; }
+.gnome :focus { outline: none; }
+.gnome :focus-visible { outline: var(--gnome-focus); outline-offset: 2px; }
+
+.gnome-skip {
+  position: absolute; left: 6px; top: -40px; z-index: 100;
+  background: var(--gnome-tooltip); color: #000; padding: 4px 8px;
+  border: 1px solid #000; text-decoration: none;
+}
+.gnome-skip:focus { top: 6px; }
+
+.gnome-mnemonic { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ==========================================================================
+   Desktop + panels
+   ========================================================================== */
+.gnome-desktop {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+.gnome-desktop__stage {
+  flex: 1 0 auto;
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+}
+@media (min-width: 1200px) {
+  .gnome-desktop__stage--split { grid-template-columns: minmax(0, 1fr) 440px; justify-items: stretch; }
+}
+
+.gnome-panel {
+  position: sticky;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  height: var(--gnome-panel-h);
+  background: var(--gnome-bg);
+  box-shadow: var(--gnome-raised);
+  padding: 1px 2px 2px 1px;
+  font-size: var(--gnome-size);
+}
+.gnome-panel--top { top: 0; }
+.gnome-panel--bottom { position: fixed; left: 0; right: 0; bottom: 0; }
+body.gnome:has(> .gnome-desktop) { background: var(--gnome-desktop-lo) linear-gradient(180deg, var(--gnome-desktop-hi) 0%, #5c7898 45%, var(--gnome-desktop-lo) 100%) fixed; }
+.gnome-desktop:has(.gnome-panel--bottom) { padding-bottom: var(--gnome-panel-h); }
+.gnome-panel__spacer { flex: 1 1 auto; }
+
+/* Panel handle (the raised grip at each panel end) */
+.gnome-panel__handle {
+  width: 8px; flex: 0 0 8px; margin-right: 2px;
+  background:
+    radial-gradient(circle at 1px 1px, var(--gnome-mid) 0.8px, transparent 1px) 2px 2px / 3px 3px;
+  box-shadow: var(--gnome-raised-thin);
+}
+
+/* Applications / Actions menu titles on the panel */
+.gnome-panel__menu { position: relative; display: flex; }
+.gnome-panel__menu-title {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 0; margin: 0; padding: 0 8px;
+  font: inherit; color: inherit; background: transparent; cursor: default;
+}
+.gnome-panel__menu-title:hover,
+.gnome-panel__menu-title[aria-expanded="true"] {
+  background: var(--gnome-prelight);
+  box-shadow: var(--gnome-prelit);
+}
+.gnome-panel__menu-title svg { width: 18px; height: 18px; flex: none; }
+
+/* Launchers & applets */
+.gnome-panel__launcher {
+  display: inline-grid; place-items: center;
+  width: 26px; padding: 0; border: 0; margin: 0 1px;
+  background: transparent; color: inherit; text-decoration: none; cursor: default;
+}
+.gnome-panel__launcher svg { width: 20px; height: 20px; }
+.gnome-panel__launcher:hover { background: var(--gnome-prelight); box-shadow: var(--gnome-raised-thin); }
+.gnome-panel__launcher:active { box-shadow: var(--gnome-sunken-thin); }
+.gnome-panel__sep { width: 2px; margin: 3px 4px; box-shadow: inset 1px 0 0 var(--gnome-mid), inset -1px 0 0 var(--gnome-light); }
+.gnome-panel__clock {
+  display: inline-flex; align-items: center; padding: 0 8px;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* Bottom panel: window list + workspace switcher */
+.gnome-tasklist { display: flex; flex: 1 1 auto; min-width: 0; gap: 2px; padding: 1px 2px; }
+.gnome-task {
+  flex: 0 1 200px; min-width: 0;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 0 8px; border: 0; margin: 0;
+  font: inherit; color: inherit; text-align: left;
+  background: var(--gnome-bg); box-shadow: var(--gnome-raised); cursor: default;
+}
+.gnome-task span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gnome-task svg { width: 16px; height: 16px; flex: none; }
+.gnome-task:hover { background: var(--gnome-prelight); }
+.gnome-task[aria-pressed="true"] {
+  background: var(--gnome-tab-inactive);
+  box-shadow: var(--gnome-sunken);
+  padding-top: 1px;
+}
+.gnome-workspaces {
+  display: grid; grid-template-columns: repeat(4, 22px); gap: 0;
+  margin: 2px 4px; box-shadow: var(--gnome-sunken);
+  padding: 2px;
+}
+.gnome-workspaces button {
+  border: 0; padding: 0; margin: 0; height: 100%;
+  background: #8a9db3; box-shadow: inset -1px 0 0 #000;
+  cursor: default;
+}
+.gnome-workspaces button[aria-current="true"] { background: var(--gnome-sel); }
+
+/* ==========================================================================
+   Window (Crux frame as seen in every HIG 1.0 figure)
+   ========================================================================== */
+.gnome-window {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 980px;
+  background: var(--gnome-bg);
+  border: 1px solid var(--gnome-dark);
+  /* left + bottom carry the three-step blue frame; right/top are grey */
+  box-shadow:
+    inset 1px 0 0 var(--gnome-frame-hi), inset 2px 0 0 var(--gnome-frame-mid), inset 3px 0 0 var(--gnome-frame-lo), inset 4px 0 0 var(--gnome-dark),
+    inset 0 -1px 0 var(--gnome-frame-hi), inset 0 -2px 0 var(--gnome-frame-mid), inset 0 -3px 0 var(--gnome-frame-lo), inset 0 -4px 0 var(--gnome-dark),
+    inset -1px 0 0 #efefef, inset -2px 0 0 #cfcfcf, inset -3px 0 0 #7e7e7e, inset -4px 0 0 var(--gnome-dark),
+    3px 3px 0 rgba(0, 0, 0, 0.28);
+  padding: 0 4px 4px 4px;
+}
+.gnome-window--narrow { max-width: 520px; }
+.gnome-window.is-inactive {
+  box-shadow:
+    inset 1px 0 0 #efefef, inset 2px 0 0 #cfcfcf, inset 3px 0 0 #9c9c9c, inset 4px 0 0 var(--gnome-dark),
+    inset 0 -1px 0 #efefef, inset 0 -2px 0 #cfcfcf, inset 0 -3px 0 #9c9c9c, inset 0 -4px 0 var(--gnome-dark),
+    inset -1px 0 0 #efefef, inset -2px 0 0 #cfcfcf, inset -3px 0 0 #7e7e7e, inset -4px 0 0 var(--gnome-dark),
+    3px 3px 0 rgba(0, 0, 0, 0.22);
+}
+
+.gnome-window__titlebar {
+  display: flex; align-items: stretch;
+  height: var(--gnome-title-h);
+  margin: 0 -4px;
+  background: var(--gnome-title-grey);
+  border-bottom: 1px solid var(--gnome-dark);
+  user-select: none;
+}
+.gnome-window__title {
+  position: relative;
+  display: flex; align-items: center; gap: 6px;
+  min-width: 0;
+  padding: 0 4px 0 4px;
+  background: var(--gnome-title-blue);
+  color: var(--gnome-title-fg);
+  font-size: var(--gnome-size);
+  font-weight: 400;
+  white-space: nowrap;
+  margin-right: 44px;
+}
+.gnome-window__title-text { overflow: hidden; text-overflow: ellipsis; }
+/* the stepped "pixel staircase" where blue dissolves into grey */
+.gnome-window__title::after {
+  content: "";
+  position: absolute; top: 0; right: -44px; width: 44px; height: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='23' shape-rendering='crispEdges'%3E%3Cg fill='%2300008b'%3E%3Crect x='0' y='0' width='6' height='23'/%3E%3Crect x='6' y='5' width='6' height='18'/%3E%3Crect x='12' y='11' width='6' height='5'/%3E%3Crect x='12' y='17' width='6' height='6'/%3E%3Crect x='18' y='17' width='6' height='6'/%3E%3Crect x='26' y='17' width='6' height='5'/%3E%3Crect x='34' y='18' width='4' height='4'/%3E%3C/g%3E%3Cg fill='%234242b5'%3E%3Crect x='6' y='5' width='6' height='1'/%3E%3Crect x='12' y='11' width='6' height='1'/%3E%3Crect x='26' y='17' width='6' height='1'/%3E%3Crect x='34' y='18' width='4' height='1'/%3E%3C/g%3E%3Cg fill='%2300006b'%3E%3Crect x='12' y='15' width='6' height='1'/%3E%3Crect x='26' y='21' width='6' height='1'/%3E%3C/g%3E%3C/svg%3E") left top / 44px 100% no-repeat;
+}
+/* window-menu icon: a small bevelled blue square */
+.gnome-window__menu-btn {
+  width: 17px; height: 17px; flex: none; padding: 0; border: 1px solid #000;
+  background: linear-gradient(135deg, #3c3cc0, #000080);
+  box-shadow: inset 1px 1px 0 #7a7acb;
+  cursor: default;
+}
+.gnome-window__controls { display: flex; align-items: center; gap: 2px; margin-left: auto; padding-right: 4px; }
+.gnome-window__control {
+  width: 18px; height: 18px; padding: 0; border: 0;
+  display: grid; place-items: center;
+  background: linear-gradient(180deg, #efefef, #cfcfcf);
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #000, inset -2px -2px 0 #969696;
+  cursor: default;
+}
+.gnome-window__control svg { width: 10px; height: 10px; }
+.gnome-window__control:active { box-shadow: var(--gnome-sunken); }
+
+.gnome-window.is-inactive .gnome-window__title { background: transparent; color: #000; }
+.gnome-window.is-inactive .gnome-window__title::after { display: none; }
+.gnome-window.is-inactive .gnome-window__titlebar { background: var(--gnome-title-inactive); }
+.gnome-window.is-inactive .gnome-window__menu-btn { background: linear-gradient(135deg, #e0e0e0, #9c9c9c); box-shadow: inset 1px 1px 0 #fff; }
+
+.gnome-window__body { padding: var(--gnome-space-2); }
+.gnome-window__body--flush { padding: 0; }
+
+/* ==========================================================================
+   Menubar + menus
+   ========================================================================== */
+.gnome-menubar {
+  display: flex; flex-wrap: wrap;
+  padding: 2px 2px 3px;
+  background: var(--gnome-bg);
+  box-shadow: inset 0 1px 0 var(--gnome-light), inset 0 -1px 0 var(--gnome-dark), inset 0 -2px 0 var(--gnome-mid);
+}
+.gnome-menubar > li { list-style: none; position: relative; }
+.gnome-menubar { margin: 0; }
+.gnome-menubar__item {
+  border: 0; margin: 0; padding: 2px 7px;
+  font: inherit; color: inherit; background: transparent; cursor: default;
+}
+.gnome-menubar__item:hover,
+.gnome-menubar__item[aria-expanded="true"] { background: var(--gnome-prelight); box-shadow: var(--gnome-prelit); }
+
+.gnome-menu {
+  position: absolute; z-index: 60; top: 100%; left: 0;
+  min-width: 190px;
+  margin: 0; padding: 2px;
+  list-style: none;
+  background: var(--gnome-bg);
+  box-shadow: var(--gnome-raised), 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+.gnome-menu[hidden] { display: none; }
+.gnome-menu--sub { top: -2px; left: calc(100% - 2px); }
+/* In-flow menu: an option menu's open list, or a menu drawn for documentation. */
+.gnome-menu--static { position: relative; top: auto; left: auto; z-index: auto; width: max-content; }
+.gnome-menu > li { position: relative; }
+.gnome-menu__item {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  min-height: 22px; padding: 2px 10px 2px 4px; border: 0; margin: 0;
+  font: inherit; color: inherit; text-align: left; text-decoration: none;
+  background: transparent; cursor: default;
+}
+.gnome-menu__icon { width: 18px; height: 18px; flex: none; display: grid; place-items: center; }
+.gnome-menu__icon svg { width: 16px; height: 16px; }
+.gnome-menu__label { flex: 1 1 auto; white-space: nowrap; }
+.gnome-menu__accel { padding-left: 18px; white-space: nowrap; }
+.gnome-menu__arrow {
+  width: 0; height: 0; margin-left: 12px;
+  border-left: 4px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.gnome-menu__item:hover,
+.gnome-menu__item:focus-visible,
+.gnome-menu__item[aria-expanded="true"],
+.gnome-menu--static .gnome-menu__item[aria-selected="true"] {
+  background: var(--gnome-prelight); box-shadow: var(--gnome-prelit); outline: none;
+}
+.gnome-menu__item[aria-disabled="true"] { color: var(--gnome-fg-insensitive); text-shadow: 1px 1px 0 var(--gnome-emboss); }
+.gnome-menu__item[aria-disabled="true"]:hover { background: transparent; box-shadow: none; }
+.gnome-menu__item[role="menuitemcheckbox"]::before,
+.gnome-menu__item[role="menuitemradio"]::before { content: ""; width: 12px; flex: none; }
+.gnome-menu__item[role="menuitemcheckbox"][aria-checked="true"]::before { content: "\2713"; font-weight: 700; }
+.gnome-menu__item[role="menuitemradio"][aria-checked="true"]::before { content: "\25CF"; font-size: 9px; }
+.gnome-menu__sep {
+  height: 2px; margin: 3px 2px;
+  box-shadow: inset 0 1px 0 var(--gnome-mid), inset 0 -1px 0 var(--gnome-light);
+}
+
+/* ==========================================================================
+   Toolbar (icons above labels, raised handle, etched separators)
+   ========================================================================== */
+.gnome-toolbar {
+  display: flex; align-items: stretch; flex-wrap: wrap;
+  padding: 2px 2px 2px 0;
+  background: var(--gnome-bg);
+  box-shadow: inset 0 -1px 0 var(--gnome-dark), inset 0 -2px 0 var(--gnome-mid), inset 0 1px 0 var(--gnome-light);
+}
+.gnome-toolbar__handle {
+  width: 10px; flex: none; margin-right: 4px;
+  background: radial-gradient(circle at 1px 1px, var(--gnome-mid) 0.8px, transparent 1px) 3px 3px / 3px 3px;
+  box-shadow: var(--gnome-raised-thin);
+}
+.gnome-toolbar__btn {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 52px; padding: 4px 6px 3px; border: 0; margin: 0;
+  font: inherit; color: inherit; text-decoration: none;
+  background: transparent; cursor: default;
+}
+.gnome-toolbar__btn svg { width: 24px; height: 24px; }
+.gnome-toolbar__btn:hover { background: var(--gnome-prelight); box-shadow: var(--gnome-prelit); }
+.gnome-toolbar__btn:active,
+.gnome-toolbar__btn[aria-current="page"] { background: var(--gnome-tab-inactive); box-shadow: var(--gnome-sunken); }
+.gnome-toolbar__btn[aria-disabled="true"] { color: var(--gnome-fg-insensitive); text-shadow: 1px 1px 0 var(--gnome-emboss); }
+.gnome-toolbar__btn[aria-disabled="true"] svg { opacity: 0.45; }
+.gnome-toolbar__sep { width: 2px; margin: 6px 4px; box-shadow: inset 1px 0 0 var(--gnome-mid), inset -1px 0 0 var(--gnome-light); }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.gnome-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: var(--gnome-control-h);
+  min-width: 85px;
+  padding: 2px var(--gnome-button-pad);
+  border: 0; margin: 0;
+  font: inherit; color: var(--gnome-fg); text-decoration: none; white-space: nowrap;
+  background: var(--gnome-bg);
+  box-shadow: var(--gnome-raised);
+  cursor: default;
+}
+.gnome-btn svg { width: 16px; height: 16px; flex: none; }
+.gnome-btn:hover { background: var(--gnome-prelight); }
+.gnome-btn:active,
+.gnome-btn[aria-pressed="true"] {
+  background: var(--gnome-tab-inactive);
+  box-shadow: var(--gnome-sunken);
+  padding-top: 3px; padding-bottom: 1px;
+}
+.gnome-btn:focus-visible { outline: var(--gnome-focus); outline-offset: -5px; }
+.gnome-btn:disabled,
+.gnome-btn[aria-disabled="true"] {
+  color: var(--gnome-fg-insensitive); text-shadow: 1px 1px 0 var(--gnome-emboss);
+  background: var(--gnome-bg); box-shadow: var(--gnome-raised);
+}
+.gnome-btn:disabled svg { opacity: 0.45; }
+/* Default button: GTK draws an extra 1px black ring with a 1px gap */
+.gnome-btn--default {
+  box-shadow: var(--gnome-raised), 0 0 0 1px var(--gnome-bg), 0 0 0 2px var(--gnome-dark);
+  margin: 2px;
+}
+.gnome-btn--default:active { box-shadow: var(--gnome-sunken), 0 0 0 1px var(--gnome-bg), 0 0 0 2px var(--gnome-dark); }
+.gnome-btn--small { min-width: 0; min-height: 21px; padding: 1px 8px; }
+
+/* Button box: right-aligned, 6px apart, affirmative last; --start for left */
+.gnome-buttons {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center;
+  gap: var(--gnome-space-1);
+  margin-top: var(--gnome-space-3);
+}
+.gnome-buttons--start { justify-content: flex-start; }
+.gnome-buttons__help { margin-right: auto; }
+/* action-area separator like fig 3.7 */
+.gnome-action-area {
+  margin: var(--gnome-space-2) calc(-1 * var(--gnome-space-2)) calc(-1 * var(--gnome-space-2));
+  padding: var(--gnome-space-2);
+  box-shadow: inset 0 1px 0 var(--gnome-mid), inset 0 2px 0 var(--gnome-light);
+}
+.gnome-action-area .gnome-buttons { margin-top: 0; }
+
+/* Toggle buttons (fig 6.15) — use aria-pressed on .gnome-btn */
+.gnome-toggles { display: inline-flex; flex-wrap: wrap; gap: 0; }
+.gnome-toggles .gnome-btn { min-width: 0; }
+
+/* ==========================================================================
+   Labels, fields, entries
+   ========================================================================== */
+.gnome-label { display: inline-block; }
+.gnome-req { color: var(--gnome-accent-red); font-weight: 700; margin-left: 2px; }
+.gnome-legend { margin: 0 0 var(--gnome-space-2); color: #333; }
+
+/* Field rows: label column + control column, 12px gap (fig 8.4) */
+.gnome-form { display: grid; gap: var(--gnome-space-1) var(--gnome-space-2); grid-template-columns: max-content minmax(0, 1fr); align-items: center; }
+.gnome-form { align-items: start; }
+.gnome-form > .gnome-label { justify-self: start; padding-top: 3px; }
+.gnome-form > .gnome-field-cell { min-width: 0; }
+.gnome-form > .gnome-span { grid-column: 1 / -1; }
+
+.gnome-entry,
+.gnome input[type="text"].gnome-entry,
+.gnome input[type="email"].gnome-entry,
+.gnome input[type="tel"].gnome-entry,
+.gnome input[type="number"].gnome-entry,
+.gnome input[type="date"].gnome-entry,
+.gnome input[type="time"].gnome-entry,
+.gnome input[type="datetime-local"].gnome-entry,
+.gnome input[type="search"].gnome-entry,
+textarea.gnome-entry {
+  display: block; width: 100%; max-width: 100%;
+  min-height: var(--gnome-entry-h);
+  margin: 0; padding: 3px 4px;
+  border: 0; border-radius: 0;
+  font: inherit; color: var(--gnome-fg);
+  background: var(--gnome-base);
+  box-shadow: var(--gnome-sunken), inset -2px -2px 0 var(--gnome-bg);
+  appearance: none; -webkit-appearance: none;
+}
+textarea.gnome-entry { min-height: 72px; resize: vertical; line-height: 1.35; }
+.gnome-entry:focus-visible { outline: none; box-shadow: var(--gnome-sunken), inset -2px -2px 0 var(--gnome-bg), 0 0 0 1px var(--gnome-dark); }
+.gnome-entry:disabled { background: var(--gnome-bg); color: var(--gnome-fg-insensitive); }
+.gnome-entry::placeholder { color: #8a8a8a; }
+.gnome-entry::-webkit-calendar-picker-indicator { cursor: default; }
+.gnome input.gnome-entry[aria-invalid="true"],
+.gnome textarea.gnome-entry[aria-invalid="true"] {
+  background: #f6e3df; /* palette Red Highlight #E0B6AF, lightened */
+  box-shadow: inset 1px 1px 0 var(--gnome-accent-red), inset 2px 2px 0 var(--gnome-accent-red), inset -1px -1px 0 var(--gnome-accent-red), inset -2px -2px 0 var(--gnome-bg);
+}
+
+.gnome-error {
+  display: flex; align-items: flex-start; gap: 6px;
+  margin: 4px 0 0; color: var(--gnome-accent-red);
+}
+.gnome-error[hidden] { display: none; }
+.gnome-error::before {
+  content: "!"; flex: none;
+  display: grid; place-items: center; width: 14px; height: 14px; margin-top: 1px;
+  font-weight: 700; font-size: 11px; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ef6a4a, var(--gnome-accent-red));
+  border-radius: 50%; box-shadow: 0 0 0 1px #660000;
+}
+.gnome-hint { margin: 4px 0 0; color: #333; font-size: var(--gnome-size-small); }
+
+/* Spin button (entry + stacked arrows, fig 6.6) */
+.gnome-spin { display: inline-flex; align-items: stretch; max-width: 100%; }
+.gnome .gnome-spin input.gnome-entry { width: 72px; text-align: right; -moz-appearance: textfield; }
+.gnome-spin .gnome-entry::-webkit-inner-spin-button,
+.gnome-spin .gnome-entry::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.gnome-spin__arrows { display: grid; grid-template-rows: 1fr 1fr; width: 15px; }
+.gnome-spin__arrows button {
+  position: relative; padding: 0; border: 0; margin: 0; background: var(--gnome-bg);
+  box-shadow: var(--gnome-raised); cursor: default;
+}
+.gnome-spin__arrows button::after {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  border-left: 3.5px solid transparent; border-right: 3.5px solid transparent;
+}
+.gnome-spin__arrows button:first-child::after { border-bottom: 4px solid #000; }
+.gnome-spin__arrows button:last-child::after { border-top: 4px solid #000; }
+.gnome-spin__arrows button:active { box-shadow: var(--gnome-sunken); background: var(--gnome-tab-inactive); }
+
+/* Option menu (GtkOptionMenu: raised button + ⇕ indicator, fig 3.20 / 6.17) */
+.gnome-option {
+  display: block; width: 100%; max-width: 100%;
+  min-height: var(--gnome-control-h);
+  margin: 0; padding: 2px 30px 2px 8px;
+  border: 0; border-radius: 0;
+  font: inherit; color: var(--gnome-fg);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='12'%3E%3Cpath d='M3.5 0L7 4.5H0zM3.5 12L0 7.5h7z' fill='%23000'/%3E%3C/svg%3E") right 9px center / 7px 12px no-repeat,
+    linear-gradient(90deg, transparent calc(100% - 24px), var(--gnome-mid) calc(100% - 24px), var(--gnome-mid) calc(100% - 23px), var(--gnome-light) calc(100% - 23px), var(--gnome-light) calc(100% - 22px), transparent calc(100% - 22px)) 0 4px / 100% calc(100% - 8px) no-repeat,
+    var(--gnome-bg);
+  box-shadow: var(--gnome-raised);
+  appearance: none; -webkit-appearance: none;
+  cursor: default;
+}
+.gnome-option:hover { background-color: var(--gnome-prelight); }
+.gnome-option:focus-visible { outline: var(--gnome-focus); outline-offset: -4px; }
+
+/* Combo box (entry + arrow button, fig 6.18) */
+.gnome-combo { display: flex; max-width: 100%; }
+.gnome-combo .gnome-entry { flex: 1 1 auto; min-width: 0; }
+.gnome-combo__btn {
+  flex: none; width: 22px; padding: 0; border: 0; margin: 0;
+  background: var(--gnome-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0h9L4.5 6z' fill='%23000'/%3E%3C/svg%3E") center / 9px 6px no-repeat;
+  box-shadow: var(--gnome-raised); cursor: default;
+}
+
+/* ==========================================================================
+   Check boxes & radio buttons (13px indicators, label 6px to the right)
+   ========================================================================== */
+.gnome-check,
+.gnome-radio {
+  display: inline-flex; align-items: center; gap: var(--gnome-space-1);
+  min-height: 20px; cursor: default;
+}
+.gnome-check input,
+.gnome-radio input {
+  appearance: none; -webkit-appearance: none;
+  flex: none; width: var(--gnome-check); height: var(--gnome-check); margin: 0;
+  background: var(--gnome-base);
+  box-shadow: var(--gnome-sunken), inset -2px -2px 0 var(--gnome-bg);
+  cursor: default;
+}
+.gnome-check input:checked {
+  background: var(--gnome-base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath d='M1 4.5l2.4 3L8 1' stroke='%23000' stroke-width='1.8' fill='none' stroke-linecap='square'/%3E%3C/svg%3E") 2px 2px / 9px 9px no-repeat;
+}
+.gnome-check input:indeterminate, .gnome-check input[aria-checked="mixed"] { background: var(--gnome-base) linear-gradient(#000, #000) center / 7px 2px no-repeat; }
+.gnome-radio input { border-radius: 50%; box-shadow: inset 1px 1px 0 var(--gnome-mid), inset 1.5px 1.5px 0 1px var(--gnome-dark), inset -1px -1px 0 var(--gnome-light); }
+.gnome-radio input:checked { background: radial-gradient(circle, #000 0 2.6px, var(--gnome-base) 3px); }
+.gnome-check input:disabled,
+.gnome-radio input:disabled { background-color: var(--gnome-bg); }
+.gnome-check:has(input:disabled),
+.gnome-radio:has(input:disabled) { color: var(--gnome-fg-insensitive); text-shadow: 1px 1px 0 var(--gnome-emboss); }
+.gnome-check input:focus-visible,
+.gnome-radio input:focus-visible { outline: none; }
+.gnome-check:has(input:focus-visible) > span,
+.gnome-radio:has(input:focus-visible) > span { outline: var(--gnome-focus); outline-offset: 1px; }
+
+/* Scale (GtkHScale): sunken #c3c3c3 trough, raised 30x15 slider with an
+   etched centre line; prelight on hover. Track + slider sizes observed. */
+.gnome-scale { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 19px; margin: 0; background: transparent; cursor: default; }
+.gnome-scale::-webkit-slider-runnable-track { height: 19px; background: var(--gnome-trough); box-shadow: inset 1px 1px 0 var(--gnome-scroll-mid), inset -1px -1px 0 var(--gnome-light); }
+.gnome-scale::-moz-range-track { height: 19px; background: var(--gnome-trough); box-shadow: inset 1px 1px 0 var(--gnome-scroll-mid), inset -1px -1px 0 var(--gnome-light); }
+.gnome-scale::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 30px; height: 15px; margin-top: 2px; border: 0;
+  background: linear-gradient(90deg, transparent 14px, var(--gnome-mid) 14px 15px, var(--gnome-light) 15px 16px, transparent 16px) 0 3px / 100% 9px no-repeat, var(--gnome-bg);
+  box-shadow: var(--gnome-raised);
+}
+.gnome-scale::-moz-range-thumb { width: 30px; height: 15px; border: 0; border-radius: 0; background: linear-gradient(90deg, transparent 14px, var(--gnome-mid) 14px 15px, var(--gnome-light) 15px 16px, transparent 16px) 0 3px / 100% 9px no-repeat, var(--gnome-bg); box-shadow: var(--gnome-raised); }
+.gnome-scale:hover::-webkit-slider-thumb { background-color: var(--gnome-prelight); }
+.gnome-scale:focus-visible { outline: var(--gnome-focus); outline-offset: 1px; }
+.gnome-scale:disabled { opacity: .6; }
+.gnome-scale__value { display: block; text-align: center; font-variant-numeric: tabular-nums; } /* value drawn above the trough */
+
+/* Option group: rows 6px apart; 18px gap before the next field/group (HIG ch.8 §2.3) */
+.gnome-options {
+  display: flex; flex-direction: column; gap: var(--gnome-space-1);
+  margin: 0 0 var(--gnome-space-3);
+  padding: 0; border: 0; min-width: 0;
+}
+.gnome-options > legend { padding: 0; margin-bottom: var(--gnome-space-1); }
+.gnome-options--inline { flex-direction: row; flex-wrap: wrap; gap: var(--gnome-space-1) var(--gnome-space-3); }
+
+/* ==========================================================================
+   Groups: bold heading + 12px indent, no frame (fig 6.29, "Frames Nouveau")
+   ========================================================================== */
+.gnome-group { margin: 0 0 var(--gnome-space-3); padding: 0; border: 0; min-width: 0; }
+.gnome-group:last-child { margin-bottom: 0; }
+.gnome-group__title,
+.gnome-group > legend {
+  display: block; margin: 0 0 var(--gnome-space-1); padding: 0;
+  font-size: var(--gnome-size); font-weight: 700;
+}
+.gnome-group__body { padding-left: var(--gnome-indent); }
+/* Deprecated etched frame (fig 6.30) — only for legacy look-alikes */
+.gnome-frame { margin: 0 0 var(--gnome-space-2); padding: var(--gnome-space-2); border: 0; box-shadow: var(--gnome-etched); }
+.gnome-frame > legend { padding: 0 3px; }
+
+/* ==========================================================================
+   Notebook (tabbed)
+   ========================================================================== */
+.gnome-notebook { min-width: 0; }
+.gnome-tabs { display: flex; flex-wrap: wrap; align-items: flex-end; padding-left: 2px; position: relative; z-index: 1; }
+.gnome-tab {
+  position: relative;
+  padding: 3px 8px 2px; margin: 2px 0 0 0; border: 0;
+  font: inherit; color: inherit; cursor: default;
+  background: var(--gnome-tab-inactive);
+  box-shadow: inset 1px 1px 0 var(--gnome-light), inset -1px 0 0 var(--gnome-dark), inset -2px 0 0 var(--gnome-mid);
+}
+.gnome-tab[aria-selected="true"] {
+  margin-top: 0; margin-left: -2px; margin-right: -2px; padding: 4px 10px 5px;
+  background: var(--gnome-bg); z-index: 2; margin-bottom: -2px;
+}
+.gnome-tab:first-child[aria-selected="true"] { margin-left: 0; }
+.gnome-tab:focus-visible { outline: none; }
+.gnome-tab:focus-visible > span { outline: var(--gnome-focus); outline-offset: 1px; }
+.gnome-tabpanel {
+  padding: var(--gnome-space-2);
+  background: var(--gnome-bg);
+  box-shadow: var(--gnome-raised);
+}
+.gnome-tabpanel[hidden] { display: none; }
+
+/* ==========================================================================
+   Lists / trees (GtkTreeView)
+   ========================================================================== */
+.gnome-list-wrap {
+  overflow: auto; max-width: 100%;
+  background: var(--gnome-base);
+  box-shadow: var(--gnome-sunken), inset -2px -2px 0 var(--gnome-bg);
+  padding: 2px;
+}
+.gnome-list { width: 100%; border-collapse: collapse; background: var(--gnome-base); }
+.gnome-list th {
+  padding: 2px 6px; text-align: left; font-weight: 400; white-space: nowrap;
+  background: var(--gnome-bg); box-shadow: var(--gnome-raised);
+}
+.gnome-list th[aria-sort]::after { content: ""; display: inline-block; margin-left: 6px; vertical-align: middle; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+.gnome-list th[aria-sort="ascending"]::after { border-bottom: 5px solid #000; }
+.gnome-list th[aria-sort="descending"]::after { border-top: 5px solid #000; }
+.gnome-list td { padding: 2px 6px; vertical-align: top; }
+.gnome-list tbody tr:nth-child(even) td { background: var(--gnome-row-alt); }
+.gnome-list tbody tr[aria-selected="true"] td { background: var(--gnome-sel); color: var(--gnome-sel-fg); }
+.gnome-list:not(:focus-within) tbody tr[aria-selected="true"] td { background: var(--gnome-sel-unfocused); color: #000; }
+.gnome-list tbody tr { cursor: default; }
+.gnome-list__num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gnome-expander {
+  display: inline-block; width: 12px; height: 12px; margin: 0 6px 0 0; padding: 0; border: 0; vertical-align: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M3.5 1.5l6 4.5-6 4.5z' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  cursor: default;
+}
+.gnome-expander[aria-expanded="true"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M1.5 3.5h9l-4.5 6z' fill='none' stroke='%23000'/%3E%3C/svg%3E"); }
+.gnome-expander:hover { filter: drop-shadow(0 0 1px #fff); }
+
+/* ==========================================================================
+   Progress, status bar, tooltip, separators
+   ========================================================================== */
+.gnome-progress {
+  display: block; width: 100%; height: 16px; padding: 2px;
+  background: var(--gnome-tab-inactive); box-shadow: var(--gnome-sunken-thin);
+}
+.gnome-progress__bar {
+  display: block; height: 100%;
+  background: repeating-linear-gradient(90deg, var(--gnome-progress) 0 8px, transparent 8px 10px);
+}
+.gnome-statusbar {
+  display: flex; gap: 2px; align-items: stretch;
+  padding: 2px 0 0;
+  font-size: var(--gnome-size);
+}
+.gnome-statusbar__cell {
+  flex: 0 0 auto; padding: 1px 6px; min-width: 0;
+  box-shadow: var(--gnome-sunken-thin);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gnome-statusbar__cell--grow { flex: 1 1 auto; }
+.gnome-statusbar__grip {
+  width: 14px; flex: none;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, var(--gnome-mid) 3px 4px, var(--gnome-light) 4px 5px) right bottom / 12px 12px no-repeat;
+}
+.gnome-sep { height: 2px; border: 0; margin: var(--gnome-space-2) 0; box-shadow: inset 0 1px 0 var(--gnome-mid), inset 0 -1px 0 var(--gnome-light); }
+.gnome-tooltip {
+  position: absolute; z-index: 90; padding: 2px 4px; max-width: 240px;
+  background: var(--gnome-tooltip); color: #000; border: 1px solid #000;
+  font-size: var(--gnome-size-small); pointer-events: none;
+}
+.gnome-tooltip[hidden] { display: none; }
+
+/* ==========================================================================
+   Alerts (fig 3.11–3.18)
+   ========================================================================== */
+dialog.gnome-alert,
+dialog.gnome-dialog {
+  padding: 0; border: 0; max-width: min(460px, calc(100% - 24px));
+  background: transparent; overflow: visible; color: var(--gnome-fg);
+}
+dialog.gnome-alert::backdrop,
+dialog.gnome-dialog::backdrop { background: rgba(0, 0, 0, 0.15); }
+dialog.gnome-alert .gnome-window,
+dialog.gnome-dialog .gnome-window { max-width: none; }
+.gnome-alert__titlebar .gnome-window__title { padding-right: 0; } /* alerts carry no title text (HIG 1.0 §3.4) */
+.gnome-alert__body {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr);
+  gap: 0 var(--gnome-space-2);
+  padding: var(--gnome-space-2);
+}
+.gnome-alert__icon { width: 48px; height: 48px; grid-row: span 2; }
+.gnome-alert__primary {
+  margin: 0 0 var(--gnome-space-2); font-size: var(--gnome-size-large); font-weight: 700; line-height: 1.25;
+}
+.gnome-alert__secondary { margin: 0; }
+.gnome-alert__body .gnome-buttons { grid-column: 1 / -1; margin-top: var(--gnome-space-4); }
+
+/* ==========================================================================
+   Content patterns
+   ========================================================================== */
+/* (c) Hero — h1 in the window body, facts in a property-style column */
+.gnome-hero {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+  gap: var(--gnome-space-3); align-items: start;
+}
+.gnome-hero__head { display: flex; align-items: center; gap: var(--gnome-space-2); margin-bottom: var(--gnome-space-1); }
+.gnome-hero__icon { width: 48px; height: 48px; flex: none; }
+.gnome-hero__title { margin: 0; font-size: var(--gnome-size-h1); font-weight: 700; line-height: 1.2; }
+.gnome-hero__lead { margin: 0 0 var(--gnome-space-2); }
+.gnome-hero__facts {
+  padding: var(--gnome-space-2);
+  background: var(--gnome-bg); box-shadow: var(--gnome-etched);
+}
+
+/* (a) Key–value rows — bold right-aligned labels, 12px gap (Properties window, fig 3.7) */
+.gnome-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--gnome-space-1) var(--gnome-space-2); margin: 0; }
+.gnome-kv dt { font-weight: 700; text-align: right; }
+.gnome-kv dt::after { content: ":"; }
+.gnome-kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* (b) Price list — list view rows; price at body size, right aligned */
+.gnome-pricelist { margin: 0; padding: 0; list-style: none; }
+.gnome-pricelist__head,
+.gnome-pricelist__row {
+  display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr) 8em;
+  gap: var(--gnome-space-2); padding: 3px 6px; align-items: baseline;
+}
+.gnome-pricelist__head { background: var(--gnome-bg); box-shadow: var(--gnome-raised); padding: 2px 6px; }
+.gnome-pricelist__row:nth-child(odd) { background: var(--gnome-row-alt); }
+.gnome-pricelist__name { font-weight: 700; margin: 0; font-size: var(--gnome-size); }
+.gnome-pricelist__desc { margin: 0; }
+.gnome-pricelist__price { font-size: var(--gnome-size); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* (d) Address */
+.gnome-address { font-style: normal; display: grid; gap: 2px; }
+.gnome-address a { color: #00009c; }
+
+/* Footer = statusbar-like strip at the bottom of the primary window */
+.gnome-footer { padding: 0 var(--gnome-space-2) var(--gnome-space-1); font-size: var(--gnome-size-small); color: #333; }
+
+/* ==========================================================================
+   Scrollbars (where the browser allows)
+   ========================================================================== */
+.gnome,
+.gnome * { scrollbar-color: var(--gnome-bg) var(--gnome-trough); }
+/* Chromium ignores ::-webkit-scrollbar once scrollbar-color is set, so keep the
+   colour fallback for Firefox only. */
+@supports selector(::-webkit-scrollbar) {
+  .gnome, .gnome * { scrollbar-color: auto; }
+}
+.gnome ::-webkit-scrollbar { width: var(--gnome-scroll-w); height: var(--gnome-scroll-w); background: var(--gnome-trough); }
+.gnome ::-webkit-scrollbar-track { background: var(--gnome-trough); box-shadow: inset 1px 1px 0 var(--gnome-scroll-mid), inset -1px -1px 0 var(--gnome-light); }
+.gnome ::-webkit-scrollbar-thumb { background: var(--gnome-bg); box-shadow: var(--gnome-raised); }
+.gnome ::-webkit-scrollbar-thumb:hover { background: var(--gnome-prelight); }
+.gnome ::-webkit-scrollbar-button:single-button { display: block; width: var(--gnome-scroll-w); height: var(--gnome-scroll-w); background-color: var(--gnome-bg); background-repeat: no-repeat; background-position: center; box-shadow: var(--gnome-raised); }
+.gnome ::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3.5 0L7 4H0z'/%3E%3C/svg%3E"); }
+.gnome ::-webkit-scrollbar-button:single-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z'/%3E%3C/svg%3E"); }
+.gnome ::-webkit-scrollbar-button:single-button:horizontal:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 3.5L4 0v7z'/%3E%3C/svg%3E"); }
+.gnome ::-webkit-scrollbar-button:single-button:horizontal:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 0l4 3.5L0 7z'/%3E%3C/svg%3E"); }
+.gnome ::-webkit-scrollbar-corner { background: var(--gnome-bg); }
+
+/* ==========================================================================
+   Responsive + accessibility
+   ========================================================================== */
+@media (max-width: 760px) {
+  .gnome-hero { grid-template-columns: minmax(0, 1fr); }
+  .gnome-desktop__stage { padding: 8px 6px; gap: 12px; }
+  .gnome-panel__launcher,
+  .gnome-panel__sep--wide { display: none; }
+  .gnome-workspaces { grid-template-columns: repeat(2, 20px); }
+}
+@media (max-width: 560px) {
+  .gnome-form { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .gnome-form > .gnome-label { margin-top: var(--gnome-space-1); }
+  .gnome-pricelist__head { display: none; }
+  .gnome-pricelist__row { grid-template-columns: minmax(0, 1fr) max-content; gap: 2px var(--gnome-space-2); }
+  .gnome-pricelist__desc { grid-column: 1 / -1; grid-row: 2; }
+  .gnome-toolbar__btn { min-width: 0; flex: 1 1 25%; }
+  .gnome-toolbar__sep, .gnome-toolbar__handle { display: none; }
+  .gnome-entry, .gnome-option { font-size: 16px; }
+  .gnome-window__title { margin-right: 30px; }
+  .gnome-window__title::after { right: -30px; width: 30px; }
+  .gnome-task { flex-basis: 0; flex-grow: 1; padding: 0 4px; }
+  .gnome-kv { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gnome * { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  .gnome-btn, .gnome-entry, .gnome-option, .gnome-tab, .gnome-window { border: 1px solid CanvasText; }
+}

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monarch Actuarial &amp; Ledger Systems — IBM CUA '91 Style Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Unprefixed classes are strictly page-level layout helpers for this demo */
+    .page-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .page-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .page-panel {
+      padding: 10px 12px;
+      background: var(--cua-surface-hi);
+      border: 1px solid var(--cua-bevel-shadow);
+      box-shadow: inset 1px 1px 0 var(--cua-bevel-light);
+    }
+    .page-panel__title {
+      margin: 0 0 8px;
+      font-size: var(--cua-text-sm);
+      font-weight: 700;
+    }
+    .page-note {
+      margin: 0;
+      font-size: var(--cua-text-sm);
+      color: var(--cua-ink-muted);
+    }
+    .page-window-actions {
+      padding-top: 10px;
+      border-top: 1px solid var(--cua-bevel-shadow);
+      box-shadow: inset 0 1px 0 var(--cua-bevel-light);
+    }
+    @media (max-width: 720px) {
+      .page-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="cua">
+  <main class="cua-workplace">
+    <!-- Workplace Desktop Object Strip (in-use hatching marks open notebook) -->
+    <nav class="cua-desktop-bar" aria-label="Workplace objects">
+      <button type="button" class="cua-icon cua-icon--in-use is-selected" data-open-tab="0">
+        <span class="cua-icon__glyph" aria-hidden="true">
+          <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+            <rect x="2" y="2" width="4" height="20" fill="#4a4a4a" stroke="#000000" stroke-width="1"/>
+            <rect x="22" y="4" width="4" height="5" fill="#000080" stroke="#000000" stroke-width="1"/>
+            <rect x="22" y="10" width="4" height="5" fill="#cccccc" stroke="#000000" stroke-width="1"/>
+            <line x1="8" y1="8" x2="19" y2="8" stroke="#000000" stroke-width="1.2"/>
+            <line x1="8" y1="12" x2="17" y2="12" stroke="#555555" stroke-width="1.2"/>
+            <line x1="8" y1="16" x2="18" y2="16" stroke="#555555" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="cua-icon__label">Practice Notebook</span>
+      </button>
+
+      <button type="button" class="cua-icon" data-open-tab="1">
+        <span class="cua-icon__glyph" aria-hidden="true">
+          <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+            <rect x="3" y="2" width="22" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+            <rect x="3" y="2" width="22" height="5" fill="#cccccc" stroke="#000000" stroke-width="1"/>
+            <line x1="6" y1="11" x2="22" y2="11" stroke="#000000" stroke-width="1.2"/>
+            <line x1="6" y1="15" x2="22" y2="15" stroke="#555555" stroke-width="1.2"/>
+            <line x1="16" y1="7" x2="16" y2="21" stroke="#000000" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="cua-icon__label">Fee Schedule</span>
+      </button>
+
+      <button type="button" class="cua-icon" data-open-tab="2">
+        <span class="cua-icon__glyph" aria-hidden="true">
+          <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+            <path d="M2 6H10L12 3H26V21H2V6Z" fill="#e6d69c" stroke="#000000" stroke-width="1.5"/>
+            <line x1="2" y1="9" x2="26" y2="9" stroke="#000000" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="cua-icon__label">Client Ledger</span>
+      </button>
+
+      <button type="button" class="cua-icon" id="toggle-theme-icon" aria-pressed="false">
+        <span class="cua-icon__glyph" aria-hidden="true">
+          <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+            <rect x="2" y="3" width="24" height="18" fill="#cccccc" stroke="#000000" stroke-width="1.5"/>
+            <rect x="5" y="6" width="8" height="12" fill="#000080" stroke="#000000" stroke-width="1"/>
+            <rect x="15" y="6" width="8" height="12" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="cua-icon__label">Palette: Color</span>
+      </button>
+    </nav>
+
+    <!-- Primary CUA Window -->
+    <section class="cua-window" aria-label="Monarch Actuarial and Ledger Systems workspace">
+      <div class="cua-window__inner">
+        <!-- Title Bar (Window Title is decorative Object-View label; single <h1> lives in .cua-hero__title) -->
+        <header class="cua-titlebar">
+          <div class="cua-menubar__group">
+            <button type="button" class="cua-sysmenu" id="sysmenu-btn" aria-haspopup="true" aria-expanded="false" aria-label="System menu">
+              <span class="cua-sysmenu__glyph" aria-hidden="true"></span>
+            </button>
+            <ul class="cua-menu" id="sysmenu-list" role="menu" hidden>
+              <li role="none"><button type="button" class="cua-menu__item is-disabled" role="menuitem" disabled><span><u class="cua-mnem">R</u>estore</span><span class="cua-menu__shortcut">Alt+F5</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="info" data-msg="Drag or size any primary window from its 4-pixel CUA border frame."><span><u class="cua-mnem">M</u>ove</span><span class="cua-menu__shortcut">Alt+F7</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="info" data-msg="Window sizing adjusts column widths and notebook page framing automatically."><span><u class="cua-mnem">S</u>ize</span><span class="cua-menu__shortcut">Alt+F8</span></button></li>
+              <li role="none"><hr class="cua-menu__sep"></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="toggle-theme"><span>Switch <u class="cua-mnem">p</u>alette</span><span class="cua-menu__shortcut">Ctrl+P</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="help"><span><u class="cua-mnem">W</u>indow help</span><span class="cua-menu__shortcut">F1</span></button></li>
+            </ul>
+          </div>
+
+          <div class="cua-titlebar__main">
+            <span class="cua-titlebar__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="1" y="1" width="14" height="14" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+                <rect x="1" y="1" width="3" height="14" fill="#808080"/>
+                <line x1="6" y1="5" x2="13" y2="5" stroke="#000080" stroke-width="1.5"/>
+                <line x1="6" y1="8" x2="12" y2="8" stroke="#000000" stroke-width="1"/>
+                <line x1="6" y1="11" x2="13" y2="11" stroke="#000000" stroke-width="1"/>
+              </svg>
+            </span>
+            <div class="cua-titlebar__title" id="window-title">Monarch Actuarial &amp; Ledger Systems - Practice Notebook</div>
+          </div>
+
+          <div class="cua-winbtns">
+            <button type="button" class="cua-winbtn cua-winbtn--min" aria-label="Minimize window" data-action="info" data-msg="The Practice Notebook stays open on the Workplace desktop while you review schedules."></button>
+            <button type="button" class="cua-winbtn cua-winbtn--max" aria-label="Maximize window" data-action="info" data-msg="This primary window is already displayed at full desktop column width."></button>
+          </div>
+        </header>
+
+        <!-- Action Bar / Menu Bar -->
+        <nav class="cua-menubar" aria-label="Action bar">
+          <div class="cua-menubar__group">
+            <button type="button" class="cua-menubar__item" aria-haspopup="true" aria-expanded="false"><u class="cua-mnem">P</u>ractice</button>
+            <ul class="cua-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-open-tab="0"><span><u class="cua-mnem">O</u>verview page</span><span class="cua-menu__shortcut">Alt+1</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-open-tab="3"><span><u class="cua-mnem">N</u>ew engagement inquiry…</span><span class="cua-menu__shortcut">Ctrl+N</span></button></li>
+              <li role="none"><hr class="cua-menu__sep"></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="print"><span><u class="cua-mnem">P</u>rint practice summary…</span><span class="cua-menu__shortcut">Ctrl+P</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item is-disabled" role="menuitem" disabled><span><u class="cua-mnem">E</u>xport XBRL ledger</span><span class="cua-menu__shortcut">Ctrl+E</span></button></li>
+            </ul>
+          </div>
+
+          <div class="cua-menubar__group">
+            <button type="button" class="cua-menubar__item" aria-haspopup="true" aria-expanded="false"><u class="cua-mnem">E</u>dit</button>
+            <ul class="cua-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="cua-menu__item is-disabled" role="menuitem" disabled><span><u class="cua-mnem">U</u>ndo</span><span class="cua-menu__shortcut">Alt+Bksp</span></button></li>
+              <li role="none"><hr class="cua-menu__sep"></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-open-tab="3"><span><u class="cua-mnem">F</u>ocus inquiry form</span><span class="cua-menu__shortcut">Ctrl+I</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="reset-form"><span><u class="cua-mnem">R</u>eset inquiry fields</span></button></li>
+            </ul>
+          </div>
+
+          <div class="cua-menubar__group">
+            <button type="button" class="cua-menubar__item" aria-haspopup="true" aria-expanded="false"><u class="cua-mnem">V</u>iew</button>
+            <ul class="cua-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-open-tab="1"><span><u class="cua-mnem">F</u>ee schedule</span><span class="cua-menu__shortcut">Alt+2</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-ledger-view="details"><span>Ledger — <u class="cua-mnem">D</u>etails view</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-ledger-view="tree"><span>Ledger — <u class="cua-mnem">T</u>ree view</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-ledger-view="icons"><span>Ledger — <u class="cua-mnem">I</u>con view</span></button></li>
+            </ul>
+          </div>
+
+          <div class="cua-menubar__group">
+            <button type="button" class="cua-menubar__item" aria-haspopup="true" aria-expanded="false"><u class="cua-mnem">O</u>ptions</button>
+            <ul class="cua-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="toggle-theme"><span>Toggle <u class="cua-mnem">1</u>993 monochrome book theme</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="warn"><span>Check <u class="cua-mnem">f</u>iling deadline notice…</span></button></li>
+            </ul>
+          </div>
+
+          <div class="cua-menubar__group">
+            <button type="button" class="cua-menubar__item" aria-haspopup="true" aria-expanded="false"><u class="cua-mnem">H</u>elp</button>
+            <ul class="cua-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="help"><span><u class="cua-mnem">G</u>eneral help</span><span class="cua-menu__shortcut">F1</span></button></li>
+              <li role="none"><button type="button" class="cua-menu__item" role="menuitem" data-action="info" data-msg="Monarch Actuarial & Ledger Systems — Independent Enrolled Actuaries & CPAs, White Plains, NY. Est. 1991."><span><u class="cua-mnem">P</u>roduct information</span></button></li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Status Area (Fig. 142) -->
+        <div class="cua-status" aria-live="polite">
+          <span>White Plains, NY · Independent Enrolled Actuaries &amp; Statutory CPAs</span>
+          <span id="status-right">FY 2026 Engagement Desk · 4 notebook sections</span>
+        </div>
+
+        <!-- Client Area -->
+        <div class="cua-client">
+          <!-- Pattern (c): Hero / Site Header with Side Facts -->
+          <header class="cua-hero">
+            <div>
+              <p class="cua-hero__eyebrow">Chartered Advisory · Westchester County, NY</p>
+              <h1 class="cua-hero__title">Monarch Actuarial &amp; Ledger Systems</h1>
+              <p class="cua-hero__lead">
+                Independent pension valuations, statutory reserve certification, and municipal ledger audits
+                prepared with auditable workpapers for boards, trustees, and corporate controllers.
+              </p>
+            </div>
+            <aside class="cua-hero__facts" aria-label="Practice hours and desk credentials">
+              <h2 class="cua-hero__facts-title">Practice Desk</h2>
+              <dl class="cua-kv">
+                <div class="cua-kv__row">
+                  <dt class="cua-kv__key">Office hours</dt>
+                  <dd class="cua-kv__val">Mon–Fri, 08:30–17:30 ET</dd>
+                </div>
+                <div class="cua-kv__row">
+                  <dt class="cua-kv__key">Direct desk</dt>
+                  <dd class="cua-kv__val"><a href="tel:+19145550148">+1 (914) 555-0148</a></dd>
+                </div>
+                <div class="cua-kv__row">
+                  <dt class="cua-kv__key">Credentials</dt>
+                  <dd class="cua-kv__val">EA, FSA, NY-Licensed CPA</dd>
+                </div>
+              </dl>
+            </aside>
+          </header>
+
+          <!-- Centerpiece: IBM CUA '91 Notebook Control -->
+          <div class="cua-notebook" id="practice-notebook">
+            <div class="cua-notebook__spine" aria-hidden="true"></div>
+
+            <div class="cua-notebook__sheet">
+              <!-- Page 1: Overview -->
+              <section class="cua-notebook__page" id="nb-panel-0" role="tabpanel" aria-labelledby="nb-tab-0">
+                <h2 class="cua-notebook__heading">Practice Overview &amp; Valuation Standards</h2>
+                <p class="page-note">
+                  Select a core practice discipline from the value set below to inspect methodology notes,
+                  or adjust the reserve confidence slider to review our standard stochastic stress band.
+                </p>
+
+                <div class="page-grid-2">
+                  <!-- Pattern (a): Key-value rows -->
+                  <div class="page-panel">
+                    <h3 class="page-panel__title">Practice Profile</h3>
+                    <dl class="cua-kv">
+                      <div class="cua-kv__row">
+                        <dt class="cua-kv__key">Founded</dt>
+                        <dd class="cua-kv__val">1991, White Plains, NY</dd>
+                      </div>
+                      <div class="cua-kv__row">
+                        <dt class="cua-kv__key">Standards</dt>
+                        <dd class="cua-kv__val">ASC 715, GASB 68/75, ERISA</dd>
+                      </div>
+                      <div class="cua-kv__row">
+                        <dt class="cua-kv__key">Turnaround</dt>
+                        <dd class="cua-kv__val">15 business days standard</dd>
+                      </div>
+                      <div class="cua-kv__row">
+                        <dt class="cua-kv__key">Workpapers</dt>
+                        <dd class="cua-kv__val">Full reproducible ledger pack</dd>
+                      </div>
+                      <div class="cua-kv__row">
+                        <dt class="cua-kv__key">Filing window</dt>
+                        <dd class="cua-kv__val">Jan 15 – Oct 15 (Form 5500)</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <!-- CUA Value Set (Fig. 53) -->
+                  <div class="page-stack">
+                    <div class="page-panel">
+                      <h3 class="page-panel__title">Practice Focus (Value Set)</h3>
+                      <div class="cua-valueset" role="group" aria-label="Practice discipline selector">
+                        <button type="button" class="cua-valueset__cell" aria-pressed="true" data-focus="Defined-benefit pension valuations, Schedule SB sign-off, and minimum required contribution schedules.">
+                          <span class="cua-valueset__code">DB-715</span>
+                          <span>Pension Valuation</span>
+                        </button>
+                        <button type="button" class="cua-valueset__cell" aria-pressed="false" data-focus="Municipal &amp; school district post-employment benefit (OPEB) valuations under GASB 75.">
+                          <span class="cua-valueset__code">GASB-75</span>
+                          <span>Municipal OPEB</span>
+                        </button>
+                        <button type="button" class="cua-valueset__cell" aria-pressed="false" data-focus="Independent general-ledger audit, fund reconciliation, and statutory footnote verification.">
+                          <span class="cua-valueset__code">GL-AUD</span>
+                          <span>Statutory Audit</span>
+                        </button>
+                        <button type="button" class="cua-valueset__cell" aria-pressed="false" data-focus="Loss reserve certification and tail-risk modeling for single-parent captive insurers.">
+                          <span class="cua-valueset__code">CAP-RES</span>
+                          <span>Captive Reserve</span>
+                        </button>
+                      </div>
+                      <p class="page-note" id="focus-readout" style="margin-top:8px;">
+                        Defined-benefit pension valuations, Schedule SB sign-off, and minimum required contribution schedules.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CUA Slider (Fig. 55) -->
+                <div class="cua-slider" style="margin-top:12px;">
+                  <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+                    <label for="confidence-slider" style="font-size:13px;font-weight:600;">Reserve <u class="cua-mnem">c</u>onfidence interval (stochastic stress band)</label>
+                    <strong id="confidence-readout" style="font-family:var(--cua-mono);font-size:13px;">95% · Recommended fiduciary band</strong>
+                  </div>
+                  <div class="cua-slider__bar">
+                    <input type="range" id="confidence-slider" class="cua-slider__input" min="85" max="99" step="1" value="95">
+                    <div class="cua-notebook__arrows" aria-label="Slider increment buttons">
+                      <button type="button" class="cua-notebook__arrow" id="slider-dec" aria-label="Decrease confidence interval">◂</button>
+                      <button type="button" class="cua-notebook__arrow" id="slider-inc" aria-label="Increase confidence interval">▸</button>
+                    </div>
+                  </div>
+                  <div class="cua-slider__ticks" aria-hidden="true">
+                    <span>85%</span>
+                    <span>90%</span>
+                    <span>95%</span>
+                    <span>99%</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Page 2: Fee Schedule -->
+              <section class="cua-notebook__page" id="nb-panel-1" role="tabpanel" aria-labelledby="nb-tab-1" hidden>
+                <h2 class="cua-notebook__heading">Standard Engagement Fee Schedule (FY 2026)</h2>
+                <p class="page-note" style="margin-bottom:10px;">
+                  Fixed-fee schedules include signed actuarial opinion, reconciliation workbook, and one trustee briefing.
+                </p>
+
+                <!-- Pattern (b): Price List (body-size prices, never caption size) -->
+                <ul class="cua-pricelist">
+                  <li class="cua-pricelist__item">
+                    <div class="cua-pricelist__head">
+                      <span class="cua-pricelist__name">Annual Defined-Benefit Valuation &amp; Schedule SB</span>
+                      <span class="cua-pricelist__price">$4,800</span>
+                    </div>
+                    <p class="cua-pricelist__desc">Full participant census reconciliation, funding target calculation, and enrolled actuary certification (up to 150 lives).</p>
+                  </li>
+                  <li class="cua-pricelist__item">
+                    <div class="cua-pricelist__head">
+                      <span class="cua-pricelist__name">GASB 75 Municipal OPEB Biennial Valuation</span>
+                      <span class="cua-pricelist__price">$7,250</span>
+                    </div>
+                    <p class="cua-pricelist__desc">Discount-rate sensitivity tables, deferred inflow/outflow schedules, and audit-ready municipal footnote package.</p>
+                  </li>
+                  <li class="cua-pricelist__item">
+                    <div class="cua-pricelist__head">
+                      <span class="cua-pricelist__name">Statutory General Ledger &amp; Reserve Audit</span>
+                      <span class="cua-pricelist__price">$11,400</span>
+                    </div>
+                    <p class="cua-pricelist__desc">Complete trial-balance review, inter-fund control testing, and independent CPA examination report.</p>
+                  </li>
+                  <li class="cua-pricelist__item">
+                    <div class="cua-pricelist__head">
+                      <span class="cua-pricelist__name">Interim Roll-Forward &amp; Quarterly Disclosure</span>
+                      <span class="cua-pricelist__price">$2,900</span>
+                    </div>
+                    <p class="cua-pricelist__desc">Mid-year ASC 715 net periodic benefit cost update and mark-to-market ledger entry memo.</p>
+                  </li>
+                  <li class="cua-pricelist__item">
+                    <div class="cua-pricelist__head">
+                      <span class="cua-pricelist__name">Advisory &amp; Regulatory Examination Support</span>
+                      <span class="cua-pricelist__price">$325 / hr</span>
+                    </div>
+                    <p class="cua-pricelist__desc">IRS/DOL plan examination representation, M&amp;A pension due diligence, and board testimony.</p>
+                  </li>
+                </ul>
+
+                <!-- Spin Button + Drop-Down Combination Box Estimator -->
+                <div class="page-panel" style="margin-top:12px;">
+                  <h3 class="page-panel__title">Scope Estimator</h3>
+                  <div class="cua-form">
+                    <div class="cua-field-row">
+                      <label class="cua-label" for="est-standard">Reporting <u class="cua-mnem">s</u>tandard</label>
+                      <div class="cua-control-col">
+                        <div class="cua-combo">
+                          <select id="est-standard" class="cua-combo__select">
+                            <option value="4800">ASC 715 / ERISA Form 5500</option>
+                            <option value="7250">GASB 68 / GASB 75 Municipal</option>
+                            <option value="11400">NAIC Statutory Reserve &amp; Audit</option>
+                          </select>
+                          <span class="cua-combo__btn" aria-hidden="true"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cua-field-row">
+                      <label class="cua-label" for="est-lives">Plan <u class="cua-mnem">p</u>articipants</label>
+                      <div class="cua-control-col">
+                        <div class="cua-spin">
+                          <input type="number" id="est-lives" class="cua-field cua-spin__input" value="120" min="10" max="5000" step="10">
+                          <div class="cua-spin__btns">
+                            <button type="button" class="cua-spin__btn" data-spin-target="est-lives" data-spin-step="25" aria-label="Increase participants">▲</button>
+                            <button type="button" class="cua-spin__btn" data-spin-target="est-lives" data-spin-step="-25" aria-label="Decrease participants">▼</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p style="margin:10px 0 0;font-size:13px;">
+                    Indicative annual engagement estimate: <strong id="est-total" style="font-family:var(--cua-mono);font-size:14px;">$4,800</strong>
+                  </p>
+                </div>
+              </section>
+
+              <!-- Page 3: Ledger & Container Views -->
+              <section class="cua-notebook__page" id="nb-panel-2" role="tabpanel" aria-labelledby="nb-tab-2" hidden>
+                <div class="cua-viewbar">
+                  <h2 class="cua-notebook__heading" style="margin:0;border:0;padding:0;">Client Ledger — Container Views</h2>
+                  <div class="cua-btnrow" role="group" aria-label="Container view mode">
+                    <button type="button" class="cua-btn cua-btn--sm cua-btn--default" data-ledger-view="details"><u class="cua-mnem">D</u>etails</button>
+                    <button type="button" class="cua-btn cua-btn--sm" data-ledger-view="tree"><u class="cua-mnem">T</u>ree</button>
+                    <button type="button" class="cua-btn cua-btn--sm" data-ledger-view="icons"><u class="cua-mnem">I</u>cons</button>
+                  </div>
+                </div>
+
+                <!-- Details View (Fig. 33 & Fig. 142) -->
+                <div id="ledger-details" class="cua-scrollpane">
+                  <table class="cua-details">
+                    <thead>
+                      <tr>
+                        <th scope="col">Deliverable Object</th>
+                        <th scope="col">Standard</th>
+                        <th scope="col">Cycle</th>
+                        <th scope="col" style="text-align:right;">Fee Tier</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="cua-details__row is-selected" tabindex="0" data-info="Schedule SB Valuation Pack — Certified funding target and minimum contribution report for ERISA filings.">
+                        <td>Schedule SB Valuation Pack</td>
+                        <td>ERISA / IRC 430</td>
+                        <td>Annual</td>
+                        <td class="cua-details__num">$4,800</td>
+                      </tr>
+                      <tr class="cua-details__row" tabindex="0" data-info="Municipal OPEB Footnote Ledger — Full GASB 75 sensitivity schedules and municipal audit workpapers.">
+                        <td>Municipal OPEB Footnote Ledger</td>
+                        <td>GASB 75</td>
+                        <td>Biennial</td>
+                        <td class="cua-details__num">$7,250</td>
+                      </tr>
+                      <tr class="cua-details__row" tabindex="0" data-info="Statutory Trial Balance Audit — Independent verification of reserve liabilities and fund reconciliations.">
+                        <td>Statutory Trial Balance Audit</td>
+                        <td>US GAAP / NAIC</td>
+                        <td>Annual</td>
+                        <td class="cua-details__num">$11,400</td>
+                      </tr>
+                      <tr class="cua-details__row" tabindex="0" data-info="Quarterly Net Periodic Cost Memo — Roll-forward of pension expense for controller close.">
+                        <td>Quarterly Net Periodic Cost Memo</td>
+                        <td>ASC 715</td>
+                        <td>Quarterly</td>
+                        <td class="cua-details__num">$2,900</td>
+                      </tr>
+                      <tr class="cua-details__row" tabindex="0" data-info="Captive Loss Reserve Opinion — Statement of Actuarial Opinion for single-parent captive domiciles.">
+                        <td>Captive Loss Reserve Opinion</td>
+                        <td>NAIC SAO</td>
+                        <td>Annual</td>
+                        <td class="cua-details__num">$8,600</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Tree View -->
+                <div id="ledger-tree" class="cua-scrollpane" hidden>
+                  <ul class="cua-tree">
+                    <li class="cua-tree__branch">
+                      <button type="button" class="cua-tree__toggle" aria-expanded="true">
+                        <span class="cua-tree__box" aria-hidden="true">-</span>
+                        <span>FY 2026 Actuarial Workpapers</span>
+                      </button>
+                      <ul class="cua-tree__children">
+                        <li class="cua-tree__leaf">Schedule_SB_Valuation_2026.rpt — ERISA / IRC 430</li>
+                        <li class="cua-tree__leaf">ASC715_Quarterly_Rollforward.wks — Corporate Pension</li>
+                        <li class="cua-tree__leaf">GASB75_Westchester_OPEB.rpt — Municipal Trust</li>
+                      </ul>
+                    </li>
+                    <li class="cua-tree__branch">
+                      <button type="button" class="cua-tree__toggle" aria-expanded="true">
+                        <span class="cua-tree__box" aria-hidden="true">-</span>
+                        <span>Statutory Ledger &amp; Audit Exhibits</span>
+                      </button>
+                      <ul class="cua-tree__children">
+                        <li class="cua-tree__leaf">Trial_Balance_Reconciliation.ldg — Audited Fund Ledger</li>
+                        <li class="cua-tree__leaf">Captive_SAO_Certificate.doc — Signed Actuarial Opinion</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Icon View -->
+                <div id="ledger-icons" class="cua-scrollpane" hidden>
+                  <div class="cua-iconview">
+                    <button type="button" class="cua-icon cua-icon--in-use is-selected" data-info="Schedule SB Valuation Pack is open for FY 2026 review.">
+                      <span class="cua-icon__glyph" aria-hidden="true">
+                        <svg width="26" height="24" viewBox="0 0 26 24" fill="none"><rect x="3" y="2" width="20" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/><line x1="6" y1="8" x2="20" y2="8" stroke="#000080" stroke-width="1.5"/><line x1="6" y1="12" x2="18" y2="12" stroke="#000"/><line x1="6" y1="16" x2="16" y2="16" stroke="#000"/></svg>
+                      </span>
+                      <span class="cua-icon__label">Schedule SB</span>
+                    </button>
+                    <button type="button" class="cua-icon" data-info="GASB 75 OPEB schedules for county and municipal plans.">
+                      <span class="cua-icon__glyph" aria-hidden="true">
+                        <svg width="26" height="24" viewBox="0 0 26 24" fill="none"><path d="M2 6H10L12 3H24V21H2V6Z" fill="#e6d69c" stroke="#000" stroke-width="1.5"/></svg>
+                      </span>
+                      <span class="cua-icon__label">GASB 75 Folder</span>
+                    </button>
+                    <button type="button" class="cua-icon" data-info="Audited statutory trial balance and ledger notes.">
+                      <span class="cua-icon__glyph" aria-hidden="true">
+                        <svg width="26" height="24" viewBox="0 0 26 24" fill="none"><rect x="3" y="2" width="20" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/><line x1="3" y1="7" x2="23" y2="7" stroke="#000"/><line x1="13" y1="7" x2="13" y2="22" stroke="#000"/></svg>
+                      </span>
+                      <span class="cua-icon__label">Trial Balance</span>
+                    </button>
+                    <button type="button" class="cua-icon" data-info="Captive insurer reserve opinion archive.">
+                      <span class="cua-icon__glyph" aria-hidden="true">
+                        <svg width="26" height="24" viewBox="0 0 26 24" fill="none"><rect x="3" y="2" width="20" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/><circle cx="13" cy="12" r="5" fill="#cccccc" stroke="#000"/></svg>
+                      </span>
+                      <span class="cua-icon__label">Captive SAO</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Page 4: Inquiry & Contact (Patterns d, e, f) -->
+              <section class="cua-notebook__page" id="nb-panel-3" role="tabpanel" aria-labelledby="nb-tab-3" hidden>
+                <h2 class="cua-notebook__heading">Engagement Inquiry &amp; Office Directory</h2>
+
+                <div class="page-grid-2" style="margin-top:0;margin-bottom:14px;">
+                  <!-- Pattern (d): Semantic <address> with full selectable tel:/mailto: -->
+                  <div class="page-panel">
+                    <h3 class="page-panel__title">White Plains Office</h3>
+                    <address class="cua-address" style="padding:0;border:0;box-shadow:none;background:transparent;">
+                      <strong class="cua-address__line">Monarch Actuarial &amp; Ledger Systems</strong>
+                      <span class="cua-address__line">445 Hamilton Avenue, Suite 904</span>
+                      <span class="cua-address__line">White Plains, NY 10601</span>
+                      <span class="cua-address__line">Telephone: <a href="tel:+19145550148">+1 (914) 555-0148</a></span>
+                      <span class="cua-address__line">Electronic mail: <a href="mailto:desk@monarchactuarial.example">desk@monarchactuarial.example</a></span>
+                    </address>
+                  </div>
+                  <div class="page-panel">
+                    <h3 class="page-panel__title">Intake Protocol</h3>
+                    <p class="page-note">
+                      Submit initial plan details below. An enrolled actuary responds within one business day
+                      with a fixed-fee engagement letter and secure census transfer instructions.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Patterns (e) & (f): Required fields, validation errors, option groups -->
+                <form class="cua-form" id="inquiry-form" novalidate>
+                  <p class="cua-req-legend"><span class="cua-req" aria-hidden="true">*</span> Required field</p>
+
+                  <div class="cua-field-row">
+                    <label class="cua-label" for="org-name"><u class="cua-mnem">O</u>rganization name <span class="cua-req" aria-hidden="true">*</span></label>
+                    <div class="cua-control-col">
+                      <input type="text" id="org-name" name="orgName" class="cua-field cua-field--on-page" required aria-describedby="org-name-err" placeholder="e.g., Hudson Valley Transit Authority">
+                      <p class="cua-error" id="org-name-err" role="alert" hidden>! Enter the plan sponsor or organization name before submitting.</p>
+                    </div>
+                  </div>
+
+                  <div class="cua-field-row">
+                    <label class="cua-label" for="contact-email">Contact <u class="cua-mnem">e</u>mail <span class="cua-req" aria-hidden="true">*</span></label>
+                    <div class="cua-control-col">
+                      <input type="email" id="contact-email" name="contactEmail" class="cua-field cua-field--on-page" required aria-invalid="true" aria-describedby="contact-email-err" value="controller@">
+                      <p class="cua-error" id="contact-email-err" role="alert">! Enter a complete email address (for example, name@organization.org).</p>
+                    </div>
+                  </div>
+
+                  <div class="cua-field-row">
+                    <label class="cua-label" for="filing-date">Target <u class="cua-mnem">f</u>iling date <span class="cua-req" aria-hidden="true">*</span></label>
+                    <div class="cua-control-col">
+                      <input type="date" id="filing-date" name="filingDate" class="cua-field cua-field--on-page" required aria-describedby="filing-date-err" value="2026-07-31">
+                      <p class="cua-error" id="filing-date-err" role="alert" hidden>! Choose a target valuation or filing date.</p>
+                    </div>
+                  </div>
+
+                  <!-- Pattern (f): Option group (Radio buttons) with enforced bottom gap -->
+                  <fieldset class="cua-optgroup">
+                    <legend class="cua-optgroup__legend">Engagement scope</legend>
+                    <div class="cua-optgroup__list">
+                      <label class="cua-radio"><input type="radio" name="scope" value="valuation" checked><span>Annual actuarial <u class="cua-mnem">v</u>aluation</span></label>
+                      <label class="cua-radio"><input type="radio" name="scope" value="audit"><span>Statutory ledger <u class="cua-mnem">a</u>udit</span></label>
+                      <label class="cua-radio"><input type="radio" name="scope" value="advisory"><span>Independent <u class="cua-mnem">r</u>eview &amp; advisory</span></label>
+                    </div>
+                  </fieldset>
+
+                  <!-- Pattern (f): Option group (Check boxes) with enforced bottom gap -->
+                  <fieldset class="cua-optgroup">
+                    <legend class="cua-optgroup__legend">Included deliverables</legend>
+                    <div class="cua-optgroup__list">
+                      <label class="cua-check"><input type="checkbox" name="deliv" value="sb" checked><span>Signed Schedule SB / actuarial opinion</span></label>
+                      <label class="cua-check"><input type="checkbox" name="deliv" value="briefing" checked><span>Board or trustee briefing memorandum</span></label>
+                      <label class="cua-check"><input type="checkbox" name="deliv" value="workpapers"><span>Reproducible ledger workpaper archive</span></label>
+                    </div>
+                  </fieldset>
+
+                  <div class="cua-field-row">
+                    <label class="cua-label" for="notes">Additional <u class="cua-mnem">n</u>otes</label>
+                    <div class="cua-control-col">
+                      <textarea id="notes" name="notes" rows="2" class="cua-field cua-field--on-page" placeholder="Plan type, prior actuary transition, or audit committee schedule…"></textarea>
+                    </div>
+                  </div>
+
+                  <!-- Page-level push buttons (inside notebook page per CUA p. 364, left-aligned per p. 402) -->
+                  <div class="cua-btnrow" style="margin-top:4px;">
+                    <button type="submit" class="cua-btn cua-btn--default"><u class="cua-mnem">S</u>ubmit inquiry</button>
+                    <button type="reset" class="cua-btn"><u class="cua-mnem">R</u>eset</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- CUA Notebook Footer: Page N of 4 + Turn Arrows (Fig. 58) -->
+              <footer class="cua-notebook__footer">
+                <span class="cua-notebook__section-note" id="nb-section-label">Section: Overview</span>
+                <div class="cua-notebook__pager">
+                  <span id="nb-page-counter">Page 1 of 4</span>
+                  <div class="cua-notebook__arrows">
+                    <button type="button" class="cua-notebook__arrow" id="nb-prev" aria-label="Previous notebook page" disabled>◀</button>
+                    <button type="button" class="cua-notebook__arrow" id="nb-next" aria-label="Next notebook page">▶</button>
+                  </div>
+                </div>
+              </footer>
+            </div>
+
+            <!-- Right-Side Protruding CUA Notebook Tabs -->
+            <div class="cua-notebook__tabs" role="tablist" aria-label="Practice Notebook sections">
+              <button type="button" class="cua-notebook__tab" id="nb-tab-0" role="tab" aria-selected="true" aria-controls="nb-panel-0" data-tab-index="0"><span><u class="cua-mnem">O</u>verview</span></button>
+              <button type="button" class="cua-notebook__tab" id="nb-tab-1" role="tab" aria-selected="false" aria-controls="nb-panel-1" data-tab-index="1"><span><u class="cua-mnem">F</u>ee Schedule</span></button>
+              <button type="button" class="cua-notebook__tab" id="nb-tab-2" role="tab" aria-selected="false" aria-controls="nb-panel-2" data-tab-index="2"><span><u class="cua-mnem">L</u>edger &amp; Views</span></button>
+              <button type="button" class="cua-notebook__tab" id="nb-tab-3" role="tab" aria-selected="false" aria-controls="nb-panel-3" data-tab-index="3"><span><u class="cua-mnem">I</u>nquiry &amp; Contact</span></button>
+            </div>
+          </div>
+
+          <!-- Window-level Push Buttons outside the Notebook (CUA Ref. p. 364 & p. 402: left-justified) -->
+          <div class="cua-btnrow page-window-actions">
+            <button type="button" class="cua-btn cua-btn--default" data-open-tab="3"><u class="cua-mnem">R</u>equest consultation…</button>
+            <button type="button" class="cua-btn" data-action="print"><u class="cua-mnem">P</u>rint summary…</button>
+            <button type="button" class="cua-btn" data-action="help"><u class="cua-mnem">H</u>elp</button>
+          </div>
+        </div>
+
+        <!-- Information Area (CUA Fig. 142, p. 501) -->
+        <div class="cua-infoarea" aria-live="polite">
+          <span id="info-area-text">Select a notebook tab on the right, or press F1 for practice help.</span>
+          <span style="font-family:var(--cua-mono);">CUA '91 · Alt+Mnemonic</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workplace Footer -->
+    <footer class="cua-footer">
+      <span>© 2026 Monarch Actuarial &amp; Ledger Systems · White Plains, NY</span>
+      <span>Inspired by IBM SAA CUA (1993). Direct desk: <a href="tel:+19145550148">+1 (914) 555-0148</a> · <a href="mailto:desk@monarchactuarial.example">desk@monarchactuarial.example</a></span>
+    </footer>
+  </main>
+
+  <!-- CUA Message Window (<dialog>, Figs. 145–146) -->
+  <dialog class="cua-dialog" id="cua-msgbox" aria-labelledby="msgbox-title">
+    <div class="cua-window__inner">
+      <header class="cua-titlebar">
+        <button type="button" class="cua-sysmenu" id="msgbox-sys-close" aria-label="Close message window">
+          <span class="cua-sysmenu__glyph" aria-hidden="true"></span>
+        </button>
+        <div class="cua-titlebar__main">
+          <h2 class="cua-titlebar__title" id="msgbox-title">Practice Notebook - Information</h2>
+        </div>
+      </header>
+      <div class="cua-dialog__body">
+        <span class="cua-msgicon cua-msgicon--info" id="msgbox-icon" aria-hidden="true">i</span>
+        <p class="cua-dialog__text" id="msgbox-text">Use the right-side divider tabs or page-turn arrows to review practice schedules.</p>
+      </div>
+      <form method="dialog" class="cua-dialog__actions">
+        <div class="cua-btnrow">
+          <button type="submit" class="cua-btn cua-btn--default" value="ok"><u class="cua-mnem">O</u>K</button>
+          <button type="submit" class="cua-btn" value="cancel" id="msgbox-cancel" hidden><u class="cua-mnem">C</u>ancel</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".cua-notebook__tab"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll(".cua-notebook__page"));
+      var prevBtn = document.getElementById("nb-prev");
+      var nextBtn = document.getElementById("nb-next");
+      var pageCounter = document.getElementById("nb-page-counter");
+      var sectionLabel = document.getElementById("nb-section-label");
+      var infoText = document.getElementById("info-area-text");
+      var windowTitle = document.getElementById("window-title");
+      var tabNames = ["Overview", "Fee Schedule", "Ledger & Views", "Inquiry & Contact"];
+      var activeTab = 0;
+
+      function setInfo(msg) {
+        if (infoText) infoText.textContent = msg;
+      }
+
+      function selectTab(index) {
+        activeTab = Math.max(0, Math.min(tabs.length - 1, index));
+        tabs.forEach(function (t, i) {
+          t.setAttribute("aria-selected", i === activeTab ? "true" : "false");
+        });
+        panels.forEach(function (p, i) {
+          p.hidden = i !== activeTab;
+        });
+        pageCounter.textContent = "Page " + (activeTab + 1) + " of " + tabs.length;
+        sectionLabel.textContent = "Section: " + tabNames[activeTab];
+        windowTitle.textContent = "Monarch Actuarial & Ledger Systems - " + tabNames[activeTab];
+        prevBtn.disabled = activeTab === 0;
+        nextBtn.disabled = activeTab === tabs.length - 1;
+
+        document.querySelectorAll(".cua-desktop-bar .cua-icon[data-open-tab]").forEach(function (ic) {
+          var matches = Number(ic.getAttribute("data-open-tab")) === activeTab;
+          ic.classList.toggle("is-selected", matches);
+        });
+        setInfo("Viewing " + tabNames[activeTab] + " (Page " + (activeTab + 1) + " of " + tabs.length + ").");
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () { selectTab(i); });
+      });
+      prevBtn.addEventListener("click", function () { selectTab(activeTab - 1); });
+      nextBtn.addEventListener("click", function () { selectTab(activeTab + 1); });
+
+      document.querySelectorAll("[data-open-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectTab(Number(btn.getAttribute("data-open-tab")));
+          closeAllMenus();
+        });
+      });
+
+      /* ---- Pull-down menus ---- */
+      var menuTriggers = Array.prototype.slice.call(document.querySelectorAll(".cua-menubar__item, #sysmenu-btn"));
+      function closeAllMenus() {
+        menuTriggers.forEach(function (b) {
+          b.setAttribute("aria-expanded", "false");
+          var list = b.nextElementSibling;
+          if (list && list.classList.contains("cua-menu")) list.hidden = true;
+        });
+      }
+
+      menuTriggers.forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var wasOpen = btn.getAttribute("aria-expanded") === "true";
+          closeAllMenus();
+          if (!wasOpen) {
+            btn.setAttribute("aria-expanded", "true");
+            var list = btn.nextElementSibling;
+            if (list && list.classList.contains("cua-menu")) list.hidden = false;
+          }
+        });
+      });
+
+      document.addEventListener("click", closeAllMenus);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAllMenus();
+      });
+
+      /* ---- Theme switcher (Color vs 1993 Printed Monochrome) ---- */
+      var themeIcon = document.getElementById("toggle-theme-icon");
+      function toggleTheme() {
+        var root = document.documentElement;
+        var isMono = root.getAttribute("data-theme") === "mono";
+        if (isMono) {
+          root.removeAttribute("data-theme");
+          themeIcon.setAttribute("aria-pressed", "false");
+          themeIcon.querySelector(".cua-icon__label").textContent = "Palette: Color";
+          setInfo("Switched to classic CUA '91 / OS/2 2.x color palette (#cccccc chrome, #000080 title bar).");
+        } else {
+          root.setAttribute("data-theme", "mono");
+          themeIcon.setAttribute("aria-pressed", "true");
+          themeIcon.querySelector(".cua-icon__label").textContent = "Palette: Book Mono";
+          setInfo("Switched to 1993 CUA Guidelines monochrome book palette.");
+        }
+      }
+      themeIcon.addEventListener("click", toggleTheme);
+
+      /* ---- Value Set ---- */
+      var focusReadout = document.getElementById("focus-readout");
+      var vsCells = Array.prototype.slice.call(document.querySelectorAll(".cua-valueset__cell"));
+      vsCells.forEach(function (cell) {
+        cell.addEventListener("click", function () {
+          vsCells.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          cell.setAttribute("aria-pressed", "true");
+          var desc = cell.getAttribute("data-focus") || "";
+          focusReadout.textContent = desc;
+          setInfo("Selected practice focus: " + cell.textContent.trim().replace(/\s+/g, " "));
+        });
+      });
+
+      /* ---- Slider ---- */
+      var slider = document.getElementById("confidence-slider");
+      var sliderOut = document.getElementById("confidence-readout");
+      function updateSlider(val) {
+        var n = Math.max(85, Math.min(99, Number(val)));
+        slider.value = String(n);
+        var note = n >= 97 ? "Conservative statutory stress" : n >= 93 ? "Recommended fiduciary band" : "Baseline deterministic estimate";
+        sliderOut.textContent = n + "% · " + note;
+      }
+      slider.addEventListener("input", function () { updateSlider(slider.value); });
+      document.getElementById("slider-dec").addEventListener("click", function () { updateSlider(Number(slider.value) - 1); });
+      document.getElementById("slider-inc").addEventListener("click", function () { updateSlider(Number(slider.value) + 1); });
+
+      /* ---- Spin Button & Fee Estimator ---- */
+      var estStd = document.getElementById("est-standard");
+      var estLives = document.getElementById("est-lives");
+      var estTotal = document.getElementById("est-total");
+      function updateEstimate() {
+        var base = Number(estStd.value) || 4800;
+        var lives = Math.max(10, Number(estLives.value) || 10);
+        var extra = Math.max(0, lives - 150) * 14;
+        estTotal.textContent = "$" + (base + extra).toLocaleString("en-US");
+      }
+      estStd.addEventListener("change", updateEstimate);
+      estLives.addEventListener("input", updateEstimate);
+      document.querySelectorAll("[data-spin-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var inp = document.getElementById(btn.getAttribute("data-spin-target"));
+          var step = Number(btn.getAttribute("data-spin-step")) || 1;
+          var next = Math.max(Number(inp.min) || 0, Math.min(Number(inp.max) || 9999, (Number(inp.value) || 0) + step));
+          inp.value = String(next);
+          updateEstimate();
+        });
+      });
+
+      /* ---- Ledger Container Views ---- */
+      var ledgerViews = {
+        details: document.getElementById("ledger-details"),
+        tree: document.getElementById("ledger-tree"),
+        icons: document.getElementById("ledger-icons")
+      };
+      function setLedgerView(mode) {
+        selectTab(2);
+        Object.keys(ledgerViews).forEach(function (k) {
+          ledgerViews[k].hidden = k !== mode;
+        });
+        document.querySelectorAll(".cua-viewbar [data-ledger-view]").forEach(function (b) {
+          b.classList.toggle("cua-btn--default", b.getAttribute("data-ledger-view") === mode);
+        });
+        setInfo("Client Ledger switched to " + mode.charAt(0).toUpperCase() + mode.slice(1) + " view.");
+      }
+      document.querySelectorAll("[data-ledger-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLedgerView(btn.getAttribute("data-ledger-view"));
+          closeAllMenus();
+        });
+      });
+
+      document.querySelectorAll(".cua-details__row").forEach(function (row) {
+        function activateRow() {
+          document.querySelectorAll(".cua-details__row").forEach(function (r) { r.classList.remove("is-selected"); });
+          row.classList.add("is-selected");
+          setInfo(row.getAttribute("data-info") || "");
+        }
+        row.addEventListener("click", activateRow);
+        row.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activateRow();
+          }
+        });
+      });
+
+      document.querySelectorAll(".cua-tree__toggle").forEach(function (tog) {
+        tog.addEventListener("click", function () {
+          var open = tog.getAttribute("aria-expanded") === "true";
+          tog.setAttribute("aria-expanded", open ? "false" : "true");
+          tog.querySelector(".cua-tree__box").textContent = open ? "+" : "-";
+          var list = tog.nextElementSibling;
+          if (list) list.hidden = open;
+        });
+      });
+
+      document.querySelectorAll("#ledger-icons .cua-icon").forEach(function (ic) {
+        ic.addEventListener("click", function () {
+          document.querySelectorAll("#ledger-icons .cua-icon").forEach(function (x) { x.classList.remove("is-selected"); });
+          ic.classList.add("is-selected");
+          setInfo(ic.getAttribute("data-info") || "");
+        });
+      });
+
+      /* ---- CUA Message Window (<dialog>) ---- */
+      var dialog = document.getElementById("cua-msgbox");
+      var dlgTitle = document.getElementById("msgbox-title");
+      var dlgText = document.getElementById("msgbox-text");
+      var dlgIcon = document.getElementById("msgbox-icon");
+      var dlgCancel = document.getElementById("msgbox-cancel");
+
+      function showMessage(title, text, kind, showCancel) {
+        dlgTitle.textContent = title;
+        dlgText.textContent = text;
+        dlgIcon.className = "cua-msgicon cua-msgicon--" + (kind || "info");
+        dlgIcon.textContent = kind === "warn" ? "!" : kind === "action" ? "?" : "i";
+        dlgCancel.hidden = !showCancel;
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "");
+        }
+      }
+
+      document.getElementById("msgbox-sys-close").addEventListener("click", function () {
+        dialog.close("cancel");
+      });
+
+      document.querySelectorAll("[data-action]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var act = btn.getAttribute("data-action");
+          closeAllMenus();
+          if (act === "toggle-theme") {
+            toggleTheme();
+          } else if (act === "help") {
+            showMessage(
+              "Practice Notebook - Help",
+              "Choose a section tab along the right edge of the notebook, or use the Action Bar menus at the top of the window to switch views and submit an engagement inquiry.",
+              "info",
+              false
+            );
+          } else if (act === "print") {
+            showMessage(
+              "Practice Summary - Print",
+              "Prepare a printer-friendly copy of Monarch Actuarial & Ledger Systems FY 2026 fee schedules and office directory?",
+              "action",
+              true
+            );
+          } else if (act === "warn") {
+            showMessage(
+              "Form 5500 - Filing Deadline Warning",
+              "Calendar-year defined-benefit plans require Schedule SB data by July 31 unless Form 5558 is filed. You may still continue scheduling an engagement.",
+              "warn",
+              true
+            );
+          } else if (act === "reset-form") {
+            selectTab(3);
+            document.getElementById("inquiry-form").reset();
+            setInfo("Inquiry form fields reset to default values.");
+          } else if (act === "info") {
+            showMessage("Practice Notebook - Information", btn.getAttribute("data-msg") || "", "info", false);
+          }
+        });
+      });
+
+      /* ---- Form Validation (Pattern e) ---- */
+      var form = document.getElementById("inquiry-form");
+      var orgInput = document.getElementById("org-name");
+      var emailInput = document.getElementById("contact-email");
+      var dateInput = document.getElementById("filing-date");
+
+      function setFieldError(input, errId, isInvalid) {
+        var err = document.getElementById(errId);
+        if (isInvalid) {
+          input.setAttribute("aria-invalid", "true");
+          err.hidden = false;
+        } else {
+          input.removeAttribute("aria-invalid");
+          err.hidden = true;
+        }
+      }
+
+      emailInput.addEventListener("input", function () {
+        var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        if (ok) setFieldError(emailInput, "contact-email-err", false);
+      });
+      orgInput.addEventListener("input", function () {
+        if (orgInput.value.trim().length > 0) setFieldError(orgInput, "org-name-err", false);
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var badOrg = orgInput.value.trim().length === 0;
+        var badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        var badDate = !dateInput.value;
+
+        setFieldError(orgInput, "org-name-err", badOrg);
+        setFieldError(emailInput, "contact-email-err", badEmail);
+        setFieldError(dateInput, "filing-date-err", badDate);
+
+        if (badOrg || badEmail || badDate) {
+          setInfo("Correct the highlighted required fields before submitting the inquiry.");
+          (badOrg ? orgInput : badEmail ? emailInput : dateInput).focus();
+          return;
+        }
+
+        showMessage(
+          "Engagement Inquiry - Recorded",
+          "Your engagement request for " + orgInput.value.trim() + " has been logged for review. An enrolled actuary will reply to " + emailInput.value.trim() + " within one business day.",
+          "info",
+          false
+        );
+        setInfo("Inquiry recorded for " + orgInput.value.trim() + ".");
+      });
+
+      form.addEventListener("reset", function () {
+        setTimeout(function () {
+          setFieldError(orgInput, "org-name-err", false);
+          setFieldError(emailInput, "contact-email-err", false);
+          setFieldError(dateInput, "filing-date-err", false);
+        }, 0);
+      });
+    })();
+  </script>
+</body>
+</html>

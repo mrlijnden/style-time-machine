@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackBerry Handheld 2003 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Device style: each stage is the LCD itself. 320 px = the 240 px colour screen
+     at the skill's 4:3 web scale (16 px body type). */
+  .spec-stage { width: 320px; max-width: 100%; padding: 0; display: block; background: var(--bb03-bg); border: 1px solid var(--bb03-frame-edge); }
+  .spec-pad { padding: 8px var(--bb03-pad-x) 10px; }
+  .spec-gap { display: grid; gap: 8px; }
+  .spec-na { padding: 8px var(--bb03-pad-x); }
+  .spec-head { display: grid; gap: 4px; }
+  .spec-head h1 { margin: 0; font-size: var(--bb03-text-xl); }
+  .spec-head p { margin: 0; }
+  .spec-dim { padding: 24px 0; background: var(--bb03-title-mid); display: grid; justify-items: center; gap: 16px; }
+  .spec-menu { display: flex; justify-content: flex-end; padding: 6px 8px 12px; }
+</style>
+</head>
+<body class="bb03">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>BlackBerry Wireless Handheld</h1>
+    <p>RIM, UI Style Guide 1.0, 2003. White LCD, cobalt menus and dialogs, gold trackwheel highlight, black inverted selection.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <header class="bb03-banner">
+        <div class="bb03-banner__top">
+          <div class="bb03-banner__left"><span class="bb03-bars bb03-bars--rev" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>1 ✉</span></div>
+          <div class="bb03-banner__center"><span class="bb03-banner__date">MON, MAY 12</span><span class="bb03-banner__clock">12:21<small>PM</small></span></div>
+          <div class="bb03-banner__right"><span>gprs</span><span class="bb03-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="bb03-banner__bar" aria-hidden="true"></div>
+      </header>
+      <div class="bb03-titlebar"><h3 class="bb03-titlebar__title">Messages</h3><button class="bb03-titlebar__menu-btn" type="button">Menu</button></div>
+      <div class="bb03-subbar"><h4 class="bb03-subbar__title">Today</h4><span class="bb03-subbar__meta">3 items</span></div>
+      <p class="spec-pad">A screen is the window: the non-scrolling banner, a title bar, then the view.</p>
+    </div>
+    <p class="spec-note">.bb03-screen (page frame) · .bb03-banner, __top, __left, __center, __date, __clock, __right, __bar, .bb03-bars (--rev) · .bb03-titlebar, __title, __menu-btn · .bb03-subbar</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="spec-pad">
+        <div class="bb03-buttons">
+          <button class="bb03-btn bb03-btn--default" type="button"><u>S</u>end</button>
+          <button class="bb03-btn" type="button"><u>C</u>ancel</button>
+          <button class="bb03-btn is-pressed" type="button">Pressed</button>
+          <button class="bb03-btn" type="button" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="bb03-titlebar"><span class="bb03-titlebar__title">Title Bar</span><button class="bb03-titlebar__menu-btn" type="button">Menu</button></div>
+    </div>
+    <p class="spec-note">.bb03-btn (used sparingly), --default, .is-pressed, :disabled, .bb03-buttons · .bb03-titlebar__menu-btn (the trackwheel click)</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <form class="bb03-form" novalidate>
+        <p class="bb03-label">* Required</p>
+        <div class="bb03-field-row"><label class="bb03-label" for="f1">Name:</label><input class="bb03-field" id="f1" placeholder="Your full name"></div>
+        <div class="bb03-field-row"><label class="bb03-label" for="f2">Company:</label><input class="bb03-field" id="f2" value="North Sea Press"></div>
+        <div class="bb03-field-row"><label class="bb03-label" for="f3">Email:<span class="bb03-required" aria-hidden="true">*</span></label><input class="bb03-field" id="f3" type="email" required aria-invalid="true" aria-describedby="f3-err" value="jane@"><p class="bb03-error" id="f3-err">Enter an address such as name@example.com.</p></div>
+        <div class="bb03-field-row"><label class="bb03-label" for="f4">PIN:</label><input class="bb03-field" id="f4" value="2A4F 91C0" disabled></div>
+        <div class="bb03-field-row"><label class="bb03-label" for="f5">Target Date:</label><input class="bb03-field" id="f5" type="date" value="2003-11-14"></div>
+        <div class="bb03-field-row"><label class="bb03-label" for="f6">Message:</label><textarea class="bb03-field" id="f6" rows="3">Brief summary…</textarea></div>
+      </form>
+    </div>
+    <p class="spec-note">.bb03-form, .bb03-field-row, .bb03-label, .bb03-field (text, date, textarea), .bb03-required, .bb03-error + aria-invalid</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="spec-pad spec-gap">
+        <label class="bb03-option"><input class="bb03-check" type="checkbox"> Web SVG</label>
+        <label class="bb03-option"><input class="bb03-check" type="checkbox" checked> Print CMYK</label>
+        <label class="bb03-option"><input class="bb03-check" type="checkbox" disabled> Fax (disabled)</label>
+        <label class="bb03-option"><input class="bb03-check" type="checkbox" checked disabled> Disabled, checked</label>
+      </div>
+    </div>
+    <p class="spec-note">.bb03-option, .bb03-check (:checked = pixel ×, :disabled) · no mixed state on the handheld</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="bb03-form">
+        <fieldset class="bb03-fieldset" role="radiogroup">
+          <legend>Delivery</legend>
+          <label class="bb03-option"><input class="bb03-radio" type="radio" name="d" checked> Standard</label>
+          <label class="bb03-option"><input class="bb03-radio" type="radio" name="d"> Rush</label>
+          <label class="bb03-option"><input class="bb03-radio" type="radio" name="d" disabled> Courier (disabled)</label>
+        </fieldset>
+        <div class="bb03-field-row"><label class="bb03-label" for="r4">Deadline:</label><input class="bb03-field" id="r4"></div>
+      </div>
+    </div>
+    <p class="spec-note">.bb03-fieldset (12 px before the next field), .bb03-option, .bb03-radio</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="bb03-form">
+        <div class="bb03-field-row"><label class="bb03-label" for="s1">Project Choice:</label><select class="bb03-choice" id="s1"><option>Book Cover</option><option>Explainer Diagram</option></select></div>
+        <div class="bb03-field-row"><label class="bb03-label" for="s2">Font Size:</label><select class="bb03-choice" id="s2" disabled><option>Small</option></select></div>
+        <ul class="bb03-choice-list" role="listbox" aria-label="Project choice (open)">
+          <li class="bb03-choice-list__opt" role="option">Spot Illustration</li>
+          <li class="bb03-choice-list__opt" role="option">Explainer Diagram</li>
+          <li class="bb03-choice-list__opt" role="option" aria-selected="true">Book Cover</li>
+          <li class="bb03-choice-list__opt" role="option">Wayfinding Map</li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.bb03-choice (ChoiceField on &lt;select&gt;) · open list: .bb03-choice-list, __opt[aria-selected]</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <div class="bb03-titlebar"><span class="bb03-titlebar__title">Messages</span><button class="bb03-titlebar__menu-btn" type="button" aria-expanded="true">Menu</button></div>
+      <div class="spec-menu">
+        <div class="bb03-menu bb03-menu--static" role="menu" aria-label="Trackwheel menu">
+          <ul class="bb03-menu__list">
+            <li><button class="bb03-menu__item" type="button" role="menuitem">Open</button></li>
+            <li><button class="bb03-menu__item" type="button" role="menuitem">Reply</button></li>
+            <li><button class="bb03-menu__item" type="button" role="menuitem">Forward</button></li>
+            <li class="bb03-menu__sep" role="separator"></li>
+            <li><button class="bb03-menu__item" type="button" role="menuitem">Compose…</button></li>
+            <li><button class="bb03-menu__item" type="button" role="menuitem">Search…</button></li>
+            <li class="bb03-menu__sep" role="separator"></li>
+            <li><button class="bb03-menu__item is-default" type="button" role="menuitem">Close</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.bb03-menu (--static here; a fixed &lt;dialog&gt; at the top right on a page), __list, __item (.is-default = gold), __sep · no menu bar, shortcuts or submenus: unavailable commands are left out, not dimmed; Close is always last</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <p class="spec-na">No tabs: views switch from the trackwheel menu (View Day / Week / Month). The Composed Schedule day strip is the closest equivalent.</p>
+      <div class="bb03-cal">
+        <div class="bb03-cal__hdr"><span>Mon, May 12</span><span class="bb03-cal__days" aria-label="Days of week"><span class="bb03-cal__day is-active">M</span><span class="bb03-cal__day">T</span><span class="bb03-cal__day">W</span><span class="bb03-cal__day">T</span><span class="bb03-cal__day">F</span><span class="bb03-cal__day">S</span><span class="bb03-cal__day">S</span></span></div>
+        <div class="bb03-cal__row"><span class="bb03-cal__time is-active">9:00a</span><span>Open Desk</span></div>
+        <div class="bb03-cal__row"><span class="bb03-cal__time">1:00p</span><span>Sketch Review</span></div>
+        <div class="bb03-cal__row"><span class="bb03-cal__time">5:00p</span><span>Dispatch</span></div>
+      </div>
+    </div>
+    <p class="spec-note">.bb03-cal, __hdr, __days, __day.is-active, __row, __time.is-active</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <label class="bb03-find"><span>Find:</span><input class="bb03-find__input" type="search" value="Lo" aria-label="Find"></label>
+      <ul class="bb03-list" role="listbox" aria-label="Messages">
+        <li><button class="bb03-list__item" type="button" aria-selected="true"><span class="bb03-list__icon" aria-hidden="true">✉</span><span class="bb03-list__time">12:02p</span><span class="bb03-list__from">North Sea</span><span class="bb03-list__subj">Long Summer cover</span></button></li>
+        <li><button class="bb03-list__item" type="button"><span class="bb03-list__icon" aria-hidden="true">✉</span><span class="bb03-list__time">11:40a</span><span class="bb03-list__from">De Morgen</span><span class="bb03-list__subj">Grid explainer</span></button></li>
+        <li><button class="bb03-list__item" type="button"><span class="bb03-list__icon" aria-hidden="true">✉</span><span class="bb03-list__time">9:15a</span><span class="bb03-list__from">Botanic</span><span class="bb03-list__subj">Moss plates</span></button></li>
+        <li><button class="bb03-list__item" type="button"><span class="bb03-list__icon" aria-hidden="true">✉</span><span class="bb03-list__time">May 11</span><span class="bb03-list__from">City Transit</span><span class="bb03-list__subj">Harbour map</span></button></li>
+      </ul>
+    </div>
+    <p class="spec-note">.bb03-find, __input · .bb03-list, __item[aria-selected] (full-width black invert), __icon, __time, __from, __subj</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <p class="spec-na">No scroll bar: ▲ / ▼ triangles in the right corners show there is more above or below.</p>
+      <article class="bb03-details">
+        <span class="bb03-details__up" aria-hidden="true">▲</span>
+        <div class="bb03-details__hdr"><strong>From:</strong> Jane Doe<br><strong>Subject:</strong> Studio Notes</div>
+        <div class="bb03-details__body"><p>Roll the trackwheel to move through the message.<span class="bb03-details__cursor" aria-hidden="true"></span></p></div>
+        <span class="bb03-details__down" aria-hidden="true">▼</span>
+      </article>
+    </div>
+    <p class="spec-note">.bb03-details, __hdr, __body, __cursor, __up / __down (aliases __scroll-up / __scroll-down)</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="bb03-form">
+        <div class="bb03-field-row"><span class="bb03-label">Sending…</span><div class="bb03-gauge-wrap"><div class="bb03-gauge" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Sending"><span class="bb03-gauge__fill" style="width:60%"></span></div><span>60%</span></div></div>
+        <div class="bb03-field-row"><label class="bb03-label" for="g1">Volume:</label><input class="bb03-range" id="g1" type="range" min="0" max="10" value="6"></div>
+      </div>
+    </div>
+    <p class="spec-note">.bb03-gauge-wrap, .bb03-gauge, __fill (GaugeField) · .bb03-range (editable gauge)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="spec-dim">
+        <div class="bb03-dialog" role="alertdialog" aria-labelledby="d1">
+          <div class="bb03-dialog__head"><span class="bb03-dialog__badge" aria-hidden="true">?</span><p class="bb03-dialog__msg" id="d1">Cancel compose?</p></div>
+          <div class="bb03-dialog__choices"><button class="bb03-dialog__choice" type="button"><u>S</u>ave</button><button class="bb03-dialog__choice is-default" type="button"><u>D</u>iscard</button><button class="bb03-dialog__choice" type="button"><u>C</u>ancel</button></div>
+        </div>
+        <div class="bb03-dialog" role="alertdialog" aria-labelledby="d2">
+          <div class="bb03-dialog__head"><span class="bb03-dialog__badge" aria-hidden="true">i</span><p class="bb03-dialog__msg" id="d2">Message queued.</p></div>
+          <div class="bb03-dialog__choices"><button class="bb03-dialog__choice is-default" type="button"><u>O</u>K</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.bb03-dialog (on &lt;dialog&gt; in a page), __head, __badge (i / ? / !), __msg, __choices (stacked, centred), __choice.is-default</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <p class="spec-na">No toolbar: the Home screen icon grid is the primary navigation; commands live in the trackwheel menu.</p>
+      <header class="bb03-banner">
+        <div class="bb03-banner__top">
+          <div class="bb03-banner__left"><span class="bb03-bars bb03-bars--rev" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>1 ✉</span></div>
+          <div class="bb03-banner__center"><span class="bb03-banner__date">MON, MAY 12</span><span class="bb03-banner__clock">12:21<small>PM</small></span></div>
+          <div class="bb03-banner__right"><span>gprs</span><span class="bb03-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="bb03-banner__bar" aria-hidden="true"></div>
+      </header>
+      <nav class="bb03-home" aria-label="Applications">
+        <ul class="bb03-home__grid">
+          <li><a class="bb03-home__app" href="#toolbar" aria-current="true" aria-label="Messages"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="17" fill="#fff" stroke="#000"/><path d="M3 8l13 10L29 8" fill="none" stroke="#000"/><rect x="21" y="4" width="8" height="6" fill="#d6b618" stroke="#000"/></svg></a></li>
+          <li><a class="bb03-home__app" href="#toolbar" aria-label="Address Book"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" fill="#2949e7" stroke="#000"/><rect x="9" y="6" width="14" height="20" fill="#fff" stroke="#000"/><circle cx="16" cy="12" r="3" fill="#000"/><path d="M11 22c0-4 10-4 10 0z" fill="#000"/><path d="M4 8h3M4 14h3M4 20h3" stroke="#000" stroke-width="2"/></svg></a></li>
+          <li><a class="bb03-home__app" href="#toolbar" aria-label="Calendar"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" fill="#fff" stroke="#000"/><rect x="4" y="6" width="24" height="6" fill="#2949e7" stroke="#000"/><path d="M10 3v6M22 3v6" stroke="#000" stroke-width="2"/><rect x="8" y="15" width="4" height="4" fill="#000"/><rect x="14" y="15" width="4" height="4" fill="#d6b618" stroke="#000"/><rect x="20" y="15" width="4" height="4" fill="#000"/><rect x="8" y="21" width="4" height="4" fill="#000"/></svg></a></li>
+          <li><a class="bb03-home__app" href="#toolbar" aria-label="Browser"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#2949e7" stroke="#000"/><path d="M4 16h24M16 4v24" stroke="#fff"/><ellipse cx="16" cy="16" rx="5" ry="12" fill="none" stroke="#fff"/><path d="M7 9h18M7 23h18" stroke="#fff"/></svg></a></li>
+          <li><a class="bb03-home__app" href="#toolbar" aria-label="Phone"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h6l2 7-4 3c2 4 4 6 7 7l3-4 7 2v6c-12 2-23-9-21-21z" fill="#d6b618" stroke="#000" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="bb03-home__app" href="#toolbar" aria-label="Options"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" fill="#fff" stroke="#000"/><path d="M8 10h16M8 16h16M8 22h16" stroke="#000" stroke-width="2"/><rect x="18" y="7" width="4" height="6" fill="#2949e7" stroke="#000"/><rect x="10" y="13" width="4" height="6" fill="#2949e7" stroke="#000"/><rect x="15" y="19" width="4" height="6" fill="#2949e7" stroke="#000"/></svg></a></li>
+        </ul>
+        <p class="bb03-home__label">Messages</p>
+      </nav>
+      <div class="bb03-titlebar"><span class="bb03-titlebar__title">Studio</span><nav class="bb03-titlebar__nav" aria-label="Views"><a class="bb03-titlebar__link" href="#toolbar" aria-current="true">Work</a><a class="bb03-titlebar__link" href="#toolbar">Rates</a></nav></div>
+    </div>
+    <p class="spec-note">.bb03-home, __grid, __app[aria-current], __label · web adaptation: .bb03-titlebar__nav, __link</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="bb03-home">
+        <ul class="bb03-home__grid">
+          <li><span class="bb03-home__app"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="17" fill="#fff" stroke="#000"/><path d="M3 8l13 10L29 8" fill="none" stroke="#000"/><rect x="21" y="4" width="8" height="6" fill="#d6b618" stroke="#000"/></svg></span></li>
+          <li><span class="bb03-home__app"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" fill="#2949e7" stroke="#000"/><rect x="9" y="6" width="14" height="20" fill="#fff" stroke="#000"/><circle cx="16" cy="12" r="3" fill="#000"/><path d="M11 22c0-4 10-4 10 0z" fill="#000"/><path d="M4 8h3M4 14h3M4 20h3" stroke="#000" stroke-width="2"/></svg></span></li>
+          <li><span class="bb03-home__app"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22" fill="#fff" stroke="#000"/><rect x="4" y="6" width="24" height="6" fill="#2949e7" stroke="#000"/><path d="M10 3v6M22 3v6" stroke="#000" stroke-width="2"/><rect x="8" y="15" width="4" height="4" fill="#000"/><rect x="14" y="15" width="4" height="4" fill="#d6b618" stroke="#000"/><rect x="20" y="15" width="4" height="4" fill="#000"/><rect x="8" y="21" width="4" height="4" fill="#000"/></svg></span></li>
+          <li><span class="bb03-home__app"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#2949e7" stroke="#000"/><path d="M4 16h24M16 4v24" stroke="#fff"/><ellipse cx="16" cy="16" rx="5" ry="12" fill="none" stroke="#fff"/><path d="M7 9h18M7 23h18" stroke="#fff"/></svg></span></li>
+          <li><span class="bb03-home__app"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h6l2 7-4 3c2 4 4 6 7 7l3-4 7 2v6c-12 2-23-9-21-21z" fill="#d6b618" stroke="#000" stroke-linejoin="round"/></svg></span></li>
+          <li><span class="bb03-home__app"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" fill="#fff" stroke="#000"/><path d="M8 10h16M8 16h16M8 22h16" stroke="#000" stroke-width="2"/><rect x="18" y="7" width="4" height="6" fill="#2949e7" stroke="#000"/><rect x="10" y="13" width="4" height="6" fill="#2949e7" stroke="#000"/><rect x="15" y="19" width="4" height="6" fill="#2949e7" stroke="#000"/></svg></span></li>
+          <li><span class="bb03-home__app"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 14v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#000" stroke-width="3"/><rect x="6" y="14" width="20" height="14" fill="#d6b618" stroke="#000"/><rect x="15" y="18" width="2" height="6" fill="#000"/></svg></span></li>
+          <li><span class="bb03-home__app"><svg class="bb03-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" fill="#fff" stroke="#000"/><path d="M10 9h12M10 14h12M10 19h12M10 24h7" stroke="#2949e7" stroke-width="2"/></svg></span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.bb03-icon (32 px, crisp edges): flat cobalt, gold, black and white, 1 px black outline, no gradients</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="bb03-subbar"><h3 class="bb03-subbar__title">Studio Hours</h3></div>
+      <dl class="bb03-options">
+        <div class="bb03-options__row"><dt class="bb03-options__label">Mon–Thu:</dt><dd class="bb03-options__value">9:00a–5:00p</dd></div>
+        <div class="bb03-options__row"><dt class="bb03-options__label">Friday:</dt><dd class="bb03-options__value is-active">9:00a–1:00p</dd></div>
+        <div class="bb03-options__row"><dt class="bb03-options__label">Weekend:</dt><dd class="bb03-options__value">Closed</dd></div>
+      </dl>
+      <div class="bb03-subbar"><h3 class="bb03-subbar__title">Rates</h3></div>
+      <ul class="bb03-pricelist">
+        <li><div class="bb03-pricelist__head"><h4 class="bb03-pricelist__name">Spot Drawing</h4><span class="bb03-pricelist__price">€250</span></div><p class="bb03-pricelist__desc">One small illustration</p></li>
+        <li><div class="bb03-pricelist__head"><h4 class="bb03-pricelist__name">Book Cover</h4><span class="bb03-pricelist__price">€1,600</span></div><p class="bb03-pricelist__desc">Front, spine, back</p></li>
+      </ul>
+      <div class="bb03-subbar"><h3 class="bb03-subbar__title">Address Book Entry</h3></div>
+      <address class="bb03-address"><strong>Jane Doe Illustration</strong><br>Oudegracht 1, Utrecht<br><a href="tel:+31301234567">+31 30 123 4567</a><br><a href="mailto:hello@janedoe.example">hello@janedoe.example</a></address>
+      <footer class="bb03-footer"><span>© 2026 Jane Doe</span></footer>
+    </div>
+    <p class="spec-note">.bb03-options, __row, __label, __value(.is-active) · .bb03-pricelist, __head, __name, __price, __desc · .bb03-address · .bb03-footer</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

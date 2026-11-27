@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows XP Luna — Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700&family=Libre+Franklin:wght@500&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  .spec-stage { background: var(--xp-backdrop); }
+  .spec-stage--face { background: var(--xp-face); box-shadow: inset 0 0 0 1px var(--xp-separator-dark), inset 1px 1px 0 1px #fff; }
+  .spec-head { display: grid; gap: 6px; }
+  .spec-head p { margin: 0; }
+  .spec-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .spec-win { width: min(100%, 340px); }
+  .spec-wide { width: min(100%, 480px); }
+  .spec-col { display: grid; gap: 10px; align-content: start; width: min(100%, 300px); }
+  .spec-col--start { justify-items: start; }
+  .spec-col input[type="text"], .spec-col input[type="email"], .spec-col input[type="date"], .spec-col textarea { width: 100%; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .spec-menuhost { min-width: 340px; }
+  .spec-menuhost .xp-menu { width: 230px; margin-left: 46px; }
+  .spec-dropwrap { display: grid; width: 180px; }
+  .spec-dropwrap select { width: 100%; }
+  .spec-scrollbox { width: min(100%, 280px); height: 150px; overflow: auto; }
+  .spec-scrollbox-h { width: min(100%, 280px); overflow: auto; }
+  .spec-scrollbox-h p { width: 600px; margin: 0; }
+  .spec-icons { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; }
+  .spec-icon { display: grid; justify-items: center; gap: 4px; width: 72px; text-align: center; color: #fff; text-shadow: 1px 1px 1px #000; }
+</style>
+</head>
+<body class="xp xp-scroll">
+<svg class="spec-defs" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="g-fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#ffd65c"/><stop offset="1" stop-color="#e8a317"/></linearGradient>
+  <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e4f2"/></linearGradient>
+  <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bea9c"/><stop offset=".5" stop-color="#31a431"/><stop offset="1" stop-color="#1e7f1e"/></linearGradient>
+  <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4e2ff"/><stop offset=".5" stop-color="#3e9ade"/><stop offset="1" stop-color="#003399"/></linearGradient>
+  <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb9d"/><stop offset="1" stop-color="#ff9933"/></linearGradient>
+  <radialGradient id="g-info" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#b4e2ff"/><stop offset=".45" stop-color="#3e9ade"/><stop offset="1" stop-color="#003399"/></radialGradient>
+  <radialGradient id="g-warn" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff3a8"/><stop offset=".5" stop-color="#ffcc00"/><stop offset="1" stop-color="#d99a00"/></radialGradient>
+  <symbol id="i-folder" viewBox="0 0 32 32"><path d="M3 8.5a1.5 1.5 0 0 1 1.5-1.5h8l2.5 3h12.5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5h-23A1.5 1.5 0 0 1 3 25.5z" fill="url(#g-fold)" stroke="#b07a10"/><path d="M5 14.5h24l-2 12.5H3.5z" fill="#ffe089" stroke="#b07a10" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 32 32"><path d="M7 3.5h12l6 6v19H7z" fill="url(#g-paper)" stroke="#4d6185" stroke-linejoin="round"/><path d="M19 3.5v6h6" fill="#c4d4fc" stroke="#4d6185" stroke-linejoin="round"/><path d="M10 14h12M10 17.5h12M10 21h8" stroke="#3e9ade" stroke-width="1.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 32 32"><circle cx="13" cy="13" r="8.5" fill="#dff1ff" fill-opacity=".8" stroke="#003399" stroke-width="2.4"/><path d="M8.5 10a5.5 5.5 0 0 1 5-3.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M19.5 19.5l8 8" stroke="#8a5a00" stroke-width="4.5" stroke-linecap="round"/><path d="M19.5 19.5l8 8" stroke="url(#g-orange)" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 32 32"><rect x="3.5" y="8.5" width="25" height="17" rx="1.5" fill="url(#g-paper)" stroke="#996600"/><path d="M4 9.5l12 9 12-9" fill="none" stroke="#996600" stroke-width="1.3"/><rect x="21.5" y="11" width="4.5" height="5" fill="url(#g-orange)" stroke="#996600" stroke-width=".8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="url(#g-info)" stroke="#003399"/><circle cx="16" cy="9.5" r="2.2" fill="#fff"/><rect x="14" y="13" width="4" height="11" rx="1.2" fill="#fff"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 32 32"><path d="M16 3.5 29.5 27.5h-27z" fill="url(#g-warn)" stroke="#996600" stroke-linejoin="round"/><rect x="14.4" y="11" width="3.2" height="9.5" rx="1.2" fill="#000"/><circle cx="16" cy="23.6" r="1.8" fill="#000"/></symbol>
+  <symbol id="i-music" viewBox="0 0 32 32"><path d="M12 7.5l14-3v17" fill="none" stroke="#003399" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 7.5v17" stroke="#003399" stroke-width="2.4"/><ellipse cx="8.5" cy="25" rx="4.5" ry="3.5" fill="url(#g-blue)" stroke="#003399"/><ellipse cx="22.5" cy="22" rx="4.5" ry="3.5" fill="url(#g-blue)" stroke="#003399"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#g-green)" stroke="#1e6b1e"/><path d="M13.5 7 8.5 12l5 5M9 12h7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#g-green)" stroke="#1e6b1e"/><path d="M10.5 7l5 5-5 5M15 12H7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M2 7a1 1 0 0 1 1-1h6l2 2h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" fill="url(#g-fold)" stroke="#b07a10"/><path d="M12 18v-7M8.5 14 12 10.5l3.5 3.5" fill="none" stroke="#1e7f1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1 class="xp-display">Windows XP “Luna”</h1>
+    <p>Microsoft, 2001. Blue gradient title bars, cream dialogs, navy-outlined buttons with an orange hot rim, Tahoma 8 pt.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <section class="xp-window spec-win" aria-labelledby="w1">
+        <div class="xp-titlebar"><svg class="xp-titlebar-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-folder"/></svg><h3 id="w1">My Documents</h3><div class="xp-caption"><button type="button" aria-label="Minimize"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 9h5" stroke="#fff" stroke-width="2.2"/></svg></button><button type="button" aria-label="Maximize"><svg viewBox="0 0 11 11" aria-hidden="true"><rect x="1.5" y="1.5" width="8" height="8" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M1.5 2.5h8" stroke="#fff" stroke-width="2.4"/></svg></button><button type="button" class="xp-close" aria-label="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <div class="xp-window-body">The active window: vivid blue title bar, 3px blue frame.</div>
+        <div class="xp-statusbar"><p>3 objects</p><p class="xp-status-fixed">My Computer</p></div>
+      </section>
+      <section class="xp-window is-inactive spec-win" aria-labelledby="w2">
+        <div class="xp-titlebar"><svg class="xp-titlebar-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-folder"/></svg><h3 id="w2">Inactive Window</h3><div class="xp-caption"><button type="button" aria-label="Minimize"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 9h5" stroke="#fff" stroke-width="2.2"/></svg></button><button type="button" aria-label="Maximize"><svg viewBox="0 0 11 11" aria-hidden="true"><rect x="1.5" y="1.5" width="8" height="8" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M1.5 2.5h8" stroke="#fff" stroke-width="2.4"/></svg></button><button type="button" class="xp-close" aria-label="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <div class="xp-window-body">Behind it, the title bar fades to periwinkle.</div>
+      </section>
+      <section class="xp-window spec-win" aria-labelledby="w3">
+        <div class="xp-titlebar xp-titlebar--compact"><h3 id="w3">Compact (dialog)</h3><div class="xp-caption"><button type="button" class="xp-close" aria-label="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <div class="xp-window-body xp-window-body--white">A white document area via <code>--white</code>.</div>
+      </section>
+    </div>
+    <p class="spec-note">.xp-window, .is-inactive, .xp-titlebar (--compact), .xp-titlebar-icon, .xp-caption, .xp-close, .xp-window-body (--white), .xp-statusbar</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="spec-row">
+        <button type="button" class="xp-btn">Cancel</button>
+        <button type="button" class="xp-btn xp-btn--default">OK</button>
+        <button type="button" class="xp-btn is-hot">Hot</button>
+        <button type="button" class="xp-btn is-pressed">Pressed</button>
+        <button type="button" class="xp-btn" disabled>Disabled</button>
+      </div>
+      <div class="spec-row">
+        <button type="button" class="xp-navbtn" aria-label="Back"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M8 2 3.5 6.5 8 11" fill="none" stroke="#fff" stroke-width="2.2"/></svg></button>
+        <button type="button" class="xp-navbtn xp-navbtn--go" aria-label="Go"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M5 2l4.5 4.5L5 11" fill="none" stroke="#fff" stroke-width="2.2"/></svg></button>
+        <button type="button" class="xp-navbtn xp-navbtn--caution" aria-label="Log off"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 2v6" stroke="currentColor" stroke-width="2.2"/><circle cx="6.5" cy="10.5" r="1.2" fill="currentColor"/></svg></button>
+        <button type="button" class="xp-navbtn xp-navbtn--danger" aria-label="Shut down"><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M3 3l7 7M10 3l-7 7" stroke="#fff" stroke-width="2.2"/></svg></button>
+        <div class="xp-titlebar"><div class="xp-caption"><button type="button" aria-label="Minimize"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 9h5" stroke="#fff" stroke-width="2.2"/></svg></button><button type="button" aria-label="Maximize"><svg viewBox="0 0 11 11" aria-hidden="true"><rect x="1.5" y="1.5" width="8" height="8" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M1.5 2.5h8" stroke="#fff" stroke-width="2.4"/></svg></button><button type="button" class="xp-close" aria-label="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+      </div>
+    </div>
+    <p class="spec-note">.xp-btn, --default, .is-hot, .is-pressed, :disabled · .xp-navbtn (--go, --caution, --danger) · .xp-caption buttons</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage spec-stage--face">
+      <form class="spec-col" novalidate>
+        <p><strong>* Required</strong></p>
+        <div><label class="xp-label" for="f1">Name:</label><input type="text" id="f1" placeholder="Your name"></div>
+        <div><label class="xp-label" for="f2">Company:</label><input type="text" id="f2" value="Northwind Traders"></div>
+        <div><label class="xp-label" for="f3">Email address:<span class="xp-required" aria-hidden="true">*</span></label><input type="email" id="f3" required aria-invalid="true" aria-describedby="f3-err" value="jane@"><p class="xp-error" id="f3-err">Type an address like name@example.com.</p></div>
+      </form>
+      <div class="spec-col">
+        <div><label class="xp-label" for="f4">Account:</label><input type="text" id="f4" value="Administrator" disabled></div>
+        <div><label class="xp-label" for="f5">Start date:</label><input type="date" id="f5" value="2001-10-25"></div>
+        <div><label class="xp-label" for="f6">Message:</label><textarea id="f6" rows="3">Hello from Luna.</textarea></div>
+      </div>
+    </div>
+    <p class="spec-note">.xp-label + native input/textarea inside .xp (or .xp-field), .xp-required, .xp-error (notification balloon) + aria-invalid</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="xp-choices">
+        <label class="xp-choice"><input type="checkbox"><span>Show hidden files</span></label>
+        <label class="xp-choice"><input type="checkbox" checked><span>Hide file extensions</span></label>
+        <label class="xp-choice"><input type="checkbox" aria-checked="mixed"><span>Some subfolders</span></label>
+        <label class="xp-choice"><input type="checkbox" disabled><span>Disabled option</span></label>
+        <label class="xp-choice"><input type="checkbox" checked disabled><span>Disabled and checked</span></label>
+      </div>
+    </div>
+    <p class="spec-note">.xp-choices, .xp-choice &gt; input[type=checkbox] (:checked, [aria-checked="mixed"], :disabled) + span</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="spec-col">
+        <fieldset class="xp-group">
+          <legend>Budget</legend>
+          <div class="xp-choices" role="radiogroup" aria-label="Budget">
+            <label class="xp-choice"><input type="radio" name="b" checked><span>Under €1,000</span></label>
+            <label class="xp-choice"><input type="radio" name="b"><span>€1,000 – €5,000</span></label>
+            <label class="xp-choice"><input type="radio" name="b" disabled><span>Not sure yet (unavailable)</span></label>
+          </div>
+        </fieldset>
+        <div><label class="xp-label" for="r4">Deadline:</label><input type="text" id="r4"></div>
+      </div>
+    </div>
+    <p class="spec-note">.xp-group (fieldset, blue legend), .xp-choices (4 px apart, 16 px before the next field), input[type=radio]</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="spec-col spec-col--start">
+        <label class="xp-label" for="s1">View:</label>
+        <select id="s1"><option>Thumbnails</option><option>Tiles</option><option>Details</option></select>
+        <select aria-label="Disabled drop-down" disabled><option>Disabled</option></select>
+      </div>
+      <div class="spec-dropwrap">
+        <select aria-label="View (open)"><option>Tiles</option></select>
+        <ul class="xp-list xp-list--dropdown" role="listbox" aria-label="View options">
+          <li role="option" aria-selected="false">Thumbnails</li>
+          <li role="option" aria-selected="true">Tiles</li>
+          <li role="option" aria-selected="false">Icons</li>
+          <li role="option" aria-selected="false">List</li>
+          <li role="option" aria-selected="false">Details</li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">native select inside .xp (or .xp-select) · open list: .xp-list.xp-list--dropdown</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="spec-menuhost">
+        <ul class="xp-menubar" role="menubar" aria-label="Menu bar">
+          <li><button type="button" role="menuitem"><span class="xp-key">F</span>ile</button></li>
+          <li><button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="true"><span class="xp-key">E</span>dit</button></li>
+          <li><button type="button" role="menuitem"><span class="xp-key">V</span>iew</button></li>
+          <li><button type="button" role="menuitem">F<span class="xp-key">a</span>vorites</button></li>
+          <li><button type="button" role="menuitem"><span class="xp-key">H</span>elp</button></li>
+        </ul>
+        <ul class="xp-menu" role="menu" aria-label="Edit">
+          <li><button type="button" role="menuitem" aria-disabled="true"><span><span class="xp-key">U</span>ndo</span><span class="xp-menu-shortcut">Ctrl+Z</span></button></li>
+          <li class="xp-menu-separator" role="separator"></li>
+          <li><button type="button" role="menuitem"><span>Cu<span class="xp-key">t</span></span><span class="xp-menu-shortcut">Ctrl+X</span></button></li>
+          <li><button type="button" role="menuitem" class="is-default"><span><span class="xp-key">C</span>opy</span><span class="xp-menu-shortcut">Ctrl+C</span></button></li>
+          <li><button type="button" role="menuitem" class="has-submenu" aria-haspopup="menu"><span>Send <span class="xp-key">T</span>o</span></button></li>
+          <li class="xp-menu-separator" role="separator"></li>
+          <li><button type="button" role="menuitem"><span>Copy To <span class="xp-key">F</span>older…</span></button></li>
+          <li><button type="button" role="menuitem"><span>Select <span class="xp-key">A</span>ll</span><span class="xp-menu-shortcut">Ctrl+A</span></button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.xp-menubar, .xp-key · .xp-menu, .is-default, aria-disabled, .xp-menu-shortcut, .has-submenu, .xp-menu-separator</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="spec-wide">
+        <div class="xp-tabs" role="tablist" aria-label="Properties">
+          <button type="button" class="xp-tab" role="tab" aria-selected="false" tabindex="-1">General</button>
+          <button type="button" class="xp-tab" role="tab" aria-selected="true" aria-controls="tp1">Sharing</button>
+          <button type="button" class="xp-tab" role="tab" aria-selected="false" tabindex="-1">Customize</button>
+        </div>
+        <div class="xp-tabpanel" role="tabpanel" id="tp1">The selected tab is white with an orange top line and merges into the panel.</div>
+      </div>
+    </div>
+    <p class="spec-note">.xp-tabs, .xp-tab[aria-selected], .xp-tabpanel</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="xp-table-wrap spec-wide">
+        <table class="xp-table">
+          <thead><tr><th scope="col" aria-sort="ascending">Name</th><th scope="col">Size</th><th scope="col">Type</th><th scope="col">Date Modified</th></tr></thead>
+          <tbody>
+            <tr><td class="is-sorted">Invoices</td><td></td><td>File Folder</td><td>10/12/2001</td></tr>
+            <tr aria-selected="true"><td class="is-sorted">Moon market.png</td><td>412 KB</td><td>PNG Image</td><td>10/24/2001</td></tr>
+            <tr><td class="is-sorted">Moth study.png</td><td>238 KB</td><td>PNG Image</td><td>10/20/2001</td></tr>
+            <tr><td class="is-sorted">Rates.txt</td><td>2 KB</td><td>Text Document</td><td>09/30/2001</td></tr>
+            <tr><td class="is-sorted">Ship at dusk.png</td><td>520 KB</td><td>PNG Image</td><td>10/25/2001</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="xp-list spec-win" role="listbox" aria-label="Plain list">
+        <li role="option">Calendar</li><li role="option" aria-selected="true">Contacts</li><li role="option">Notes</li><li role="option">Tasks</li>
+      </ul>
+    </div>
+    <p class="spec-note">.xp-table-wrap, .xp-table, th[aria-sort], td.is-sorted, tr[aria-selected] · .xp-list</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="xp-scroll xp-list spec-scrollbox" tabindex="0" aria-label="Scrolling list">
+        <p>Luna scroll bars: a cream track with a light-blue rounded thumb and arrow buttons.</p><p>Line two.</p><p>Line three.</p><p>Line four.</p><p>Line five.</p><p>Line six.</p>
+      </div>
+      <div class="xp-scroll xp-list spec-scrollbox-h" tabindex="0" aria-label="Horizontal scrolling"><p>A horizontal bar gets the same thumb and its own arrow buttons at both ends.</p></div>
+    </div>
+    <p class="spec-note">.xp-scroll (WebKit/Blink pseudo-elements; Firefox gets scrollbar-color)</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage spec-stage--face">
+      <div class="spec-col">
+        <label class="xp-label" for="g1">Speaker volume:</label>
+        <div><input class="xp-slider" id="g1" type="range" min="0" max="10" value="4"><div class="xp-slider-labels" aria-hidden="true"><span>Low</span><span>High</span></div></div>
+      </div>
+      <div class="spec-col">
+        <span>Copying files…</span>
+        <div class="xp-progress" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Copying"><span style="width:45%"></span></div>
+      </div>
+    </div>
+    <p class="spec-note">.xp-slider, .xp-slider-labels · .xp-progress (green blocks)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="xp-dialog" role="alertdialog" aria-labelledby="d-t" aria-describedby="d-m">
+        <div class="xp-window">
+          <div class="xp-titlebar xp-titlebar--compact"><h3 id="d-t">Confirm File Delete</h3><div class="xp-caption"><button type="button" class="xp-close" aria-label="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+          <div class="xp-window-body">
+            <div class="xp-message"><svg class="xp-message-icon" aria-hidden="true"><use href="#i-warn"/></svg><p id="d-m">Are you sure you want to send “Moth study.png” to the Recycle Bin?</p></div>
+            <div class="xp-dialog-buttons"><button type="button" class="xp-btn xp-btn--default">Yes</button><button type="button" class="xp-btn">No</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="xp-dialog" role="dialog" aria-labelledby="d2-t">
+        <div class="xp-window">
+          <div class="xp-titlebar xp-titlebar--compact"><h3 id="d2-t">Jane Doe</h3><div class="xp-caption"><button type="button" class="xp-close" aria-label="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+          <div class="xp-window-body">
+            <div class="xp-message"><svg class="xp-message-icon" aria-hidden="true"><use href="#i-info"/></svg><p>Your message was sent.</p></div>
+            <div class="xp-dialog-buttons xp-dialog-buttons--right"><button type="button" class="xp-btn xp-btn--default">OK</button><button type="button" class="xp-btn">Cancel</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.xp-dialog &gt; .xp-window, .xp-titlebar--compact, .xp-message, .xp-message-icon, .xp-dialog-buttons (centred; --right for dialogs)</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <section class="xp-window spec-wide" aria-labelledby="w5">
+        <div class="xp-titlebar"><svg class="xp-titlebar-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-folder"/></svg><h3 id="w5">Pictures</h3><div class="xp-caption"><button type="button" aria-label="Minimize"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 9h5" stroke="#fff" stroke-width="2.2"/></svg></button><button type="button" aria-label="Maximize"><svg viewBox="0 0 11 11" aria-hidden="true"><rect x="1.5" y="1.5" width="8" height="8" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M1.5 2.5h8" stroke="#fff" stroke-width="2.4"/></svg></button><button type="button" class="xp-close" aria-label="Close"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+        <ul class="xp-menubar" aria-label="Menu bar"><li><a href="#toolbar"><span class="xp-key">F</span>ile</a></li><li><a href="#toolbar"><span class="xp-key">E</span>dit</a></li><li><a href="#toolbar"><span class="xp-key">V</span>iew</a></li></ul>
+        <div class="xp-toolbar" role="toolbar" aria-label="Standard buttons">
+          <button type="button" class="xp-toolbar-btn"><svg aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+          <button type="button" class="xp-toolbar-btn" disabled><svg aria-hidden="true"><use href="#i-fwd"/></svg></button>
+          <button type="button" class="xp-toolbar-btn is-hot" aria-label="Up"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+          <span class="xp-toolbar-sep"></span>
+          <button type="button" class="xp-toolbar-btn"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</button>
+          <button type="button" class="xp-toolbar-btn" aria-pressed="true"><svg aria-hidden="true"><use href="#i-folder"/></svg>Folders</button>
+        </div>
+        <div class="xp-window-body xp-window-body--white"></div>
+      </section>
+      <aside class="xp-taskpane spec-win" aria-label="Picture tasks">
+        <details class="xp-taskbox xp-taskbox--special" open><summary><span>Picture Tasks</span></summary><div class="xp-taskbox-body"><ul class="xp-tasklist"><li><a href="#toolbar"><svg aria-hidden="true"><use href="#i-doc"/></svg>View as a slide show</a></li><li><a href="#toolbar"><svg aria-hidden="true"><use href="#i-mail"/></svg>E-mail this picture</a></li></ul></div></details>
+        <details class="xp-taskbox" open><summary><span>Other Places</span></summary><div class="xp-taskbox-body"><ul class="xp-tasklist"><li><a href="#toolbar"><svg aria-hidden="true"><use href="#i-folder"/></svg>My Documents</a></li></ul></div></details>
+      </aside>
+    </div>
+    <p class="spec-note">.xp-toolbar, .xp-toolbar-btn (.is-hot, aria-pressed), .xp-toolbar-sep · .xp-taskpane, .xp-taskbox (--special), .xp-tasklist — the task pane and menu bar are the web navigation; no taskbar or Start button (see SKILL.md)</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="spec-icons">
+        <span class="spec-icon"><svg class="xp-icon xp-icon--lg" aria-hidden="true"><use href="#i-folder"/></svg>Folder</span>
+        <span class="spec-icon"><svg class="xp-icon xp-icon--lg" aria-hidden="true"><use href="#i-doc"/></svg>Document</span>
+        <span class="spec-icon"><svg class="xp-icon xp-icon--lg" aria-hidden="true"><use href="#i-music"/></svg>Music</span>
+        <span class="spec-icon"><svg class="xp-icon" aria-hidden="true"><use href="#i-mail"/></svg>Mail</span>
+        <span class="spec-icon"><svg class="xp-icon" aria-hidden="true"><use href="#i-search"/></svg>Search</span>
+        <span class="spec-icon"><svg class="xp-icon" aria-hidden="true"><use href="#i-info"/></svg>Info</span>
+        <span class="spec-icon"><svg class="xp-icon xp-icon--sm" aria-hidden="true"><use href="#i-warn"/></svg>16 px</span>
+        <span class="spec-icon"><svg class="xp-icon xp-icon--flat" aria-hidden="true"><use href="#i-back"/></svg>Flat</span>
+      </div>
+    </div>
+    <p class="spec-note">.xp-icon (32), --lg (48), --sm (16), --flat (toolbar, no shadow) · saturated gradients, thin dark outline, light from the upper left</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <section class="xp-window spec-wide" aria-labelledby="w6">
+        <div class="xp-titlebar"><h3 id="w6">Rates</h3></div>
+        <div class="xp-window-body">
+          <ul class="xp-pricelist">
+            <li><h4 class="xp-pricelist__name">Spot illustration</h4><span class="xp-pricelist__price">€180</span><p class="xp-pricelist__desc">One small drawing for an article or blog post.</p></li>
+            <li><h4 class="xp-pricelist__name">Full-page spread</h4><span class="xp-pricelist__price">€900</span><p class="xp-pricelist__desc">Two pages, colour, two rounds of changes.</p></li>
+            <li><h4 class="xp-pricelist__name">Picture book</h4><span class="xp-pricelist__price">from €6,500</span><p class="xp-pricelist__desc">32 pages, sketches through final art.</p></li>
+          </ul>
+        </div>
+      </section>
+      <aside class="xp-taskpane spec-win" aria-label="Opening hours and address">
+        <details class="xp-taskbox" open><summary><span>Studio Hours</span></summary><div class="xp-taskbox-body">
+          <dl class="xp-kv"><div><dt>Mon–Thu:</dt><dd>9:00–17:00</dd></div><div><dt>Friday:</dt><dd>9:00–13:00</dd></div><div><dt>Weekend:</dt><dd>Closed</dd></div></dl>
+        </div></details>
+        <details class="xp-taskbox" open><summary><span>Visit Us</span></summary><div class="xp-taskbox-body">
+          <address class="xp-address">Witte de Withstraat 12<br>3012 BR Rotterdam<br><a href="tel:+31101234567">+31 10 123 4567</a><br><a href="mailto:jane@example.com">jane@example.com</a></address>
+        </div></details>
+      </aside>
+      <footer class="xp-band xp-footer spec-wide"><p class="xp-band-title">© 2026 Jane Doe</p></footer>
+    </div>
+    <p class="spec-note">.xp-pricelist (__name, __price, __desc), .xp-kv, .xp-address in a .xp-taskbox, .xp-band.xp-footer</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

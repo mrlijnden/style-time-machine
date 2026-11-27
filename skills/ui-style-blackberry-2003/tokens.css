@@ -1,0 +1,84 @@
+/* ==========================================================================
+   BlackBerry Wireless Handheld (1.0, 2003) — design tokens
+   Sampled directly from the embedded screenshots of RIM's "BlackBerry
+   Wireless Handheld User Interface Style Guide (Version 1.0, Nov 2003)".
+   Not affiliated with or endorsed by BlackBerry Limited.
+   [S] = stated in text, [O] = pixel-sampled from guide figures, [A] = web adaptation.
+   Set data-theme="mono" on <html> for the 1-bit monochrome handheld variant.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Core LCD & ink palette [O] (pp. 22–29) ---- */
+  --bb03-backdrop: #e4e7f0;       /* [A] neutral outer mat on desktop */
+  --bb03-bg: #ffffff;             /* [O] pure white LCD canvas */
+  --bb03-ink: #000000;            /* [O] pure black 1-bit ink */
+  --bb03-ink-muted: #444455;      /* [A] subtle secondary metadata */
+  --bb03-invert-bg: #000000;      /* [O] solid black selection bar */
+  --bb03-invert-ink: #ffffff;     /* [O] crisp white text on black bar */
+
+  /* ---- Cobalt / Royal Blue OS chrome [O] (pp. 22–29) ---- */
+  --bb03-blue: #2949e7;           /* [O] menus & notification dialogs (img-013..020) */
+  --bb03-blue-deep: #0038c6;      /* [O] badge glyph & deep border (img-013) */
+  --bb03-blue-rule: #2120bd;      /* [O] title bar & details divider rule (img-008..010) */
+  --bb03-blue-bright: #0814d6;    /* [O] banner gradient core (img-006, img-023) */
+  --bb03-banner-top: #f7f7ff;     /* [O] top status tray highlight */
+  --bb03-banner-mid: #dee3ff;     /* [O] chamfered tray tint */
+  --bb03-banner-line: #6b9aff;    /* [O] chamfered tray border */
+  --bb03-title-top: #dee3ff;      /* [O] screen title wash top */
+  --bb03-title-mid: #efefff;      /* [O] screen title wash mid */
+  --bb03-title-ink: #2120bd;      /* [O] cobalt screen title text */
+  --bb03-gold: #d6b618;           /* [O] active trackwheel menu bar (img-020) */
+  --bb03-gold-ink: #000000;       /* [O] black ink on gold highlight */
+  --bb03-on-blue: #ffffff;        /* [O] white text on royal blue */
+  --bb03-error: #990000;          /* [A] accessible error ink on white */
+  --bb03-frame-edge: #98a2be;     /* [O] subtle screen border */
+
+  /* ---- Typography [S]→[A] (p. 35: crisp un-antialiased bitmap feel) ---- */
+  --bb03-font: "Pixelify Sans", "Courier New", monospace;
+  --bb03-font-clock: "Silkscreen", "Courier New", monospace;
+  --bb03-text-xs: 12px;
+  --bb03-text-s: 14px;
+  --bb03-text-m: 16px;
+  --bb03-text-l: 18px;
+  --bb03-text-xl: 24px;
+  --bb03-text-hero: clamp(22px, 4vw, 32px);
+  --bb03-line: 1.35;
+
+  /* ---- Layout & Metrics [O]→[A] ---- */
+  --bb03-screen-max: 780px;
+  --bb03-pad-x: 12px;
+  --bb03-pad-y: 8px;
+  --bb03-gap: 8px;
+  --bb03-row-h: 32px;
+  --bb03-border: 1px;
+  --bb03-radius: 0px;             /* [S/O] strictly sharp corners */
+}
+
+/* ---------- 1-bit Monochrome Handheld Theme [S] (pp. 32, 35) ---------- */
+[data-theme="mono"] {
+  --bb03-backdrop: #cfd6ca;
+  --bb03-bg: #e7efe2;
+  --bb03-ink: #111711;
+  --bb03-ink-muted: #384438;
+  --bb03-invert-bg: #111711;
+  --bb03-invert-ink: #e7efe2;
+  --bb03-blue: #111711;
+  --bb03-blue-deep: #111711;
+  --bb03-blue-rule: #111711;
+  --bb03-blue-bright: #111711;
+  --bb03-banner-top: #e7efe2;
+  --bb03-banner-mid: #d3decc;
+  --bb03-banner-line: #111711;
+  --bb03-title-top: #d3decc;
+  --bb03-title-mid: #dde7d7;
+  --bb03-title-ink: #111711;
+  --bb03-gold: #e7efe2;
+  --bb03-gold-ink: #111711;
+  --bb03-on-blue: #e7efe2;
+  --bb03-error: #111711;
+  --bb03-frame-edge: #566356;
+}

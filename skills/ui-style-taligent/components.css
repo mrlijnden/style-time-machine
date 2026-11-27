@@ -1,0 +1,1784 @@
+/* ==========================================================================
+   Taligent CommonPoint (1995) — Component Stylesheet
+   Built strictly on tokens.css (--tal-*). No viewport-height (vh/dvh/svh)
+   locks on html/body/wrappers. All interactive states keyboard-accessible.
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Base workspace */
+body.tal {
+  margin: 0;
+  padding: 0;
+  background-color: var(--tal-desktop);
+  background-image:
+    radial-gradient(var(--tal-desktop-dot) 1px, transparent 1px);
+  background-size: 4px 4px;
+  color: var(--tal-ink);
+  font-family: var(--tal-font-ui);
+  font-size: var(--tal-size-ui);
+  line-height: var(--tal-lh-ui);
+  letter-spacing: var(--tal-track-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tal ::selection {
+  background: var(--tal-select-bg);
+  color: var(--tal-select-ink);
+}
+
+/* Scoped bare links inside Taligent containers */
+.tal a:not([class]) {
+  color: var(--tal-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tal a:not([class]):visited {
+  color: var(--tal-link-visited);
+}
+
+.tal a:not([class]):hover {
+  background: var(--tal-select-bg);
+  color: var(--tal-ink);
+}
+
+.tal a:not([class]):focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: 2px;
+}
+
+/* Custom browser scrollbars */
+.tal * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tal-surface) var(--tal-surface-recess);
+}
+
+.tal *::-webkit-scrollbar {
+  width: var(--tal-scroll-w);
+  height: var(--tal-scroll-w);
+}
+
+.tal *::-webkit-scrollbar-track {
+  background: var(--tal-surface-recess);
+  border-left: 1px solid var(--tal-border);
+}
+
+.tal *::-webkit-scrollbar-thumb {
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+}
+
+/* Skip link for keyboard accessibility */
+.tal-skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  padding: 6px 12px;
+  background: var(--tal-select-bg);
+  color: var(--tal-ink);
+  border: 2px solid var(--tal-border);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tal-skip:focus {
+  left: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Workspace & Place Bar (People, Places, and Things)
+   -------------------------------------------------------------------------- */
+.tal-workspace {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--tal-gap-md) var(--tal-gap-md) var(--tal-gap-xl);
+}
+
+.tal-place-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tal-gap-sm) var(--tal-gap-md);
+  padding: 6px 12px;
+  margin-bottom: var(--tal-gap-md);
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+}
+
+.tal-place-bar__id {
+  display: flex;
+  align-items: center;
+  gap: var(--tal-gap-sm);
+  font-weight: 700;
+  font-size: var(--tal-size-ui);
+}
+
+.tal-place-bar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: var(--tal-surface-doc);
+  border: 1px solid var(--tal-border);
+  font-size: var(--tal-size-caption);
+  font-weight: 600;
+}
+
+.tal-place-bar__people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tal-person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  background: var(--tal-surface-light);
+  border: 1px solid var(--tal-border-inactive);
+  box-shadow: var(--tal-bevel-raised-soft);
+  font-size: var(--tal-size-caption);
+  color: var(--tal-ink);
+}
+
+.tal-person-chip__dot {
+  width: 7px;
+  height: 7px;
+  background: var(--tal-success);
+  border: 1px solid var(--tal-border);
+  flex-shrink: 0;
+}
+
+.tal-place-bar__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Mobile navigation strip (shown on narrow screens) */
+.tal-mobilenav {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--tal-surface);
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+  padding: 6px 10px;
+}
+
+.tal-mobilenav__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tal-mobilenav__brand {
+  font-weight: 700;
+  font-size: var(--tal-size-ui);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tal-mobilenav__drawer {
+  display: none;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tal-border-inactive);
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tal-mobilenav__drawer.is-open {
+  display: flex;
+}
+
+.tal-mobilenav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   CommonPoint Window (Title Tab, Proxy Icon, Resize Corners, Scrollbars, Drag Bar)
+   -------------------------------------------------------------------------- */
+.tal-window {
+  position: relative;
+  background: var(--tal-surface-doc);
+  border: 1px solid var(--tal-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.tal-window--inactive {
+  border-color: var(--tal-border-inactive);
+  box-shadow: none;
+}
+
+.tal-window--inactive .tal-window__tab {
+  background: var(--tal-inactive-tab);
+  border-bottom-color: var(--tal-border-inactive);
+}
+
+.tal-window--inactive .tal-window__close,
+.tal-window--inactive .tal-window__actions {
+  visibility: hidden;
+}
+
+/* Minimized window reduces to its title tab (HI_42) */
+.tal-window--minimized .tal-window__info,
+.tal-window--minimized .tal-window__main,
+.tal-window--minimized .tal-window__dragbar {
+  display: none;
+}
+
+.tal-window--minimized .tal-window__tab {
+  border-bottom: 0;
+}
+
+/* Title Tab */
+.tal-window__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--tal-title-h);
+  padding: 3px 12px;
+  background: var(--tal-surface);
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+  user-select: none;
+}
+
+/* Tiny 4-corner resize indicators (HI_43) */
+.tal-window__tab::before,
+.tal-window__tab::after,
+.tal-window__dragbar::before,
+.tal-window__dragbar::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--tal-bevel-dark);
+  box-shadow: 1px 1px 0 var(--tal-bevel-light);
+  pointer-events: none;
+}
+
+.tal-window__tab::before { top: 3px; left: 3px; }
+.tal-window__tab::after  { top: 3px; right: 3px; }
+.tal-window__dragbar::before { bottom: 3px; left: 3px; }
+.tal-window__dragbar::after  { bottom: 3px; right: 3px; }
+
+/* Square window control buttons (Close, Minimizer, Zoom) */
+.tal-window__ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  flex-shrink: 0;
+  background: var(--tal-surface);
+  color: var(--tal-ink);
+  border: 1px solid var(--tal-bevel-dark);
+  box-shadow: var(--tal-bevel-raised);
+  font-family: var(--tal-font-ui);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tal-window__ctrl:hover {
+  background: var(--tal-surface-hover);
+}
+
+.tal-window__ctrl:active {
+  background: var(--tal-surface-pressed);
+  box-shadow: var(--tal-bevel-sunken);
+}
+
+.tal-window__ctrl:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: 1px;
+}
+
+/* Proxy icon inside title tab (HI_42) */
+.tal-window__proxy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Title text: bold 14px, truncates with ellipsis (HI104WIN_1) */
+.tal-window__title {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--tal-size-ui);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--tal-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tal-window__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Optional folder / container title region ("4 of 4 items shown", HI103WSO_8) */
+.tal-window__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tal-gap-sm);
+  padding: 4px 12px;
+  background: var(--tal-surface-doc);
+  border-bottom: 1px solid var(--tal-border);
+  font-size: var(--tal-size-caption);
+  color: var(--tal-ink);
+}
+
+/* Content + decorative CommonPoint scrollbar frame */
+.tal-window__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--tal-scroll-w);
+  grid-template-rows: minmax(0, 1fr) var(--tal-scroll-w);
+  background: var(--tal-surface-doc);
+}
+
+.tal-window__main--plain {
+  display: block;
+}
+
+.tal-window__body {
+  grid-column: 1;
+  grid-row: 1;
+  padding: var(--tal-gap-lg);
+  min-width: 0;
+}
+
+/* Bottom Drag Bar (HI_44) */
+.tal-window__dragbar {
+  position: relative;
+  height: var(--tal-dragbar-h);
+  background: var(--tal-surface);
+  border-top: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+  display: flex;
+  align-items: stretch;
+}
+
+.tal-window__dragbar-notch {
+  width: 36px;
+  border-right: 1px solid var(--tal-bevel-dark);
+  box-shadow: 1px 0 0 var(--tal-bevel-light);
+}
+
+/* --------------------------------------------------------------------------
+   Proportional Scrollbar with Grouped Arrows (HI_45)
+   -------------------------------------------------------------------------- */
+.tal-scrollbar {
+  display: flex;
+  background: var(--tal-surface-recess);
+  user-select: none;
+}
+
+.tal-scrollbar--v {
+  grid-column: 2;
+  grid-row: 1;
+  flex-direction: column;
+  width: var(--tal-scroll-w);
+  border-left: 1px solid var(--tal-border);
+}
+
+.tal-scrollbar--h {
+  grid-column: 1;
+  grid-row: 2;
+  flex-direction: row;
+  height: var(--tal-scroll-w);
+  border-top: 1px solid var(--tal-border);
+}
+
+.tal-scrollbar__corner {
+  grid-column: 2;
+  grid-row: 2;
+  background: var(--tal-surface);
+  border-top: 1px solid var(--tal-border);
+  border-left: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+}
+
+.tal-scrollbar__channel {
+  flex: 1 1 auto;
+  position: relative;
+  display: flex;
+}
+
+.tal-scrollbar--v .tal-scrollbar__channel {
+  flex-direction: column;
+}
+
+.tal-scrollbar__thumb {
+  position: relative;
+  background: var(--tal-surface);
+  box-shadow: var(--tal-bevel-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tal-scrollbar--v .tal-scrollbar__thumb {
+  width: 100%;
+  height: 46%;
+  border-bottom: 1px solid var(--tal-border);
+}
+
+.tal-scrollbar--h .tal-scrollbar__thumb {
+  height: 100%;
+  width: 62%;
+  border-right: 1px solid var(--tal-border);
+}
+
+/* Grip mark centered on thumb */
+.tal-scrollbar--v .tal-scrollbar__thumb::after {
+  content: "";
+  width: 7px;
+  height: 2px;
+  border-top: 1px solid var(--tal-border);
+  border-bottom: 1px solid var(--tal-bevel-light);
+}
+
+.tal-scrollbar--h .tal-scrollbar__thumb::after {
+  content: "";
+  width: 2px;
+  height: 7px;
+  border-left: 1px solid var(--tal-border);
+  border-right: 1px solid var(--tal-bevel-light);
+}
+
+/* Grouped opposing arrows at bottom/right end with pause gap (HI_45) */
+.tal-scrollbar__arrows {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  background: var(--tal-surface-recess);
+}
+
+.tal-scrollbar--v .tal-scrollbar__arrows {
+  flex-direction: column;
+  border-top: 1px solid var(--tal-border);
+}
+
+.tal-scrollbar--h .tal-scrollbar__arrows {
+  flex-direction: row;
+  border-left: 1px solid var(--tal-border);
+}
+
+.tal-scrollbar__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: var(--tal-surface);
+  color: var(--tal-ink);
+  box-shadow: var(--tal-bevel-raised);
+  font-size: 8px;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Menu Palette & Tear-off Menus (HI_67, HI_68, HI_70)
+   -------------------------------------------------------------------------- */
+.tal-menupalette {
+  position: relative;
+  background: var(--tal-surface-light);
+  border: 1px solid var(--tal-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.tal-menupalette__drag {
+  height: 14px;
+  background: var(--tal-dragbar);
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.45), inset -1px -1px 0 var(--tal-bevel-dark);
+}
+
+.tal-menupalette__list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+}
+
+.tal-menupalette__item {
+  position: relative;
+}
+
+.tal-menupalette__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 10px 4px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--tal-ink);
+  font-family: var(--tal-font-ui);
+  font-size: var(--tal-size-ui);
+  line-height: var(--tal-lh-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tal-menupalette__btn:hover:not(:disabled),
+.tal-menupalette__btn[aria-expanded="true"] {
+  background: var(--tal-dragbar);
+  color: var(--tal-ink);
+}
+
+.tal-menupalette__btn:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: -2px;
+}
+
+.tal-menupalette__btn:disabled {
+  color: var(--tal-ink-disabled);
+  cursor: default;
+}
+
+.tal-menupalette__tri {
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Tear-off / Pull-right Submenu */
+.tal-menu {
+  background: var(--tal-surface-light);
+  border: 1px solid var(--tal-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.16);
+  min-width: 184px;
+}
+
+.tal-menu--popup {
+  position: absolute;
+  top: -1px;
+  left: calc(100% + 1px);
+  z-index: 60;
+  display: none;
+}
+
+.tal-menu--popup.is-open {
+  display: block;
+}
+
+.tal-menu__hdr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--tal-panel-hdr-h);
+  padding: 2px 6px;
+  background: var(--tal-surface);
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tal-menu__close {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-bevel-dark);
+  box-shadow: var(--tal-bevel-raised);
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tal-menu__title {
+  flex: 1 1 auto;
+  text-align: center;
+  padding-right: 14px;
+}
+
+.tal-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 3px 0;
+}
+
+.tal-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 0;
+  color: var(--tal-ink);
+  font-family: var(--tal-font-ui);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tal-menu__item:hover:not(:disabled) {
+  background: var(--tal-select-bg);
+  color: var(--tal-ink);
+}
+
+.tal-menu__item:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: -2px;
+}
+
+.tal-menu__item:disabled {
+  color: var(--tal-ink-disabled);
+  cursor: default;
+}
+
+.tal-menu__key {
+  font-family: var(--tal-font-mono);
+  font-size: 11px;
+  color: var(--tal-ink-secondary);
+}
+
+.tal-menu__sep {
+  height: 1px;
+  margin: 3px 6px;
+  background: var(--tal-border-inactive);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Tool Palette (HI_71, HI107COM_37)
+   -------------------------------------------------------------------------- */
+.tal-palette {
+  display: inline-flex;
+  flex-direction: column;
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.14);
+  width: 48px;
+}
+
+.tal-palette__hdr {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  padding: 2px 3px;
+  background: var(--tal-surface);
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+}
+
+.tal-palette__tools {
+  display: flex;
+  flex-direction: column;
+}
+
+.tal-palette__tool {
+  display: grid;
+  grid-template-columns: 1fr 11px;
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  background: var(--tal-surface-light);
+  border: 0;
+  border-bottom: 1px solid var(--tal-border);
+  color: var(--tal-ink);
+  cursor: pointer;
+}
+
+.tal-palette__tool:last-child {
+  border-bottom: 0;
+}
+
+.tal-palette__glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--tal-bevel-raised);
+}
+
+.tal-palette__sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--tal-border);
+  background: var(--tal-surface);
+  box-shadow: var(--tal-bevel-raised-soft);
+  font-size: 7px;
+  line-height: 1;
+}
+
+.tal-palette__tool:hover .tal-palette__glyph {
+  background: var(--tal-surface-doc);
+}
+
+.tal-palette__tool[aria-pressed="true"] .tal-palette__glyph {
+  background: var(--tal-select-bg);
+  box-shadow: inset 1px 1px 0 var(--tal-border), inset -1px -1px 0 var(--tal-bevel-light);
+}
+
+.tal-palette__tool:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: -2px;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Inspector / People Panel (HI_46, HI_22)
+   -------------------------------------------------------------------------- */
+.tal-panel {
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.tal-panel__hdr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--tal-panel-hdr-h);
+  padding: 2px 6px;
+  background: var(--tal-surface);
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+}
+
+.tal-panel__title {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding-right: 14px;
+}
+
+.tal-panel__body {
+  padding: var(--tal-gap-md);
+  background: var(--tal-surface-light);
+}
+
+/* --------------------------------------------------------------------------
+   Notebook / Place Tabs
+   -------------------------------------------------------------------------- */
+.tal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 12px 0;
+  background: var(--tal-surface);
+  border-bottom: 1px solid var(--tal-border);
+}
+
+.tal-tab {
+  position: relative;
+  top: 1px;
+  padding: 6px 14px;
+  background: var(--tal-surface-recess);
+  color: var(--tal-ink);
+  border: 1px solid var(--tal-border);
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised-soft);
+  font-family: var(--tal-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tal-tab:hover {
+  background: var(--tal-surface);
+}
+
+.tal-tab[aria-selected="true"] {
+  background: var(--tal-surface-doc);
+  border-bottom-color: var(--tal-surface-doc);
+  box-shadow: inset 1px 1px 0 var(--tal-bevel-light);
+  font-weight: 700;
+  z-index: 2;
+}
+
+.tal-tab:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: -2px;
+}
+
+.tal-tabpanel[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Compound Document Embedded Frames (HI_53, HI105DOC_9, HI105DOC_6)
+   Active frame = 4px bordered track with 4 solid black square handles
+   -------------------------------------------------------------------------- */
+.tal-frame {
+  position: relative;
+  padding: var(--tal-gap-lg);
+  margin: var(--tal-gap-md) 0;
+  background: var(--tal-surface-doc);
+  border: 1px solid transparent;
+  transition: border-color 80ms linear;
+}
+
+.tal-frame.show-borders,
+.tal-frame.is-selected {
+  border: 1px solid var(--tal-border);
+}
+
+.tal-frame.is-active {
+  border: 1px solid var(--tal-border);
+  box-shadow:
+    inset 0 0 0 3px var(--tal-surface-recess),
+    inset 0 0 0 4px var(--tal-border);
+}
+
+/* Four solid black square corner handles (6x6px) on active & selected frames */
+.tal-frame__handle {
+  display: none;
+  position: absolute;
+  width: var(--tal-handle-sz);
+  height: var(--tal-handle-sz);
+  background: var(--tal-ink);
+  pointer-events: none;
+}
+
+.tal-frame.is-active > .tal-frame__handle,
+.tal-frame.is-selected > .tal-frame__handle {
+  display: block;
+}
+
+.tal-frame__handle--nw { top: -3px; left: -3px; }
+.tal-frame__handle--ne { top: -3px; right: -3px; }
+.tal-frame__handle--sw { bottom: -3px; left: -3px; }
+.tal-frame__handle--se { bottom: -3px; right: -3px; }
+
+.tal-frame__hdr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tal-gap-sm);
+  margin-bottom: var(--tal-gap-md);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--tal-border-subtle);
+}
+
+.tal-frame__title {
+  margin: 0;
+  font-size: var(--tal-size-h2);
+  font-weight: 700;
+}
+
+.tal-frame__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  font-family: var(--tal-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--tal-surface-light);
+  border: 1px solid var(--tal-border-inactive);
+  color: var(--tal-ink);
+}
+
+.tal-frame.is-active .tal-frame__badge {
+  background: var(--tal-select-bg);
+  border-color: var(--tal-border);
+}
+
+/* Data link loop badge (HI_28, HI_35) */
+.tal-link-loop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  font-size: var(--tal-size-caption);
+  font-family: var(--tal-font-mono);
+  background: var(--tal-surface-doc);
+  border: 1px dashed var(--tal-default-inner);
+  color: var(--tal-default-inner);
+}
+
+/* --------------------------------------------------------------------------
+   Command Buttons (HI_56, HI106CTR_1, HI106CTR_12, HI106CTR_8)
+   -------------------------------------------------------------------------- */
+.tal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tal-btn-h);
+  min-width: var(--tal-btn-min-w);
+  padding: 4px 14px;
+  background: var(--tal-surface);
+  color: var(--tal-ink);
+  border: 1px solid var(--tal-border);
+  border-radius: var(--tal-radius);
+  box-shadow: var(--tal-bevel-raised);
+  font-family: var(--tal-font-ui);
+  font-size: var(--tal-size-ui);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--tal-track-ui);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tal-btn--compact {
+  min-width: auto;
+  min-height: 24px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tal-btn:hover:not(:disabled) {
+  background: var(--tal-surface-hover);
+}
+
+.tal-btn:active:not(:disabled) {
+  background: var(--tal-surface-pressed);
+  box-shadow: var(--tal-bevel-sunken);
+  padding-top: 5px;
+  padding-bottom: 3px;
+}
+
+.tal-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--tal-bevel-raised), var(--tal-focus-ring);
+}
+
+.tal-btn:disabled {
+  color: var(--tal-ink-disabled);
+  border-color: var(--tal-border-inactive);
+  cursor: not-allowed;
+}
+
+/* Default command button: heavy 2px navy/royal outer border (HI106CTR_12) */
+.tal-btn--default {
+  border: 2px solid var(--tal-default-outer);
+  box-shadow:
+    inset 1px 1px 0 var(--tal-bevel-light),
+    inset -1px -1px 0 var(--tal-bevel-dark),
+    0 0 0 1px var(--tal-default-inner);
+}
+
+.tal-btn--default:active:not(:disabled) {
+  box-shadow:
+    var(--tal-bevel-sunken),
+    0 0 0 1px var(--tal-default-inner);
+}
+
+.tal-btn--default:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 1px 1px 0 var(--tal-bevel-light),
+    inset -1px -1px 0 var(--tal-bevel-dark),
+    var(--tal-focus-ring);
+}
+
+/* Button row: right-aligned by default (reading-path end per HI_48); --start aligns left */
+.tal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--tal-gap-sm);
+  margin-top: var(--tal-gap-md);
+}
+
+.tal-buttons--start {
+  justify-content: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   Border Area / Fieldset (HI_65)
+   -------------------------------------------------------------------------- */
+.tal-border-area {
+  margin: 0 0 var(--tal-gap-lg);
+  padding: var(--tal-gap-md) var(--tal-gap-lg) var(--tal-gap-lg);
+  border: 1px solid var(--tal-border-inactive);
+  box-shadow: inset 1px 1px 0 var(--tal-bevel-light);
+  background: var(--tal-surface-light);
+}
+
+.tal-border-area__legend {
+  padding: 0 6px;
+  font-size: var(--tal-size-ui);
+  font-weight: 700;
+  color: var(--tal-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Text Entry Fields & Required Validation (HI_62, HI106CTR_62, HI106CTR_63)
+   -------------------------------------------------------------------------- */
+.tal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: var(--tal-gap-md);
+}
+
+.tal-label {
+  font-size: var(--tal-size-ui);
+  font-weight: 700;
+  color: var(--tal-ink);
+}
+
+.tal-required {
+  color: var(--tal-error);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.tal-legend-req {
+  margin: 0 0 var(--tal-gap-md);
+  font-size: var(--tal-size-caption);
+  color: var(--tal-ink-secondary);
+}
+
+.tal-input,
+.tal-textarea,
+.tal-field input[type="text"],
+.tal-field input[type="email"],
+.tal-field input[type="tel"],
+.tal-field input[type="url"],
+.tal-field input[type="search"],
+.tal-field input[type="number"],
+.tal-field input[type="date"],
+.tal-field input[type="time"],
+.tal-field input[type="datetime-local"],
+.tal-field textarea {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  background: var(--tal-surface-doc);
+  color: var(--tal-ink);
+  border: 1px solid var(--tal-border);
+  border-radius: var(--tal-radius);
+  box-shadow: var(--tal-bevel-sunken-soft);
+  font-family: var(--tal-font-ui);
+  font-size: var(--tal-size-ui);
+  line-height: var(--tal-lh-ui);
+}
+
+.tal-textarea,
+.tal-field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+/* Active focus uses CommonPoint signature yellow highlight wash + crisp 2px ink border */
+.tal-input:focus,
+.tal-textarea:focus,
+.tal-field input:focus,
+.tal-field textarea:focus {
+  outline: none;
+  background: var(--tal-select-soft);
+  border-color: var(--tal-border);
+  box-shadow: inset 0 0 0 1px var(--tal-border), 0 0 0 2px var(--tal-default-outer);
+}
+
+.tal-input[aria-invalid="true"],
+.tal-textarea[aria-invalid="true"],
+.tal-select[aria-invalid="true"] {
+  border: 2px solid var(--tal-error);
+  background: var(--tal-error-bg);
+}
+
+.tal-input:disabled,
+.tal-textarea:disabled {
+  background: var(--tal-surface);
+  color: var(--tal-ink-disabled);
+  border-color: var(--tal-border-inactive);
+}
+
+.tal-error {
+  margin: 2px 0 0;
+  padding: 3px 7px;
+  background: var(--tal-error-bg);
+  border-left: 3px solid var(--tal-error);
+  color: var(--tal-error);
+  font-size: var(--tal-size-caption);
+  font-weight: 600;
+}
+
+.tal-error:empty {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Pop-up Menu / Select (HI_59, HI106CTR_49 — centered bottom triangle!)
+   -------------------------------------------------------------------------- */
+.tal-popup-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.tal-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 14px 9px;
+  background: var(--tal-surface);
+  color: var(--tal-ink);
+  border: 1px solid var(--tal-border);
+  border-radius: var(--tal-radius);
+  box-shadow: var(--tal-bevel-raised);
+  font-family: var(--tal-font-ui);
+  font-size: var(--tal-size-ui);
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tal-select:hover:not(:disabled) {
+  background: var(--tal-surface-hover);
+}
+
+.tal-select:focus-visible {
+  outline: none;
+  box-shadow: var(--tal-bevel-raised), var(--tal-focus-ring);
+}
+
+/* Signature Taligent centered downward triangle tucked at bottom edge */
+.tal-popup-wrap::after {
+  content: "▾";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--tal-ink);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Check Boxes, Radio Buttons & Option Groups (HI_57, HI_58)
+   -------------------------------------------------------------------------- */
+.tal-option-group {
+  border: 0;
+  margin: 0 0 var(--tal-option-gap);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tal-option-group--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--tal-gap-sm) var(--tal-gap-lg);
+}
+
+.tal-option-group__legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: var(--tal-size-ui);
+  font-weight: 700;
+  color: var(--tal-ink);
+}
+
+.tal-check,
+.tal-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--tal-size-ui);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tal-check input,
+.tal-radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+  position: relative;
+  cursor: pointer;
+}
+
+.tal-radio input {
+  border-radius: 50%;
+}
+
+.tal-check input:checked {
+  background: var(--tal-surface-doc);
+  box-shadow: var(--tal-bevel-sunken-soft);
+}
+
+.tal-check input:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border-right: 2.5px solid var(--tal-ink);
+  border-bottom: 2.5px solid var(--tal-ink);
+  transform: rotate(38deg);
+}
+
+.tal-radio input:checked {
+  background: var(--tal-surface-doc);
+  box-shadow: var(--tal-bevel-sunken-soft);
+}
+
+.tal-radio input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--tal-ink);
+}
+
+.tal-check input:focus-visible,
+.tal-radio input:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: 2px;
+}
+
+.tal-check input:disabled,
+.tal-radio input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Slider & Spin Button (HI_61, HI_63)
+   -------------------------------------------------------------------------- */
+.tal-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tal-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--tal-surface-recess);
+  border: 1px solid var(--tal-border);
+}
+
+.tal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  margin-top: -9px;
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+}
+
+.tal-slider::-moz-range-track {
+  height: 4px;
+  background: var(--tal-surface-recess);
+  border: 1px solid var(--tal-border);
+}
+
+.tal-slider::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+}
+
+.tal-slider:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: 2px;
+}
+
+.tal-slider__ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--tal-font-mono);
+  font-size: 11px;
+  color: var(--tal-ink-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Scrolling List (HI_60, HI106CTR_67 — Yellow #FFFF00 Selection!)
+   -------------------------------------------------------------------------- */
+.tal-list-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--tal-scroll-w);
+  background: var(--tal-surface-doc);
+  border: 1px solid var(--tal-border);
+}
+
+.tal-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.tal-list__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 0;
+  color: var(--tal-ink);
+  font-family: var(--tal-font-ui);
+  font-size: var(--tal-size-ui);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tal-list__btn:hover {
+  background: var(--tal-surface-light);
+}
+
+.tal-list__btn[aria-selected="true"] {
+  background: var(--tal-select-bg);
+  color: var(--tal-select-ink);
+  font-weight: 700;
+}
+
+.tal-list__btn:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: -2px;
+}
+
+/* Table */
+.tal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--tal-size-ui);
+  background: var(--tal-surface-doc);
+  border: 1px solid var(--tal-border);
+}
+
+.tal-table th,
+.tal-table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--tal-border-subtle);
+  border-right: 1px solid var(--tal-border-subtle);
+}
+
+.tal-table th {
+  background: var(--tal-surface);
+  font-weight: 700;
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised-soft);
+}
+
+.tal-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Workspace Icons (HI_31: flat 2D documents/folders, stacked stationery, 3D appliances)
+   -------------------------------------------------------------------------- */
+.tal-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: var(--tal-gap-lg) var(--tal-gap-md);
+  padding: var(--tal-gap-sm) 0;
+}
+
+.tal-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--tal-ink);
+  font-family: var(--tal-font-ui);
+  cursor: pointer;
+}
+
+.tal-icon:hover {
+  background: var(--tal-surface-light);
+  border-color: var(--tal-border-subtle);
+}
+
+.tal-icon[aria-selected="true"] .tal-icon__label {
+  background: var(--tal-select-bg);
+  color: var(--tal-ink);
+  font-weight: 700;
+}
+
+.tal-icon[aria-selected="true"] .tal-icon__art {
+  filter: brightness(0.84) contrast(1.15);
+}
+
+.tal-icon:focus-visible {
+  outline: 2px solid var(--tal-default-outer);
+  outline-offset: 2px;
+}
+
+.tal-icon__art {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tal-icon__label {
+  font-size: var(--tal-size-icon);
+  line-height: 1.25;
+  text-align: center;
+  padding: 1px 4px;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Dialog Box / Alert (HI_48, HI104WIN_67)
+   -------------------------------------------------------------------------- */
+.tal-dialog {
+  padding: 0;
+  width: min(460px, calc(100% - 24px));
+  background: var(--tal-surface-light);
+  color: var(--tal-ink);
+  border: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised), 4px 4px 0 rgba(0, 0, 0, 0.24);
+}
+
+.tal-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.tal-dialog__hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--tal-title-h);
+  padding: 3px 10px;
+  background: var(--tal-surface);
+  border-bottom: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+  font-weight: 700;
+}
+
+.tal-dialog__body {
+  padding: var(--tal-gap-lg);
+}
+
+.tal-dialog__msg {
+  margin: 0 0 var(--tal-gap-md);
+  line-height: var(--tal-lh-body);
+}
+
+/* --------------------------------------------------------------------------
+   Content Patterns (required by _TEMPLATE.md)
+   (a) Key-value rows, (b) Price list, (c) Hero + side facts,
+   (d) Semantic address, (e) Validation (above), (f) Option groups (above)
+   -------------------------------------------------------------------------- */
+
+/* (c) Hero with side facts (H1 lives in document body; side facts stack after intro on mobile) */
+.tal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr);
+  gap: var(--tal-gap-lg);
+  align-items: start;
+  padding-bottom: var(--tal-gap-lg);
+  margin-bottom: var(--tal-gap-md);
+  border-bottom: 1px solid var(--tal-border);
+}
+
+.tal-hero__title {
+  margin: 0 0 6px;
+  font-size: var(--tal-size-h1);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.tal-hero__kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 1px 6px;
+  background: var(--tal-select-bg);
+  border: 1px solid var(--tal-border);
+  font-family: var(--tal-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tal-hero__lead {
+  margin: 0 0 var(--tal-gap-md);
+  font-size: var(--tal-size-body);
+  line-height: var(--tal-lh-body);
+  color: var(--tal-ink);
+}
+
+.tal-hero__facts {
+  padding: var(--tal-gap-md);
+  background: var(--tal-surface-light);
+  border: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised-soft);
+}
+
+.tal-hero__facts-title {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--tal-border-inactive);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* (a) Key-value rows */
+.tal-kv {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 12px;
+  font-size: var(--tal-size-ui);
+}
+
+.tal-kv dt {
+  font-weight: 700;
+  color: var(--tal-ink);
+  white-space: nowrap;
+}
+
+.tal-kv dd {
+  margin: 0;
+  color: var(--tal-ink);
+}
+
+/* (b) Price list (prices ALWAYS at body size 14px, never caption size) */
+.tal-pricelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--tal-border-subtle);
+}
+
+.tal-pricelist__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--tal-gap-md);
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--tal-border-subtle);
+  align-items: baseline;
+}
+
+.tal-pricelist__name {
+  font-size: var(--tal-size-body);
+  font-weight: 700;
+  color: var(--tal-ink);
+}
+
+.tal-pricelist__price {
+  font-family: var(--tal-font-mono);
+  font-size: var(--tal-size-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--tal-ink);
+  white-space: nowrap;
+}
+
+.tal-pricelist__desc {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--tal-ink-secondary);
+}
+
+/* (d) Semantic Address / People Contact Block */
+.tal-address {
+  font-style: normal;
+  font-size: var(--tal-size-ui);
+  line-height: var(--tal-lh-body);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tal-address__name {
+  font-weight: 700;
+}
+
+.tal-address__link {
+  color: var(--tal-link);
+  text-decoration: underline;
+  font-family: var(--tal-font-mono);
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.tal-panel .tal-address__link {
+  font-size: 11.5px;
+}
+
+.tal-address__link:hover {
+  background: var(--tal-select-bg);
+  color: var(--tal-ink);
+}
+
+/* Confirmation / status banner */
+.tal-status {
+  padding: 8px 12px;
+  margin-top: var(--tal-gap-md);
+  background: var(--tal-success-bg);
+  border: 1px solid var(--tal-success);
+  color: var(--tal-success);
+  font-weight: 600;
+}
+
+.tal-status:empty {
+  display: none;
+}
+
+/* Footer strip styled as a grounded Workspace status/drag bar */
+.tal-footer {
+  margin-top: var(--tal-gap-lg);
+  padding: var(--tal-gap-md) var(--tal-gap-lg);
+  background: var(--tal-surface);
+  border: 1px solid var(--tal-border);
+  box-shadow: var(--tal-bevel-raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--tal-gap-md);
+  font-size: 13px;
+}
+
+.tal-footer__meta {
+  color: var(--tal-ink-secondary);
+  max-width: 420px;
+}
+
+/* --------------------------------------------------------------------------
+   Static states for docs / specimens [A]
+   -------------------------------------------------------------------------- */
+/* A <dialog open> not shown with showModal() stays in the document flow */
+.tal-dialog[open]:not(:modal) {
+  position: static;
+  margin: 0;
+}
+
+/* Latched command button (toggle on): same sunken face as :active */
+.tal-btn[aria-pressed="true"] {
+  background: var(--tal-surface-pressed);
+  box-shadow: var(--tal-bevel-sunken);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive adaptation & Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px) {
+  .tal-mobilenav {
+    display: block;
+  }
+
+  .tal-workspace {
+    padding: var(--tal-gap-sm) var(--tal-gap-sm) var(--tal-gap-lg);
+  }
+
+  .tal-hero {
+    grid-template-columns: 1fr;
+    gap: var(--tal-gap-md);
+  }
+
+  .tal-window__main {
+    display: block;
+  }
+
+  .tal-window__main > .tal-scrollbar,
+  .tal-window__main > .tal-scrollbar__corner {
+    display: none;
+  }
+
+  .tal-window__body {
+    padding: var(--tal-gap-md);
+  }
+
+  .tal-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 6px 8px 0;
+  }
+
+  .tal-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .tal-btn {
+    min-height: 36px;
+  }
+
+  .tal-input,
+  .tal-textarea,
+  .tal-select,
+  .tal-field input,
+  .tal-field textarea {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tal *, .tal *::before, .tal *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

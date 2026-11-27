@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGI Indigo Magic — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Ground: labels sit on the indigo workspace; stages are a 4Dwm window body or the workspace itself */
+  .spec-sheet { color: var(--sgi-ink-inverse); min-width: 0; }
+  .spec-head h1 { margin: 0 0 4px; font-size: 22px; font-style: italic; }
+  .spec-head p { margin: 0; font-size: 13px; opacity: .85; }
+  .spec-stage { background: var(--sgi-chrome); color: var(--sgi-ink); border: 1px solid var(--sgi-outline); }
+  .spec-stage--desk { background: transparent; border-color: transparent; padding-left: 0; }
+  .spec-col { min-width: 0; flex: 1 1 300px; max-width: 460px; }
+  .spec-stack { display: grid; gap: 10px; align-content: start; }
+  .spec-w { width: 340px; max-width: 100%; }
+  .spec-scroll { height: 150px; resize: none; }
+  .spec-col--wide { max-width: 520px; }
+  .spec-sheet { grid-template-columns: minmax(0, 1fr); }
+  .spec { min-width: 0; }
+  .spec-note { overflow-wrap: anywhere; }
+  .spec-chest { width: 156px; }
+  .spec-full { flex: 1 1 100%; }
+</style>
+</head>
+<body class="sgi">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>SGI Indigo Magic</h1>
+    <p>Silicon Graphics IRIX 5.x / 4Dwm, 1994. Burnished aluminum chrome, mitered window frames, bold-oblique titles.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desk">
+      <section class="sgi-window spec-w" aria-labelledby="w1">
+        <div class="sgi-window__inner">
+          <header class="sgi-window__hdr">
+            <button class="sgi-window__wbtn sgi-window__wbtn--left" type="button" aria-label="Window menu"><span class="sgi-glyph-menu" aria-hidden="true"></span></button>
+            <h3 class="sgi-window__title" id="w1">jot : notes.txt</h3>
+            <div class="sgi-window__wbtns">
+              <button class="sgi-window__wbtn sgi-window__wbtn--right" type="button" aria-label="Minimize"><span class="sgi-glyph-min" aria-hidden="true"></span></button>
+              <button class="sgi-window__wbtn sgi-window__wbtn--right" type="button" aria-label="Maximize"><span class="sgi-glyph-max" aria-hidden="true"></span></button>
+            </div>
+          </header>
+          <div class="sgi-window__body">Active window: terracotta-rose 4Dwm frame with mitered corner joints.</div>
+          <div class="sgi-window__status"><span>Line 12</span><span>Edit mode</span></div>
+        </div>
+      </section>
+      <section class="sgi-window sgi-window--inactive spec-w" aria-labelledby="w2">
+        <div class="sgi-window__inner">
+          <header class="sgi-window__hdr">
+            <button class="sgi-window__wbtn sgi-window__wbtn--left" type="button" aria-label="Window menu"><span class="sgi-glyph-menu" aria-hidden="true"></span></button>
+            <h3 class="sgi-window__title" id="w2">winterm : onyx4</h3>
+            <div class="sgi-window__wbtns">
+              <button class="sgi-window__wbtn sgi-window__wbtn--right" type="button" aria-label="Minimize"><span class="sgi-glyph-min" aria-hidden="true"></span></button>
+              <button class="sgi-window__wbtn sgi-window__wbtn--right" type="button" aria-label="Maximize"><span class="sgi-glyph-max" aria-hidden="true"></span></button>
+            </div>
+          </header>
+          <div class="sgi-window__body">Inactive window: cool slate frame.</div>
+        </div>
+      </section>
+      <a class="sgi-min-tile" href="#window">
+        <span class="sgi-min-tile__screen" aria-hidden="true">
+          <svg width="46" height="30" viewBox="0 0 46 30"><rect x="2" y="2" width="42" height="26" fill="#0d1e2b" stroke="#5f8088"/><polyline points="5,22 13,18 20,12 29,15 38,7" fill="none" stroke="#6ee7b7" stroke-width="1.8"/></svg>
+        </span>
+        <span class="sgi-min-tile__label">gr_osview</span>
+      </a>
+    </div>
+    <p class="spec-note">.sgi-window, .sgi-window--inactive, .sgi-window__inner, __hdr, __wbtn--left/--right, __title, __body, __status, .sgi-glyph-menu/-min/-max, .sgi-min-tile</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <button class="sgi-btn" type="button">Apply</button>
+      <button class="sgi-btn sgi-btn--default" type="button">OK</button>
+      <button class="sgi-btn" type="button" disabled>Print</button>
+      <button class="sgi-btn" type="button" aria-pressed="true">Pressed</button>
+      <button class="sgi-btn sgi-btn--compact" type="button">Reset…</button>
+      <div class="sgi-thumbwheel">
+        <span class="sgi-thumbwheel__drum"><input class="sgi-thumbwheel__input" type="range" min="-180" max="180" value="0" aria-label="Dolly"></span>
+        <button class="sgi-thumbwheel__home" type="button" aria-label="Reset to home"></button>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-btn, .sgi-btn--default (recessed moat), :disabled, [aria-pressed="true"], .sgi-btn--compact, .sgi-thumbwheel__home (home button)</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <p class="sgi-legend"><span class="sgi-required">*</span> Required</p>
+        <div class="sgi-field-row"><label class="sgi-label" for="f1">Host:</label><input class="sgi-field" id="f1" placeholder="hostname"></div>
+        <div class="sgi-field-row"><label class="sgi-label" for="f2">Scene:</label><input class="sgi-field" id="f2" value="voxel_core.iv"></div>
+        <div class="sgi-field-row"><label class="sgi-label" for="f3">Email: <span class="sgi-required">*</span></label>
+          <div><input class="sgi-field" id="f3" type="email" value="render@" required aria-invalid="true" aria-describedby="f3-err"><p class="sgi-error" id="f3-err">Enter a full address, such as ops@voxel.example.</p></div></div>
+        <div class="sgi-field-row"><label class="sgi-label" for="f4">Serial:</label><input class="sgi-field sgi-field--readonly" id="f4" value="IP22-0815" readonly></div>
+      </div>
+      <div class="spec-stack spec-col">
+        <div class="sgi-field-row"><label class="sgi-label" for="f5">License:</label><input class="sgi-field" id="f5" value="Node-locked" disabled></div>
+        <div class="sgi-field-row"><label class="sgi-label" for="f6">Deadline:</label><input class="sgi-field" id="f6" type="date" value="1994-06-14"></div>
+        <div class="sgi-field-row"><label class="sgi-label" for="f7">Notes:</label><textarea class="sgi-field" id="f7">Render at 2048 × 1536.</textarea></div>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-legend, .sgi-required, .sgi-field-row, .sgi-label, .sgi-field, .sgi-field--readonly / [readonly], :disabled, [aria-invalid="true"], .sgi-error</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <fieldset class="sgi-option-group">
+        <legend class="sgi-option-group__legend">Output:</legend>
+        <div class="sgi-option-group__items">
+          <label class="sgi-option"><input class="sgi-check" type="checkbox"><span>Motion blur</span></label>
+          <label class="sgi-option"><input class="sgi-check" type="checkbox" checked><span>Alpha channel</span></label>
+          <label class="sgi-option"><input class="sgi-check" type="checkbox" disabled><span>Stereo pair</span></label>
+          <label class="sgi-option"><input class="sgi-check" type="checkbox" checked disabled><span>Z-buffer</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="spec-note">.sgi-option-group, __legend, __items, .sgi-option, .sgi-check (red check mark). No mixed state in IRIS IM toggles.</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <fieldset class="sgi-option-group">
+          <legend class="sgi-option-group__legend">Renderer:</legend>
+          <div class="sgi-option-group__items">
+            <label class="sgi-option"><input class="sgi-radio" type="radio" name="r" checked><span>OpenGL</span></label>
+            <label class="sgi-option"><input class="sgi-radio" type="radio" name="r"><span>RenderMan</span></label>
+            <label class="sgi-option"><input class="sgi-radio" type="radio" name="r" disabled><span>Mental Ray</span></label>
+          </div>
+        </fieldset>
+        <div class="sgi-field-row"><label class="sgi-label" for="r-next">Frames:</label><input class="sgi-field" id="r-next" value="1–240"></div>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-radio (diamond + blue triangle); .sgi-option-group keeps --sgi-group-gap (14px) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="sgi-select-wrap"><select class="sgi-select" aria-label="Format"><option>SGI IRIS RGB (.rgb)</option><option>Cineon (.cin)</option></select></div>
+      <div class="sgi-select-wrap"><select class="sgi-select" aria-label="Disabled format" disabled><option>TIFF (.tif)</option></select></div>
+      <dialog class="sgi-menu" open aria-label="Format options">
+        <ul class="sgi-menu__list">
+          <li><button class="sgi-menu__item" type="button"><span>SGI IRIS RGB (.rgb)</span></button></li>
+          <li><button class="sgi-menu__item" type="button"><span>Cineon (.cin)</span></button></li>
+          <li><button class="sgi-menu__item" type="button"><span>TIFF (.tif)</span></button></li>
+          <li><button class="sgi-menu__item" type="button" disabled><span>JPEG (.jpg)</span></button></li>
+        </ul>
+      </dialog>
+    </div>
+    <p class="spec-note">.sgi-select-wrap, .sgi-select (option button with bar decal); open option menu drawn with .sgi-menu[open]</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col spec-col--wide">
+        <div class="sgi-menubar" role="menubar" aria-label="Menu bar">
+          <button class="sgi-menubar__item" type="button" role="menuitem" aria-expanded="true"><span class="sgi-mnemonic">F</span>ile</button>
+          <button class="sgi-menubar__item" type="button" role="menuitem"><span class="sgi-mnemonic">E</span>dit</button>
+          <button class="sgi-menubar__item" type="button" role="menuitem"><span class="sgi-mnemonic">V</span>iew</button>
+          <button class="sgi-menubar__item sgi-menubar__help" type="button" role="menuitem"><span class="sgi-mnemonic">H</span>elp</button>
+        </div>
+        <dialog class="sgi-menu" open aria-label="File menu">
+          <ul class="sgi-menu__list">
+            <li><button class="sgi-menu__item" type="button"><span><span class="sgi-mnemonic">N</span>ew</span><span class="sgi-menu__accel">Ctrl+N</span></button></li>
+            <li><button class="sgi-menu__item" type="button"><span><span class="sgi-mnemonic">O</span>pen…</span><span class="sgi-menu__accel">Ctrl+O</span></button></li>
+            <li><button class="sgi-menu__item" type="button"><span>Open <span class="sgi-mnemonic">R</span>ecent</span><span class="sgi-menu__cascade" aria-hidden="true"></span></button></li>
+            <li class="sgi-menu__sep" role="separator"></li>
+            <li><button class="sgi-menu__item" type="button" disabled><span>Save</span><span class="sgi-menu__accel">Ctrl+S</span></button></li>
+            <li><button class="sgi-menu__item" type="button"><span>Save <span class="sgi-mnemonic">A</span>s…</span></button></li>
+            <li class="sgi-menu__sep" role="separator"></li>
+            <li><button class="sgi-menu__item" type="button"><span>E<span class="sgi-mnemonic">x</span>it</span><span class="sgi-menu__accel">Ctrl+Q</span></button></li>
+          </ul>
+        </dialog>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-menubar, __item[aria-expanded="true"], __help, .sgi-mnemonic, .sgi-menu[open], __list, __item, __accel, __cascade, __sep</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col spec-col--wide">
+        <div>
+          <div class="sgi-tabs" role="tablist">
+            <button class="sgi-tab" role="tab" type="button" aria-selected="true">Rates</button>
+            <button class="sgi-tab" role="tab" type="button" aria-selected="false">Hardware</button>
+            <button class="sgi-tab" role="tab" type="button" aria-selected="false">Catalog</button>
+          </div>
+          <div class="sgi-tabpanel" role="tabpanel">The selected binder tab merges with its panel.</div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-tabs, .sgi-tab[aria-selected="true"], .sgi-tabpanel</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <div class="sgi-scrollpane">
+          <div class="sgi-scrollpane__content">
+            <ul class="sgi-list">
+              <li><button class="sgi-list__item" type="button"><span>IndigoMagic</span><span>default</span></button></li>
+              <li><button class="sgi-list__item" type="button" aria-selected="true"><span>Pacific</span><span>teal</span></button></li>
+              <li><button class="sgi-list__item" type="button"><span>Gotham</span><span>slate</span></button></li>
+              <li><button class="sgi-list__item" type="button"><span>Sherwood</span><span>green</span></button></li>
+              <li><button class="sgi-list__item" type="button"><span>Rainbow</span><span>vivid</span></button></li>
+            </ul>
+          </div>
+          <div class="sgi-scrollbar" aria-hidden="true"><span class="sgi-scrollbar__btn">▲</span><span class="sgi-scrollbar__track"><span class="sgi-scrollbar__thumb"><i></i><i></i><i></i></span></span><span class="sgi-scrollbar__btn">▼</span></div>
+        </div>
+      </div>
+      <div class="spec-stack spec-col">
+        <table class="sgi-table">
+          <thead><tr><th>Host</th><th>CPU</th><th class="is-num">Load</th></tr></thead>
+          <tbody>
+            <tr><td>onyx4</td><td>R4400</td><td class="is-num">0.82</td></tr>
+            <tr><td>indy2</td><td>R4600</td><td class="is-num">0.31</td></tr>
+            <tr><td>crimson</td><td>R4000</td><td class="is-num">1.07</td></tr>
+            <tr><td>indigo</td><td>R3000</td><td class="is-num">0.12</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-list, .sgi-list__item[aria-selected="true"] (solid black), .sgi-table, td.is-num</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="sgi-scrollpane spec-w">
+        <div class="sgi-scrollpane__content">
+          <ul class="sgi-list">
+            <li><button class="sgi-list__item" type="button"><span>/usr/people/ops</span></button></li>
+            <li><button class="sgi-list__item" type="button" aria-selected="true"><span>/usr/share/data</span></button></li>
+            <li><button class="sgi-list__item" type="button"><span>/usr/demos</span></button></li>
+            <li><button class="sgi-list__item" type="button"><span>/var/spool</span></button></li>
+          </ul>
+        </div>
+        <div class="sgi-scrollbar" aria-hidden="true"><span class="sgi-scrollbar__btn">▲</span><span class="sgi-scrollbar__track"><span class="sgi-scrollbar__thumb"><i></i><i></i><i></i></span></span><span class="sgi-scrollbar__btn">▼</span></div>
+      </div>
+      <textarea class="sgi-field spec-w spec-scroll" aria-label="Release notes">Native overflow uses the themed WebKit scrollbar: aluminum thumb in a recessed well trough.
+
+IRIX 5.2 release notes
+- Indigo Magic desktop
+- Toolchest
+- Desks Overview
+- Icon Catalog
+- Search
+- Media Mail
+- Showcase
+- IRIS Inventor
+
+Each tool follows the same guidelines for scrollbars, menus and dialogs, so users move between them without relearning anything.</textarea>
+          </div>
+    <p class="spec-note">.sgi-scrollpane, __content, .sgi-scrollbar, __btn, __track, __thumb (3-groove); textarea.sgi-field with the .sgi ::-webkit-scrollbar theme for native overflow</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <div class="sgi-scale-wrap"><input class="sgi-slider" type="range" min="1" max="16" value="8" aria-label="Samples"><span class="sgi-scale-val">8×</span></div>
+        <div class="sgi-progress" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Render progress"><div class="sgi-progress__bar" style="width:62%"></div></div>
+      </div>
+      <div class="sgi-thumbwheel">
+        <span class="sgi-thumbwheel__drum"><input class="sgi-thumbwheel__input" type="range" min="-180" max="180" value="40" aria-label="Rotate"></span>
+        <button class="sgi-thumbwheel__home" type="button" aria-label="Reset rotation"></button>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-scale-wrap, .sgi-slider, .sgi-scale-val, .sgi-progress, __bar, .sgi-thumbwheel, __drum, __input, __home</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desk">
+      <dialog class="sgi-dialog" open aria-labelledby="d-t" aria-describedby="d-m">
+        <div class="sgi-dialog__inner">
+          <header class="sgi-window__hdr">
+            <button class="sgi-window__wbtn sgi-window__wbtn--left" type="button" aria-label="Close dialog"><span class="sgi-glyph-menu" aria-hidden="true"></span></button>
+            <span class="sgi-window__title" id="d-t">jot : Warning</span>
+            <span></span>
+          </header>
+          <div class="sgi-dialog__body">
+            <div class="sgi-dialog__icon sgi-dialog__icon--warn" aria-hidden="true">!</div>
+            <p class="sgi-dialog__msg" id="d-m">Save changes to notes.txt before closing?</p>
+          </div>
+          <form method="dialog" class="sgi-buttons sgi-dialog__actions">
+            <button class="sgi-btn sgi-btn--default" value="save">Save</button>
+            <button class="sgi-btn" value="discard">Discard</button>
+            <button class="sgi-btn" value="cancel">Cancel</button>
+            <button class="sgi-btn" value="help">Help</button>
+          </form>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.sgi-dialog[open], __inner, __body, __icon--warn/--error, __msg, __actions. Order: action(s) left, Cancel and Help right; no Minimize/Maximize.</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--desk">
+      <nav class="sgi-toolchest spec-chest" aria-label="Toolchest">
+        <div class="sgi-toolchest__hdr">Toolchest</div>
+        <ul class="sgi-toolchest__list">
+          <li><a class="sgi-toolchest__item" href="#toolbar"><span>Desktop</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+          <li><a class="sgi-toolchest__item" href="#toolbar" aria-expanded="true"><span>Selected</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+          <li><a class="sgi-toolchest__item" href="#toolbar"><span>Find</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+          <li><a class="sgi-toolchest__item" href="#toolbar"><span>System</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+          <li><a class="sgi-toolchest__item" href="#toolbar"><span>Help</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="spec-note">.sgi-toolchest, __hdr, __list, __item ([aria-expanded="true"] when its submenu is open), __glyph. Wraps to a horizontal bar at ≤ 780px.</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="sgi-icon-grid spec-full" role="listbox" aria-label="Icons">
+        <button class="sgi-icon-tile" type="button" role="option" aria-selected="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="22,6 38,14 22,22 6,14" fill="#e2e8f0" stroke="#000" stroke-width="1.3"/><polygon points="6,14 22,22 22,38 6,30" fill="#9fb2c4" stroke="#000" stroke-width="1.3"/><polygon points="38,14 22,22 22,38 38,30" fill="#b78787" stroke="#000" stroke-width="1.3"/></svg>
+          <span>scene.iv</span>
+        </button>
+        <button class="sgi-icon-tile" type="button" role="option" aria-selected="false">
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="10,8 28,8 34,14 34,38 10,38" fill="#eef0f3" stroke="#000" stroke-width="1.3"/><polyline points="28,8 28,14 34,14" fill="#c2c5ca" stroke="#000" stroke-width="1.3"/><line x1="14" y1="20" x2="30" y2="20" stroke="#000"/><line x1="14" y1="25" x2="30" y2="25" stroke="#000"/><line x1="14" y1="30" x2="24" y2="30" stroke="#000"/></svg>
+          <span>notes.txt</span>
+        </button>
+        <button class="sgi-icon-tile" type="button" role="option" aria-selected="false">
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="6,14 16,14 19,10 38,10 38,34 6,34" fill="#d6b65a" stroke="#000" stroke-width="1.3"/><polygon points="6,18 38,16 36,34 6,34" fill="#e8c768" stroke="#000" stroke-width="1.3"/></svg>
+          <span>projects</span>
+        </button>
+        <button class="sgi-icon-tile" type="button" role="option" aria-selected="false">
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="8" width="30" height="22" fill="#101c28" stroke="#000" stroke-width="1.3"/><text x="10" y="19" fill="#6ee7b7" font-family="monospace" font-size="8">%_</text><polygon points="12,30 32,30 36,36 8,36" fill="#c2c5ca" stroke="#000" stroke-width="1.3"/></svg>
+          <span>winterm</span>
+        </button>
+        <button class="sgi-icon-tile" type="button" role="option" aria-selected="false">
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="#9fb2c4" stroke="#000" stroke-width="1.3"/><circle cx="22" cy="22" r="5" fill="#eef0f3" stroke="#000" stroke-width="1.3"/><path d="M22 8a14 14 0 0 1 14 14" fill="none" stroke="#eef0f3" stroke-width="2"/></svg>
+          <span>CD-ROM</span>
+        </button>
+        <button class="sgi-icon-tile" type="button" role="option" aria-selected="false">
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="14,12 30,12 28,38 16,38" fill="#a9aeb6" stroke="#000" stroke-width="1.3"/><rect x="11" y="8" width="22" height="4" fill="#c2c5ca" stroke="#000" stroke-width="1.3"/><line x1="19" y1="16" x2="19" y2="34" stroke="#000"/><line x1="25" y1="16" x2="25" y2="34" stroke="#000"/></svg>
+          <span>dumpster</span>
+        </button>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-icon-grid, .sgi-icon-tile[aria-selected="true"]; isometric, black-outlined drawings on the Icon Catalog canvas</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <dl class="sgi-kv">
+          <div><dt>Operator Desk:</dt><dd>Mon–Sat 07:00–21:00</dd></div>
+          <div><dt>Night Queue:</dt><dd>21:00–07:00</dd></div>
+          <div><dt>Turnaround:</dt><dd>24 h</dd></div>
+        </dl>
+      </div>
+      <div class="spec-stack spec-col">
+        <ul class="sgi-pricelist">
+          <li><div class="sgi-pricelist__head"><h3 class="sgi-pricelist__name">Raytrace Pass</h3><span class="sgi-pricelist__price">$480 / hr</span></div><p class="sgi-pricelist__desc">Onyx render node, RenderMan or Mental Ray.</p></li>
+          <li><div class="sgi-pricelist__head"><h3 class="sgi-pricelist__name">Film Out</h3><span class="sgi-pricelist__price">$12 / frame</span></div><p class="sgi-pricelist__desc">10-bit Cineon to 35 mm laser recorder.</p></li>
+        </ul>
+      </div>
+      <div class="spec-stack spec-col">
+        <address class="sgi-address">Voxel Foundry<br>2011 N. Shoreline Blvd<br>Mountain View, CA 94043<br><a href="tel:+16505550194">+1 (650) 555-0194</a><br><a href="mailto:renders@voxelfoundry.example">renders@voxelfoundry.example</a></address>
+      </div>
+    </div>
+    <p class="spec-note">.sgi-kv, .sgi-pricelist, __head, __name, __price, __desc, .sgi-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

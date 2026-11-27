@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeOS R4 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Style-specific specimen layout */
+  .spec-head, .spec-label, .spec-note { color: var(--beos-surface); }
+  .spec-label, .spec-note { opacity: .9; }
+  .spec-head h1 { margin: 0 0 4px; font-size: var(--beos-text-hero); }
+  .spec-head p { margin: 0; }
+  .spec-stage { background: var(--beos-panel); border: 1px solid var(--beos-bevel-deep); box-shadow: inset 1px 1px 0 var(--beos-bevel-light), inset -1px -1px 0 var(--beos-bevel-mid); }
+  .spec-stage--desktop { background: transparent; border-color: transparent; box-shadow: none; }
+  .spec-center { align-items: center; }
+  .spec-col { flex: 1 1 100%; min-width: 0; max-width: 560px; }
+  .spec-w-sm { width: 280px; max-width: 100%; }
+  .spec-w-md { width: 420px; max-width: 100%; }
+  .spec-menu-room { min-height: 270px; }
+  .spec-select-room { min-height: 200px; }
+  .spec-p { margin: 0; }
+  .spec-overflow { height: 140px; width: 280px; max-width: 100%; overflow: auto; background: var(--beos-surface); border: 1px solid var(--beos-bevel-dark); border-right-color: var(--beos-bevel-light); border-bottom-color: var(--beos-bevel-light); padding: 8px 10px; }
+  .spec-overflow p { margin: 0 0 8px; width: 420px; }
+  .spec-icon { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; font-size: var(--beos-text-xs); text-align: center; }
+</style>
+</head>
+<body class="beos">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>BeOS R4</h1>
+    <p>Be Inc., 1999. Partial-width yellow title tabs, machined light-grey frames, cobalt focus, Deskbar.</p>
+  </header>
+
+  <!-- WINDOW -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <section class="beos-window spec-w-md" aria-labelledby="w1">
+        <div class="beos-window__tabrow">
+          <div class="beos-tab">
+            <button type="button" class="beos-tab__close" aria-label="Close"></button>
+            <h3 class="beos-tab__title" id="w1">Master Reel 04</h3>
+            <button type="button" class="beos-tab__zoom" aria-label="Zoom"></button>
+          </div>
+        </div>
+        <div class="beos-window__frame">
+          <div class="beos-window__inner">
+            <div class="beos-window__body"><p class="spec-p">Active document window: yellow tab, thick 5px frame, resize box.</p></div>
+            <span class="beos-resize-box" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+      <section class="beos-window beos-window--inactive spec-w-sm" aria-labelledby="w2">
+        <div class="beos-window__tabrow">
+          <div class="beos-tab">
+            <button type="button" class="beos-tab__close" aria-label="Close"></button>
+            <h3 class="beos-tab__title" id="w2">Keyboard</h3>
+            <button type="button" class="beos-tab__zoom" aria-label="Zoom"></button>
+          </div>
+        </div>
+        <div class="beos-window__frame">
+          <div class="beos-window__inner">
+            <div class="beos-window__body"><p class="spec-p">Inactive: grey tab.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="beos-window beos-window--floating" aria-labelledby="w3">
+        <div class="beos-window__tabrow">
+          <div class="beos-tab">
+            <button type="button" class="beos-tab__close" aria-label="Close"></button>
+            <h3 class="beos-tab__title" id="w3">Pen</h3>
+          </div>
+        </div>
+        <div class="beos-window__frame">
+          <div class="beos-window__inner">
+            <div class="beos-window__body"><p class="spec-p">Floating palette</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.beos-window, --inactive, --floating, __tabrow, .beos-tab, __close, __title, __zoom, .beos-window__frame, __inner, __body, .beos-resize-box</p>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage spec-center">
+      <button type="button" class="beos-btn">Defaults</button>
+      <span class="beos-btn-default-wrap"><button type="button" class="beos-btn beos-btn--default">Save</button></span>
+      <button type="button" class="beos-btn" disabled>Revert</button>
+      <button type="button" class="beos-btn is-pressed">Play</button>
+      <button type="button" class="beos-btn beos-btn--default-solo">Apply</button>
+    </div>
+    <p class="spec-note">.beos-btn · default: .beos-btn-default-wrap + .beos-btn--default (or --default-solo) · :disabled · .is-pressed</p>
+  </section>
+
+  <!-- FIELDS -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <p class="beos-legend-note"><span class="beos-req">*</span> Required field</p>
+        <div class="beos-field-row">
+          <label class="beos-label" for="f-client">Client</label>
+          <input class="beos-field" id="f-client" type="text" placeholder="Studio or label name">
+        </div>
+        <div class="beos-field-row">
+          <label class="beos-label" for="f-project">Project</label>
+          <input class="beos-field" id="f-project" type="text" value="Master Reel 04">
+        </div>
+        <div class="beos-field-row">
+          <label class="beos-label" for="f-email">Email <span class="beos-req">*</span></label>
+          <input class="beos-field" id="f-email" type="email" required value="mix@" aria-invalid="true" aria-describedby="f-email-err">
+          <p class="beos-error" id="f-email-err">Enter a full email address, like mix@example.com.</p>
+        </div>
+        <div class="beos-field-row">
+          <label class="beos-label" for="f-bay">Bay</label>
+          <input class="beos-field" id="f-bay" type="text" value="Bay 2 (booked)" disabled>
+        </div>
+        <div class="beos-field-row">
+          <label class="beos-label" for="f-date">Session date</label>
+          <input class="beos-field" id="f-date" type="date" value="1999-03-15">
+        </div>
+        <div class="beos-field-row">
+          <label class="beos-label" for="f-notes">Notes</label>
+          <textarea class="beos-field" id="f-notes">Bring the 24-bit stems.</textarea>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.beos-legend-note, .beos-req, .beos-field-row, .beos-label, .beos-field, [aria-invalid], .beos-error</p>
+  </section>
+
+  <!-- CHECKBOXES -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="beos-options beos-options--inline">
+        <label class="beos-option"><input class="beos-check" type="checkbox"> Loop playback</label>
+        <label class="beos-option"><input class="beos-check" type="checkbox" checked> Sync to timecode</label>
+        <label class="beos-option"><input class="beos-check" type="checkbox" disabled> Varispeed</label>
+        <label class="beos-option"><input class="beos-check" type="checkbox" checked disabled> Lock tape</label>
+      </div>
+    </div>
+    <p class="spec-note">.beos-options, --inline, .beos-option, .beos-check · BCheckBox has no mixed state</p>
+  </section>
+
+  <!-- RADIOS -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <div class="beos-options" role="radiogroup" aria-label="Format">
+          <label class="beos-option"><input class="beos-radio" type="radio" name="r-fmt" checked> WAV, 24-bit</label>
+          <label class="beos-option"><input class="beos-radio" type="radio" name="r-fmt"> AIFF, 16-bit</label>
+          <label class="beos-option"><input class="beos-radio" type="radio" name="r-fmt" disabled> DDP image</label>
+        </div>
+        <div class="beos-field-row">
+          <label class="beos-label" for="r-name">File name</label>
+          <input class="beos-field" id="r-name" type="text" value="reel04_master">
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.beos-options, .beos-option, .beos-radio · 16px (--beos-option-gap) before the next field</p>
+  </section>
+
+  <!-- SELECT -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage spec-select-room">
+      <div class="spec-w-sm">
+        <select class="beos-select" aria-label="Sample rate">
+          <option>44.1 kHz</option><option selected>48 kHz</option><option>96 kHz</option>
+        </select>
+      </div>
+      <div class="beos-menuwrap spec-w-sm">
+        <select class="beos-select" aria-label="Sample rate (open)"><option>48 kHz</option></select>
+        <ul class="beos-menu" role="menu" aria-label="Sample rate">
+          <li role="none"><button type="button" class="beos-menu__item" role="menuitemradio" aria-checked="false">44.1 kHz</button></li>
+          <li role="none"><button type="button" class="beos-menu__item is-highlighted" role="menuitemradio" aria-checked="true">48 kHz</button></li>
+          <li role="none"><button type="button" class="beos-menu__item" role="menuitemradio" aria-checked="false">96 kHz</button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">select.beos-select · open pop-up: .beos-menuwrap › .beos-menu with [aria-checked] mark, .is-highlighted</p>
+  </section>
+
+  <!-- MENU -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <section class="beos-window spec-col" aria-label="Menu example window">
+        <div class="beos-window__tabrow">
+          <div class="beos-tab">
+            <button type="button" class="beos-tab__close" aria-label="Close"></button>
+            <span class="beos-tab__title">StyledEdit — Untitled 1</span>
+            <button type="button" class="beos-tab__zoom" aria-label="Zoom"></button>
+          </div>
+        </div>
+        <div class="beos-window__frame">
+          <div class="beos-window__inner">
+            <div class="beos-menubar" role="menubar" aria-label="Menu bar">
+              <div class="beos-menuwrap">
+                <button type="button" class="beos-menubar__item" aria-haspopup="true" aria-expanded="true">File</button>
+                <ul class="beos-menu" role="menu">
+                  <li role="none"><button type="button" class="beos-menu__item" role="menuitem">New <span class="beos-menu__shortcut">Alt+N</span></button></li>
+                  <li role="none"><button type="button" class="beos-menu__item" role="menuitem">Open… <span class="beos-menu__shortcut">Alt+O</span></button></li>
+                  <li role="none"><button type="button" class="beos-menu__item is-highlighted" role="menuitem" aria-haspopup="true">Open Recent <span class="beos-menu__arrow" aria-hidden="true"></span></button></li>
+                  <li role="separator" class="beos-menu__sep"></li>
+                  <li role="none"><button type="button" class="beos-menu__item" role="menuitem" disabled>Save <span class="beos-menu__shortcut">Alt+S</span></button></li>
+                  <li role="none"><button type="button" class="beos-menu__item" role="menuitem">Save As…</button></li>
+                  <li role="separator" class="beos-menu__sep"></li>
+                  <li role="none"><button type="button" class="beos-menu__item" role="menuitem">Quit <span class="beos-menu__shortcut">Alt+Q</span></button></li>
+                </ul>
+              </div>
+              <div class="beos-menuwrap"><button type="button" class="beos-menubar__item" aria-haspopup="true" aria-expanded="false">Edit</button></div>
+              <div class="beos-menuwrap"><button type="button" class="beos-menubar__item" aria-haspopup="true" aria-expanded="false">Font</button></div>
+            </div>
+            <div class="beos-window__body spec-menu-room"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.beos-menubar, .beos-menuwrap, __item [aria-expanded], .beos-menu, __item, __shortcut, __sep, __arrow, .is-highlighted, :disabled</p>
+  </section>
+
+  <!-- TABS -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="beos-tabs spec-col">
+        <div class="beos-tabs__bar" role="tablist" aria-label="Preferences">
+          <button type="button" class="beos-tabs__tab" role="tab" aria-selected="true">Rates</button>
+          <button type="button" class="beos-tabs__tab" role="tab" aria-selected="false">Specs</button>
+          <button type="button" class="beos-tabs__tab" role="tab" aria-selected="false">Reels</button>
+        </div>
+        <div class="beos-tabs__panel" role="tabpanel">
+          <p class="spec-p">Mastering runs at $185 per hour, billed in quarter-hour steps.</p>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.beos-tabs, __bar, __tab [aria-selected], __panel</p>
+  </section>
+
+  <!-- LIST -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="beos-scrollpane spec-col">
+        <div class="beos-scrollpane__viewport">
+          <table class="beos-table">
+            <thead><tr><th>Name</th><th>Size</th><th class="is-sorted">Modified</th></tr></thead>
+            <tbody>
+              <tr><td>intro_mix.wav</td><td>48 MB</td><td>Mar 12 1999</td></tr>
+              <tr class="is-selected" aria-selected="true"><td>reel04_master.wav</td><td>212 MB</td><td>Mar 14 1999</td></tr>
+              <tr><td>stems</td><td>—</td><td>Mar 14 1999</td></tr>
+              <tr><td>notes.txt</td><td>2 KB</td><td>Mar 15 1999</td></tr>
+              <tr><td>outro_mix.wav</td><td>51 MB</td><td>Mar 15 1999</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="beos-scrollbar" aria-hidden="true">
+          <span class="beos-scrollbar__btn">▲</span><span class="beos-scrollbar__btn">▼</span>
+          <div class="beos-scrollbar__track"><div class="beos-scrollbar__thumb"><i></i><i></i><i></i></div></div>
+          <span class="beos-scrollbar__btn">▲</span><span class="beos-scrollbar__btn">▼</span>
+        </div>
+        <div class="beos-scrollpane__footer"><span>5 items</span><span>313 MB</span></div>
+      </div>
+    </div>
+    <p class="spec-note">Tracker list: .beos-scrollpane, __viewport, __footer, .beos-table, th.is-sorted, tr.is-selected</p>
+  </section>
+
+  <!-- SCROLLBAR -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="beos-scrollpane spec-w-sm">
+        <div class="beos-scrollpane__viewport">
+          <table class="beos-table">
+            <tbody>
+              <tr><td>Bay 1</td></tr><tr class="is-selected"><td>Bay 2</td></tr><tr><td>Bay 3</td></tr><tr><td>Edit Suite</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="beos-scrollbar" aria-hidden="true">
+          <span class="beos-scrollbar__btn">▲</span><span class="beos-scrollbar__btn">▼</span>
+          <div class="beos-scrollbar__track"><div class="beos-scrollbar__thumb"><i></i><i></i><i></i></div></div>
+          <span class="beos-scrollbar__btn">▲</span><span class="beos-scrollbar__btn">▼</span>
+        </div>
+      </div>
+      <div class="spec-overflow" tabindex="0" aria-label="Scrolling notes">
+        <p>Native overflow inside .beos picks up the WebKit scrollbar styling: grey track, raised panel thumb.</p>
+        <p>Sessions start at nine. Tape lock is verified before every pass, and stems are archived nightly.</p>
+        <p>Bring reference material on DAT or CD-R. The control room seats four.</p>
+        <p>Parking is behind the building.</p>
+      </div>
+    </div>
+    <p class="spec-note">Drawn: .beos-scrollbar, __btn (paired ▲▼ at both ends), __track, __thumb · native: .beos ::-webkit-scrollbar</p>
+  </section>
+
+  <!-- RANGE -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="beos-slider-group spec-w-md">
+        <div class="beos-slider-group__top"><label class="beos-label" for="s-rate">Key repeat rate</label><span class="beos-slider-group__val">Fast</span></div>
+        <input class="beos-slider" id="s-rate" type="range" min="0" max="100" value="80">
+        <div class="beos-slider-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="beos-slider-limits"><span>Slow</span><span>Fast</span></div>
+      </div>
+      <div class="beos-slider-group spec-w-md">
+        <div class="beos-slider-group__top"><label class="beos-label" for="s-delay">Delay until key repeat</label><span class="beos-slider-group__val">250 ms</span></div>
+        <input class="beos-slider" id="s-delay" type="range" min="0" max="100" value="0">
+        <div class="beos-slider-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="beos-slider-limits"><span>Short</span><span>Long</span></div>
+      </div>
+    </div>
+    <p class="spec-note">.beos-slider-group, __top, __val, .beos-slider, .beos-slider-ticks, .beos-slider-limits</p>
+  </section>
+
+  <!-- DIALOG -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="beos-alert" role="alertdialog" aria-labelledby="d-title" aria-describedby="d-msg">
+        <div class="beos-alert__inner">
+          <div class="beos-alert__strip" aria-hidden="true">
+            <div class="beos-alert__icon"><span class="beos-alert__icon-bar"></span><span class="beos-alert__icon-dot"></span></div>
+          </div>
+          <div class="beos-alert__content">
+            <h3 class="beos-alert__title" id="d-title">Unsaved Changes</h3>
+            <p class="beos-alert__msg" id="d-msg">Save changes to the document "Untitled 2"?</p>
+            <div class="beos-buttons">
+              <button type="button" class="beos-btn">Cancel</button>
+              <button type="button" class="beos-btn">Don't Save</button>
+              <span class="beos-btn-default-wrap"><button type="button" class="beos-btn beos-btn--default">Save</button></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.beos-alert (on &lt;dialog&gt; when live), __inner, __strip, __icon, __content, __title, __msg · buttons right, default last</p>
+  </section>
+
+  <!-- TOOLBAR -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <nav class="beos-deskbar spec-w-sm" aria-label="Deskbar">
+        <div class="beos-deskbar__top">
+          <button type="button" class="beos-deskbar__brand"><span class="beos-deskbar__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Studio</button>
+          <time class="beos-deskbar__clock" datetime="10:15">10:15 AM</time>
+        </div>
+        <ul class="beos-deskbar__list">
+          <li><button type="button" class="beos-deskbar__item is-active" aria-current="true"><span class="beos-deskbar__swatch" aria-hidden="true"></span>StyledEdit</button></li>
+          <li><button type="button" class="beos-deskbar__item"><span class="beos-deskbar__swatch" aria-hidden="true"></span>Tracker</button></li>
+          <li><button type="button" class="beos-deskbar__item"><span class="beos-deskbar__swatch" aria-hidden="true"></span>MediaPlayer</button></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="spec-note">.beos-deskbar, __top, __brand, __mark, __clock, __list, __item (.is-active), __swatch · below 760px use .beos-mobilenav</p>
+  </section>
+
+  <!-- ICONS -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="spec-icon"><svg class="beos-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12l12-6 14 6-12 7z" fill="#f8e070" stroke="#000"/><path d="M3 12v10l14 7V19z" fill="#e0b840" stroke="#000"/><path d="M17 19v10l12-7V12z" fill="#c89820" stroke="#000"/></svg><span>Folder</span></div>
+      <div class="spec-icon"><svg class="beos-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9l14-6 8 5-14 6z" fill="#fff" stroke="#000"/><path d="M5 9v16l8 5V14z" fill="#d8d8d8" stroke="#000"/><path d="M13 14v16l14-6V8z" fill="#f0f0f0" stroke="#000"/><path d="M16 18l8-3M16 21l8-3M16 24l6-2.5" stroke="#1850b8"/></svg><span>Document</span></div>
+      <div class="spec-icon"><svg class="beos-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14l13-6 13 6-13 6z" fill="#b8c8dc" stroke="#000"/><path d="M3 14v6l13 6v-6z" fill="#808080" stroke="#000"/><path d="M16 20v6l13-6v-6z" fill="#606060" stroke="#000"/><circle cx="23" cy="21" r="1.3" fill="#48c868"/></svg><span>Disk</span></div>
+      <div class="spec-icon"><svg class="beos-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10l12-5 12 5-12 5z" fill="#5a8fd6" stroke="#000"/><path d="M4 10v12l12 6V15z" fill="#336698" stroke="#000"/><path d="M16 15v13l12-6V10z" fill="#28527d" stroke="#000"/><path d="M8 17l5 2.5M8 20l5 2.5" stroke="#f8c800" stroke-width="1.5"/></svg><span>Terminal</span></div>
+      <div class="spec-icon"><svg class="beos-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#f8c800" stroke="#000"/><circle cx="16" cy="16" r="4" fill="#fff" stroke="#000"/><path d="M16 6a10 10 0 0 1 10 10" fill="none" stroke="#f8f850" stroke-width="2"/></svg><span>CD Player</span></div>
+      <div class="spec-icon"><svg class="beos-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11l10-5 10 5-10 5z" fill="#e8e8e8" stroke="#000"/><path d="M6 11v12l10 5V16z" fill="#b8b8b8" stroke="#000"/><path d="M16 16v12l10-5V11z" fill="#989898" stroke="#000"/><path d="M9 4l2 7M23 4l-2 7" stroke="#000"/></svg><span>Trash</span></div>
+      <div class="spec-icon"><svg class="beos-icon beos-icon--mini" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6l7-3 7 3-7 3z" fill="#f8e070" stroke="#000"/><path d="M1 6v5l7 4V9z" fill="#e0b840" stroke="#000"/><path d="M8 9v6l7-4V6z" fill="#c89820" stroke="#000"/></svg><span>Mini icon</span></div>
+    </div>
+    <p class="spec-note">.beos-icon (32px), .beos-icon--mini (16px) · isometric, black outline, hard drop shadow</p>
+  </section>
+
+  <!-- PATTERNS -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <dl class="beos-kv spec-w-sm">
+        <dt>Hours</dt><dd>Mon–Sat, 08:00–22:00</dd>
+        <dt>Bays</dt><dd>3 mix, 1 edit</dd>
+        <dt>Sunday</dt><dd>Closed</dd>
+      </dl>
+      <ul class="beos-pricelist spec-w-md">
+        <li class="beos-pricelist__row"><span class="beos-pricelist__name">Stereo Mastering</span><span class="beos-pricelist__desc">Analog trim, linear-phase EQ, DDP master.</span><span class="beos-pricelist__price">$185 / hr</span></li>
+        <li class="beos-pricelist__row"><span class="beos-pricelist__name">5.1 Surround Mix</span><span class="beos-pricelist__desc">Calibrated room, stem bounce, loudness report.</span><span class="beos-pricelist__price">$240 / hr</span></li>
+      </ul>
+      <address class="beos-address spec-w-sm">
+        <span class="beos-address__line">Pulseframe Post</span>
+        <span class="beos-address__line">800 El Camino Real, Menlo Park, CA</span>
+        <hr class="beos-rule">
+        <span class="beos-address__line">Phone: <a class="beos-address__link" href="tel:+16505550194">+1 (650) 555-0194</a></span>
+        <span class="beos-address__line">Email: <a class="beos-address__link" href="mailto:bays@example.com">bays@example.com</a></span>
+      </address>
+    </div>
+    <p class="spec-note">.beos-kv · .beos-pricelist, __row, __name, __desc, __price · .beos-address, __line, __link</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

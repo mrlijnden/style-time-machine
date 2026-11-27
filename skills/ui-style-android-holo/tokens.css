@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Android Holo (Android Design, 2012) — design tokens
+   Inspired by the Ice Cream Sandwich / Jelly Bean "Holo" visual language.
+   Not affiliated with or endorsed by Google. dp/sp converted 1:1 to CSS px.
+   [S] = stated in the guide text/figure labels, [O] = observed in guide images,
+   [A] = adaptation for the web (accessibility or practicality). See SOURCES.md.
+   Default theme = Holo Dark. Set data-theme="light" on <html> for Holo Light.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Condensed:wght@400;700&display=swap");
+
+:root {
+  /* ---- Palette: the ten published swatches [S] ---- */
+  --holo-blue: #33b5e5;          /* standard accent */
+  --holo-blue-dark: #0099cc;
+  --holo-purple: #aa66cc;
+  --holo-purple-dark: #9933cc;
+  --holo-green: #99cc00;
+  --holo-green-dark: #669900;
+  --holo-orange: #ffbb33;
+  --holo-orange-dark: #ff8800;
+  --holo-red: #ff4444;
+  --holo-red-dark: #cc0000;
+
+  /* ---- Type [S] Roboto; sizes Micro/Small/Medium/Large [S] ---- */
+  --holo-font: "Roboto", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --holo-font-condensed: "Roboto Condensed", "Roboto", "Arial Narrow", sans-serif;
+  --holo-text-micro: 12px;       /* 12sp */
+  --holo-text-small: 14px;       /* 14sp */
+  --holo-text-medium: 18px;      /* 18sp */
+  --holo-text-large: 22px;       /* 22sp */
+  --holo-text-body: 16px;        /* [A] web body; between Small and Medium */
+  --holo-text-display: clamp(40px, 7vw, 66px); /* [A] = 3x Large at most; Roboto Light */
+  --holo-weight-light: 300;      /* Light/Thin shown in the type specimen [O] */
+  --holo-weight-regular: 400;
+  --holo-weight-bold: 700;
+  --holo-line: 1.4;
+
+  /* ---- Metrics [S] ---- */
+  --holo-unit: 48px;             /* 48dp touch rhythm */
+  --holo-gap: 8px;               /* 8dp between UI elements */
+  --holo-margin: 16px;           /* 16dp screen-edge margins (figure label) */
+  --holo-actionbar-h: 48px;      /* action bar height (figure label) */
+  --holo-row-h: 48px;            /* form/list row (figure label) */
+  --holo-tablet-min: 600px;      /* handset < 600dp <= tablet */
+  --holo-icon-actionbar: 32px;   /* 32dp asset, 24dp optical square */
+  --holo-icon-optical: 24px;
+  --holo-icon-small: 16px;       /* 16dp asset, 12dp optical */
+  --holo-icon-stroke-min: 2px;
+
+  /* ---- Shapes & lines [O] ---- */
+  --holo-radius: 2px;            /* buttons, toasts: barely rounded */
+  --holo-btn-h: 40px;            /* visible body inside 48px target */
+  --holo-btn-h-small: 32px;
+  --holo-tab-indicator: 6px;     /* selected-tab bar */
+  --holo-title-rule: 2px;        /* blue rule under dialog title */
+  --holo-section-rule: 2px;      /* rule under section header */
+  --holo-field-rule: 1px;        /* text-field underline, 2px when focused */
+  --holo-field-rule-focus: 2px;
+
+  /* ---- State recipe [S]: pressed = accent; focused = 50% of pressed (+2dp
+          border at pressed value); disabled = 30% of normal ---- */
+  --holo-pressed: var(--holo-blue);
+  --holo-focused-fill: rgba(51, 181, 229, 0.5);
+  --holo-disabled-opacity: 0.3;
+  --holo-duration: 150ms;
+}
+
+/* ---- Theme: HOLO DARK (default; also usable on a subtree) ---- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --holo-bg: #15181b;                                        /* [O] */
+  --holo-bg-image: linear-gradient(180deg, #050607 0%, #1e2328 100%); /* [O] Settings */
+  --holo-surface: #282828;          /* dialogs [O] */
+  --holo-surface-raised: #333333;   /* figure panels, popups [O] */
+  --holo-actionbar-bg: #222222;     /* [O] */
+  --holo-actionbar-rule: rgba(51, 181, 229, 0.55); /* thin blue line under bar [O] */
+  --holo-actionbar-texture: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px); /* faint diagonal grain [O] */
+  --holo-tabbar-bg: #303030;        /* [O] */
+  --holo-tab-divider: #3a3a3a;      /* [O] */
+  --holo-tab-indicator-color: var(--holo-blue-dark); /* [O] */
+  --holo-text-primary: #ffffff;     /* [O] */
+  --holo-text-secondary: #bebebe;   /* [O] approx */
+  --holo-error-text: #ff4444;       /* Holo red; 5.6:1 on black, 4.7:1 on #282828 [A] */
+  --holo-text-tertiary: #8a8a8a;    /* section headers; 4.9:1 on bg [A] */
+  --holo-text-disabled: rgba(255, 255, 255, 0.3);
+  --holo-accent-text: var(--holo-blue);        /* 7:1 on dark bg */
+  --holo-accent-large: var(--holo-blue);
+  --holo-focus-ring: var(--holo-blue);
+  --holo-divider: rgba(255, 255, 255, 0.1);    /* list dividers [O] */
+  --holo-section-line: rgba(255, 255, 255, 0.3);
+  --holo-field-line: rgba(255, 255, 255, 0.45); /* [O] ~#616161 on #333, raised for 3:1 [A] */
+  --holo-btn-bg: rgba(70, 70, 70, 0.88);       /* [O] */
+  --holo-btn-edge-top: rgba(255, 255, 255, 0.18);
+  --holo-btn-edge-bottom: rgba(0, 0, 0, 0.5);
+  --holo-btn-text: #ffffff;
+  --holo-pressed-text: #0b0c0e;                /* [A] white on #33b5e5 is 2.4:1 */
+  --holo-switch-track: #464646;                /* [O] */
+  --holo-switch-off-thumb: #5c5c5c;            /* [O] */
+  --holo-switch-on-thumb: #0e7fa8;             /* [O] ~#0685af, darkened for 4.5:1 [A] */
+  --holo-check-box: rgba(255, 255, 255, 0.55);
+  --holo-track: rgba(255, 255, 255, 0.18);     /* seek/progress track [O] */
+  --holo-scrim: rgba(0, 0, 0, 0.6);
+  --holo-label-panel: rgba(0, 0, 0, 0.55);     /* grid-list label panel [S][O] */
+  --holo-toast-bg: rgba(40, 40, 40, 0.95);
+  --holo-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+  --holo-icon-color: rgba(255, 255, 255, 0.8); /* [S] #FFF @80%, disabled 30% */
+  --holo-scrollbar: rgba(255, 255, 255, 0.3);
+}
+
+/* ---- Theme: HOLO LIGHT ---- */
+[data-theme="light"] {
+  color-scheme: light;
+  --holo-bg: #f3f3f3;                         /* [O] */
+  --holo-bg-image: none;
+  --holo-surface: #ffffff;
+  --holo-surface-raised: #ffffff;
+  --holo-actionbar-bg: #dddddd;               /* [O] #e0e0e0→#d2d2d2 */
+  --holo-actionbar-rule: transparent;
+  --holo-actionbar-texture: linear-gradient(180deg, #e0e0e0, #d2d2d2);
+  --holo-tabbar-bg: #ebebeb;                  /* [O] */
+  --holo-tab-divider: #d0d0d0;
+  --holo-tab-indicator-color: var(--holo-blue-dark);
+  --holo-text-primary: #222222;               /* [O] #231f20 */
+  --holo-text-secondary: #666666;             /* [O] #888 darkened for AA [A] */
+  --holo-error-text: #cc0000;                 /* Holo dark red; 5.9:1 on white [A] */
+  --holo-text-tertiary: #6b6b6b;              /* [O] #aaa darkened for AA [A] */
+  --holo-text-disabled: rgba(0, 0, 0, 0.3);
+  --holo-accent-text: #0072a0;                /* [A] #33b5e5 on white is 2.4:1 */
+  --holo-accent-large: #0086b3;               /* [A] large text, >=3:1 */
+  --holo-focus-ring: #0077a3;                 /* [A] >=3:1 non-text contrast */
+  --holo-divider: rgba(0, 0, 0, 0.1);         /* [O] */
+  --holo-section-line: rgba(51, 51, 51, 0.64);/* [O] */
+  --holo-field-line: rgba(0, 0, 0, 0.5);      /* [O] 30%, raised for 3:1 [A] */
+  --holo-btn-bg: rgba(153, 153, 153, 0.4);    /* [O] */
+  --holo-btn-edge-top: rgba(255, 255, 255, 0.6);
+  --holo-btn-edge-bottom: rgba(0, 0, 0, 0.2);
+  --holo-btn-text: #222222;
+  --holo-pressed-text: #222222;               /* [O] dark text on blue */
+  --holo-switch-track: #cccccc;               /* [O] */
+  --holo-switch-off-thumb: #707070;              /* [O] ~#8f8f8f, darkened for white text 4.5:1 [A] */
+  --holo-switch-on-thumb: #0e7fa8;
+  --holo-check-box: rgba(0, 0, 0, 0.55);
+  --holo-track: rgba(0, 0, 0, 0.18);
+  --holo-scrim: rgba(0, 0, 0, 0.4);
+  --holo-toast-bg: rgba(40, 40, 40, 0.92);
+  --holo-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+  --holo-icon-color: rgba(51, 51, 51, 0.6);   /* [S] #333 @60%, disabled 30% */
+  --holo-scrollbar: rgba(0, 0, 0, 0.3);
+}
+
+/* Light page with dark action bar (third system theme) — set on <html>. */
+[data-theme="light"][data-actionbar="dark"] .holo-actionbar {
+  --holo-actionbar-bg: #222222;
+  --holo-actionbar-texture: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px);
+  --holo-text-primary: #ffffff;
+  --holo-text-secondary: #bebebe;
+  --holo-error-text: #ff4444;       /* Holo red; 5.6:1 on black, 4.7:1 on #282828 [A] */
+  --holo-icon-color: rgba(255, 255, 255, 0.8);
+  --holo-focus-ring: var(--holo-blue);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --holo-duration: 0ms; }
+}

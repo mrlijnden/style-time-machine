@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Classic Macintosh (Apple Desktop Interface, 1987) — design tokens
+   Derived from "Apple Human Interface Guidelines: The Apple Desktop Interface"
+   (Addison-Wesley, 1987). Inspired by the 1987 look; not affiliated with Apple.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- 1-bit monochrome palette [S][O] (Ch. 2 pp. 32–35, Fig. 2-1, 3-3, 3-15) ---- */
+  --mac87-white: #ffffff;
+  --mac87-black: #000000;
+  --mac87-surface: #ffffff;
+  --mac87-ink: #000000;
+  --mac87-ink-dim: #767676;       /* WCAG AA >= 4.5:1 dimmed/disabled text [A] */
+  --mac87-ink-muted: #525252;     /* Secondary caption/helper ink [A] */
+  --mac87-border: #000000;
+  --mac87-divider: #888888;       /* Dotted menu/row divider [O] (Fig. 3-19) */
+  --mac87-stipple-dark: #888888;  /* 50% desktop & scrollbar dither dot [O] */
+  --mac87-stipple-light: #ffffff;
+  --mac87-scroll-dot: #aaaaaa;    /* Lighter 25% scroll-bar shaft stipple [O] (Fig. 3-7) */
+  --mac87-invert-bg: #000000;
+  --mac87-invert-ink: #ffffff;
+  --mac87-shadow: #000000;        /* Crisp 1px/2px hard drop shadow, zero blur [O] */
+
+  /* ---- Typography [S]->[A] (Chicago / Geneva / Monaco -> OFL substitutes) ---- */
+  /* Pixelify Sans echoes 12-pt Chicago for chrome; IBM Plex Sans echoes Geneva */
+  --mac87-font-sys: "Pixelify Sans", "IBM Plex Sans", sans-serif;
+  --mac87-font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mac87-font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  --mac87-text-xs: 12px;          /* Finder status bar, captions, icon labels [A] */
+  --mac87-text-s: 13px;           /* Controls, table cells, secondary labels [A] */
+  --mac87-text-m: 14px;           /* Body text, prices, menu items, buttons [A] */
+  --mac87-text-sys: 15px;         /* System chrome (menu bar, window titles) [A] */
+  --mac87-text-l: 17px;           /* Section headings inside windows [A] */
+  --mac87-text-hero: clamp(24px, 3.4vw, 32px);
+  --mac87-line: 1.45;
+
+  /* ---- Geometry & Metrics [S][O][A] ---- */
+  --mac87-menubar-h: 28px;        /* Classic MBarHeight 20px [S] p.128 -> 28px [A] */
+  --mac87-titlebar-h: 24px;       /* Classic ~19px [O] Fig. 3-3 -> 24px [A] */
+  --mac87-scrollbar-w: 16px;      /* Classic 16px scroll bar channel [O] Fig. 3-7 */
+  --mac87-radius-win: 0px;        /* Document windows have sharp 90deg corners [O] */
+  --mac87-radius-btn: 6px;        /* Rounded-rectangle push button [O] Fig. 3-10 */
+  --mac87-radius-btn-outer: 9px;  /* 3px default button outer ring radius [O] */
+  --mac87-border-w: 1px;          /* Universal 1px solid black chrome rule [O] */
+  --mac87-default-ring: 3px;      /* Bold default-button outer ring [O] Fig. 3-15 */
+
+  /* ---- Layout & Spacing [O][A] ---- */
+  --mac87-max-w: 1020px;
+  --mac87-pad-sm: 8px;
+  --mac87-pad: 14px;
+  --mac87-pad-lg: 20px;
+  --mac87-gap: 10px;
+  --mac87-field-gap: 12px;
+  --mac87-group-gap: 18px;        /* Enforced gap between option groups & next field */
+  --mac87-control-h: 30px;        /* Classic 20px button -> 30px comfortable web [A] */
+}

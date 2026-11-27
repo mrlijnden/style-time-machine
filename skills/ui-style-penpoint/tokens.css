@@ -1,0 +1,90 @@
+/* ==========================================================================
+   GO PenPoint OS (1991) — Design Tokens
+   Source: PenPoint UI Design Guidelines (GO Corporation, Rev. 0.5, 2/15/91)
+   Prefix: --pen-*
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
+:root {
+  color-scheme: light;
+
+  /* Core 4-level monochrome paper & ink palette (observed from 1991 plates) */
+  --pen-paper: #ffffff;
+  --pen-ink: #000000;
+  --pen-grey-light: #cccccc;
+  --pen-grey-mid: #808080;
+  --pen-grey-dark: #4d4d4d;
+  --pen-desk: #e6e6e6;
+  --pen-disabled: #767676; /* WCAG-safe grey on #ffffff (>= 4.5:1 for labels) */
+  --pen-error-bg: #f2f2f2;
+
+  /* 1-bit stipple & dither SVG data URIs (never blurred shadows or gradients) */
+  /* 50% checkerboard stipple: notebook stacked edge, active menu label, command tray */
+  --pen-stipple-50: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%23000'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23000'/%3E%3C/svg%3E");
+  /* 25% light stipple: subtle desk surface, option sheet command bar face */
+  --pen-stipple-25: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' fill='%23000'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23000'/%3E%3C/svg%3E");
+  /* 12% very fine paper-desk stipple */
+  --pen-stipple-12: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' fill='%23666'/%3E%3C/svg%3E");
+  /* 75% dark stipple: dark fill swatch & scroll thumb */
+  --pen-stipple-75: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='2' height='2' fill='%23000'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23fff'/%3E%3C/svg%3E");
+
+  /* Typography — freely licensed Google Fonts (SIL OFL) */
+  --pen-font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --pen-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Type scale (adapted from 1991 72–96 dpi pen tablet screen) */
+  --pen-text-xs: 0.75rem;      /* 12px: Bookshelf labels, footnotes */
+  --pen-text-sm: 0.875rem;     /* 14px: Menu items, checklist choices, labels */
+  --pen-text-base: 0.9375rem;  /* 15px: Body copy, prices, TOC entries */
+  --pen-text-md: 1rem;         /* 16px: Title Line, form inputs (no iOS zoom) */
+  --pen-text-lg: 1.125rem;     /* 18px: Section headings */
+  --pen-text-xl: 1.5rem;       /* 24px: Page H1 */
+
+  --pen-leading-tight: 1.25;
+  --pen-leading-base: 1.5;
+
+  /* Borders & Rules */
+  --pen-border-hair: 1px solid var(--pen-ink);
+  --pen-border-dotted: 1px dotted var(--pen-ink);
+  --pen-border-heavy: 2px solid var(--pen-ink);
+  --pen-edge-thickness: 5px;   /* Stacked notebook page edge on right & bottom */
+  --pen-shadow-menu: 3px 3px 0 var(--pen-ink);
+  --pen-shadow-tab: 2px 2px 0 var(--pen-ink);
+
+  /* Radii */
+  --pen-radius-none: 0px;
+  --pen-radius-tab: 8px;       /* Right outer corners of protruding Notebook Tabs */
+  --pen-radius-pill: 999px;    /* Raised command-line buttons & hyperlink pills */
+  --pen-radius-half: 8px;      /* Curved right end of half-outlined text button */
+
+  /* Spacing & Layout (grounded in Ch. 4, 6, 22) */
+  --pen-space-1: 4px;
+  --pen-space-2: 8px;
+  --pen-space-3: 12px;
+  --pen-space-4: 16px;
+  --pen-space-5: 20px;
+  --pen-space-6: 24px;
+  --pen-space-8: 32px;
+
+  --pen-label-col: 152px;      /* Standard left-justified label column (p. 58) */
+  --pen-group-gap: 20px;       /* Enforced gap after option groups (never 0) */
+  --pen-tab-width: 34px;       /* Protruding right-edge Notebook Tab strip */
+  --pen-notebook-max: 860px;   /* Tablet page width + tabs */
+  --pen-icon-sm: 16px;         /* Default PenPoint icon size (stated p. 98) */
+  --pen-icon-lg: 32px;         /* Large Bookshelf / tool icon size (stated p. 98) */
+
+  /* Accessible focus ring (modern web adaptation) */
+  --pen-focus-ring: 2px solid var(--pen-ink);
+  --pen-focus-offset: 2px;
+}
+
+/* Optional 1991 reflective monochrome LCD paper tint (e.g. NCR 3125 / EO slate) */
+html[data-theme="lcd"] {
+  --pen-paper: #eef2e6;
+  --pen-ink: #121710;
+  --pen-desk: #d3d9c8;
+  --pen-grey-light: #bcc4b0;
+  --pen-error-bg: #e1e6d8;
+  --pen-disabled: #555c4e;
+}

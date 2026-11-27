@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halcyon Bike Works — Santa Cruz bicycle repair &amp; frame building</title>
+  <meta name="description" content="Halcyon Bike Works: bicycle repair, hand-built wheels and custom steel frames in Santa Cruz, California. A Mac OS X Aqua (2001) style demo.">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page layout only — unprefixed classes here never style chrome or controls. */
+    .desk-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 740px) minmax(0, 390px) 96px;
+      justify-content: center;
+      align-items: start;
+      gap: 28px;
+      padding: 28px 20px 0;
+    }
+    .side-stack { display: grid; gap: 28px; margin-left: -36px; margin-top: 54px; position: relative; }
+    .desk-icons { display: grid; gap: 18px; justify-items: center; padding-top: 4px; }
+    .main-scroll { max-height: 640px; }
+    .section { padding-top: 24px; scroll-margin-top: 8px; }
+    .section:first-child { padding-top: 0; }
+    .section-intro { margin-bottom: 12px; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+    .queue-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 8px 12px; margin-top: 12px; font-size: 11px; }
+    .cam-view { height: 150px; margin-top: 10px; border-radius: 4px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.6); background: #1d2228; }
+    .cam-view svg { width: 100%; height: 100%; display: block; }
+    .cam-controls { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .cam-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid #6f6f6f; padding: 0; cursor: default;
+      background: radial-gradient(ellipse 70% 45% at 50% 22%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%), linear-gradient(#cfcfcf, #f8f8f8);
+      box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 -2px 3px rgba(255,255,255,.8);
+      display: grid; place-items: center;
+    }
+    .cam-btn--big { width: 36px; height: 36px; }
+    .cam-btn svg { width: 14px; height: 14px; }
+    .cam-btn:active { background: linear-gradient(#a9a9a9, #dcdcdc); }
+    .cam-lcd { flex: 1; min-width: 0; }
+    .form-actions { margin-top: 8px; }
+    .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #main-window, #booking-window, #cam-window { scroll-margin-top: 30px; }
+    .window-zoomed { position: relative; z-index: 300; }
+
+    @media (max-width: 1240px) {
+      .desk-grid { grid-template-columns: minmax(0, 700px) minmax(0, 380px); }
+      .desk-icons { display: none; }
+    }
+    @media (max-width: 1000px) {
+      .desk-grid { grid-template-columns: minmax(0, 720px); gap: 24px; }
+      .side-stack { margin: 0; }
+      .main-scroll { max-height: none; }
+    }
+    @media (max-width: 700px) {
+      .desk-grid { padding: 12px 8px 0; gap: 18px; }
+      .side-stack { gap: 18px; }
+      .two-col { grid-template-columns: minmax(0, 1fr); }
+      .tool-extra { display: none; }
+    }
+  </style>
+</head>
+<body class="aqua">
+<a class="aqua-skip" href="#main-content">Skip to content</a>
+
+<!-- Shared SVG gradients for the photo-illustrative icons -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9ccd1"/><stop offset=".55" stop-color="#a5a9b0"/><stop offset="1" stop-color="#e8eaee"/></linearGradient>
+    <linearGradient id="g-metal-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dbe0"/><stop offset="1" stop-color="#6d7178"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc0f5"/><stop offset=".48" stop-color="#2f72d6"/><stop offset=".52" stop-color="#2a67cc"/><stop offset="1" stop-color="#a6e0fd"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8f"/><stop offset=".5" stop-color="#d8261c"/><stop offset="1" stop-color="#ff8d6b"/></linearGradient>
+    <linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e7ec"/></linearGradient>
+    <linearGradient id="g-folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4defa"/><stop offset=".5" stop-color="#7eaee8"/><stop offset="1" stop-color="#5a8fd6"/></linearGradient>
+    <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d39a"/><stop offset="1" stop-color="#b9813c"/></linearGradient>
+    <radialGradient id="g-gloss" cx=".5" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <symbol id="i-app" viewBox="0 0 64 64">
+      <circle cx="32" cy="33" r="25" fill="none" stroke="#5c6068" stroke-width="7.5" stroke-dasharray="4.2 3.65"/>
+      <circle cx="32" cy="33" r="25" fill="none" stroke="url(#g-metal)" stroke-width="6" stroke-dasharray="3.6 4.25" stroke-dashoffset="-.3"/>
+      <circle cx="32" cy="33" r="21" fill="url(#g-metal)" stroke="#6b6f77"/>
+      <circle cx="32" cy="33" r="15.5" fill="#f3f4f6" stroke="#9a9ea6"/>
+      <g stroke="url(#g-metal-dark)" stroke-width="4.5" stroke-linecap="round"><path d="M32 33V18"/><path d="M32 33l14.3 4.6"/><path d="M32 33l-14.3 4.6"/><path d="M32 33l8.8 12.1"/><path d="M32 33l-8.8 12.1"/></g>
+      <circle cx="32" cy="33" r="8" fill="url(#g-blue)" stroke="#1d4c94"/>
+      <ellipse cx="32" cy="29.5" rx="5" ry="2.6" fill="#fff" opacity=".8"/>
+      <ellipse cx="32" cy="20" rx="16" ry="7" fill="url(#g-gloss)" opacity=".7"/>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="url(#g-paper)" stroke="#6c6c6c"/><path d="M10 1v3h3" fill="#ddd" stroke="#6c6c6c"/><path d="M5 7h6M5 9h6M5 11h4" stroke="#9aa6b8"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 32 32"><path d="M24.5 3.5a7 7 0 0 0-7.6 9.4L4.6 25.2a2.8 2.8 0 0 0 4 4l12.3-12.3a7 7 0 0 0 9.4-7.6l-4.4 4.4-4.4-1.2-1.2-4.4z" fill="url(#g-metal)" stroke="#555a62" stroke-linejoin="round"/><circle cx="6.8" cy="27" r="1.2" fill="#555a62"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 32 32"><circle cx="7" cy="21" r="6" fill="none" stroke="#3a3f47" stroke-width="2"/><circle cx="25" cy="21" r="6" fill="none" stroke="#3a3f47" stroke-width="2"/><path d="M7 21l5-10h11l2 10M12 11l4 10 7-10M16 21h-9M11 8h4M22 7l1 4" fill="none" stroke="url(#g-red)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="url(#g-blue)" stroke="#1d4c94"/><circle cx="16" cy="16" r="10.5" fill="url(#g-paper)" stroke="#5d7fae"/><path d="M16 9v7l5 3" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="7" rx="9" ry="4" fill="url(#g-gloss)"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 30s-9-9.6-9-16a9 9 0 0 1 18 0c0 6.4-9 16-9 16z" fill="url(#g-red)" stroke="#8a160f"/><circle cx="16" cy="14" r="3.4" fill="#fff" stroke="#8a160f"/><ellipse cx="14" cy="8" rx="5" ry="2.6" fill="#fff" opacity=".55"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="24" rx="2" fill="url(#g-paper)" stroke="#6c6c6c"/><path d="M4 7a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v5H4z" fill="url(#g-red)" stroke="#8a160f"/><text x="16" y="24.5" font-family="Lucida Grande, Verdana, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#222">17</text><path d="M9 3v5M23 3v5" stroke="#555" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="1.5" fill="url(#g-paper)" stroke="#6c6c6c"/><path d="M3.5 8l12.5 9 12.5-9" fill="none" stroke="#7c8696" stroke-width="1.4"/><rect x="21" y="10" width="5" height="5" fill="url(#g-blue)" stroke="#1d4c94" stroke-width=".6"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="18" rx="3" fill="url(#g-metal)" stroke="#555a62"/><path d="M11 9l2-3h6l2 3" fill="#c8cbd0" stroke="#555a62"/><circle cx="16" cy="18" r="6.4" fill="#2b2f36" stroke="#555a62"/><circle cx="16" cy="18" r="3.8" fill="url(#g-blue)"/><circle cx="14.6" cy="16.4" r="1.2" fill="#fff" opacity=".85"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 32 32"><path d="M7 8h18l-2 21H9z" fill="rgba(230,235,240,.75)" stroke="#6c7078"/><path d="M10.5 10l1 17M14 10l.5 17M18 10l-.5 17M21.5 10l-1 17M8 14h16M8.5 19h15M9 24h14" stroke="#8a9099" stroke-width=".8"/><ellipse cx="16" cy="8" rx="9.5" ry="2.2" fill="url(#g-metal)" stroke="#6c7078"/></symbol>
+    <symbol id="i-disk" viewBox="0 0 48 48"><rect x="4" y="14" width="40" height="22" rx="3" fill="url(#g-metal)" stroke="#5c6068"/><rect x="6" y="30" width="36" height="4" rx="1" fill="#8c9098"/><circle cx="38" cy="32" r="1.2" fill="#6cf06c"/><path d="M8 18h32" stroke="#fff" opacity=".8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 48 48"><path d="M4 12a2 2 0 0 1 2-2h12l3 3h21a2 2 0 0 1 2 2v23a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="url(#g-folder)" stroke="#3f6eaa"/><path d="M4 17h40" stroke="#e9f3ff"/><ellipse cx="22" cy="20" rx="17" ry="3" fill="#fff" opacity=".35"/></symbol>
+  </defs>
+</svg>
+
+<div class="aqua-desktop">
+
+  <!-- ===== Menu bar (translucent pinstripe, 22px, 14px Lucida Grande) ===== -->
+  <nav class="aqua-menubar" aria-label="Menu bar">
+    <ul class="aqua-menubar__list" id="menubar">
+      <li class="aqua-menubar__item">
+        <button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false" aria-controls="m-orb" aria-label="Shop menu"><span class="aqua-menubar__orb" aria-hidden="true"></span></button>
+        <ul class="aqua-menu" id="m-orb" role="menu" hidden>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="about">About Halcyon Bike Works</button></li>
+          <li class="aqua-menu__gap" role="separator"></li>
+          <li role="none"><a class="aqua-menu__item" role="menuitem" href="#hours">Shop Hours</a></li>
+          <li role="none"><a class="aqua-menu__item" role="menuitem" href="#contact">Visit the Shop</a></li>
+        </ul>
+      </li>
+      <li class="aqua-menubar__item">
+        <button type="button" class="aqua-menubar__title aqua-menubar__title--app" aria-haspopup="menu" aria-expanded="false" aria-controls="m-app">Halcyon</button>
+        <ul class="aqua-menu" id="m-app" role="menu" hidden>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="about">About Halcyon</button></li>
+          <li class="aqua-menu__gap" role="separator"></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" aria-disabled="true">Preferences…<span class="aqua-menu__key">⌘,</span></button></li>
+          <li class="aqua-menu__gap" role="separator"></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="quit">Quit Halcyon<span class="aqua-menu__key">⌘Q</span></button></li>
+        </ul>
+      </li>
+      <li class="aqua-menubar__item aqua-menubar__item--wide">
+        <button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false" aria-controls="m-file">File</button>
+        <ul class="aqua-menu" id="m-file" role="menu" hidden>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="new-booking">New Booking…<span class="aqua-menu__key">⌘N</span></button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="close-active">Close Window<span class="aqua-menu__key">⌘W</span></button></li>
+          <li class="aqua-menu__gap" role="separator"></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="print">Print…<span class="aqua-menu__key">⌘P</span></button></li>
+        </ul>
+      </li>
+      <li class="aqua-menubar__item aqua-menubar__item--wide">
+        <button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false" aria-controls="m-edit">Edit</button>
+        <ul class="aqua-menu" id="m-edit" role="menu" hidden>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" aria-disabled="true">Undo<span class="aqua-menu__key">⌘Z</span></button></li>
+          <li class="aqua-menu__gap" role="separator"></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" aria-disabled="true">Cut<span class="aqua-menu__key">⌘X</span></button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="copy-phone">Copy Phone Number<span class="aqua-menu__key">⌘C</span></button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" aria-disabled="true">Paste<span class="aqua-menu__key">⌘V</span></button></li>
+        </ul>
+      </li>
+      <li class="aqua-menubar__item aqua-menubar__item--wide">
+        <button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false" aria-controls="m-view">View</button>
+        <ul class="aqua-menu" id="m-view" role="menu" hidden>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="toolbar" id="toolbar-cmd">Hide Toolbar</button></li>
+          <li class="aqua-menu__gap" role="separator"></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitemradio" aria-checked="true" data-tab="tab-repairs">Repairs</button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitemradio" aria-checked="false" data-tab="tab-frames">Frame Building</button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitemradio" aria-checked="false" data-tab="tab-wheels">Wheels</button></li>
+        </ul>
+      </li>
+      <li class="aqua-menubar__item">
+        <button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false" aria-controls="m-go">Go</button>
+        <ul class="aqua-menu" id="m-go" role="menu" hidden>
+          <li role="none"><a class="aqua-menu__item" role="menuitem" href="#hours">Shop Hours</a></li>
+          <li role="none"><a class="aqua-menu__item" role="menuitem" href="#services">Services &amp; Prices</a></li>
+          <li role="none"><a class="aqua-menu__item" role="menuitem" href="#queue">Build Queue</a></li>
+          <li role="none"><a class="aqua-menu__item" role="menuitem" href="#contact">Visit the Shop</a></li>
+          <li class="aqua-menu__gap" role="separator"></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="new-booking">Book a Service…</button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-open="cam-window">Bench Cam</button></li>
+        </ul>
+      </li>
+      <li class="aqua-menubar__item aqua-menubar__item--wide">
+        <button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false" aria-controls="m-window">Window</button>
+        <ul class="aqua-menu" id="m-window" role="menu" hidden>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="minimize-active">Minimize<span class="aqua-menu__key">⌘M</span></button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitem" data-action="zoom-active">Zoom</button></li>
+          <li class="aqua-menu__gap" role="separator"></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitemradio" data-open="main-window" aria-checked="true">Halcyon Bike Works</button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitemradio" data-open="booking-window" aria-checked="false">New Service Booking</button></li>
+          <li role="none"><button type="button" class="aqua-menu__item" role="menuitemradio" data-open="cam-window" aria-checked="false">Bench Cam</button></li>
+        </ul>
+      </li>
+      <li class="aqua-menubar__item">
+        <button type="button" class="aqua-menubar__title" aria-haspopup="menu" aria-expanded="false" aria-controls="m-help">Help</button>
+        <ul class="aqua-menu aqua-menu--end" id="m-help" role="menu" hidden>
+          <li role="none"><a class="aqua-menu__item" role="menuitem" href="#contact">Contact the Shop</a></li>
+          <li role="none"><a class="aqua-menu__item" role="menuitem" href="#services">What Does a Tune-Up Include?</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="aqua-menubar__status">
+      <svg class="aqua-menubar__extra" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="#111"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" stroke="#111" fill="none"/></svg>
+      <span id="clock" aria-label="Current time">Fri 9:41 AM</span>
+    </div>
+  </nav>
+
+  <div class="desk-grid">
+
+    <!-- ===== Main document window (standard Aqua window) ===== -->
+    <section class="aqua-window" id="main-window" aria-labelledby="main-title" data-window>
+      <div class="aqua-window__titlebar">
+        <div class="aqua-window__controls">
+          <button type="button" class="aqua-window__light aqua-window__light--close" data-close aria-label="Close window">x</button>
+          <button type="button" class="aqua-window__light aqua-window__light--min" data-minimize aria-label="Minimize window">-</button>
+          <button type="button" class="aqua-window__light aqua-window__light--zoom" data-zoom aria-label="Zoom window">+</button>
+        </div>
+        <span class="aqua-window__title" id="main-title"><svg class="aqua-window__proxy" aria-hidden="true"><use href="#i-doc"/></svg>Halcyon Bike Works</span>
+        <button type="button" class="aqua-window__pill" id="toolbar-pill" aria-pressed="true" aria-controls="main-toolbar" aria-label="Hide toolbar"></button>
+      </div>
+
+      <nav class="aqua-window__toolbar" id="main-toolbar" aria-label="Sections">
+        <a class="aqua-tool" href="#hours"><svg aria-hidden="true"><use href="#i-clock"/></svg>Hours</a>
+        <a class="aqua-tool" href="#services"><svg aria-hidden="true"><use href="#i-wrench"/></svg>Services</a>
+        <a class="aqua-tool" href="#queue"><svg aria-hidden="true"><use href="#i-frame"/></svg>Build Queue</a>
+        <a class="aqua-tool" href="#contact"><svg aria-hidden="true"><use href="#i-pin"/></svg>Visit</a>
+        <span class="aqua-tool__sep tool-extra" aria-hidden="true"></span>
+        <button type="button" class="aqua-tool" data-action="new-booking"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book</button>
+        <button type="button" class="aqua-tool tool-extra" data-open="cam-window"><svg aria-hidden="true"><use href="#i-cam"/></svg>Bench Cam</button>
+      </nav>
+
+      <div class="aqua-window__body aqua-window__body--content aqua-scroll main-scroll" id="main-content" tabindex="-1">
+
+        <!-- (c) Hero: the page h1 lives in the window body; hours sit beside it -->
+        <div class="section aqua-hero" id="hours">
+          <div>
+            <p class="aqua-hero__kicker">Repairs · Hand-built wheels · Custom steel frames</p>
+            <h1 class="aqua-h1">Halcyon Bike Works</h1>
+            <p class="aqua-hero__lead">A small repair bench and frame shop two blocks from Seabright Beach in Santa Cruz. We fix what you ride every day, true the wheels that took a beating on Wilder Ranch, and braze lugged steel frames to measure — one at a time.</p>
+            <div class="aqua-buttons aqua-buttons--start">
+              <a class="aqua-btn" href="#services">See Prices</a>
+              <button type="button" class="aqua-btn aqua-btn--default" data-action="new-booking">Book a Service…</button>
+            </div>
+          </div>
+          <div class="aqua-hero__facts aqua-group">
+            <h2 class="aqua-group__title">Shop Hours</h2>
+            <div class="aqua-group__box">
+              <dl class="aqua-kv">
+                <dt>Tue – Fri</dt><dd>9:00 AM – 6:00 PM</dd>
+                <dt>Saturday</dt><dd>9:00 AM – 4:00 PM</dd>
+                <dt>Sun – Mon</dt><dd>Closed</dd>
+                <dt>Frame shop</dt><dd>By appointment</dd>
+              </dl>
+              <hr class="aqua-separator" style="margin:12px 0">
+              <p class="aqua-small aqua-muted">Walk-in flat fixes until 5:30 PM. Same-day tune-ups if you drop off before 10.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Services: tabs + (b) price lists -->
+        <section class="section" id="services" aria-labelledby="services-h">
+          <h2 class="aqua-h2" id="services-h">Services &amp; Prices</h2>
+          <div class="aqua-tabs" role="tablist" aria-label="Service type">
+            <button type="button" class="aqua-tab" role="tab" id="tab-repairs" aria-selected="true" aria-controls="pane-repairs">Repairs</button>
+            <button type="button" class="aqua-tab" role="tab" id="tab-frames" aria-selected="false" aria-controls="pane-frames" tabindex="-1">Frame Building</button>
+            <button type="button" class="aqua-tab" role="tab" id="tab-wheels" aria-selected="false" aria-controls="pane-wheels" tabindex="-1">Wheels</button>
+          </div>
+          <div class="aqua-tabpane" role="tabpanel" id="pane-repairs" aria-labelledby="tab-repairs">
+            <ul class="aqua-pricelist aqua-listbox">
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Safety Check</span><span class="aqua-pricelist__price">$35</span><span class="aqua-pricelist__desc">Brakes, tyres, quick releases and headset looked over in about 20 minutes.</span></li>
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Standard Tune-Up</span><span class="aqua-pricelist__price">$85</span><span class="aqua-pricelist__desc">Adjust gears and brakes, true wheels, lube drivetrain, check every bolt.</span></li>
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Full Overhaul</span><span class="aqua-pricelist__price">$240</span><span class="aqua-pricelist__desc">Strip to the frame, clean and repack bearings, new cables and housing.</span></li>
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Flat Fix</span><span class="aqua-pricelist__price">$15</span><span class="aqua-pricelist__desc">Labour only; tubes from $8. Done while you wait.</span></li>
+            </ul>
+          </div>
+          <div class="aqua-tabpane" role="tabpanel" id="pane-frames" aria-labelledby="tab-frames" hidden>
+            <ul class="aqua-pricelist aqua-listbox">
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Fit Session</span><span class="aqua-pricelist__price">$150</span><span class="aqua-pricelist__desc">Ninety minutes on the fit jig; credited toward a frame order.</span></li>
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Lugged Steel Road Frame</span><span class="aqua-pricelist__price">$2,400</span><span class="aqua-pricelist__desc">Columbus tubing, brass-brazed lugs, fork included. 14–18 week queue.</span></li>
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Touring / Randonneur Frame</span><span class="aqua-pricelist__price">$2,750</span><span class="aqua-pricelist__desc">Rack and fender bosses, three bottle mounts, low-trail fork.</span></li>
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Frame Repair &amp; Braze-Ons</span><span class="aqua-pricelist__price">from $180</span><span class="aqua-pricelist__desc">Cracked dropouts, new cable stops, chainstay replacement.</span></li>
+            </ul>
+          </div>
+          <div class="aqua-tabpane" role="tabpanel" id="pane-wheels" aria-labelledby="tab-wheels" hidden>
+            <ul class="aqua-pricelist aqua-listbox">
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Wheel True</span><span class="aqua-pricelist__price">$25</span><span class="aqua-pricelist__desc">Lateral and radial true, tension check, per wheel.</span></li>
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Hand-Built Wheelset</span><span class="aqua-pricelist__price">$680</span><span class="aqua-pricelist__desc">32-spoke, three-cross, your choice of hubs. Lifetime re-true.</span></li>
+              <li class="aqua-pricelist__row"><span class="aqua-pricelist__name">Hub Service</span><span class="aqua-pricelist__price">$40</span><span class="aqua-pricelist__desc">Clean, regrease and adjust cup-and-cone or cartridge hubs.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Build queue: Aqua list view + progress bars -->
+        <section class="section" id="queue" aria-labelledby="queue-h">
+          <h2 class="aqua-h2" id="queue-h">On the Bench This Week</h2>
+          <p class="aqua-small aqua-muted section-intro">Click a row to see where your bike is. Ticket numbers are on your claim tag.</p>
+          <div class="aqua-table-wrap aqua-listbox aqua-scroll">
+            <table class="aqua-table" id="queue-table">
+              <thead><tr><th scope="col">Ticket</th><th scope="col">Bike</th><th scope="col">Work</th><th scope="col" aria-sort="ascending">Ready</th></tr></thead>
+              <tbody>
+                <tr aria-selected="true" tabindex="0"><td>#2187</td><td>1986 Miyata 610</td><td>Full overhaul</td><td>Today</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>#2190</td><td>Surly Long Haul Trucker</td><td>Wheel build</td><td>Wed</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>#2191</td><td>Commuter (no name)</td><td>Tune-up</td><td>Wed</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>#F-047</td><td>Halcyon Randonneur</td><td>Brazing rear triangle</td><td>Oct 30</td></tr>
+                <tr aria-selected="false" tabindex="-1"><td>#2194</td><td>Bridgestone MB-2</td><td>Headset &amp; bar tape</td><td>Fri</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="queue-meta">
+            <span>Tune-ups today:</span>
+            <div class="aqua-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Tune-ups completed today"><span class="aqua-progress__fill" style="--value:60%"></span></div>
+            <span>Frame #F-047:</span>
+            <div class="aqua-progress aqua-progress--indeterminate" role="progressbar" aria-label="Frame F-047 brazing, in progress"><span class="aqua-progress__fill"></span></div>
+          </div>
+          <p class="aqua-small" id="queue-status" aria-live="polite" style="margin-top:8px">#2187 — 1986 Miyata 610: ready for pickup after 2 PM.</p>
+        </section>
+
+        <!-- (d) Address / contact -->
+        <section class="section" id="contact" aria-labelledby="contact-h">
+          <h2 class="aqua-h2" id="contact-h">Visit the Shop</h2>
+          <div class="two-col">
+            <div class="aqua-group">
+              <h3 class="aqua-group__title">Address</h3>
+              <div class="aqua-group__box">
+                <address class="aqua-address">
+                  <span>Halcyon Bike Works</span>
+                  <span>418 Seabright Avenue</span>
+                  <span>Santa Cruz, CA 95062</span>
+                  <span>Phone: <a href="tel:+18315550142">+1 (831) 555-0142</a></span>
+                  <span>Email: <a href="mailto:shop@halcyonbikeworks.example">shop@halcyonbikeworks.example</a></span>
+                </address>
+              </div>
+            </div>
+            <div class="aqua-group">
+              <h3 class="aqua-group__title">Getting Here</h3>
+              <div class="aqua-group__box">
+                <dl class="aqua-kv aqua-kv--small">
+                  <dt>Bus</dt><dd>Route 66, Seabright stop</dd>
+                  <dt>Parking</dt><dd>Two 30-minute spaces out front</dd>
+                  <dt>Bike racks</dt><dd>Six, under the awning</dd>
+                  <dt>Access</dt><dd>Step-free entrance on Murray St.</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="aqua-window__status aqua-footer">
+        <span>© 2026 Halcyon Bike Works · 418 Seabright Ave, Santa Cruz</span>
+        <span>Inspired by Mac OS X Aqua; not affiliated with Apple.</span>
+        <span class="aqua-window__grip" aria-hidden="true"></span>
+      </footer>
+    </section>
+
+    <div class="side-stack">
+      <!-- ===== Booking window: form, validation, option groups, sheets ===== -->
+      <section class="aqua-window aqua-window--inactive" id="booking-window" aria-labelledby="booking-title" data-window>
+        <div class="aqua-window__titlebar">
+          <div class="aqua-window__controls">
+            <button type="button" class="aqua-window__light aqua-window__light--close" data-close aria-label="Close window">x</button>
+            <button type="button" class="aqua-window__light aqua-window__light--min" data-minimize aria-label="Minimize window">-</button>
+            <button type="button" class="aqua-window__light aqua-window__light--zoom" data-zoom aria-label="Zoom window">+</button>
+          </div>
+          <span class="aqua-window__title" id="booking-title">New Service Booking</span>
+        </div>
+        <div class="aqua-window__body">
+          <form class="aqua-form" id="booking-form" novalidate>
+            <p class="aqua-legend">Fields marked <span class="aqua-req" aria-hidden="true">*</span> are required.</p>
+            <div class="aqua-form-row">
+              <label class="aqua-label" for="b-name">Name:<span class="aqua-req" aria-hidden="true">*</span></label>
+              <div>
+                <input class="aqua-field" id="b-name" name="name" type="text" autocomplete="name" required aria-describedby="b-name-err">
+                <p class="aqua-error" id="b-name-err" hidden>Enter your name so we can tag your bike.</p>
+              </div>
+            </div>
+            <div class="aqua-form-row">
+              <label class="aqua-label" for="b-email">Email:<span class="aqua-req" aria-hidden="true">*</span></label>
+              <div>
+                <input class="aqua-field" id="b-email" name="email" type="email" autocomplete="email" required aria-describedby="b-email-err">
+                <p class="aqua-error" id="b-email-err" hidden>Enter an email address like name@example.com.</p>
+              </div>
+            </div>
+            <div class="aqua-form-row">
+              <label class="aqua-label" for="b-bike">Bike:</label>
+              <div>
+                <select class="aqua-popup" id="b-bike" name="bike">
+                  <option>Road</option><option>Mountain</option><option selected>Commuter</option><option>Touring</option><option>Cargo</option><option>Vintage</option>
+                </select>
+              </div>
+            </div>
+            <div class="aqua-form-row aqua-form-row--top">
+              <span class="aqua-label" id="svc-label">Service:</span>
+              <div>
+                <!-- (f) option groups: 8px between items, 16px before the next field -->
+                <div class="aqua-options" role="radiogroup" aria-labelledby="svc-label">
+                  <label class="aqua-option"><input class="aqua-radio" type="radio" name="service" value="check">Safety check</label>
+                  <label class="aqua-option"><input class="aqua-radio" type="radio" name="service" value="tune" checked>Standard tune-up</label>
+                  <label class="aqua-option"><input class="aqua-radio" type="radio" name="service" value="overhaul">Full overhaul</label>
+                </div>
+                <div class="aqua-options" role="group" aria-label="Extras">
+                  <label class="aqua-option"><input class="aqua-check" type="checkbox" name="wash" checked>Wash and degrease the drivetrain</label>
+                  <label class="aqua-option"><input class="aqua-check" type="checkbox" name="loaner">I need a loaner bike</label>
+                </div>
+              </div>
+            </div>
+            <div class="aqua-form-row">
+              <label class="aqua-label" for="b-date">Drop-off:<span class="aqua-req" aria-hidden="true">*</span></label>
+              <div>
+                <input class="aqua-field" id="b-date" name="date" type="date" required aria-describedby="b-date-err">
+                <p class="aqua-error" id="b-date-err" hidden>Choose a drop-off day, Tuesday to Saturday.</p>
+              </div>
+            </div>
+            <div class="aqua-form-row">
+              <label class="aqua-label" for="b-notes">Notes:</label>
+              <textarea class="aqua-field" id="b-notes" name="notes" rows="3" placeholder="Creaks when climbing, rear brake rubs…"></textarea>
+            </div>
+            <div class="aqua-buttons form-actions">
+              <button type="reset" class="aqua-btn">Clear</button>
+              <button type="submit" class="aqua-btn aqua-btn--default">Request Booking</button>
+            </div>
+          </form>
+        </div>
+        <!-- Sheet: drops out of this window's title bar -->
+        <div class="aqua-sheet-host" id="booking-sheet" hidden>
+          <div class="aqua-sheet" role="alertdialog" aria-modal="true" aria-labelledby="sheet-msg" aria-describedby="sheet-info">
+            <svg class="aqua-sheet__icon" aria-hidden="true"><use href="#i-app"/></svg>
+            <p class="aqua-sheet__msg" id="sheet-msg"></p>
+            <p class="aqua-sheet__info" id="sheet-info"></p>
+            <div class="aqua-buttons" id="sheet-buttons"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Textured (brushed metal) window: a "digital peripheral" app ===== -->
+      <section class="aqua-window aqua-window--textured aqua-window--inactive" id="cam-window" aria-labelledby="cam-title" data-window>
+        <div class="aqua-window__titlebar">
+          <div class="aqua-window__controls">
+            <button type="button" class="aqua-window__light aqua-window__light--close" data-close aria-label="Close window">x</button>
+            <button type="button" class="aqua-window__light aqua-window__light--min" data-minimize aria-label="Minimize window">-</button>
+            <button type="button" class="aqua-window__light aqua-window__light--zoom" disabled aria-label="Zoom (unavailable)">+</button>
+          </div>
+          <span class="aqua-window__title" id="cam-title">Bench Cam</span>
+        </div>
+        <div class="aqua-window__body">
+          <div class="cam-controls">
+            <button type="button" class="cam-btn" id="cam-prev" aria-label="Previous repair stand"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2 1 7l6 5zM13 2 7 7l6 5z" fill="#333"/></svg></button>
+            <button type="button" class="cam-btn cam-btn--big" id="cam-play" aria-label="Pause camera" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true" id="cam-play-ico"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="#333"/></svg></button>
+            <button type="button" class="cam-btn" id="cam-next" aria-label="Next repair stand"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 2l6 5-6 5zM7 2l6 5-6 5z" fill="#333"/></svg></button>
+            <div class="aqua-lcd cam-lcd" aria-live="polite"><strong id="cam-line1">Stand 1 · 1986 Miyata 610</strong><span id="cam-line2">Repacking the bottom bracket</span></div>
+          </div>
+          <div class="cam-view">
+            <svg viewBox="0 0 340 150" role="img" aria-label="Illustration of a bicycle clamped in a repair stand">
+              <defs><linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4552"/><stop offset="1" stop-color="#1a1f26"/></linearGradient></defs>
+              <rect width="340" height="150" fill="url(#g-wall)"/>
+              <g stroke="#5b6876" stroke-width="1" opacity=".6"><path d="M0 120h340"/><path d="M20 20h60v40H20zM250 18h70v30h-70z"/></g>
+              <path d="M170 140V58M150 140h40M170 58l-16-8" stroke="#9aa4ae" stroke-width="5" stroke-linecap="round"/>
+              <g id="cam-bike" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="105" cy="88" r="34" stroke="#c8ccd2" stroke-width="3"/>
+                <circle cx="235" cy="88" r="34" stroke="#c8ccd2" stroke-width="3"/>
+                <path d="M105 88l35-44h70l25 44M140 44l25 44 45-44M165 88h-60M205 34l5 10M132 38h18" stroke="#e05a4a" stroke-width="5"/>
+                <circle cx="165" cy="88" r="9" stroke="#c8ccd2" stroke-width="3"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Desktop icons (wide screens only) -->
+    <div class="desk-icons" aria-label="Desktop">
+      <a class="aqua-desktop-icon" href="#services"><svg aria-hidden="true"><use href="#i-disk"/></svg><span>Halcyon HD</span></a>
+      <a class="aqua-desktop-icon" href="#queue"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Frame Gallery</span></a>
+      <a class="aqua-desktop-icon" href="#contact"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Directions</span></a>
+    </div>
+  </div>
+
+  <!-- ===== Dock (mobile navigation as well) ===== -->
+  <nav class="aqua-dock" aria-label="Dock">
+    <ul class="aqua-dock__shelf">
+      <li class="aqua-dock__item is-running" data-dock="main-window"><button type="button" class="aqua-dock__btn" data-open="main-window" aria-label="Halcyon Bike Works"><svg aria-hidden="true"><use href="#i-app"/></svg></button><span class="aqua-dock__label" aria-hidden="true">Halcyon Bike Works</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+      <li class="aqua-dock__item is-running" data-dock="booking-window"><button type="button" class="aqua-dock__btn" data-action="new-booking" aria-label="Book a Service"><svg aria-hidden="true"><use href="#i-cal"/></svg></button><span class="aqua-dock__label" aria-hidden="true">Book a Service</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+      <li class="aqua-dock__item is-running" data-dock="cam-window"><button type="button" class="aqua-dock__btn" data-open="cam-window" aria-label="Bench Cam"><svg aria-hidden="true"><use href="#i-cam"/></svg></button><span class="aqua-dock__label" aria-hidden="true">Bench Cam</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+      <li class="aqua-dock__item"><a class="aqua-dock__btn" href="#contact" aria-label="Visit the Shop"><svg aria-hidden="true"><use href="#i-pin"/></svg></a><span class="aqua-dock__label" aria-hidden="true">Visit the Shop</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+      <li class="aqua-dock__item"><a class="aqua-dock__btn" href="mailto:shop@halcyonbikeworks.example" aria-label="Email the shop"><svg aria-hidden="true"><use href="#i-mail"/></svg></a><span class="aqua-dock__label" aria-hidden="true">Mail</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+      <li class="aqua-dock__divider" aria-hidden="true"></li>
+      <li class="aqua-dock__item"><button type="button" class="aqua-dock__btn" aria-label="Trash (empty)" disabled><svg aria-hidden="true"><use href="#i-trash"/></svg></button><span class="aqua-dock__label" aria-hidden="true">Trash</span><span class="aqua-dock__running" aria-hidden="true"></span></li>
+    </ul>
+  </nav>
+</div>
+
+<!-- ===== About window (Fig 5-14 layout) ===== -->
+<dialog class="aqua-alert" id="about-dialog" aria-labelledby="about-name">
+  <div class="aqua-window__titlebar">
+    <div class="aqua-window__controls">
+      <button type="button" class="aqua-window__light aqua-window__light--close" data-dialog-close aria-label="Close">x</button>
+      <button type="button" class="aqua-window__light aqua-window__light--min" disabled aria-label="Minimize (unavailable)">-</button>
+      <button type="button" class="aqua-window__light aqua-window__light--zoom" disabled aria-label="Zoom (unavailable)">+</button>
+    </div>
+  </div>
+  <div class="aqua-about">
+    <svg class="aqua-about__icon" aria-hidden="true"><use href="#i-app"/></svg>
+    <h2 class="aqua-about__name" id="about-name">Halcyon Bike Works</h2>
+    <p class="aqua-about__fine" style="margin-bottom:8px">Version 3.1 (est. 1998)</p>
+    <p class="aqua-about__desc">Bicycle repair, hand-built wheels and lugged steel frames, made at 418 Seabright Avenue in Santa Cruz by two mechanics and one shop dog.</p>
+    <p class="aqua-about__fine">© 1998–2026 Halcyon Bike Works.<br>All rights reserved.</p>
+  </div>
+</dialog>
+
+<!-- ===== Application-modal alert (no title, icon left, buttons lower right) ===== -->
+<dialog class="aqua-alert aqua-alert--untitled" id="quit-dialog" aria-labelledby="quit-msg" aria-describedby="quit-info">
+  <div class="aqua-window__titlebar" aria-hidden="true"></div>
+  <form method="dialog" class="aqua-alert__body">
+    <svg class="aqua-sheet__icon" aria-hidden="true"><use href="#i-app"/></svg>
+    <p class="aqua-sheet__msg" id="quit-msg">Are you sure you want to quit Halcyon Bike Works?</p>
+    <p class="aqua-sheet__info" id="quit-info">All of its windows will close. You can open them again from the Dock.</p>
+    <div class="aqua-buttons">
+      <button class="aqua-btn" value="cancel">Cancel</button>
+      <button class="aqua-btn aqua-btn--default" value="quit" autofocus>Quit</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- Clock ---------- */
+  var clock = $('#clock');
+  function tick() {
+    var d = new Date();
+    var days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+    clock.textContent = days[d.getDay()] + ' ' + h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* ---------- Menu bar (sticky menus) ---------- */
+  var titles = $$('.aqua-menubar__title');
+  var openTitle = null;
+  function closeMenus() {
+    titles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); $('#' + t.getAttribute('aria-controls')).hidden = true; });
+    openTitle = null;
+  }
+  function openMenu(t, focusFirst) {
+    closeMenus();
+    t.setAttribute('aria-expanded', 'true');
+    var menu = $('#' + t.getAttribute('aria-controls'));
+    menu.hidden = false; openTitle = t;
+    if (focusFirst) { var first = menuItems(menu)[0]; if (first) first.focus(); }
+  }
+  function menuItems(menu) { return $$('.aqua-menu__item', menu).filter(function (i) { return i.getAttribute('aria-disabled') !== 'true'; }); }
+  titles.forEach(function (t, idx) {
+    t.addEventListener('click', function () { openTitle === t ? closeMenus() : openMenu(t, false); });
+    t.addEventListener('mouseenter', function () { if (openTitle && openTitle !== t) openMenu(t, false); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(t, true); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var vis = titles.filter(function (x) { return x.offsetParent !== null; });
+        var i = vis.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1);
+        var n = vis[(i + vis.length) % vis.length]; n.focus(); if (openTitle) openMenu(n, false);
+      }
+    });
+  });
+  $$('.aqua-menu').forEach(function (menu) {
+    menu.addEventListener('keydown', function (e) {
+      var items = menuItems(menu), i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      if (e.key === 'Escape') { var t = openTitle; closeMenus(); if (t) t.focus(); }
+    });
+    menu.addEventListener('click', function (e) {
+      var item = e.target.closest('.aqua-menu__item');
+      if (!item) return;
+      if (item.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+      closeMenus();
+    });
+  });
+  document.addEventListener('click', function (e) { if (openTitle && !e.target.closest('.aqua-menubar')) closeMenus(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openTitle) { var t = openTitle; closeMenus(); t.focus(); } });
+
+  /* ---------- Windows: activation, z-order, lights ---------- */
+  var windows = $$('[data-window]');
+  var z = 10;
+  function activate(win) {
+    windows.forEach(function (w) { w.classList.toggle('aqua-window--inactive', w !== win); });
+    win.style.zIndex = ++z;
+    $$('#m-window [data-open]').forEach(function (i) { i.setAttribute('aria-checked', String(i.dataset.open === win.id)); });
+  }
+  function activeWin() { return windows.filter(function (w) { return !w.hidden && !w.classList.contains('aqua-window--inactive'); })[0]; }
+  windows.forEach(function (w) {
+    w.addEventListener('pointerdown', function () { activate(w); });
+    w.addEventListener('focusin', function () { activate(w); });
+  });
+  function dockItem(id) { return $('[data-dock="' + id + '"]'); }
+  function bounce(id) {
+    var b = dockItem(id) && $('.aqua-dock__btn', dockItem(id));
+    if (!b) return; b.classList.remove('is-bouncing'); void b.offsetWidth; b.classList.add('is-bouncing');
+  }
+  function showWin(id) {
+    var w = $('#' + id); if (!w) return;
+    var wasHidden = w.hidden;
+    w.hidden = false; activate(w);
+    var di = dockItem(id); if (di) di.classList.add('is-running');
+    if (wasHidden) bounce(id);
+    w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  function hideWin(w, keepRunning) {
+    w.hidden = true; w.classList.remove('window-zoomed');
+    var di = dockItem(w.id); if (di && !keepRunning) di.classList.remove('is-running');
+    var rest = windows.filter(function (x) { return !x.hidden; }); if (rest.length) activate(rest[rest.length - 1]);
+  }
+  windows.forEach(function (w) {
+    var c = $('[data-close]', w), m = $('[data-minimize]', w), zb = $('[data-zoom]', w);
+    c.addEventListener('click', function (e) { e.stopPropagation(); requestClose(w); });
+    m.addEventListener('click', function (e) { e.stopPropagation(); hideWin(w, true); });
+    if (zb && !zb.disabled) zb.addEventListener('click', function () { w.classList.toggle('window-zoomed'); w.style.gridColumn = w.classList.contains('window-zoomed') ? '1 / -1' : ''; });
+  });
+
+  /* ---------- Toolbar pill / View menu toggle ---------- */
+  var pill = $('#toolbar-pill'), toolbar = $('#main-toolbar'), tCmd = $('#toolbar-cmd');
+  function setToolbar(show) {
+    toolbar.hidden = !show; pill.setAttribute('aria-pressed', String(show));
+    pill.setAttribute('aria-label', show ? 'Hide toolbar' : 'Show toolbar');
+    tCmd.textContent = show ? 'Hide Toolbar' : 'Show Toolbar';
+  }
+  pill.addEventListener('click', function () { setToolbar(toolbar.hidden); });
+
+  /* ---------- Tabs ---------- */
+  var tabs = $$('[role="tab"]');
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
+    });
+    $$('#m-view [data-tab]').forEach(function (i) { i.setAttribute('aria-checked', String(i.dataset.tab === tab.id)); });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  /* ---------- Build queue list selection ---------- */
+  var notes = {
+    '#2187': 'ready for pickup after 2 PM.', '#2190': 'spokes laced, tensioning tomorrow.',
+    '#2191': 'waiting for a 9-speed chain to arrive.', '#F-047': 'rear triangle on the jig; paint booked for the 28th.',
+    '#2194': 'new headset pressed; wrapping cork tape.'
+  };
+  var rows = $$('#queue-table tbody tr');
+  function pickRow(r, focus) {
+    rows.forEach(function (x) { x.setAttribute('aria-selected', String(x === r)); x.tabIndex = x === r ? 0 : -1; });
+    var c = r.cells; $('#queue-status').textContent = c[0].textContent + ' — ' + c[1].textContent + ': ' + notes[c[0].textContent];
+    if (focus) r.focus();
+  }
+  rows.forEach(function (r, i) {
+    r.addEventListener('click', function () { pickRow(r); });
+    r.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && rows[i + 1]) { e.preventDefault(); pickRow(rows[i + 1], true); }
+      if (e.key === 'ArrowUp' && rows[i - 1]) { e.preventDefault(); pickRow(rows[i - 1], true); }
+    });
+  });
+
+  /* ---------- Sheets ---------- */
+  var host = $('#booking-sheet'), bookingWin = $('#booking-window'), bookingBody = $('.aqua-window__body', bookingWin);
+  var sheetReturn = null;
+  function openSheet(msg, info, buttons) {
+    $('#sheet-msg').textContent = msg; $('#sheet-info').textContent = info;
+    var row = $('#sheet-buttons'); row.innerHTML = '';
+    buttons.forEach(function (b) {
+      var el = document.createElement('button'); el.type = 'button';
+      el.className = 'aqua-btn' + (b.def ? ' aqua-btn--default' : '') + (b.alt ? ' aqua-buttons__alt' : '');
+      el.textContent = b.label; el.addEventListener('click', function () { closeSheet(); b.run && b.run(); });
+      row.appendChild(el);
+    });
+    sheetReturn = document.activeElement;
+    bookingBody.inert = true; host.hidden = false; activate(bookingWin);
+    var def = $('.aqua-btn--default', row); (def || row.firstChild).focus();
+  }
+  function closeSheet() { host.hidden = true; bookingBody.inert = false; if (sheetReturn && sheetReturn.focus) sheetReturn.focus(); }
+  host.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { var cancel = $$('#sheet-buttons .aqua-btn').filter(function (b) { return b.textContent === 'Cancel'; })[0]; (cancel || $('#sheet-buttons .aqua-btn')).click(); }
+  });
+
+  /* ---------- Booking form: validation ---------- */
+  var form = $('#booking-form'), dirty = false;
+  form.addEventListener('input', function () { dirty = true; });
+  form.addEventListener('reset', function () { dirty = false; $$('[aria-invalid]', form).forEach(function (f) { f.removeAttribute('aria-invalid'); }); $$('.aqua-error', form).forEach(function (e) { e.hidden = true; }); });
+  function check(field, ok) {
+    var err = $('#' + field.getAttribute('aria-describedby'));
+    if (ok) { field.removeAttribute('aria-invalid'); err.hidden = true; }
+    else { field.setAttribute('aria-invalid', 'true'); err.hidden = false; }
+    return ok;
+  }
+  function validDay(v) { if (!v) return false; var d = new Date(v + 'T12:00:00').getDay(); return d >= 2 && d <= 6; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('#b-name'), m = $('#b-email'), d = $('#b-date');
+    var r = [check(n, n.value.trim() !== ''), check(m, /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())), check(d, validDay(d.value))];
+    var firstBad = [n, m, d][r.indexOf(false)];
+    if (firstBad) { firstBad.focus(); return; }
+    var when = new Date(d.value + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    openSheet('Your booking request was sent.', 'We will email ' + m.value.trim() + ' to confirm drop-off on ' + when + '.', [
+      { label: 'OK', def: true, run: function () { form.reset(); } }
+    ]);
+  });
+
+  /* close requests: a dirty booking asks to save first (Save Changes sheet) */
+  function requestClose(w) {
+    if (w === bookingWin && dirty) {
+      openSheet('Do you want to keep the booking you started?', 'If you don’t keep it, the details you typed will be lost.', [
+        { label: 'Don’t Keep', alt: true, run: function () { form.reset(); hideWin(w); } },
+        { label: 'Cancel' },
+        { label: 'Keep', def: true, run: function () { hideWin(w); } }
+      ]);
+      return;
+    }
+    hideWin(w);
+  }
+
+  /* ---------- Dialogs ---------- */
+  var about = $('#about-dialog'), quit = $('#quit-dialog');
+  $$('[data-dialog-close]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
+  quit.addEventListener('close', function () {
+    if (quit.returnValue === 'quit') windows.forEach(function (w) { hideWin(w); });
+  });
+
+  /* ---------- Commands (menus, toolbar, dock) ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-action]'), o = e.target.closest('[data-open]'), t = e.target.closest('[data-tab]');
+    if (t && t.classList.contains('aqua-menu__item')) { selectTab($('#' + t.dataset.tab)); showWin('main-window'); $('#services').scrollIntoView({ block: 'start' }); }
+    if (o) showWin(o.dataset.open);
+    if (!a) return;
+    switch (a.dataset.action) {
+      case 'about': about.showModal(); break;
+      case 'quit': quit.showModal(); break;
+      case 'new-booking': showWin('booking-window'); $('#b-name').focus({ preventScroll: true }); break;
+      case 'close-active': var w = activeWin(); if (w) requestClose(w); break;
+      case 'minimize-active': var mw = activeWin(); if (mw) hideWin(mw, true); break;
+      case 'zoom-active': var zw = activeWin(); var zb = zw && $('[data-zoom]', zw); if (zb && !zb.disabled) zb.click(); break;
+      case 'toolbar': setToolbar(toolbar.hidden); break;
+      case 'print': window.print(); break;
+      case 'copy-phone': if (navigator.clipboard) navigator.clipboard.writeText('+1 (831) 555-0142').catch(function () {}); break;
+    }
+  });
+  /* in-page links from menus/toolbar/dock: bring main window forward first */
+  $$('a[href^="#"]').forEach(function (l) {
+    l.addEventListener('click', function () { var w = $('#main-window'); if (w.hidden) showWin('main-window'); else activate(w); });
+  });
+
+  /* ---------- Bench Cam (textured window) ---------- */
+  var stands = [
+    ['Stand 1 · 1986 Miyata 610', 'Repacking the bottom bracket'],
+    ['Stand 2 · Surly Long Haul Trucker', 'Lacing a 36-spoke rear wheel'],
+    ['Frame jig · Halcyon Randonneur', 'Brazing the rear triangle'],
+    ['Stand 3 · Bridgestone MB-2', 'Pressing a new headset']
+  ];
+  var si = 0, playing = true, timer = null;
+  function showStand(i) { si = (i + stands.length) % stands.length; $('#cam-line1').textContent = stands[si][0]; $('#cam-line2').textContent = stands[si][1]; $('#cam-bike').style.opacity = si === 2 ? '.75' : '1'; }
+  function run() { clearInterval(timer); if (playing && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { showStand(si + 1); }, 4000); }
+  $('#cam-prev').addEventListener('click', function () { showStand(si - 1); run(); });
+  $('#cam-next').addEventListener('click', function () { showStand(si + 1); run(); });
+  $('#cam-play').addEventListener('click', function () {
+    playing = !playing; this.setAttribute('aria-pressed', String(!playing)); this.setAttribute('aria-label', playing ? 'Pause camera' : 'Play camera');
+    $('#cam-play-ico').innerHTML = playing ? '<path d="M3 2h3v10H3zM8 2h3v10H8z" fill="#333"/>' : '<path d="M3 1.5l9 5.5-9 5.5z" fill="#333"/>';
+    run();
+  });
+  run();
+
+  activate($('#main-window'));
+})();
+</script>
+</body>
+</html>

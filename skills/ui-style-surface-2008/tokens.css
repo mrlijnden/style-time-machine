@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Microsoft Surface tabletop (Surface User Experience Guidelines 1.0, 2008)
+   Design tokens. Values sampled from the guide's figures unless noted.
+   Inspired by the 2008 Surface tabletop; not affiliated with Microsoft.
+   Default: dark charcoal "stage" (Photos / Concierge figures).
+   Optional: data-theme="sdk" on <html> for the neutral SDK control-sheet
+   grey stage (#767c82) used in the guide's control-state tables (pp. 154-185).
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Stage (background) [O] fig 4.21 / 6.8 (#3d414a..#40444d), fig 8.1 (#3c3c3c) ---- */
+  --srf-stage: #3f434c;
+  --srf-stage-deep: #34373e;
+  --srf-stage-noise-opacity: 0.07;      /* fine tabletop grain, barely visible [O] */
+  --srf-stage-sdk: #767c82;             /* SDK control sheets [O] */
+  --srf-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+
+  /* ---- Launcher ribbon [O] fig 8.20 ---- */
+  --srf-launcher-night: #0e0011;
+  --srf-launcher-plum: #1c0227;
+  --srf-launcher-wine: #530342;
+  --srf-launcher-magenta: #a7014b;
+  --srf-launcher-hot: #c8106a;
+  --srf-accent: #c0168a;                /* view-changer glyph magenta [O] fig 8.1 (#80055f, lifted for contrast) */
+
+  /* ---- SurfaceButton [O] p.155 state images ---- */
+  --srf-btn-rim: #474d51;
+  --srf-btn-top: #b9bdc1;
+  --srf-btn-mid: #9aa0a5;
+  --srf-btn-bottom: #6d7479;
+  --srf-btn-lip: #838b91;               /* lighter reflected lip at the base */
+  --srf-btn-ink: #101214;
+  --srf-btn-ink-disabled: #9aa0a5;
+  --srf-btn-face-disabled: #7c8288;
+
+  /* ---- Pressed / activated "glow" state [O] p.155, 163, 166, 185 ---- */
+  --srf-glow: #ffffff;
+  --srf-glow-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.85), 0 0 18px 6px rgba(255, 255, 255, 0.35);
+
+  /* ---- Check box / radio [O] p.162-168 ---- */
+  --srf-check-face: #848b92;
+  --srf-check-hi: #a1a7ac;
+  --srf-check-lo: #676d72;
+  --srf-check-mark: #1e1f21;
+
+  /* ---- SurfaceTextBox [O] p.183-185 ---- */
+  --srf-field-edge: #3e4144;
+  --srf-field-top: #94a0a8;
+  --srf-field-bottom: #d6d7d9;
+  --srf-field-ink: #000000;
+  --srf-field-prompt: #333b40;          /* "prompt text in italic grey" p.189 */
+
+  /* ---- SurfaceListBox [O] p.179 ---- */
+  --srf-list-top: #e0eaec;
+  --srf-list-bottom: #a7b8c2;
+  --srf-list-rule: rgba(255, 255, 255, 0.55);
+  --srf-list-ink: #1b2328;
+  --srf-list-selected: #ffffff;
+
+  /* ---- Scroll bar / slider [O] p.170-177 ---- */
+  --srf-track: #5b6267;
+  --srf-thumb: #ffffff;
+  --srf-thumb-rest: 7px;                /* "may appear as small as 7 pixels" [S] p.175 */
+  --srf-thumb-hit: 38px;                /* "hit states no less than 38 pixels" [S] p.175 */
+
+  /* ---- Content cards (Concierge metonym) [O] fig 6.8 / 4.21 ---- */
+  --srf-card-body: #dfe4e7;
+  --srf-card-body-2: #c9d0d5;
+  --srf-card-side: #d1d4d9;
+  --srf-card-ink: #1d2226;
+  --srf-card-ink-muted: #46525a;
+  --srf-cat-teal: #23a08e;
+  --srf-cat-green: #6f9f19;
+  --srf-cat-blue: #3f8dba;
+  --srf-cat-orange: #bc681f;
+  --srf-cat-gold: #c29a2a;
+  --srf-cat-wine: #8e2a5c;
+  --srf-photo-border: #f4f4f2;          /* white photo margin [O] fig 8.1 */
+
+  /* ---- Glass (Stack pod, Scroller, notification tab) [O] fig 8.1 ---- */
+  --srf-glass: rgba(255, 255, 255, 0.07);
+  --srf-glass-edge: rgba(255, 255, 255, 0.42);
+  --srf-glass-hi: rgba(255, 255, 255, 0.22);
+
+  /* ---- Notification bar [O] fig 4.21 ---- */
+  --srf-notify-bg: #1f1f1f;
+  --srf-notify-tab: #c4889f;
+
+  /* ---- Text ---- */
+  --srf-ink-on-stage: #f1f2f3;          /* never pure white: it "blooms" [S] p.92 */
+  --srf-ink-on-stage-muted: #c4c9ce;
+  --srf-text-lift: 1px 1px 0 rgba(10, 12, 14, 0.65); /* 1px dark offset copy [S] p.94 */
+  --srf-error: #ffb3c8;                 /* on dark stage */
+  --srf-error-on-light: #9b0f45;        /* on light card bodies */
+
+  /* ---- Typography: Segoe UI originally (named p.93) ---- */
+  --srf-font: "Segoe UI", "Open Sans", "Selawik", "Helvetica Neue", Arial, sans-serif;
+  --srf-size-min: 12px;                 /* never below 12px [S] p.94 */
+  --srf-size-small: 13px;
+  --srf-size-body: 15px;
+  --srf-size-button: 17px;
+  --srf-size-card-title: 19px;
+  --srf-size-title: 22px;
+  --srf-size-hero: clamp(30px, 4.4vw, 44px);
+
+  /* ---- Shape ---- */
+  --srf-radius-btn: 9px;                /* [O] p.155 */
+  --srf-radius-check: 7px;
+  --srf-radius-card: 8px;
+  --srf-radius-field: 6px;
+  --srf-line: 2px;                      /* linework ≥ 2px for rotation [S] p.88 */
+
+  /* ---- Size / spacing ---- */
+  --srf-hit: 44px;                      /* comfortable finger target; guide floor 38px */
+  --srf-hit-min: 38px;                  /* [S] p.175, 157 */
+  --srf-icon-min: 15px;                 /* icons 15-43px [S] p.96 */
+  --srf-icon-max: 43px;
+  --srf-gap: 12px;
+  --srf-gap-group: 18px;                /* option group -> next field [A] */
+  --srf-pad-card: 16px;
+
+  /* ---- Depth & motion ---- */
+  --srf-shadow-rest: 0 2px 4px rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.28);
+  --srf-shadow-lift: 0 8px 14px rgba(0, 0, 0, 0.38), 0 22px 40px rgba(0, 0, 0, 0.35);
+  --srf-scale-active: 1.045;            /* "slight increase in size" [S] p.141 */
+  --srf-beat: 150ms;                    /* 150 ms rhythm [S] p.97 */
+  --srf-settle-delay: 400ms;            /* drop back to stage after .4 s [S] p.141 */
+  --srf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="sdk"] {
+  --srf-stage: #767c82;
+  --srf-stage-deep: #6b7177;
+  --srf-ink-on-stage: #0f1113;
+  --srf-ink-on-stage-muted: #23282c;
+  --srf-text-lift: none;
+  --srf-error: #6d0030;
+}

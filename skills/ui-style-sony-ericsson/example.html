@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordlys Ceramics — pottery studio in Lund</title>
+<meta name="description" content="Nordlys Ceramics, a pottery studio in Lund, Sweden: wheel classes, open studio, kiln firing and gift cards.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page-only layout (unprefixed on purpose): the text beside the handset on desktop. */
+  .page-aside { max-width: 300px; margin-top: 40px; color: #3b342c; font-size: 16px; line-height: 1.45; }
+  .page-aside p { margin: 0 0 12px; }
+  .page-aside kbd { display: inline-block; min-width: 22px; padding: 0 5px; font: 600 13px/20px var(--se-font);
+    text-align: center; background: linear-gradient(#fff, #ddd); border: 1px solid #9a9a9a; border-radius: 3px; }
+  .page-aside dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; margin: 0; }
+  .page-aside dd { margin: 0; }
+  @media (max-width: 639px) { .page-aside { display: none; } }
+  /* Pottery photos are drawn, not photographed */
+  .pot-a { background: linear-gradient(160deg, #e9dfcf, #b9a88f); color: #2f6f8f; }
+  .pot-b { background: linear-gradient(160deg, #2d3b45, #10181e); color: #9fd0b0; }
+  .pot-c { background: linear-gradient(160deg, #f3e7da, #c8ab8f); color: #b4532a; }
+  .pot-d { background: linear-gradient(160deg, #d9e4e6, #8ea6ad); color: #f1efe6; }
+  .pot-e { background: linear-gradient(160deg, #3d2b22, #1d130e); color: #d9a441; }
+  .pot-f { background: linear-gradient(160deg, #eef0e6, #b7bba5); color: #5d7a4a; }
+  .pot-g { background: linear-gradient(160deg, #e6d6c9, #a98c78); color: #1f3d6b; }
+  .pot-h { background: linear-gradient(160deg, #20323d, #0b141a); color: #e7e2d7; }
+  .pot-i { background: linear-gradient(160deg, #f1e3c8, #c59f62); color: #7e3b2a; }
+  .photo-large { width: 100%; height: 150px; border-radius: 2px; margin-bottom: 10px; }
+  .photo-large svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body class="se">
+<a class="se-skip" href="#views">Skip to content</a>
+
+<!-- ======================= SVG sprite: original glyphs, no vendor marks ======================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f26b4f"/><stop offset="1" stop-color="#b3261b"/></linearGradient>
+    <linearGradient id="g-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d4b4"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7ff"/><stop offset="1" stop-color="#1c5fc0"/></linearGradient>
+    <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc35a"/><stop offset="1" stop-color="#e9771b"/></linearGradient>
+    <linearGradient id="g-grey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset="1" stop-color="#8d8d8d"/></linearGradient>
+    <linearGradient id="g-clay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c4a26"/><stop offset=".45" stop-color="#e08a55"/><stop offset="1" stop-color="#8a3d1e"/></linearGradient>
+    <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e36a"/><stop offset="1" stop-color="#3f9a1e"/></linearGradient>
+    <linearGradient id="g-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#f0c419"/></linearGradient>
+    <linearGradient id="g-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0350f"/><stop offset=".6" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ffe36b"/></linearGradient>
+  </defs>
+
+  <symbol id="i-studio" viewBox="0 0 48 48"><path d="M6 23 24 7l18 16v2H6z" fill="url(#g-red)"/><rect x="10" y="23" width="28" height="19" rx="1" fill="url(#g-cream)" stroke="#9b8462"/><rect x="20" y="29" width="8" height="13" fill="#8a4b2a"/><rect x="12.5" y="27" width="5" height="5" fill="url(#g-blue)"/><rect x="30.5" y="27" width="5" height="5" fill="url(#g-blue)"/><path d="M8 22 24 8l16 14" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/></symbol>
+  <symbol id="i-hours" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#g-blue)"/><circle cx="24" cy="24" r="14.5" fill="#fff"/><path d="M24 13v11l7 5" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="13" rx="13" ry="7" fill="url(#g-gloss)" opacity=".6"/></symbol>
+  <symbol id="i-prices" viewBox="0 0 48 48"><path d="M6 10h18l18 18-14 14L10 24z" fill="url(#g-orange)" stroke="#b5560f"/><circle cx="14" cy="16" r="3" fill="#fff" stroke="#b5560f"/><text x="25" y="33" font-family="Arial" font-weight="700" font-size="11" fill="#5a2600" transform="rotate(45 25 30)">kr</text><path d="M8 11h15l6 6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/></symbol>
+  <symbol id="i-classes" viewBox="0 0 48 48"><ellipse cx="24" cy="38" rx="19" ry="6" fill="url(#g-grey)" stroke="#6b6b6b"/><path d="M15 36c-2-6 2-10 3-14-2-3-1-6 6-6s8 3 6 6c1 4 5 8 3 14z" fill="url(#g-clay)"/><ellipse cx="24" cy="16.5" rx="5.5" ry="1.8" fill="#5c2a12"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="2" fill="#fff" stroke="#7a7a7a"/><rect x="8" y="12" width="32" height="24" fill="url(#g-blue)"/><circle cx="32" cy="18" r="3.5" fill="#ffe36b"/><path d="M8 36 18 23l7 8 5-5 10 10z" fill="url(#g-green)"/></symbol>
+  <symbol id="i-book" viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="33" rx="3" fill="#fff" stroke="#8a8a8a"/><path d="M7 12a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v6H7z" fill="url(#g-red)"/><rect x="14" y="5" width="3" height="8" rx="1.5" fill="#555"/><rect x="31" y="5" width="3" height="8" rx="1.5" fill="#555"/><text x="24" y="37" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#333">14</text></symbol>
+  <symbol id="i-contact" viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="37" rx="3" fill="url(#g-blue)"/><rect x="13" y="10" width="22" height="29" rx="1.5" fill="#fff"/><circle cx="24" cy="20" r="5" fill="#556"/><path d="M15 35c1-6 5-8 9-8s8 2 9 8z" fill="#556"/><rect x="39" y="12" width="3" height="7" fill="#e9771b"/><rect x="39" y="22" width="3" height="7" fill="#3f9a1e"/></symbol>
+  <symbol id="i-news" viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="26" rx="2" fill="url(#g-yellow)" stroke="#b18a12"/><path d="M5 13 24 28l19-15" fill="none" stroke="#b18a12" stroke-width="2"/><path d="M5 38 19 25m24 13L29 25" stroke="#c9a21a"/><rect x="6" y="13" width="36" height="7" fill="url(#g-gloss)" opacity=".7"/></symbol>
+  <symbol id="i-glazes" viewBox="0 0 48 48"><path d="M14 8c5 8 8 12 8 17a8 8 0 0 1-16 0c0-5 3-9 8-17z" fill="#1f6bb5"/><path d="M34 6c5 8 8 12 8 17a8 8 0 0 1-16 0c0-5 3-9 8-17z" fill="#2aa38a"/><path d="M24 18c5 8 8 12 8 17a8 8 0 0 1-16 0c0-5 3-9 8-17z" fill="#e39a1b"/><ellipse cx="21" cy="30" rx="2" ry="3.5" fill="#fff" opacity=".6"/></symbol>
+  <symbol id="i-kiln" viewBox="0 0 48 48"><rect x="7" y="14" width="34" height="29" rx="3" fill="url(#g-grey)" stroke="#5e5e5e"/><rect x="12" y="19" width="24" height="19" rx="2" fill="#2a1a12"/><path d="M24 37c-6 0-8-4-6-9 1 2 2 3 3 3-1-4 1-8 5-11-1 4 4 6 4 11 0 4-2 6-6 6z" fill="url(#g-flame)"/><rect x="17" y="8" width="5" height="7" fill="#7a7a7a"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 48 48"><path d="M24 6l3 5 6-1 1 6 5 3-3 5 3 5-5 3-1 6-6-1-3 5-3-5-6 1-1-6-5-3 3-5-3-5 5-3 1-6 6 1z" fill="url(#g-grey)" stroke="#5e5e5e"/><circle cx="24" cy="24" r="7" fill="#fff" stroke="#5e5e5e"/></symbol>
+  <symbol id="i-help" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#g-blue)"/><text x="24" y="33" text-anchor="middle" font-family="Arial" font-weight="700" font-size="26" fill="#fff">?</text><ellipse cx="24" cy="13" rx="13" ry="7" fill="url(#g-gloss)" opacity=".7"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="24" rx="2" fill="url(#g-red)"/><rect x="6" y="13" width="36" height="8" rx="2" fill="#e0533b"/><rect x="21" y="13" width="6" height="29" fill="url(#g-yellow)"/><path d="M24 13c-4-8-12-6-9-1 2 2 9 1 9 1zm0 0c4-8 12-6 9-1-2 2-9 1-9 1z" fill="#f0c419"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 48 48"><path d="M24 4 45 42H3z" fill="#fff" stroke="#d64b4b" stroke-width="3" stroke-linejoin="round"/><rect x="21.5" y="16" width="5" height="15" rx="2" fill="#222"/><circle cx="24" cy="36" r="2.8" fill="#222"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#g-green)"/><path d="m14 25 7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff" stroke="#777"/><path d="m3 6 9 7 9-7" fill="none" stroke="#777" stroke-width="1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z" fill="#d6402c"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></symbol>
+  <symbol id="pot-vase" viewBox="0 0 80 60"><ellipse cx="40" cy="54" rx="22" ry="3" fill="#000" opacity=".25"/><path d="M33 8h14v4c-1 3 9 9 9 22s-7 20-16 20-16-7-16-20 10-19 9-22z" fill="currentColor"/><path d="M30 22c-3 6-3 16 1 24" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="8" rx="7" ry="1.6" fill="#000" opacity=".35"/></symbol>
+  <symbol id="pot-bowl" viewBox="0 0 80 60"><ellipse cx="40" cy="50" rx="26" ry="3" fill="#000" opacity=".25"/><path d="M12 24h56c0 14-12 26-28 26S12 38 12 24z" fill="currentColor"/><ellipse cx="40" cy="24" rx="28" ry="6" fill="currentColor"/><ellipse cx="40" cy="24" rx="24" ry="4.2" fill="#000" opacity=".3"/><path d="M18 30c3 8 9 12 15 14" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="pot-cup" viewBox="0 0 80 60"><ellipse cx="38" cy="52" rx="18" ry="3" fill="#000" opacity=".25"/><path d="M24 14h28v26c0 7-6 12-14 12s-14-5-14-12z" fill="currentColor"/><path d="M52 22c9 0 9 14 0 14" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="38" cy="14" rx="14" ry="3" fill="#000" opacity=".3"/><path d="M28 20v20" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="se-stage">
+  <!-- Handset body is decoration on desktop and disappears below 640px. -->
+  <div class="se-handset">
+    <div class="se-handset__top" aria-hidden="true">
+      <span class="se-handset__ear"></span>
+      <span class="se-handset__brand">nordlys</span>
+    </div>
+
+    <div class="se-screen se-screen--wallpaper" id="screen">
+      <!-- Status bar: system indicators only (Rulebook p. 4) -->
+      <div class="se-statusbar" aria-hidden="true">
+        <span class="se-statusbar__signal"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="se-statusbar__net">3G</span>
+        <svg class="se-statusbar__ind"><use href="#i-mail"/></svg>
+        <span class="se-statusbar__clock" id="sb-clock">10:58</span>
+        <span class="se-statusbar__battery"></span>
+      </div>
+
+      <main class="se-views" id="views" tabindex="-1">
+
+        <!-- ============ Standby (hero): the only <h1> on the page ============ -->
+        <section class="se-view" id="v-standby" data-lsk="Hours" data-lsk-do="go:hours" data-msk="Menu" data-msk-do="go:menu" data-rsk="Contact" data-rsk-do="go:contact" aria-labelledby="h1">
+          <div class="se-standby" tabindex="-1" data-nav-root>
+            <div>
+              <div class="se-standby__clock" id="sb-big" aria-hidden="true">10:58</div>
+              <div class="se-standby__date" id="sb-date" aria-hidden="true">Thursday 27-Nov-2026</div>
+            </div>
+            <div class="se-hero">
+              <div>
+                <h1 class="se-hero__title" id="h1">Nordlys Ceramics</h1>
+                <p class="se-hero__tag">Pottery studio · Lund, Sweden</p>
+              </div>
+              <dl class="se-hero__facts" aria-label="Today at the studio">
+                <div><dt>Open today</dt><dd>10:00–18:00</dd></div>
+                <div><dt>Next wheel class</dt><dd>Thu 18:00</dd></div>
+                <div><dt>Free wheels</dt><dd>3 of 8</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Main menu: 3 x 4 icon grid; title shows the focused item ============ -->
+        <section class="se-view" id="v-menu" hidden data-msk="Select" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-menu">
+          <header class="se-titlebar"><h2 class="se-titlebar__title" id="t-menu">Studio</h2></header>
+          <div class="se-view__body">
+            <ul class="se-grid" role="list" aria-label="Main menu" data-grid>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Studio" data-do="go:studio" aria-label="Studio"><svg><use href="#i-studio"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Opening hours" data-do="go:hours" aria-label="Opening hours"><svg><use href="#i-hours"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Price list" data-do="go:prices" aria-label="Price list"><svg><use href="#i-prices"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Classes" data-do="go:classes" aria-label="Classes"><svg><use href="#i-classes"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Gallery" data-do="go:gallery" aria-label="Gallery"><svg><use href="#i-gallery"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Book a class" data-do="go:book" aria-label="Book a class"><svg><use href="#i-book"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Contact" data-do="go:contact" aria-label="Contact"><svg><use href="#i-contact"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="News" data-do="go:news" aria-label="News"><svg><use href="#i-news"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Glazes" data-do="go:glazes" aria-label="Glazes"><svg><use href="#i-glazes"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Kiln status" data-do="go:kiln" aria-label="Kiln status"><svg><use href="#i-kiln"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Settings" data-do="go:settings" aria-label="Settings"><svg><use href="#i-settings"/></svg></button></li>
+              <li><button class="se-grid__cell" type="button" data-nav data-name="Help" data-do="go:help" aria-label="Help"><svg><use href="#i-help"/></svg></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ Studio (text view + footer) ============ -->
+        <section class="se-view" id="v-studio" hidden data-lsk="Options" data-lsk-do="options" data-msk="Book" data-msk-do="go:book" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-studio">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-studio"/></svg><h2 class="se-titlebar__title" id="t-studio">Studio</h2></header>
+          <div class="se-view__body" tabindex="0" data-nav-root>
+            <div class="se-text">
+              <p>Nordlys is a small stoneware studio in an old print shop behind Lund Cathedral. Eight wheels, two electric kilns and one long table for hand-building.</p>
+              <p>We teach beginners on weeknights, rent shelf space to members and fire work for local makers.</p>
+              <h3>What we make</h3>
+              <p>Everyday cups, bowls and vases in northern-light glazes: celadon, cobalt and a rust we call <em>Skåne ochre</em>.</p>
+            </div>
+            <p class="se-footer">© 2026 Nordlys Ceramics AB · Lund</p>
+          </div>
+        </section>
+
+        <!-- ============ Opening hours: key-value rows ============ -->
+        <section class="se-view" id="v-hours" hidden data-msk="Call" data-msk-do="call" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-hours">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-hours"/></svg><h2 class="se-titlebar__title" id="t-hours">Opening hours</h2></header>
+          <div class="se-view__body">
+            <dl class="se-kv">
+              <div class="se-kv__row" tabindex="0" data-nav><dt>Mon–Wed</dt><dd>10:00–18:00</dd></div>
+              <div class="se-kv__row" tabindex="0" data-nav><dt>Thursday</dt><dd>10:00–21:00</dd></div>
+              <div class="se-kv__row" tabindex="0" data-nav><dt>Friday</dt><dd>10:00–17:00</dd></div>
+              <div class="se-kv__row" tabindex="0" data-nav><dt>Saturday</dt><dd>11:00–15:00</dd></div>
+              <div class="se-kv__row" tabindex="0" data-nav><dt>Sunday</dt><dd>Closed</dd></div>
+              <div class="se-kv__row" tabindex="0" data-nav><dt>Kiln pick-up</dt><dd>Tue &amp; Fri</dd></div>
+              <div class="se-kv__row" tabindex="0" data-nav><dt>Christmas</dt><dd>Closed 23 Dec–6 Jan</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- ============ Price list: tabs + two-row items ============ -->
+        <section class="se-view" id="v-prices" hidden data-lsk="Options" data-lsk-do="options" data-msk="Book" data-msk-do="book-item" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-prices">
+          <div class="se-tabs" role="tablist" aria-label="Price categories">
+            <button class="se-tab" role="tab" type="button" id="tab-a" aria-selected="true" aria-controls="tp-a" data-title="Classes"><svg aria-hidden="true"><use href="#i-classes"/></svg><span class="se-vh">Classes</span></button>
+            <button class="se-tab" role="tab" type="button" id="tab-b" aria-selected="false" aria-controls="tp-b" tabindex="-1" data-title="Firing &amp; studio"><svg aria-hidden="true"><use href="#i-kiln"/></svg><span class="se-vh">Firing &amp; studio</span></button>
+            <button class="se-tab" role="tab" type="button" id="tab-c" aria-selected="false" aria-controls="tp-c" tabindex="-1" data-title="Gift cards"><svg aria-hidden="true"><use href="#i-gift"/></svg><span class="se-vh">Gift cards</span></button>
+          </div>
+          <header class="se-titlebar"><h2 class="se-titlebar__title" id="t-prices">Classes</h2></header>
+          <div class="se-view__body">
+            <ul class="se-list se-tabpanel" id="tp-a" role="tabpanel" aria-labelledby="tab-a">
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Wheel basics"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Wheel basics</span><span class="se-price__amount">2 400 kr</span></span><span class="se-item__sub">6 evenings · clay &amp; firing included</span></span></button></li>
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Hand-building"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Hand-building</span><span class="se-price__amount">1 900 kr</span></span><span class="se-item__sub">5 evenings · coil, slab, pinch</span></span></button></li>
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Taster evening"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Taster evening</span><span class="se-price__amount">450 kr</span></span><span class="se-item__sub">2 hours · take home one cup</span></span></button></li>
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Glaze lab"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Glaze lab</span><span class="se-price__amount">850 kr</span></span><span class="se-item__sub">1 Saturday · mix 3 test glazes</span></span></button></li>
+            </ul>
+            <ul class="se-list se-tabpanel" id="tp-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Bisque firing"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Bisque firing</span><span class="se-price__amount">60 kr</span></span><span class="se-item__sub">per litre of kiln shelf</span></span></button></li>
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Glaze firing"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Glaze firing</span><span class="se-price__amount">80 kr</span></span><span class="se-item__sub">per litre · cone 6</span></span></button></li>
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Open studio"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Open studio</span><span class="se-price__amount">750 kr</span></span><span class="se-item__sub">per month · members only</span></span></button></li>
+            </ul>
+            <ul class="se-list se-tabpanel" id="tp-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Gift card 500"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Gift card</span><span class="se-price__amount">500 kr</span></span><span class="se-item__sub">valid 12 months</span></span></button></li>
+              <li><button class="se-item se-item--two se-price" type="button" data-nav data-class="Taster for two"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Taster for two</span><span class="se-price__amount">850 kr</span></span><span class="se-item__sub">two seats, any taster evening</span></span></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ Classes: two-row expanding list ============ -->
+        <section class="se-view" id="v-classes" hidden data-lsk="Options" data-lsk-do="options" data-msk="Book" data-msk-do="book-item" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-classes">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-classes"/></svg><h2 class="se-titlebar__title" id="t-classes">Classes</h2></header>
+          <div class="se-view__body">
+            <ul class="se-list">
+              <li><button class="se-item se-item--expand" type="button" data-nav data-class="Wheel basics"><span class="se-item__text"><span class="se-item__label">Wheel basics</span><span class="se-item__sub">Thu 18:00 · starts 8 Jan · 3 seats left</span></span></button></li>
+              <li><button class="se-item se-item--expand" type="button" data-nav data-class="Hand-building"><span class="se-item__text"><span class="se-item__label">Hand-building</span><span class="se-item__sub">Tue 18:30 · starts 13 Jan · 5 seats left</span></span></button></li>
+              <li><button class="se-item se-item--expand" type="button" data-nav data-class="Taster evening"><span class="se-item__text"><span class="se-item__label">Taster evening</span><span class="se-item__sub">Fri 18:00 · every week · drop in</span></span></button></li>
+              <li><button class="se-item se-item--expand" type="button" data-nav data-class="Glaze lab"><span class="se-item__text"><span class="se-item__label">Glaze lab</span><span class="se-item__sub">Sat 11:00 · 17 Jan · 2 seats left</span></span></button></li>
+              <li><button class="se-item se-item--expand" type="button" data-nav aria-disabled="true" data-class="Raku weekend" data-msk="Info" data-msk-do="info:raku"><span class="se-item__text"><span class="se-item__label">Raku weekend</span><span class="se-item__sub">Full · waiting list opens in March</span></span></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ Gallery: picture grid ============ -->
+        <section class="se-view" id="v-gallery" hidden data-msk="View" data-msk-do="view-photo" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-gallery">
+          <header class="se-titlebar se-titlebar--two"><h2 class="se-titlebar__title" id="t-gallery">Gallery</h2><span class="se-titlebar__sub" id="gallery-cap">Celadon vase</span></header>
+          <div class="se-view__body">
+            <ul class="se-thumbs" data-grid aria-label="Pottery photos">
+              <li><button class="se-thumb pot-a" type="button" data-nav data-cap="Celadon vase" aria-label="Celadon vase"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-vase"/></svg></button></li>
+              <li><button class="se-thumb pot-b" type="button" data-nav data-cap="Aurora bowl" aria-label="Aurora bowl"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-bowl"/></svg></button></li>
+              <li><button class="se-thumb pot-c" type="button" data-nav data-cap="Rust cup" aria-label="Rust cup"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-cup"/></svg></button></li>
+              <li><button class="se-thumb pot-d" type="button" data-nav data-cap="Snow bowl" aria-label="Snow bowl"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-bowl"/></svg></button></li>
+              <li><button class="se-thumb pot-e" type="button" data-nav data-cap="Ochre vase" aria-label="Ochre vase"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-vase"/></svg></button></li>
+              <li><button class="se-thumb pot-f" type="button" data-nav data-cap="Moss cup" aria-label="Moss cup"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-cup"/></svg></button></li>
+              <li><button class="se-thumb pot-g" type="button" data-nav data-cap="Cobalt cup" aria-label="Cobalt cup"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-cup"/></svg></button></li>
+              <li><button class="se-thumb pot-h" type="button" data-nav data-cap="Ash vase" aria-label="Ash vase"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-vase"/></svg></button></li>
+              <li><button class="se-thumb pot-i" type="button" data-nav data-cap="Tenmoku bowl" aria-label="Tenmoku bowl"><svg viewBox="0 0 80 60" aria-hidden="true"><use href="#pot-bowl"/></svg></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ Book a class: form ============ -->
+        <section class="se-view" id="v-book" hidden data-lsk="Reset" data-lsk-do="reset-form" data-msk="Send" data-msk-do="send-form" data-rsk="Back" data-rsk-do="back-form" aria-labelledby="t-book">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-book"/></svg><h2 class="se-titlebar__title" id="t-book">Book a class</h2></header>
+          <div class="se-view__body">
+            <form class="se-form" id="book-form" novalidate>
+              <p class="se-legend"><span class="se-required" aria-hidden="true">*</span> Required</p>
+
+              <div class="se-fieldrow">
+                <label class="se-label" for="f-name">Name <span class="se-required" aria-hidden="true">*</span><span class="se-field-mode" aria-hidden="true">Abc</span></label>
+                <input class="se-field" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" data-nav>
+                <p class="se-error" id="e-name" hidden>Enter your name.</p>
+              </div>
+
+              <div class="se-fieldrow">
+                <label class="se-label" for="f-email">Email <span class="se-required" aria-hidden="true">*</span><span class="se-field-mode" aria-hidden="true">abc</span></label>
+                <input class="se-field" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" data-nav>
+                <p class="se-error" id="e-email" hidden>Enter an email like name@example.se.</p>
+              </div>
+
+              <div class="se-fieldrow">
+                <label class="se-label" for="f-date">Start date <span class="se-required" aria-hidden="true">*</span></label>
+                <input class="se-field" id="f-date" name="date" type="date" required aria-describedby="e-date" data-nav>
+                <p class="se-error" id="e-date" hidden>Choose a start date.</p>
+              </div>
+
+              <fieldset class="se-group" aria-describedby="e-class">
+                <legend>Class <span class="se-required" aria-hidden="true">*</span></legend>
+                <ul class="se-list">
+                  <li><label class="se-item" data-nav-label><input class="se-radio" type="radio" name="class" value="Wheel basics" required data-nav> Wheel basics</label></li>
+                  <li><label class="se-item" data-nav-label><input class="se-radio" type="radio" name="class" value="Hand-building" data-nav> Hand-building</label></li>
+                  <li><label class="se-item" data-nav-label><input class="se-radio" type="radio" name="class" value="Taster evening" data-nav> Taster evening</label></li>
+                  <li><label class="se-item" data-nav-label><input class="se-radio" type="radio" name="class" value="Glaze lab" data-nav> Glaze lab</label></li>
+                </ul>
+                <p class="se-error" id="e-class" hidden>Select a class.</p>
+              </fieldset>
+
+              <fieldset class="se-group">
+                <legend>Extras</legend>
+                <ul class="se-list">
+                  <li><label class="se-item" data-nav-label><input class="se-check" type="checkbox" name="apron" data-nav> Borrow an apron</label></li>
+                  <li><label class="se-item" data-nav-label><input class="se-check" type="checkbox" name="extra-clay" data-nav> Extra 5 kg clay</label></li>
+                </ul>
+              </fieldset>
+
+              <div class="se-fieldrow">
+                <label class="se-label" for="f-note">Message</label>
+                <textarea class="se-field" id="f-note" name="note" rows="3" data-nav></textarea>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ============ Contact: address block + action items ============ -->
+        <section class="se-view" id="v-contact" hidden data-lsk="Options" data-lsk-do="options" data-msk="Call" data-msk-do="call" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-contact">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-contact"/></svg><h2 class="se-titlebar__title" id="t-contact">Contact</h2></header>
+          <div class="se-view__body">
+            <address class="se-address">
+              Nordlys Ceramics<br>
+              Kyrkogatan 11B<br>
+              222 22 Lund, Sweden
+            </address>
+            <ul class="se-list">
+              <li><a class="se-item se-item--two" href="tel:+46462112345" data-nav data-msk="Call" data-msk-do="follow"><svg class="se-item__icon" aria-hidden="true" style="color:#3f9a1e"><use href="#i-phone"/></svg><span class="se-item__text"><span class="se-item__label">Call</span><span class="se-item__sub">+46 46 211 23 45</span></span></a></li>
+              <li><a class="se-item se-item--two" href="mailto:hej@nordlys-ceramics.se" data-nav data-msk="Send" data-msk-do="follow"><svg class="se-item__icon" aria-hidden="true"><use href="#i-mail"/></svg><span class="se-item__text"><span class="se-item__label">Email</span><span class="se-item__sub">hej@nordlys-ceramics.se</span></span></a></li>
+              <li><a class="se-item se-item--two" href="https://www.openstreetmap.org/search?query=Kyrkogatan%2011%20Lund" data-nav data-msk="Go to" data-msk-do="follow"><svg class="se-item__icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="se-item__text"><span class="se-item__label">Directions</span><span class="se-item__sub">5 min from Lund C</span></span></a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ News: single-row list ============ -->
+        <section class="se-view" id="v-news" hidden data-msk="View" data-msk-do="view-news" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-news">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-news"/></svg><h2 class="se-titlebar__title" id="t-news">News</h2></header>
+          <div class="se-view__body">
+            <ul class="se-list">
+              <li><button class="se-item" type="button" data-nav data-body="Our Christmas market runs 13–14 December, 11:00–16:00, with seconds from the studio shelves at half price."><span class="se-item__label">Christmas market</span></button></li>
+              <li><button class="se-item" type="button" data-nav data-body="Spring classes open for booking on 1 December. Wheel basics usually fills in a week."><span class="se-item__label">Spring classes open</span></button></li>
+              <li><button class="se-item" type="button" data-nav data-body="Kiln 2 has a new controller. Glaze firings are back to a four-day turnaround."><span class="se-item__label">Kiln 2 repaired</span></button></li>
+              <li><button class="se-item" type="button" data-nav data-body="New glaze on the test wall: Lund grey, a satin ash glaze made with wood ash from our neighbour's bakery."><span class="se-item__label">New glaze: Lund grey</span></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ Glazes: multi-selection list ============ -->
+        <section class="se-view" id="v-glazes" hidden data-lsk="Save" data-lsk-do="save-glazes" data-msk="Mark" data-msk-do="mark" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-glazes">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-glazes"/></svg><h2 class="se-titlebar__title" id="t-glazes">Glaze wishlist</h2></header>
+          <div class="se-view__body">
+            <ul class="se-list" aria-label="Glazes to notify me about">
+              <li><label class="se-item" data-nav-label><input class="se-check" type="checkbox" checked data-nav> Celadon</label></li>
+              <li><label class="se-item" data-nav-label><input class="se-check" type="checkbox" data-nav> Cobalt night</label></li>
+              <li><label class="se-item" data-nav-label><input class="se-check" type="checkbox" checked data-nav> Skåne ochre</label></li>
+              <li><label class="se-item" data-nav-label><input class="se-check" type="checkbox" data-nav> Lund grey</label></li>
+              <li><label class="se-item" data-nav-label><input class="se-check" type="checkbox" data-nav> Tenmoku</label></li>
+              <li><label class="se-item" data-nav-label><input class="se-check" type="checkbox" data-nav> Snow white</label></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ Kiln status: progress ============ -->
+        <section class="se-view" id="v-kiln" hidden data-msk="Update" data-msk-do="update-kiln" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-kiln">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-kiln"/></svg><h2 class="se-titlebar__title" id="t-kiln">Kiln status</h2></header>
+          <div class="se-view__body">
+            <div class="se-text">
+              <p><strong>Kiln 1</strong> · glaze firing</p>
+              <span class="se-progress" role="progressbar" aria-label="Kiln 1 firing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" id="kiln-bar"><span class="se-progress__bar" style="--se-value:64%"></span></span>
+              <p id="kiln-text">1 038 °C of 1 222 °C · ready Fri 14:00</p>
+              <p><strong>Kiln 2</strong> · cooling</p>
+              <span class="se-progress" role="progressbar" aria-label="Kiln 2 cooling" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="se-progress__bar" style="--se-value:85%"></span></span>
+              <p>Pick-up from Tuesday</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Settings: selection list (theme) ============ -->
+        <section class="se-view" id="v-settings" hidden data-lsk="Info" data-lsk-do="info:theme" data-msk="Select" data-msk-do="pick" data-rsk="Back" data-rsk-do="back" aria-labelledby="t-settings">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-settings"/></svg><h2 class="se-titlebar__title" id="t-settings">Theme</h2></header>
+          <div class="se-view__body">
+            <ul class="se-list" role="radiogroup" aria-label="Theme">
+              <li><label class="se-item" data-nav-label><input class="se-radio" type="radio" name="theme" value="" checked data-nav> Kiln white</label></li>
+              <li><label class="se-item" data-nav-label><input class="se-radio" type="radio" name="theme" value="amber" data-nav> Amber</label></li>
+              <li><label class="se-item" data-nav-label><input class="se-radio" type="radio" name="theme" value="night" data-nav> Nordlys night</label></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============ Help text ============ -->
+        <section class="se-view" id="v-help" hidden data-rsk="Back" data-rsk-do="back" aria-labelledby="t-help">
+          <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-help"/></svg><h2 class="se-titlebar__title" id="t-help">Help</h2></header>
+          <div class="se-view__body" tabindex="0" data-nav-root>
+            <div class="se-text">
+              <p>Move the green highlight with the arrow keys and press Enter for the action in the middle of the bottom bar.</p>
+              <p>The left label opens options. The right label goes back. Escape also goes back.</p>
+              <p>On a touch screen, tap a label in the bottom bar.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Option menu (LSK). Filled per view by the script. -->
+      <dialog class="se-overlay se-options" id="options" aria-label="Options">
+        <ul class="se-options__panel se-list" id="options-list"></ul>
+      </dialog>
+
+      <!-- Dialogue / notification -->
+      <dialog class="se-overlay se-dialog" id="dialog" aria-labelledby="dialog-msg">
+        <div class="se-dialog__panel" id="dialog-panel"></div>
+      </dialog>
+
+      <!-- Soft key area (Rulebook p. 7): LSK secondary/Options, MSK primary, RSK back/negative -->
+      <nav class="se-softkeys" aria-label="Soft keys">
+        <button class="se-softkey se-softkey--lsk" type="button" id="lsk"></button>
+        <button class="se-softkey se-softkey--msk" type="button" id="msk"></button>
+        <button class="se-softkey se-softkey--rsk" type="button" id="rsk"></button>
+      </nav>
+    </div>
+
+    <!-- Hardware keys (desktop only). Pointer users can press them; keyboard users use arrows/Enter/Escape. -->
+    <div class="se-keys">
+      <div class="se-keys__side">
+        <button class="se-hwkey se-hwkey--soft" type="button" data-hw="lsk" aria-label="Left soft key" tabindex="-1"></button>
+        <a class="se-hwkey se-hwkey--call" href="tel:+46462112345" aria-label="Call the studio" tabindex="-1"><svg style="color:#2f8f1a"><use href="#i-phone"/></svg></a>
+        <button class="se-hwkey se-hwkey--small" type="button" data-hw="menu" aria-label="Main menu" tabindex="-1">≡</button>
+      </div>
+      <div class="se-nav" aria-hidden="true">
+        <button class="se-nav__up" type="button" data-hw="up" tabindex="-1"></button>
+        <button class="se-nav__left" type="button" data-hw="left" tabindex="-1"></button>
+        <button class="se-nav__ok" type="button" data-hw="msk" tabindex="-1"></button>
+        <button class="se-nav__right" type="button" data-hw="right" tabindex="-1"></button>
+        <button class="se-nav__down" type="button" data-hw="down" tabindex="-1"></button>
+      </div>
+      <div class="se-keys__side">
+        <button class="se-hwkey se-hwkey--soft" type="button" data-hw="rsk" aria-label="Right soft key" tabindex="-1"></button>
+        <button class="se-hwkey se-hwkey--end" type="button" data-hw="end" aria-label="End: go to standby" tabindex="-1"><svg style="color:#c42a1d;transform:rotate(135deg)"><use href="#i-phone"/></svg></button>
+        <button class="se-hwkey se-hwkey--small" type="button" data-hw="back" aria-label="C: clear or back" tabindex="-1">C</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="page-aside" aria-label="How to use this page">
+    <p><strong>Nordlys Ceramics</strong> is a pottery studio in Lund. This site runs like a 2009 handset: one screen at a time, with the commands in the bar at the bottom.</p>
+    <dl>
+      <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move the highlight</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Switch tabs, move in grids</dd>
+      <dt><kbd>Enter</kbd></dt><dd>Middle soft key</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Back (right soft key)</dd>
+    </dl>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const lsk = $('#lsk'), msk = $('#msk'), rsk = $('#rsk');
+  const optionsDlg = $('#options'), optionsList = $('#options-list');
+  const dialog = $('#dialog'), dialogPanel = $('#dialog-panel');
+  const stack = ['standby'];
+  let layer = null;          // {type:'options'|'dialog', keys:{lsk,msk,rsk}, onClose}
+  let dialogTimer = 0;
+  let lastClass = '';
+
+  const view = () => $('#v-' + stack[stack.length - 1]);
+
+  /* ---------- clock ---------- */
+  function tick() {
+    const d = new Date();
+    const hm = d.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+    $('#sb-clock').textContent = hm; $('#sb-big').textContent = hm;
+    $('#sb-date').textContent = d.toLocaleDateString('en-GB', { weekday: 'long' }) + ' ' +
+      d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-');
+  }
+  tick(); setInterval(tick, 15000);
+  const avail = () => document.documentElement.style.setProperty('--se-avail', window.innerHeight + 'px');
+  avail(); window.addEventListener('resize', avail);
+
+  /* ---------- theme ---------- */
+  function applyTheme(v) {
+    if (v) document.documentElement.setAttribute('data-se-theme', v);
+    else document.documentElement.removeAttribute('data-se-theme');
+    try { localStorage.setItem('se-theme', v); } catch (e) {}
+  }
+  let saved = '';
+  try { saved = localStorage.getItem('se-theme') || ''; } catch (e) {}
+  applyTheme(saved);
+  $$('input[name="theme"]').forEach(r => { r.checked = r.value === saved; });
+
+  /* ---------- navigation targets ---------- */
+  function navItems(root) {
+    return $$('[data-nav]', root).filter(el => el.offsetParent !== null && !el.closest('[hidden]'));
+  }
+  function focusEl(el) {
+    if (!el) return;
+    const tgt = el.matches('input[type=radio],input[type=checkbox]') ? el : el;
+    tgt.focus({ preventScroll: false });
+    const row = el.closest('.se-item, .se-kv__row, .se-grid__cell, .se-thumb') || el;
+    row.scrollIntoView({ block: 'nearest' });
+  }
+  function navRoot() {
+    if (layer && layer.type === 'options') return optionsList;
+    if (layer && layer.type === 'dialog') return dialogPanel;
+    return view();
+  }
+  function focusFirst() {
+    $('#screen').classList.toggle('se-screen--wallpaper', stack[stack.length - 1] === 'standby');
+    const root = navRoot();
+    const items = navItems(root);
+    if (items.length) focusEl(items[0]);
+    else { const r = $('[data-nav-root]', root) || root.querySelector('.se-view__body') || root; if (!r.hasAttribute('tabindex')) r.tabIndex = -1; r.focus({ preventScroll: true }); }
+    updateKeys();
+  }
+
+  /* ---------- soft keys ---------- */
+  function currentItem() {
+    const a = document.activeElement;
+    if (!a) return null;
+    return a.closest('[data-nav]') || (a.matches('input') ? a : null);
+  }
+  function keysFor() {
+    if (layer) return layer.keys;
+    const v = view(), it = currentItem();
+    const k = {
+      lsk: [v.dataset.lsk || '', v.dataset.lskDo || ''],
+      msk: [v.dataset.msk || '', v.dataset.mskDo || ''],
+      rsk: [v.dataset.rsk || '', v.dataset.rskDo || '']
+    };
+    if (it && v.contains(it)) {
+      const host = it.closest('[data-msk]') && it.closest('[data-msk]') !== v ? it.closest('[data-msk]') : null;
+      if (host) k.msk = [host.dataset.msk, host.dataset.mskDo];
+      if (it.matches('[aria-disabled="true"]') && it.dataset.msk) k.msk = [it.dataset.msk, it.dataset.mskDo];
+      if (it.matches('.se-check')) k.msk = [it.checked ? 'Unmark' : 'Mark', 'mark'];
+      if (it.matches('.se-field') && v.id === 'v-book') k.msk = ['Send', 'send-form'];
+    }
+    if (v.id === 'v-menu' && it) k.msk = ['Select', it.dataset.do];
+    return k;
+  }
+  function updateKeys() {
+    const k = keysFor();
+    [[lsk, k.lsk], [msk, k.msk], [rsk, k.rsk]].forEach(([b, [label, act]]) => {
+      b.textContent = label || ''; b.dataset.do = act || '';
+      b.disabled = !label;
+    });
+    // main menu: title follows the focused icon
+    const v = view(), it = currentItem();
+    if (!layer && v.id === 'v-menu' && it && it.dataset.name) $('#t-menu').textContent = it.dataset.name;
+    if (!layer && v.id === 'v-gallery' && it && it.dataset.cap) $('#gallery-cap').textContent = it.dataset.cap;
+  }
+  document.addEventListener('focusin', updateKeys);
+
+  /* ---------- view stack ---------- */
+  function show(name, push = true) {
+    closeLayer(true);
+    const cur = view(); if (cur) cur.hidden = true;
+    if (push) stack.push(name);
+    const v = view(); v.hidden = false;
+    const body = $('.se-view__body', v); if (body) body.scrollTop = 0;
+    if (window.innerWidth < 640) window.scrollTo(0, 0);
+    focusFirst();
+  }
+  function back() {
+    if (layer) { closeLayer(); return; }
+    if (stack.length <= 1) return;
+    view().hidden = true; stack.pop();
+    view().hidden = false; focusFirst();
+  }
+  function home() { closeLayer(true); view().hidden = true; stack.length = 1; view().hidden = false; focusFirst(); }
+
+  /* ---------- overlays ---------- */
+  const OPTIONS = {
+    studio: [['Book a class', 'go:book'], ['Opening hours', 'go:hours'], ['Send link', 'share']],
+    prices: [['Book this class', 'book-item'], ['Send to a friend', 'share'], ['Call studio', 'call'], ['Buy online', 'na', true, 'Online payment comes in spring. Call or visit the studio to buy.']],
+    classes: [['Book this class', 'book-item'], ['Add to calendar', 'calendar'], ['Send to a friend', 'share'], ['Opening hours', 'go:hours']],
+    contact: [['Call', 'call'], ['Copy address', 'copy-address'], ['Opening hours', 'go:hours']]
+  };
+  function openOptions() {
+    const name = stack[stack.length - 1];
+    const opts = OPTIONS[name]; if (!opts) return;
+    optionsList.innerHTML = '';
+    opts.forEach(([label, act, disabled, help]) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'se-item'; b.setAttribute('data-nav', '');
+      b.innerHTML = '<span class="se-item__label"></span>';
+      b.firstChild.textContent = label;
+      b.dataset.do = disabled ? 'info-text' : act;
+      if (disabled) { b.setAttribute('aria-disabled', 'true'); b.dataset.help = help; }
+      li.appendChild(b); optionsList.appendChild(li);
+    });
+    layer = { type: 'options', keys: { lsk: ['', ''], msk: ['Select', 'opt-select'], rsk: ['Back', 'back'] }, returnTo: document.activeElement };
+    optionsDlg.show();
+    focusFirst();
+  }
+  function optionsKeys() {
+    const it = currentItem();
+    layer.keys.lsk = ['', ''];
+    layer.keys.msk = it && it.dataset.help ? ['Info', 'info-text'] : ['Select', 'opt-select'];
+  }
+  function closeLayer(silent) {
+    clearTimeout(dialogTimer);
+    if (!layer) return;
+    const l = layer; layer = null;
+    if (optionsDlg.open) optionsDlg.close();
+    if (dialog.open) dialog.close();
+    if (!silent) {
+      if (l.onClose) l.onClose();
+      else if (l.returnTo && document.contains(l.returnTo)) { l.returnTo.focus({ preventScroll: true }); }
+      else focusFirst();
+    }
+    updateKeys();
+  }
+
+  /**
+   * showDialog({icon, msgs, list:[[label, fn]], keys:{lsk,msk,rsk:[label, fn]}, timeout, busy, onClose})
+   */
+  function showDialog(o) {
+    closeLayer(true);
+    dialogPanel.innerHTML = '';
+    if (o.icon) dialogPanel.insertAdjacentHTML('beforeend', '<svg class="se-dialog__icon" aria-hidden="true"><use href="#' + o.icon + '"/></svg>');
+    if (o.html) dialogPanel.insertAdjacentHTML('beforeend', o.html);
+    (o.msgs || []).forEach((m, i) => {
+      const p = document.createElement('p'); p.className = 'se-dialog__msg'; p.textContent = m;
+      if (i === 0) p.id = 'dialog-msg'; dialogPanel.appendChild(p);
+    });
+    if (o.busy) dialogPanel.insertAdjacentHTML('beforeend', '<span class="se-progress se-progress--busy" role="progressbar" aria-label="Sending"><span class="se-progress__bar"></span></span>');
+    const fns = {};
+    if (o.list) {
+      dialogPanel.insertAdjacentHTML('beforeend', '<hr class="se-dialog__rule">');
+      const ul = document.createElement('ul'); ul.className = 'se-list';
+      o.list.forEach(([label, fn], i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'se-item'; b.setAttribute('data-nav', '');
+        b.textContent = label; b.dataset.do = 'dlg:' + i; fns['dlg:' + i] = fn;
+        const li = document.createElement('li'); li.appendChild(b); ul.appendChild(li);
+      });
+      dialogPanel.appendChild(ul);
+    }
+    const keys = { lsk: ['', ''], msk: ['', ''], rsk: ['', ''] };
+    ['lsk', 'msk', 'rsk'].forEach(s => { if (o.keys && o.keys[s]) { keys[s] = [o.keys[s][0], 'dlgkey:' + s]; fns['dlgkey:' + s] = o.keys[s][1]; } });
+    layer = { type: 'dialog', keys, fns, onClose: o.onClose, returnTo: o.returnTo || document.activeElement };
+    dialog.show();
+    focusFirst();
+    if (o.timeout) dialogTimer = setTimeout(() => closeLayer(), o.timeout);
+  }
+
+  /* ---------- actions ---------- */
+  const form = $('#book-form');
+  const formDirty = () => $$('input, textarea', form).some(el => (el.type === 'radio' || el.type === 'checkbox') ? el.checked : el.value.trim() !== '');
+
+  function run(act, src) {
+    if (!act) return;
+    const [verb, arg] = act.split(':');
+    const it = src || currentItem();
+    if (layer && layer.fns && act in layer.fns) { const fn = layer.fns[act]; closeLayer(); if (fn) fn(); return; }
+    switch (verb) {
+      case 'go': show(arg); break;
+      case 'back': back(); break;
+      case 'options': openOptions(); break;
+      case 'opt-select': { const a = it && it.dataset.do; const rt = layer && layer.returnTo; closeLayer(true); if (rt && document.contains(rt)) rt.focus({ preventScroll: true }); run(a, rt || null); break; }
+      case 'info-text': { const h = it && it.dataset.help; showDialog({ msgs: [h], keys: { msk: ['OK', null] }, returnTo: layer && layer.returnTo }); break; }
+      case 'call': window.location.href = 'tel:+46462112345'; break;
+      case 'follow': if (it && it.href) it.click(); break;
+      case 'book-item': {
+        const host = (layer && layer.returnTo) || it;
+        const c = host && host.closest && host.closest('[data-class]');
+        lastClass = c ? c.dataset.class : '';
+        closeLayer(true); show('book');
+        const r = $$('input[name="class"]', form).find(x => x.value === lastClass);
+        if (r) r.checked = true;
+        break;
+      }
+      case 'share':
+        showDialog({ msgs: ['Link copied', 'nordlys-ceramics.se'], icon: 'i-ok', timeout: 1600 });
+        try { navigator.clipboard && navigator.clipboard.writeText(location.href); } catch (e) {}
+        break;
+      case 'copy-address':
+        try { navigator.clipboard && navigator.clipboard.writeText('Kyrkogatan 11B, 222 22 Lund, Sweden'); } catch (e) {}
+        showDialog({ msgs: ['Address copied'], icon: 'i-ok', timeout: 1600 });
+        break;
+      case 'calendar': showDialog({ msgs: ['Cannot add to calendar', 'This page has no calendar access. Note the date: Thu 8 Jan, 18:00.'], icon: 'i-warn', keys: { msk: ['OK', null] } }); break;
+      case 'info':
+        if (arg === 'raku') showDialog({ msgs: ['Raku weekend is full.', 'The waiting list opens in March.'], keys: { msk: ['OK', null] } });
+        if (arg === 'theme') showDialog({ msgs: ['The theme changes colours and the highlight. Your choice is saved on this device.'], keys: { msk: ['OK', null] } });
+        break;
+      case 'view-news': if (it) showDialog({ msgs: [it.textContent.trim(), it.dataset.body], keys: { msk: ['OK', null] } }); break;
+      case 'view-photo':
+        if (it) showDialog({ html: '<div class="photo-large ' + it.className.replace('se-thumb', '').replace('is-hl', '') + '">' + it.innerHTML + '</div>', msgs: [it.dataset.cap], keys: { msk: ['OK', null] } });
+        break;
+      case 'mark': {
+        const cb = it && (it.matches('input') ? it : $('input', it));
+        if (cb) { cb.checked = !cb.checked; updateKeys(); }
+        break;
+      }
+      case 'pick': {
+        const r = it && (it.matches('input') ? it : $('input', it));
+        if (r) { r.checked = true; applyTheme(r.value); }
+        break;
+      }
+      case 'save-glazes': {
+        const n = $$('#v-glazes input:checked').length;
+        showDialog({ msgs: ['Wishlist saved', n + (n === 1 ? ' glaze' : ' glazes') + ' marked'], icon: 'i-ok', timeout: 1600 });
+        break;
+      }
+      case 'update-kiln': {
+        showDialog({ msgs: ['Updating'], busy: true, timeout: 1200, onClose: () => {
+          const bar = $('#kiln-bar'); bar.setAttribute('aria-valuenow', '67'); bar.firstElementChild.style.setProperty('--se-value', '67%');
+          $('#kiln-text').textContent = '1 061 °C of 1 222 °C · ready Fri 14:00';
+          focusFirst();
+        } });
+        break;
+      }
+      case 'reset-form':
+        if (!formDirty()) break;
+        showDialog({ msgs: ['Reset booking form?', 'All entered details are removed.'], icon: 'i-warn',
+          keys: { msk: ['Yes', () => { form.reset(); clearErrors(); focusFirst(); }], rsk: ['No', null] } });
+        break;
+      case 'back-form':
+        if (!formDirty()) { back(); break; }
+        showDialog({ msgs: ['Leave the booking?', 'Your details stay here until you reset the form.'],
+          keys: { msk: ['Leave', () => back()], rsk: ['Stay', null] } });
+        break;
+      case 'send-form': sendForm(); break;
+      default:
+        if (it && it.dataset.do && it.dataset.do !== act) run(it.dataset.do, it);
+    }
+  }
+
+  /* ---------- form validation ---------- */
+  function setErr(field, errId, bad) {
+    const e = $('#' + errId);
+    e.hidden = !bad;
+    if (field) { if (bad) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid'); }
+  }
+  function clearErrors() { $$('.se-error', form).forEach(e => (e.hidden = true)); $$('[aria-invalid]', form).forEach(f => f.removeAttribute('aria-invalid')); }
+  function validate() {
+    const name = $('#f-name'), email = $('#f-email'), date = $('#f-date');
+    const bad = [];
+    const n = !name.value.trim(); setErr(name, 'e-name', n); if (n) bad.push(name);
+    const em = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim()); setErr(email, 'e-email', em); if (em) bad.push(email);
+    const d = !date.value; setErr(date, 'e-date', d); if (d) bad.push(date);
+    const radios = $$('input[name="class"]', form);
+    const c = !radios.some(r => r.checked);
+    $('#e-class').hidden = !c;
+    radios.forEach(r => c ? r.setAttribute('aria-invalid', 'true') : r.removeAttribute('aria-invalid'));
+    if (c) bad.push(radios[0]);
+    return bad;
+  }
+  function sendForm() {
+    const bad = validate();
+    if (bad.length) {
+      showDialog({ icon: 'i-warn', msgs: ['Could not send booking.', bad.length === 1 ? '1 field needs attention.' : bad.length + ' fields need attention.'],
+        keys: { msk: ['OK', () => { bad[0].focus(); bad[0].closest('.se-fieldrow, .se-group').scrollIntoView({ block: 'nearest' }); }] } });
+      return;
+    }
+    showDialog({ msgs: ['Sending booking'], busy: true, keys: { rsk: ['Cancel', null] } });
+    dialogTimer = setTimeout(() => {
+      const who = $('#f-name').value.trim().split(' ')[0];
+      const cls = ($$('input[name="class"]', form).find(r => r.checked) || {}).value;
+      form.reset(); clearErrors();
+      showDialog({ icon: 'i-ok', msgs: ['Booking sent', cls + ' · see you, ' + who + '!'], timeout: 2200, onClose: () => home() });
+    }, 1300);
+  }
+  form.addEventListener('input', e => {
+    const f = e.target;
+    if (f.getAttribute('aria-invalid') === 'true') validate();
+  });
+  form.addEventListener('submit', e => { e.preventDefault(); sendForm(); });
+
+  /* ---------- tabs ---------- */
+  const tabs = $$('#v-prices [role=tab]');
+  function selectTab(i) {
+    i = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
+    });
+    $('#t-prices').textContent = tabs[i].dataset.title;
+    focusFirst();
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => selectTab(i)));
+
+  /* ---------- key handling (5-way navigation) ---------- */
+  function isTextEntry(el) {
+    return el && (el.matches('textarea, select, input[type=date], input[type=time], input[type=datetime-local]') ||
+      (el.matches('input') && !el.matches('[type=radio],[type=checkbox]')));
+  }
+  function move(dir) {
+    const root = navRoot();
+    const items = navItems(root);
+    if (!items.length) {
+      const body = root.querySelector && (root.querySelector('.se-view__body') || root);
+      if (body && (dir === 'up' || dir === 'down')) body.scrollBy({ top: dir === 'down' ? 60 : -60 });
+      return;
+    }
+    const cur = items.indexOf(currentItem());
+    const grid = !layer && root.querySelector('[data-grid]');
+    if (!layer && root.id === 'v-prices' && (dir === 'left' || dir === 'right')) {
+      const i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      selectTab(i + (dir === 'right' ? 1 : -1)); return;
+    }
+    if (grid) {
+      const cols = 3, n = items.length, i = cur < 0 ? 0 : cur;
+      let j = i;
+      if (dir === 'right') j = (i + 1) % n;
+      if (dir === 'left') j = (i - 1 + n) % n;
+      if (dir === 'down') { j = i + cols; if (j >= n) j = i % cols; }
+      if (dir === 'up') { j = i - cols; if (j < 0) { j = i % cols; while (j + cols < n) j += cols; } }
+      focusEl(items[cur < 0 ? 0 : j]); return;
+    }
+    if (dir === 'left' || dir === 'right') return;
+    let j = cur < 0 ? 0 : (cur + (dir === 'down' ? 1 : -1) + items.length) % items.length; // highlight loops
+    focusEl(items[j]);
+  }
+  function press(which) {
+    const b = which === 'lsk' ? lsk : which === 'rsk' ? rsk : msk;
+    if (!b.disabled) b.click();
+  }
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const a = document.activeElement;
+    const text = isTextEntry(a);
+    switch (e.key) {
+      case 'ArrowDown': case 'ArrowUp':
+        if (a && a.matches('textarea, select, input[type=date], input[type=time], input[type=datetime-local]')) return;
+        e.preventDefault(); move(e.key === 'ArrowDown' ? 'down' : 'up'); break;
+      case 'ArrowLeft': case 'ArrowRight':
+        if (text) return;
+        e.preventDefault(); move(e.key === 'ArrowRight' ? 'right' : 'left'); break;
+      case 'Escape':
+        e.preventDefault(); press('rsk'); break;
+      case 'Enter':
+        if (a && a.matches('textarea')) return;
+        if (a && a.closest('.se-softkeys, .se-keys, .se-tabs')) return;
+        if (a && (a.matches('input') || a.matches('[data-nav-root], .se-view__body, .se-kv__row, #views, #dialog-panel') || a === document.body)) { e.preventDefault(); press('msk'); }
+        break;
+      case ' ':
+        if (a && a.matches('.se-kv__row')) { e.preventDefault(); press('msk'); }
+        break;
+    }
+  });
+
+  /* ---------- pointer: the highlight follows the pointer (web addition) ---------- */
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest('[data-nav], [data-nav-label]');
+    if (!el) return;
+    const tgt = el.matches('[data-nav-label]') ? $('[data-nav]', el) : el;
+    if (!tgt || document.activeElement === tgt || isTextEntry(document.activeElement)) return;
+    if (!navRoot().contains(tgt)) return;
+    tgt.focus({ preventScroll: true });
+  });
+
+  /* ---------- clicks ---------- */
+  [lsk, msk, rsk].forEach(b => b.addEventListener('click', () => {
+    if (layer && layer.type === 'options') optionsKeys();
+    const it = currentItem();
+    run(b.dataset.do, it);
+  }));
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-nav]');
+    if (!el || !navRoot().contains(el)) return;
+    if (el.matches('input, textarea, select, a')) return;       // native behaviour
+    if (el.matches('.se-kv__row')) return;
+    if (layer && layer.type === 'options') { optionsKeys(); run(el.dataset.do === 'info-text' ? 'info-text' : 'opt-select', el); return; }
+    if (el.matches('.se-item--expand') && !el.dataset.wasFocused) return;  // first tap expands
+    const act = el.dataset.do || keysFor().msk[1];
+    if (el.matches('.se-grid__cell')) { run(el.dataset.do, el); return; }
+    run(act, el);
+  });
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.se-item--expand');
+    if (el) el.dataset.wasFocused = document.activeElement === el ? '1' : '';
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { const el = e.target.closest && e.target.closest('.se-item--expand'); if (el) el.dataset.wasFocused = '1'; }
+  }, true);
+  // radios in Settings apply immediately (preview, Rulebook p. 16)
+  $$('input[name="theme"]').forEach(r => r.addEventListener('change', () => applyTheme(r.value)));
+  // options-menu focus changes switch the LSK/MSK to Info for disabled items
+  optionsList.addEventListener('focusin', () => { if (layer && layer.type === 'options') { optionsKeys(); updateKeys(); } });
+
+  /* ---------- hardware keys ---------- */
+  $$('[data-hw]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.hw;
+    if (k === 'up' || k === 'down' || k === 'left' || k === 'right') move(k);
+    else if (k === 'lsk' || k === 'msk' || k === 'rsk') press(k);
+    else if (k === 'end') home();
+    else if (k === 'menu') { home(); show('menu'); }
+    else if (k === 'back') press('rsk');
+  }));
+  // hardware buttons must not steal the highlight
+  $$('.se-keys button, .se-keys a').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+
+  // deep link: example.html#prices opens that view on top of standby
+  const start = location.hash.slice(1);
+  if (start && start !== 'views' && $('#v-' + start) && start !== 'standby') { $('#v-standby').hidden = true; stack.push(start); view().hidden = false; }
+  focusFirst();
+  window.__se = { run, show, move, openOptions, showDialog, press };
+})();
+</script>
+</body>
+</html>

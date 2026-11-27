@@ -1,0 +1,93 @@
+/* ==========================================================================
+   NeXTSTEP 3.0 (NeXT, 1992–1993) — design tokens
+   Derived from "NeXTSTEP 3.0 User Interface Guidelines" (NeXT Computer, 1992)
+   and "NeXTSTEP User Interface Guidelines" (Addison-Wesley, 1993).
+   Not affiliated with or endorsed by NeXT or Apple.
+   Default: 4-shade MegaPixel grayscale (#000000, #555555, #aaaaaa, #ffffff).
+   Optional: data-theme="color" on <html> for the 1993 color-workstation tint.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Core 4-shade MegaPixel palette [O] (2-bit TIFFs, pp. 3–8) ---- */
+  --next-black: #000000;
+  --next-dark: #555555;
+  --next-light: #aaaaaa;
+  --next-white: #ffffff;
+
+  /* ---- Semantic surface & chrome tokens ---- */
+  --next-workspace: #555555;
+  --next-chrome: #aaaaaa;
+  --next-pane: #ffffff;
+  --next-title-key-bg: #000000;
+  --next-title-key-ink: #ffffff;
+  --next-title-main-bg: #555555;
+  --next-title-main-ink: #ffffff;
+  --next-title-idle-bg: #aaaaaa;
+  --next-title-idle-ink: #000000;
+
+  /* ---- Text & interaction tokens ---- */
+  --next-ink: #000000;
+  --next-ink-muted: #222222;      /* 5.87:1 on #aaaaaa, 15.9:1 on #ffffff [A] */
+  --next-ink-on-pane-muted: #555555; /* 7.46:1 on #ffffff [O] */
+  --next-ink-disabled: #555555;   /* Dimmed command/button ink [S] (p. 76) */
+  --next-highlight-bg: #ffffff;   /* Pressed button / selected row [O] */
+  --next-highlight-ink: #000000;
+  --next-selection-bg: #aaaaaa;   /* Text-field selection highlight [O] */
+  --next-error-ink: #7a0000;      /* High-contrast crimson for inline errors [A] */
+  --next-error-bg: #ffffff;
+  --next-focus: #000000;
+
+  /* ---- Bevel & border tokens [O] (pp. 4–8, 75–82) ---- */
+  --next-border: #000000;
+  --next-bevel-hi: #ffffff;
+  --next-bevel-lo: #555555;
+  --next-bevel-raised:
+    inset 1px 1px 0 var(--next-bevel-hi),
+    inset -1px -1px 0 var(--next-bevel-lo);
+  --next-bevel-control:
+    inset 1px 1px 0 var(--next-bevel-hi),
+    inset -1px -1px 0 var(--next-bevel-lo),
+    inset 2px 2px 0 #cccccc;
+  --next-bevel-pressed:
+    inset 1px 1px 0 var(--next-border),
+    inset -1px -1px 0 var(--next-bevel-hi);
+  --next-bevel-recessed:
+    inset 1px 1px 0 var(--next-bevel-lo),
+    inset 2px 2px 0 var(--next-border),
+    inset -1px -1px 0 var(--next-bevel-hi);
+
+  /* ---- Typography [S]->[A] (Helvetica -> Arimo; Ohlfs/Courier -> IBM Plex Mono) ---- */
+  --next-font: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --next-mono: "IBM Plex Mono", "Courier New", monospace;
+  --next-text-xs: 12px;
+  --next-text-s: 13px;
+  --next-text-m: 14px;
+  --next-text-l: 16px;
+  --next-text-alert: 18px;
+  --next-text-hero: clamp(20px, 2.6vw, 26px);
+  --next-line: 1.42;
+
+  /* ---- Geometry & spacing [O] (pp. 4–8, 47–48, 82) ---- */
+  --next-radius: 0px;
+  --next-title-h: 24px;
+  --next-resize-h: 8px;
+  --next-scroller-w: 19px;
+  --next-menu-w: 148px;
+  --next-tile-size: 64px;
+  --next-pad: 14px;
+  --next-gap: 10px;
+  --next-space-group: 16px;       /* Documented gap after option groups [A] */
+  --next-max-w: 1120px;
+}
+
+/* ---------- Optional 1993 Color Workstation Tint ---------- */
+[data-theme="color"] {
+  --next-workspace: #4a5564;
+  --next-chrome: #b4b4b4;
+  --next-title-idle-bg: #b4b4b4;
+  --next-bevel-lo: #5a5a5a;
+}

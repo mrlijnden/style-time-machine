@@ -1,0 +1,1467 @@
+/* ==========================================================================
+   GEM / Atari TOS (1985–1989) — Components
+   Built strictly on tokens.css (--gem-*).
+   ========================================================================== */
+
+/* ---- Root & Desktop Workspace ---- */
+html {
+  margin: 0;
+  padding: 0;
+  background-color: var(--gem-desktop-bg);
+}
+
+.gem {
+  margin: 0;
+  padding: 0;
+  color: var(--gem-ink);
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-m);
+  line-height: var(--gem-line);
+  background-color: var(--gem-desktop-bg);
+  /* Classic 2x2 GEM VDI stipple pattern (Pattern #4 / desktop dither) */
+  background-image:
+    linear-gradient(45deg, var(--gem-desktop-dot) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--gem-desktop-dot) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--gem-desktop-dot) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--gem-desktop-dot) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+
+.gem *,
+.gem *::before,
+.gem *::after {
+  box-sizing: border-box;
+}
+
+/* Scoped bare links only — never overrides classed buttons/tabs/menu items */
+.gem a:not([class]) {
+  color: var(--gem-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.gem a:not([class]):hover {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+  text-decoration: none;
+}
+
+.gem :focus-visible {
+  outline: 2px solid var(--gem-focus);
+  outline-offset: 2px;
+}
+
+.gem-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.gem-skip:focus {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 200;
+  padding: 4px 10px;
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+  text-decoration: none;
+  border: 1px solid var(--gem-invert-ink);
+}
+
+.gem-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Stipple Utility Surfaces ---- */
+.gem-stipple {
+  background-color: var(--gem-stipple-bg);
+  background-image:
+    radial-gradient(var(--gem-stipple-dot) 0.85px, transparent 0.85px),
+    radial-gradient(var(--gem-stipple-dot) 0.85px, transparent 0.85px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+/* ==========================================================================
+   Top Menu Bar & Pull-Down Menus [O] (gem-4.png, img2040_en.png)
+   ========================================================================== */
+.gem-menubar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: var(--gem-menubar-h);
+  padding: 0 8px;
+  background: var(--gem-surface);
+  border-bottom: 2px solid var(--gem-border);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+}
+
+.gem-menubar__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gem-menubar__item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.gem-menubar__trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gem-ink);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.gem-menubar__trigger--desk {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  padding-right: 14px;
+}
+
+.gem-menubar__trigger:hover,
+.gem-menubar__trigger[aria-expanded="true"] {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+}
+
+.gem-menubar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-xs);
+  font-weight: 600;
+  color: var(--gem-ink);
+  white-space: nowrap;
+}
+
+.gem-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 120;
+  min-width: 224px;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+  background: var(--gem-surface);
+  border: var(--gem-border-w) solid var(--gem-border);
+  box-shadow: var(--gem-shadow-off) var(--gem-shadow-off) 0 var(--gem-border);
+}
+
+.gem-menu[hidden] {
+  display: none;
+}
+
+.gem-menu--right {
+  left: auto;
+  right: 0;
+}
+
+.gem-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 4px 10px 4px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--gem-ink);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-m);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.gem-menu__item:hover:not(:disabled):not([aria-disabled="true"]),
+.gem-menu__item:focus-visible:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+  outline: none;
+}
+
+.gem-menu__item:disabled,
+.gem-menu__item[aria-disabled="true"] {
+  color: var(--gem-disabled-ink);
+  cursor: default;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 50%, transparent 50%);
+  background-size: 2px 2px;
+}
+
+.gem-menu__key {
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}
+
+.gem-menu__sep {
+  height: 1px;
+  margin: 3px 0;
+  border: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--gem-border) 0 2px,
+    transparent 2px 4px
+  );
+}
+
+/* ==========================================================================
+   Desktop Container & Desktop Icons [O] (img2039.png)
+   ========================================================================== */
+.gem-desktop {
+  max-width: var(--gem-max-w);
+  margin: 0 auto;
+  padding: 16px 14px 28px;
+}
+
+.gem-desktop-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 18px;
+  margin: 0 0 16px;
+}
+
+.gem-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--gem-ink);
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-xs);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.gem-icon__glyph {
+  width: 44px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--gem-surface);
+  border: var(--gem-border-w) solid var(--gem-border);
+  box-shadow: 2px 2px 0 var(--gem-border);
+}
+
+.gem-icon__label {
+  padding: 1px 6px;
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  border: var(--gem-border-w) solid var(--gem-border);
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-xs);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.gem-icon[aria-selected="true"] .gem-icon__glyph,
+.gem-icon[aria-selected="true"] .gem-icon__label,
+.gem-icon:hover .gem-icon__label {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+}
+
+.gem-icon[aria-selected="true"] .gem-icon__glyph svg {
+  color: var(--gem-invert-ink);
+}
+
+/* ==========================================================================
+   GEM Window [O] (gem-1.png, gem-3.png)
+   Closer | Stippled Title Bar w/ White Cutout | Iconifier | Fuller
+   Optional Info Line, Optional Toolbar, Work Area + Hatched Sliders + Sizer
+   ========================================================================== */
+.gem-window {
+  background: var(--gem-surface);
+  border: var(--gem-border-w) solid var(--gem-border);
+  box-shadow: var(--gem-shadow-off) var(--gem-shadow-off) 0 var(--gem-border);
+  margin-bottom: 18px;
+}
+
+.gem-window__titlebar {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--gem-titlebar-h);
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+}
+
+.gem-winbtn {
+  flex: 0 0 28px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  font-family: var(--gem-font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gem-winbtn--closer {
+  border-right: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-winbtn--right {
+  border-left: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-winbtn:hover,
+.gem-winbtn:active {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+}
+
+.gem-window__titlewrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  /* Active GEM window titlebar stipple pattern [O] (gem-3.png) */
+  background-color: var(--gem-stipple-bg);
+  background-image:
+    radial-gradient(var(--gem-stipple-dot) 0.9px, transparent 0.9px),
+    radial-gradient(var(--gem-stipple-dot) 0.9px, transparent 0.9px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+.gem-window--inactive .gem-window__titlewrap {
+  background-image: none;
+  background-color: var(--gem-surface);
+}
+
+.gem-window__title {
+  margin: 0;
+  padding: 1px 10px;
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Information Line directly below title bar [O] (gem-3.png) */
+.gem-window__info {
+  padding: 4px 10px;
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-s);
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+/* Optional Window Ribbon / Toolbar [O] (gem-1.png) */
+.gem-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+  background-color: var(--gem-stipple-bg);
+  background-image:
+    radial-gradient(var(--gem-stipple-dot) 0.7px, transparent 0.7px),
+    radial-gradient(var(--gem-stipple-dot) 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+.gem-toolbar__group {
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--gem-surface);
+  border: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-toolbar__btn {
+  padding: 3px 10px;
+  border: 0;
+  border-right: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-s);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gem-toolbar__btn:last-child {
+  border-right: 0;
+}
+
+.gem-toolbar__btn:hover,
+.gem-toolbar__btn[aria-pressed="true"],
+.gem-toolbar__btn.is-active {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+}
+
+/* Window Work Area + Authentic GEM Slider Rails [O] (gem-3.png) */
+.gem-window__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gem-slider-w);
+  grid-template-rows: minmax(0, 1fr) var(--gem-slider-w);
+}
+
+.gem-window__body {
+  padding: var(--gem-pad);
+  background: var(--gem-surface);
+  min-width: 0;
+}
+
+.gem-window__body--flush {
+  padding: 0;
+}
+
+/* Vertical Slider Rail (Up Arrow + Stippled Track + White Thumb + Down Arrow) */
+.gem-vslider {
+  display: flex;
+  flex-direction: column;
+  border-left: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  user-select: none;
+}
+
+.gem-hslider {
+  display: flex;
+  flex-direction: row;
+  border-top: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  user-select: none;
+}
+
+.gem-slider__arrow {
+  flex: 0 0 var(--gem-slider-w);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+}
+
+.gem-vslider .gem-slider__arrow:first-child {
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-vslider .gem-slider__arrow:last-child {
+  border-top: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-hslider .gem-slider__arrow:first-child {
+  border-right: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-hslider .gem-slider__arrow:last-child {
+  border-left: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-slider__track {
+  flex: 1 1 auto;
+  position: relative;
+  background-color: var(--gem-stipple-bg);
+  background-image:
+    radial-gradient(var(--gem-stipple-dot) 0.9px, transparent 0.9px),
+    radial-gradient(var(--gem-stipple-dot) 0.9px, transparent 0.9px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+.gem-vslider .gem-slider__thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10%;
+  height: 36%;
+  background: var(--gem-surface);
+  border-top: var(--gem-border-w) solid var(--gem-border);
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-hslider .gem-slider__thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6%;
+  width: 44%;
+  background: var(--gem-surface);
+  border-left: var(--gem-border-w) solid var(--gem-border);
+  border-right: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-sizer {
+  border-top: var(--gem-border-w) solid var(--gem-border);
+  border-left: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* Native Scrollable Pane inside a GEM Window */
+.gem-scrollbox {
+  border: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  overflow: auto;
+  scrollbar-color: var(--gem-ink) var(--gem-chrome);
+  scrollbar-width: thin;
+}
+
+.gem-scrollbox::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.gem-scrollbox::-webkit-scrollbar-track {
+  background-color: var(--gem-stipple-bg);
+  background-image:
+    radial-gradient(var(--gem-stipple-dot) 0.85px, transparent 0.85px),
+    radial-gradient(var(--gem-stipple-dot) 0.85px, transparent 0.85px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+  border-left: 1px solid var(--gem-border);
+}
+
+.gem-scrollbox::-webkit-scrollbar-thumb {
+  background: var(--gem-surface);
+  border: 1px solid var(--gem-border);
+}
+
+/* ==========================================================================
+   Double-Ruled GEM Dialog Box (AES OUTLINED Frame) [O] (tos-1.png, image-1050)
+   ========================================================================== */
+.gem-dialog-panel {
+  background: var(--gem-surface);
+  border: var(--gem-border-w) solid var(--gem-border);
+  padding: 3px;
+  box-shadow: var(--gem-shadow-off) var(--gem-shadow-off) 0 var(--gem-border);
+  margin-bottom: 18px;
+}
+
+.gem-dialog-panel__inner {
+  border: var(--gem-border-w) solid var(--gem-border);
+  padding: var(--gem-pad);
+  background: var(--gem-surface);
+}
+
+.gem-dialog-panel__hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+}
+
+.gem-dialog-panel__title {
+  margin: 0;
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-l);
+  font-weight: 700;
+}
+
+/* Native <dialog> GEM Alert & Modal Dialog [O] (tos-4.png, gem_775.html) */
+.gem-alert {
+  padding: 0;
+  border: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  width: min(460px, calc(100% - 28px));
+  box-shadow: 4px 4px 0 var(--gem-border);
+}
+
+.gem-alert::backdrop {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.gem-alert__outer {
+  padding: 3px;
+  background: var(--gem-surface);
+}
+
+.gem-alert__inner {
+  border: var(--gem-border-w) solid var(--gem-border);
+  padding: 16px;
+}
+
+.gem-alert__titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+  background-color: var(--gem-stipple-bg);
+  background-image:
+    radial-gradient(var(--gem-stipple-dot) 0.9px, transparent 0.9px),
+    radial-gradient(var(--gem-stipple-dot) 0.9px, transparent 0.9px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+.gem-alert__row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.gem-alert__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.gem-alert__msg {
+  margin: 0;
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-m);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.gem-alert__msg strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+}
+
+/* ==========================================================================
+   Buttons & Action Rows [O] (tos-1.png, tos-3.png, tos-4.png, image-1050.png)
+   ========================================================================== */
+.gem-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: var(--gem-btn-min-w);
+  min-height: var(--gem-btn-h);
+  padding: 4px 14px;
+  border: var(--gem-border-w) solid var(--gem-border);
+  border-radius: var(--gem-radius);
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* GEM AES DEFAULT button: unmistakable 3px solid black frame [O] */
+.gem-btn--default {
+  border-width: var(--gem-border-default);
+  padding: 2px 12px;
+}
+
+/* Active / pressed / selected button inverts solid black with white text [O] */
+.gem-btn:hover:not(:disabled) {
+  background: var(--gem-surface-alt);
+}
+
+.gem-btn:active:not(:disabled),
+.gem-btn[aria-pressed="true"]:not(:disabled),
+.gem-btn.is-selected:not(:disabled) {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+}
+
+.gem-btn:disabled {
+  color: var(--gem-disabled-ink);
+  border-color: var(--gem-disabled-ink);
+  cursor: not-allowed;
+}
+
+.gem-btn--compact {
+  min-width: auto;
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: var(--gem-text-s);
+}
+
+.gem-btn u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Button Row: centered by default per Compendium Ch. 11 (image-1050.png) */
+.gem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.gem-actions--start {
+  justify-content: flex-start;
+}
+
+.gem-actions--end {
+  justify-content: flex-end;
+}
+
+.gem-actions--stack {
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Form Controls, Fieldsets, Option Groups & Validation [O] (tos-1, tos-3)
+   ========================================================================== */
+.gem-group {
+  border: var(--gem-border-w) solid var(--gem-border);
+  margin: 0 0 var(--gem-group-gap);
+  padding: 12px;
+  background: var(--gem-surface);
+}
+
+.gem-group__legend {
+  padding: 0 6px;
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+  font-weight: 700;
+  color: var(--gem-ink);
+}
+
+.gem-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.gem-field:last-child {
+  margin-bottom: 0;
+}
+
+.gem-label {
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-m);
+  font-weight: 700;
+  color: var(--gem-ink);
+}
+
+.gem-req {
+  color: var(--gem-negative);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.gem-req-legend {
+  margin: 0 0 12px;
+  font-size: var(--gem-text-xs);
+  color: var(--gem-ink-muted);
+}
+
+/* Standard GEM Text, Date, Time & Textarea Inputs */
+.gem-input,
+.gem-textarea,
+.gem-select,
+input[type="date"].gem-input,
+input[type="time"].gem-input,
+input[type="datetime-local"].gem-input {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: var(--gem-border-w) solid var(--gem-border);
+  border-radius: var(--gem-radius);
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-m);
+  line-height: 1.3;
+}
+
+/* Classic GEM Underlined Edit Field variant (tos-1.png / img2043_en.png) */
+.gem-input--line {
+  border: 0;
+  border-bottom: 1px dashed var(--gem-border);
+  padding: 4px 2px;
+}
+
+.gem-input--line:focus {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+}
+
+.gem-textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.gem-input[aria-invalid="true"],
+.gem-textarea[aria-invalid="true"],
+.gem-select[aria-invalid="true"] {
+  border-width: 2px;
+  border-color: var(--gem-negative);
+}
+
+/* Popup / Select Dropdown with boxed arrow cell [O] (tos-3.png) */
+.gem-select-wrap {
+  position: relative;
+  display: block;
+}
+
+.gem-select {
+  appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+}
+
+.gem-select-wrap::after {
+  content: "▼";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  color: var(--gem-ink);
+  border-left: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  pointer-events: none;
+}
+
+/* Option Groups (Checkboxes & Radios) — Documented enforced gap, never 0 */
+.gem-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: var(--gem-group-gap);
+}
+
+.gem-options--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.gem-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-m);
+}
+
+/* Crossed GEM Checkbox [O] (tos-3.png, img2043_en.png) */
+.gem-check {
+  appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: var(--gem-border-w) solid var(--gem-border);
+  border-radius: 0;
+  background: var(--gem-surface);
+  position: relative;
+  cursor: pointer;
+}
+
+.gem-check:checked::before,
+.gem-check:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: -1px;
+  width: 2px;
+  height: 16px;
+  background: var(--gem-ink);
+}
+
+.gem-check:checked::before {
+  transform: rotate(45deg);
+}
+
+.gem-check:checked::after {
+  transform: rotate(-45deg);
+}
+
+/* Dotted GEM Radio Button [O] (tos-3.png, img2044_en.png) */
+.gem-radio {
+  appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: var(--gem-border-w) solid var(--gem-border);
+  border-radius: 50%;
+  background: var(--gem-surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.gem-radio:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gem-ink);
+}
+
+/* Classic TOS Rectangular Radio Tiles (DRIVE A/B/C style, tos-1.png) */
+.gem-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  width: fit-content;
+  border: var(--gem-border-w) solid var(--gem-border);
+  margin-bottom: var(--gem-group-gap);
+}
+
+.gem-seg__btn {
+  padding: 5px 12px;
+  border: 0;
+  border-right: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-m);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gem-seg__btn:last-child {
+  border-right: 0;
+}
+
+.gem-seg__btn[aria-pressed="true"],
+.gem-seg__btn.is-selected {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+}
+
+/* Validation Error Line (GEM idiom: crisp black badge + high-contrast text) */
+.gem-error {
+  display: none;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 3px;
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-xs);
+  font-weight: 700;
+  color: var(--gem-negative);
+}
+
+.gem-error.is-visible {
+  display: flex;
+}
+
+.gem-error::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  background: var(--gem-negative);
+  color: var(--gem-invert-ink);
+  font-family: var(--gem-font-ui);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.gem-status {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface-alt);
+  font-size: var(--gem-text-s);
+  font-weight: 600;
+}
+
+.gem-status[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Tabs, Progress Thermometer & Directory Table [O] (gem-3.png, gem-5.png)
+   ========================================================================== */
+.gem-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+  margin-bottom: 12px;
+}
+
+.gem-tab {
+  padding: 5px 14px;
+  border: var(--gem-border-w) solid var(--gem-border);
+  border-bottom: 0;
+  background: var(--gem-surface);
+  color: var(--gem-ink);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-m);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gem-tab[aria-selected="true"] {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+}
+
+.gem-tabpanel[hidden] {
+  display: none;
+}
+
+/* Progress Bar / Thermometer [O] (gem-5.png) */
+.gem-progress {
+  margin: 10px 0;
+}
+
+.gem-progress__bar {
+  height: 18px;
+  border: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface);
+  overflow: hidden;
+}
+
+.gem-progress__fill {
+  height: 100%;
+  border-right: var(--gem-border-w) solid var(--gem-border);
+  background-color: var(--gem-stipple-bg);
+  background-image:
+    linear-gradient(45deg, var(--gem-ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--gem-ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--gem-ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--gem-ink) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+
+.gem-progress__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  font-family: var(--gem-font-body);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Directory / Data Table [O] (gem-3.png) */
+.gem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-s);
+}
+
+.gem-table th,
+.gem-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px dotted var(--gem-border);
+}
+
+.gem-table th {
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-m);
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface-alt);
+}
+
+.gem-table tr.is-selected td {
+  background: var(--gem-invert-bg);
+  color: var(--gem-invert-ink);
+}
+
+.gem-table .gem-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Content Patterns (Hero, Key-Value, Price List, Address, Footer)
+   ========================================================================== */
+
+/* (c) Hero with Side Facts */
+.gem-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.gem-hero__title {
+  margin: 0 0 8px;
+  font-family: var(--gem-font-display);
+  font-size: var(--gem-text-hero);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.gem-hero__lead {
+  margin: 0 0 12px;
+  font-size: var(--gem-text-m);
+  line-height: 1.5;
+}
+
+.gem-hero__facts {
+  border: var(--gem-border-w) solid var(--gem-border);
+  padding: 10px 12px;
+  background: var(--gem-surface-alt);
+}
+
+.gem-hero__facts-title {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: var(--gem-border-w) solid var(--gem-border);
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+  font-weight: 700;
+}
+
+/* (a) Key-Value Rows */
+.gem-kv {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) minmax(0, 1fr);
+  gap: 5px 12px;
+  margin: 0;
+  font-size: var(--gem-text-s);
+}
+
+.gem-kv dt {
+  font-weight: 700;
+  color: var(--gem-ink);
+}
+
+.gem-kv dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* (b) Price List — Price strictly at body size (--gem-text-m), never caption */
+.gem-pricelist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gem-pricelist__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--gem-border);
+}
+
+.gem-pricelist__item:last-child {
+  border-bottom: 0;
+}
+
+.gem-pricelist__name {
+  font-family: var(--gem-font-ui);
+  font-size: var(--gem-text-ui);
+  font-weight: 700;
+}
+
+.gem-pricelist__desc {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--gem-text-s);
+  color: var(--gem-ink-muted);
+}
+
+.gem-pricelist__price {
+  grid-row: 1;
+  grid-column: 2;
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-m);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* (d) Semantic Address Block */
+.gem-address {
+  font-style: normal;
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-m);
+  line-height: 1.55;
+  padding: 10px 12px;
+  border: var(--gem-border-w) solid var(--gem-border);
+  background: var(--gem-surface-alt);
+}
+
+.gem-address p {
+  margin: 0 0 6px;
+}
+
+.gem-address p:last-child {
+  margin-bottom: 0;
+}
+
+/* GEM Desktop Status Footer */
+.gem-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 14px;
+  background: var(--gem-surface);
+  border-top: 2px solid var(--gem-border);
+  font-family: var(--gem-font-body);
+  font-size: var(--gem-text-xs);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Hierarchical Menus, Popup Menus, Static Alert, Slider & Disabled States
+   (AES 3.3+/4.x: Compendium Ch. 11 "Hierarchical Menus" / "Popup Menus")
+   ========================================================================== */
+
+/* Sub-menu indicator, flush right in place of the shortcut */
+.gem-menu__arrow {
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* Popup menu drawn in flow (e.g. the open list under a popup button) */
+.gem-menu--popup {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: max-content;
+  min-width: 180px;
+}
+
+.gem-menu--popup .gem-menu__item {
+  position: relative;
+  padding-left: 26px;
+}
+
+/* Current option of an exclusive popup carries a checkmark */
+.gem-menu__item[aria-checked="true"]::before {
+  content: "✓";
+  position: absolute;
+  left: 9px;
+  font-weight: 700;
+}
+
+/* Alert box drawn in place (non-modal <dialog open>) */
+.gem-alert--static {
+  position: static;
+  display: block;
+  margin: 0;
+}
+
+/* Horizontal slider control: stippled rail + white boxed elevator (as the window sliders) */
+.gem-range {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--gem-slider-w);
+  margin: 0;
+  border: var(--gem-border-w) solid var(--gem-border);
+  border-radius: var(--gem-radius);
+  background-color: var(--gem-stipple-bg);
+  background-image:
+    radial-gradient(var(--gem-stipple-dot) 0.9px, transparent 0.9px),
+    radial-gradient(var(--gem-stipple-dot) 0.9px, transparent 0.9px);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+  cursor: pointer;
+}
+
+.gem-range::-webkit-slider-runnable-track {
+  height: calc(var(--gem-slider-w) - 2px);
+  background: transparent;
+}
+
+.gem-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 36px;
+  height: calc(var(--gem-slider-w) - 2px);
+  border: 0;
+  border-left: var(--gem-border-w) solid var(--gem-border);
+  border-right: var(--gem-border-w) solid var(--gem-border);
+  border-radius: 0;
+  background: var(--gem-surface);
+}
+
+.gem-range::-moz-range-track {
+  height: calc(var(--gem-slider-w) - 2px);
+  background: transparent;
+}
+
+.gem-range::-moz-range-thumb {
+  width: 36px;
+  height: calc(var(--gem-slider-w) - 2px);
+  border: 0;
+  border-left: var(--gem-border-w) solid var(--gem-border);
+  border-right: var(--gem-border-w) solid var(--gem-border);
+  border-radius: 0;
+  background: var(--gem-surface);
+}
+
+.gem-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Disabled (DISABLED object state): greyed ink, same geometry */
+.gem-input:disabled,
+.gem-textarea:disabled,
+.gem-select:disabled {
+  color: var(--gem-disabled-ink);
+  border-color: var(--gem-disabled-ink);
+  background: var(--gem-surface-alt);
+  cursor: not-allowed;
+}
+
+.gem-check:disabled,
+.gem-radio:disabled {
+  border-color: var(--gem-disabled-ink);
+  cursor: not-allowed;
+}
+
+.gem-check:disabled:checked::before,
+.gem-check:disabled:checked::after,
+.gem-radio:disabled:checked::after {
+  background: var(--gem-disabled-ink);
+}
+
+.gem-option:has(> :disabled) {
+  color: var(--gem-disabled-ink);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion Adaptations [A]
+   ========================================================================== */
+@media (max-width: 720px) {
+  .gem-menubar {
+    padding: 0 4px;
+  }
+
+  .gem-menubar__meta {
+    display: none;
+  }
+
+  .gem-menubar__trigger {
+    padding: 4px 7px;
+    font-size: 14px;
+  }
+
+  .gem-desktop {
+    padding: 10px 8px 20px;
+  }
+
+  .gem-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .gem-window__frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .gem-vslider,
+  .gem-hslider,
+  .gem-sizer {
+    display: none;
+  }
+
+  .gem-btn {
+    min-height: 38px;
+  }
+
+  .gem-input,
+  .gem-textarea,
+  .gem-select {
+    font-size: 16px; /* Prevents mobile Safari zoom */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gem * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

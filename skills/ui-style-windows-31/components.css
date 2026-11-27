@@ -1,0 +1,608 @@
+/*
+ * Windows 3.1 components
+ * Requires tokens.css. Put class="w31" on <body> (or a wrapper).
+ * Every class here is documented in SKILL.md ("Markup cheatsheet").
+ */
+
+/* ------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------- */
+.w31 {
+  font-family: var(--w31-font-ui);
+  font-size: var(--w31-text-ui);
+  line-height: var(--w31-leading-ui);
+  color: var(--w31-window-text);
+  background: var(--w31-window);
+  -webkit-font-smoothing: antialiased;
+}
+.w31 *, .w31 *::before, .w31 *::after { box-sizing: border-box; }
+
+/* Page backdrop in the default desktop grey. */
+.w31-desktop { background: var(--w31-desktop); }
+
+.w31 a { color: var(--w31-link); text-underline-offset: 2px; }
+.w31 a:visited { color: var(--w31-link-visited); }
+.w31 a:focus-visible { outline: var(--w31-focus); outline-offset: 2px; }
+
+.w31 ::selection { background: var(--w31-select); color: var(--w31-select-text); }
+
+.w31-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.w31-skip { position: absolute; left: 8px; top: -60px; z-index: 100; }
+.w31-skip:focus { top: 8px; }
+
+/* Plain 1px black rule (menu separators, dividers). */
+.w31-separator { border: 0; border-top: var(--w31-line); margin: 8px 0; height: 0; }
+
+/* Heading that sits directly on the grey desktop above a group of windows. */
+.w31-desktop-heading {
+  margin: 0 0 12px; font-size: var(--w31-text-heading); font-weight: var(--w31-weight-ui);
+  line-height: 1.2; color: var(--w31-window-text);
+}
+
+/* ------------------------------------------------------------------
+ * Windows
+ *   .w31-window          sizable window: 1px black, thick grey border, 1px black
+ *   .w31-window--dialog  modal dialog: 1px black + thick border in title colour
+ *   .w31-window--plain   modeless dialog / simple panel: single 1px black line
+ * ---------------------------------------------------------------- */
+.w31-window {
+  background: var(--w31-window);
+  border: var(--w31-line);
+  box-shadow: var(--w31-frame-sizable);
+  padding: var(--w31-frame-sizable-pad);
+  min-width: 0;
+}
+.w31-window--dialog {
+  box-shadow: var(--w31-frame-modal);
+  padding: var(--w31-dialog-border-width);
+}
+.w31-window--plain { box-shadow: none; padding: 0; }
+
+.w31-window-body { padding: var(--w31-space-edge); background: var(--w31-window); }
+
+/* Title bar: solid colour, bold white text centred, control-menu box at left,
+   minimise / maximise arrows at right. 1px black line below. */
+.w31-titlebar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  min-height: var(--w31-titlebar-height);
+  background: var(--w31-title);
+  color: var(--w31-title-text);
+  border-bottom: var(--w31-line);
+}
+.w31-titlebar-text,
+.w31-titlebar > h1, .w31-titlebar > h2, .w31-titlebar > h3, .w31-titlebar > h4 {
+  grid-column: 2;
+  margin: 0;
+  padding: 2px 6px;
+  align-self: center;
+  text-align: center;
+  font-size: var(--w31-text-ui);
+  font-weight: var(--w31-weight-ui);
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+}
+.w31-window.is-inactive > .w31-titlebar {
+  background: var(--w31-title-inactive);
+  color: var(--w31-title-inactive-text);
+}
+
+/* Control-menu box: grey square with a horizontal bar. Decorative on the web
+   (aria-hidden) unless you wire it to a real menu. */
+.w31-control-box {
+  grid-column: 1;
+  width: calc(var(--w31-caption-button) + 2px);
+  border-right: var(--w31-line);
+  background: var(--w31-face) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='13' height='3' fill='%23000'/%3E%3Crect x='1' y='1' width='11' height='1' fill='%23fff'/%3E%3Crect x='1' y='3' width='13' height='1' fill='%23808080'/%3E%3C/svg%3E") center / 13px 4px no-repeat;
+}
+
+.w31-titlebar-controls { grid-column: 3; display: flex; }
+.w31-caption-btn {
+  width: calc(var(--w31-caption-button) + 1px);
+  min-height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-left: var(--w31-line);
+  border-radius: 0;
+  background: var(--w31-face) center / 9px 5px no-repeat;
+  box-shadow: var(--w31-bevel-small);
+  cursor: pointer;
+  color: transparent;
+  font-size: 0;
+}
+.w31-caption-btn--min {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z' fill='%23000'/%3E%3C/svg%3E");
+}
+.w31-caption-btn--max {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h1v1h1v1h1v1h1v1h-9v-1h1v-1h1v-1h1v-1h1z' fill='%23000'/%3E%3C/svg%3E");
+}
+.w31-caption-btn--restore {
+  background-size: 9px 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='11' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h1v1h1v1h1v1h1v1h-9v-1h1v-1h1v-1h1v-1h1zM0 6h9v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z' fill='%23000'/%3E%3C/svg%3E");
+}
+.w31-caption-btn:active { box-shadow: var(--w31-bevel-button-pressed); background-position: calc(50% + 1px) calc(50% + 1px); }
+.w31-caption-btn:focus-visible { outline: var(--w31-focus); outline-offset: -4px; }
+
+/* Menu bar: white, bold titles, 1px black line below. Wraps onto extra rows
+   when narrow, exactly as a Windows 3.1 menu bar did. */
+.w31-menubar {
+  display: flex; flex-wrap: wrap;
+  margin: 0; padding: 0 2px;
+  list-style: none;
+  background: var(--w31-menu);
+  border-bottom: var(--w31-line);
+}
+.w31-menubar a, .w31-menubar button {
+  display: block;
+  padding: 2px 8px;
+  min-height: var(--w31-menubar-height);
+  border: 0; background: none;
+  font: inherit; font-weight: var(--w31-weight-ui);
+  line-height: 18px;
+  color: var(--w31-menu-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.w31-menubar a:visited { color: var(--w31-menu-text); }
+/* Tracking highlight: the open / focused title is inverted to the highlight colour. */
+.w31-menubar a:focus-visible, .w31-menubar button:focus-visible,
+.w31-menubar a:active, .w31-menubar button:active,
+.w31-menubar button[aria-expanded="true"] {
+  outline: none; background: var(--w31-select); color: var(--w31-select-text);
+}
+.w31-menubar [aria-disabled="true"] { color: var(--w31-gray-text); }
+
+/* Access-key underline: <span class="w31-key">F</span>ile */
+.w31-key { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+
+/* Drop-down / pop-up menu: white, 1px black outline, no shadow. */
+.w31-menu {
+  margin: 0; padding: 0; list-style: none;
+  min-width: 140px;
+  background: var(--w31-menu);
+  border: var(--w31-line);
+}
+.w31-menu a, .w31-menu button {
+  display: flex; justify-content: space-between; gap: 24px;
+  width: 100%;
+  padding: var(--w31-menu-item-pad);
+  border: 0; background: none;
+  font: inherit; font-weight: var(--w31-weight-ui);
+  color: var(--w31-menu-text);
+  text-align: left; text-decoration: none;
+  cursor: pointer;
+  position: relative;
+}
+.w31-menu a:focus-visible, .w31-menu button:focus-visible,
+.w31-menu a:active, .w31-menu button:active {
+  outline: none; background: var(--w31-select); color: var(--w31-select-text);
+}
+.w31-menu [aria-checked="true"]::before { content: "\2713"; position: absolute; left: 6px; }
+.w31-menu [aria-disabled="true"], .w31-menu :disabled { color: var(--w31-gray-text); cursor: default; }
+.w31-menu-shortcut { font-weight: var(--w31-weight-ui); }
+.w31-menu-separator { border-top: var(--w31-line); margin: 2px 0; height: 0; }
+/* Cascading-menu item: solid black triangle at the right edge. */
+.w31-menu-arrow {
+  position: absolute; right: 8px; top: 50%; margin-top: -4px;
+  width: 0; height: 0;
+  border-style: solid; border-width: 4px 0 4px 4px;
+  border-color: transparent transparent transparent currentColor;
+}
+/* A drop-down menu hanging from a menu-bar title (the title gets aria-expanded="true"). */
+.w31-menubar > li { position: relative; }
+.w31-menubar .w31-menu { position: absolute; top: 100%; left: -1px; z-index: 10; text-align: left; }
+.w31-menubar .w31-menu[hidden] { display: none; }
+
+/* ------------------------------------------------------------------
+ * Push buttons
+ * ---------------------------------------------------------------- */
+.w31-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--w31-button-width);
+  min-height: var(--w31-control-height);
+  padding: 2px var(--w31-button-pad) 3px;
+  margin: 0;
+  border: 1px solid var(--w31-frame);
+  border-radius: var(--w31-btn-radius);
+  background: var(--w31-face);
+  box-shadow: var(--w31-bevel-button);
+  font: inherit; font-weight: var(--w31-weight-ui);
+  color: var(--w31-btn-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.w31 a.w31-btn, .w31 a.w31-btn:visited { color: var(--w31-btn-text); }
+
+/* Pressed: highlight goes, shadow line top-left, label moves 1px down-right. */
+.w31-btn:active:not(:disabled) {
+  box-shadow: var(--w31-bevel-button-pressed);
+  padding: 3px calc(var(--w31-button-pad) - 1px) 2px calc(var(--w31-button-pad) + 1px);
+}
+/* Focus: dotted box hugging the label, inside the button. */
+.w31-btn:focus-visible { outline: var(--w31-focus); outline-offset: var(--w31-focus-inset); }
+
+/* Default button: the black outline is twice as heavy. */
+.w31-btn--default { border-width: var(--w31-default-border); border-radius: 3px; }
+
+/* Option-set / value-set button that is "on": stays pressed.
+   .is-pressed draws the momentary pressed state statically (specimens, docs). */
+.w31-btn[aria-pressed="true"], .w31-btn.is-pressed {
+  box-shadow: var(--w31-bevel-button-pressed);
+  padding: 3px calc(var(--w31-button-pad) - 1px) 2px calc(var(--w31-button-pad) + 1px);
+}
+
+/* Unavailable: label dimmed to grey (it stays legible because it is bold). */
+.w31-btn:disabled, .w31-btn[aria-disabled="true"] { color: var(--w31-gray-text); cursor: default; }
+
+/* Button rows. Default: one row along the bottom, centred, default button first.
+   --start: left-aligned row. --stack: vertical column for the top-right corner. */
+.w31-buttons {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: var(--w31-space-btn-v) var(--w31-space-btn-h);
+}
+.w31-buttons--start { justify-content: flex-start; }
+.w31-buttons--stack { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.w31-buttons-gap { flex-basis: var(--w31-space-btn-group-h); }
+.w31-buttons--stack .w31-buttons-gap { flex-basis: auto; height: calc(var(--w31-space-btn-group-v) - var(--w31-space-btn-v)); }
+
+/* ------------------------------------------------------------------
+ * Text boxes, date/time fields, drop-down lists
+ * Flat: a single 1px black line around a white box. No bevel.
+ * ---------------------------------------------------------------- */
+.w31-field,
+.w31 input[type="text"], .w31 input[type="email"], .w31 input[type="search"],
+.w31 input[type="tel"], .w31 input[type="url"], .w31 input[type="password"],
+.w31 input[type="number"], .w31 input[type="date"], .w31 input[type="time"],
+.w31 input[type="datetime-local"], .w31 input[type="month"], .w31 textarea {
+  min-height: var(--w31-control-height);
+  line-height: 17px;
+  padding: 2px 4px;
+  border: var(--w31-line);
+  border-radius: 0;
+  background: var(--w31-window);
+  color: var(--w31-window-text);
+  font: inherit; font-weight: var(--w31-weight-ui);
+  box-shadow: none;
+  -webkit-appearance: none; appearance: none;
+}
+.w31-field:not(textarea), .w31 input:not([type="checkbox"]):not([type="radio"]) { height: var(--w31-control-height); }
+.w31 textarea { display: block; resize: vertical; line-height: var(--w31-leading-ui); }
+.w31 input[type="date"]::-webkit-calendar-picker-indicator,
+.w31 input[type="time"]::-webkit-calendar-picker-indicator,
+.w31 input[type="datetime-local"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+.w31 input::placeholder, .w31 textarea::placeholder { color: #595959; font-weight: var(--w31-weight-regular); }
+
+/* Windows 3.1 showed text-box focus with the caret and highlighted contents only.
+   Web addition: a dotted box 2px outside so keyboard users can find the field. */
+.w31-field:focus, .w31 input:focus, .w31 textarea:focus, .w31 select:focus { outline: none; }
+.w31-field:focus-visible, .w31 input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+.w31 textarea:focus-visible { outline: var(--w31-focus); outline-offset: 2px; }
+
+.w31 input[readonly], .w31 textarea[readonly] { background: var(--w31-window); }
+.w31 input:disabled, .w31 textarea:disabled { color: var(--w31-gray-text); }
+
+/* Drop-down list: the arrow button ABUTS the box (no gap). Wrap the native
+   <select> so keyboard and screen-reader behaviour stay intact. */
+.w31-select-wrap { position: relative; display: inline-block; }
+.w31-select, .w31 select {
+  min-height: var(--w31-control-height);
+  height: var(--w31-control-height);
+  padding: 2px 24px 2px 4px;
+  border: var(--w31-line);
+  border-radius: 0;
+  background: var(--w31-window);
+  color: var(--w31-window-text);
+  font: inherit; font-weight: var(--w31-weight-ui);
+  -webkit-appearance: none; appearance: none;
+  cursor: pointer;
+}
+.w31 select option { background: var(--w31-window); color: var(--w31-window-text); }
+.w31-select-wrap > select { width: 100%; }
+.w31-select-wrap::after {
+  content: "";
+  position: absolute; top: 1px; right: 1px; bottom: 1px;
+  width: var(--w31-scrollbar-size);
+  border-left: var(--w31-line);
+  background: var(--w31-face) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v2h2v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h2zM0 7h7v1h-7z' fill='%23000'/%3E%3C/svg%3E") center / 7px 8px no-repeat;
+  box-shadow: var(--w31-bevel-small);
+  pointer-events: none;
+}
+/* Focused drop-down: its text is highlighted, as in the guide's figures. */
+.w31-select:focus-visible, .w31 select:focus-visible {
+  background: var(--w31-select); color: var(--w31-select-text);
+  outline: var(--w31-focus); outline-offset: 2px;
+}
+.w31 select:disabled { color: var(--w31-gray-text); cursor: default; }
+
+/* Control label: bold, ends with a colon, above or left of the control. */
+.w31-label { display: block; margin-bottom: 3px; font-weight: var(--w31-weight-ui); }
+
+/* ------------------------------------------------------------------
+ * Check boxes and option buttons
+ * ---------------------------------------------------------------- */
+.w31-choice {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 22px;
+  font-weight: var(--w31-weight-ui);
+  cursor: pointer;
+}
+.w31-choice > span { padding: 0 2px; }
+.w31 input[type="checkbox"], .w31 input[type="radio"] {
+  -webkit-appearance: none; appearance: none;
+  flex: none;
+  width: var(--w31-check-size); height: var(--w31-check-size);
+  margin: 0;
+  border: var(--w31-line);
+  background: var(--w31-window) center / 11px 11px no-repeat;
+  cursor: pointer;
+}
+.w31 input[type="checkbox"] { border-radius: 0; }
+/* On: an X from corner to corner. */
+.w31 input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' shape-rendering='crispEdges'%3E%3Cpath d='M0 0L11 11M11 0L0 11' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+/* Mixed (heterogeneous selection): grey pattern fill. */
+.w31 input[type="checkbox"]:indeterminate, .w31 input[type="checkbox"][aria-checked="mixed"] { background: var(--w31-gray-pattern); box-shadow: inset 0 0 0 1px var(--w31-window); }
+.w31 input[type="radio"] { border-radius: 50%; }
+.w31 input[type="radio"]:checked {
+  background: radial-gradient(circle, var(--w31-frame) 0 3px, var(--w31-window) 3.5px);
+}
+.w31 input[type="checkbox"]:focus, .w31 input[type="radio"]:focus { outline: none; }
+/* Focus: the dotted box encloses the LABEL, not the box. */
+.w31 input[type="checkbox"]:focus-visible + span,
+.w31 input[type="radio"]:focus-visible + span { outline: var(--w31-focus); outline-offset: 1px; }
+.w31 input[type="checkbox"]:disabled, .w31 input[type="radio"]:disabled { cursor: default; border-color: var(--w31-gray-text); }
+.w31 input:disabled + span { color: var(--w31-gray-text); }
+
+/* Group box: 1px black frame with the label replacing part of the top line. */
+.w31-group {
+  margin: 0; min-width: 0;
+  padding: 8px 10px 10px;
+  border: var(--w31-line);
+  border-radius: 0;
+}
+.w31-group > legend { padding: 0 3px; margin-left: 2px; font-weight: var(--w31-weight-ui); }
+/* A key-value list may sit inside a group box (e.g. "Opening Hours"). */
+.w31-group > .w31-kv { margin-top: 2px; }
+/* Run of check boxes / option buttons: 2px apart, 16px before the next field. */
+.w31-choices { display: grid; justify-items: start; gap: 2px; }
+.w31-group, .w31-choices { margin-bottom: var(--w31-space-group); }
+:is(.w31-group, .w31-choices):last-child { margin-bottom: 0; }
+
+/* Required marker and inline error (web additions; 3.1 used message boxes). */
+.w31-required { margin-left: 3px; font-weight: var(--w31-weight-ui); color: var(--w31-maroon); }
+.w31-error {
+  display: flex; gap: 6px; align-items: center;
+  margin: 4px 0 0; color: var(--w31-maroon);
+  font-size: var(--w31-text-ui); font-weight: var(--w31-weight-ui);
+}
+.w31-error::before {
+  content: "!"; flex: none; display: grid; place-content: center;
+  width: 15px; height: 15px; border: var(--w31-line); border-radius: 50%;
+  background: var(--w31-window); color: var(--w31-window-text); font-size: 11px; line-height: 1;
+}
+.w31-error[hidden] { display: none; }
+.w31 :is(input, textarea, select, .w31-field)[aria-invalid="true"] { border-color: var(--w31-maroon); box-shadow: inset 0 0 0 1px var(--w31-maroon); }
+
+/* ------------------------------------------------------------------
+ * Tabs  (Windows 3.1 had no tab control: use a value set, a row of
+ * touching push buttons where the selected one stays pressed.)
+ * ---------------------------------------------------------------- */
+.w31-tabs { display: flex; flex-wrap: wrap; margin: 0 0 8px; padding: 0; }
+.w31-tab {
+  min-height: var(--w31-control-height);
+  padding: 2px 12px 3px;
+  margin: 0 -1px 0 0;
+  border: var(--w31-line);
+  border-radius: 0;
+  background: var(--w31-face);
+  box-shadow: var(--w31-bevel-button);
+  font: inherit; font-weight: var(--w31-weight-ui);
+  color: var(--w31-btn-text);
+  cursor: pointer;
+}
+.w31-tab:first-child { border-radius: var(--w31-btn-radius) 0 0 var(--w31-btn-radius); }
+.w31-tab:last-child { border-radius: 0 var(--w31-btn-radius) var(--w31-btn-radius) 0; margin-right: 0; }
+.w31-tab[aria-selected="true"] {
+  box-shadow: var(--w31-bevel-button-pressed);
+  padding: 3px 11px 2px 13px;
+}
+.w31-tab:focus-visible { outline: var(--w31-focus); outline-offset: -5px; position: relative; z-index: 1; }
+.w31-tabpanel { min-width: 0; }
+
+/* ------------------------------------------------------------------
+ * List boxes and tables
+ * ---------------------------------------------------------------- */
+.w31-list {
+  margin: 0; padding: 0; list-style: none;
+  border: var(--w31-line);
+  background: var(--w31-window);
+  font-weight: var(--w31-weight-ui);
+}
+.w31-list > li { padding: 1px 4px; }
+.w31-list > li[aria-selected="true"] { background: var(--w31-select); color: var(--w31-select-text); }
+.w31-list > li:focus-visible { outline: var(--w31-focus); outline-offset: -1px; }
+
+.w31-table-wrap { border: var(--w31-line); background: var(--w31-window); overflow-x: auto; }
+.w31-table { width: 100%; border-collapse: collapse; font-size: var(--w31-text-small); }
+.w31-table th {
+  padding: 3px 8px; text-align: left; font-weight: var(--w31-weight-ui);
+  border-bottom: var(--w31-line); background: var(--w31-window);
+}
+.w31-table td { padding: 3px 8px; vertical-align: top; }
+.w31-table tr[aria-selected="true"] td { background: var(--w31-select); color: var(--w31-select-text); }
+
+/* ------------------------------------------------------------------
+ * Progress indicator ("gas gauge", as in Setup and file-copy boxes):
+ * white box with a 1px black line, navy fill, percentage centred and
+ * inverted where the fill passes under it. 3.1 had no slider control.
+ *   <div class="w31-progress" role="progressbar" aria-valuenow="40"
+ *        aria-valuemin="0" aria-valuemax="100" style="--w31-progress: 40%"
+ *        data-label="40%"></div>
+ * ---------------------------------------------------------------- */
+.w31-progress {
+  position: relative;
+  height: var(--w31-control-height);
+  min-width: 200px;
+  border: var(--w31-line);
+  background: var(--w31-window);
+  font-weight: var(--w31-weight-ui);
+  line-height: calc(var(--w31-control-height) - 2px);
+  text-align: center;
+  overflow: hidden;
+}
+.w31-progress::before, .w31-progress::after {
+  content: attr(data-label);
+  position: absolute; inset: 0;
+}
+.w31-progress::before { color: var(--w31-window-text); }
+.w31-progress::after {
+  background: var(--w31-select); color: var(--w31-select-text);
+  clip-path: inset(0 calc(100% - var(--w31-progress, 0%)) 0 0);
+}
+
+/* ------------------------------------------------------------------
+ * Status / message bar
+ * ---------------------------------------------------------------- */
+.w31-statusbar {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  padding: 3px 4px;
+  background: var(--w31-face);
+  border-top: var(--w31-line);
+  font-size: var(--w31-text-small);
+  font-weight: var(--w31-weight-ui);
+}
+.w31-statusbar > * {
+  flex: 1 1 auto; margin: 0;
+  padding: 2px 8px;
+  box-shadow: var(--w31-bevel-status);
+  min-width: 0;
+}
+.w31-statusbar > .w31-status-fixed { flex: 0 0 auto; }
+.w31-statusbar a { color: var(--w31-window-text); }
+
+/* ------------------------------------------------------------------
+ * Dialogs and message boxes
+ * ---------------------------------------------------------------- */
+.w31-dialog {
+  max-width: min(var(--w31-dialog-max-w), calc(100vw - 32px));
+  padding: var(--w31-dialog-border-width);
+  border: var(--w31-line);
+  box-shadow: var(--w31-frame-modal);
+  background: var(--w31-window);
+  color: var(--w31-window-text);
+}
+.w31-dialog::backdrop { background: transparent; }
+.w31-dialog-body { padding: var(--w31-space-edge); }
+.w31-message {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px; align-items: start;
+  margin-bottom: 14px;
+  font-weight: var(--w31-weight-ui);
+  text-align: left;
+}
+.w31-message p { margin: 0 0 6px; }
+.w31-message-icon { width: 32px; height: 32px; image-rendering: pixelated; }
+
+/* ------------------------------------------------------------------
+ * Content patterns
+ * ---------------------------------------------------------------- */
+/* Key-value rows: bold label with colon, value as plain static text. */
+.w31-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.w31-kv > div { display: contents; }
+.w31-kv dt { font-weight: var(--w31-weight-ui); }
+.w31-kv dd { margin: 0; }
+
+/* Hero / site header: the <h1> and lede on the left of the header window's body,
+   facts (hours) in a group box on the right; stacks below 720px. */
+.w31-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); gap: 16px 24px; align-items: start; padding: 20px; }
+.w31-hero__title { margin: 0 0 8px; font-size: var(--w31-text-display); line-height: 1.15; font-weight: var(--w31-weight-ui); }
+.w31-hero__lede { margin: 0 0 16px; max-width: 54ch; font-size: var(--w31-text-body); font-weight: 400; line-height: var(--w31-leading-body); }
+@media (max-width: 720px) { .w31-hero { grid-template-columns: minmax(0, 1fr); } }
+
+/* Address block: content, so regular weight; phone and email stay readable text links. */
+.w31-address { margin: 0; font-style: normal; font-size: var(--w31-text-body); line-height: var(--w31-leading-body); user-select: text; }
+.w31-address a { color: inherit; }
+
+/* Price list: name (bold) and price share a line at body size,
+   description below, items divided by 1px black lines like menu separators. */
+.w31-pricelist { margin: 0; padding: 0; list-style: none; }
+.w31-pricelist > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px; padding: 10px 0;
+  border-top: var(--w31-line);
+}
+.w31-pricelist > li:first-child { border-top: 0; padding-top: 0; }
+.w31-pricelist > li:last-child { padding-bottom: 0; }
+.w31-pricelist__name { margin: 0; font-size: var(--w31-text-body); font-weight: var(--w31-weight-ui); }
+.w31-pricelist__price { font-size: var(--w31-text-body); font-weight: var(--w31-weight-regular); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.w31-pricelist__desc { grid-column: 1 / -1; margin: 0; font-size: var(--w31-text-body); font-weight: var(--w31-weight-regular); line-height: var(--w31-leading-body); }
+
+/* Icons: 32px (or 16px) pixel drawings in the 16-colour palette. */
+.w31-icon { width: 32px; height: 32px; flex: none; image-rendering: pixelated; shape-rendering: crispEdges; }
+.w31-icon--sm { width: 16px; height: 16px; }
+
+/* Framed picture / sample: single black line, white margin. */
+.w31-sample { border: var(--w31-line); padding: 3px; background: var(--w31-window); }
+.w31-sample > svg, .w31-sample > img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+
+/* ------------------------------------------------------------------
+ * Scroll bars  (add .w31-scroll to <body> or a scroll container)
+ * ---------------------------------------------------------------- */
+.w31-scroll::-webkit-scrollbar, .w31-scroll ::-webkit-scrollbar { width: var(--w31-scrollbar-size); height: var(--w31-scrollbar-size); }
+.w31-scroll::-webkit-scrollbar-track, .w31-scroll ::-webkit-scrollbar-track { background: var(--w31-scrollbar); }
+.w31-scroll::-webkit-scrollbar-thumb, .w31-scroll ::-webkit-scrollbar-thumb {
+  background: var(--w31-face); border: var(--w31-line); box-shadow: var(--w31-bevel-small);
+}
+.w31-scroll::-webkit-scrollbar-corner, .w31-scroll ::-webkit-scrollbar-corner { background: var(--w31-face); }
+.w31-scroll::-webkit-scrollbar-button:single-button, .w31-scroll ::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: var(--w31-scrollbar-size); height: var(--w31-scrollbar-size);
+  background: var(--w31-face) center / 7px 7px no-repeat;
+  border: var(--w31-line);
+  box-shadow: var(--w31-bevel-small);
+}
+.w31-scroll::-webkit-scrollbar-button:single-button:active, .w31-scroll ::-webkit-scrollbar-button:single-button:active { box-shadow: var(--w31-bevel-button-pressed); }
+.w31-scroll::-webkit-scrollbar-button:single-button:vertical:decrement, .w31-scroll ::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h1v1h1v1h1v1h-2v3h-3v-3h-2v-1h1v-1h1v-1h1z' fill='%23000'/%3E%3C/svg%3E");
+}
+.w31-scroll::-webkit-scrollbar-button:single-button:vertical:increment, .w31-scroll ::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v3h2v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h2z' fill='%23000'/%3E%3C/svg%3E");
+}
+.w31-scroll::-webkit-scrollbar-button:single-button:horizontal:decrement, .w31-scroll ::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v2h3v3h-3v2h-1v-1h-1v-1h-1v-1h-1v-1h1v-1h1v-1h1z' fill='%23000'/%3E%3C/svg%3E");
+}
+.w31-scroll::-webkit-scrollbar-button:single-button:horizontal:increment, .w31-scroll ::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v-2h-3v-3h3z' fill='%23000'/%3E%3C/svg%3E");
+}
+/* Browsers without ::-webkit-scrollbar (Firefox): colours only. Kept behind
+   @supports because Chromium ignores the pseudo-elements once scrollbar-color is set. */
+@supports not selector(::-webkit-scrollbar) {
+  .w31-scroll { scrollbar-color: var(--w31-face) var(--w31-scrollbar); }
+}
+
+/* ------------------------------------------------------------------
+ * Accessibility modes
+ * ---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .w31 *, .w31 *::before, .w31 *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .w31-btn, .w31-tab, .w31-caption-btn, .w31-statusbar > * { border: 1px solid ButtonText; }
+  .w31-btn:focus-visible, .w31-tab:focus-visible { outline: 2px solid Highlight; }
+  .w31-titlebar { border-bottom: 1px solid CanvasText; }
+  .w31-menubar a:focus-visible, .w31-menu a:focus-visible { outline: 2px solid Highlight; }
+  .w31 input[type="checkbox"]:checked, .w31 input[type="radio"]:checked { background: Highlight; forced-color-adjust: none; }
+  .w31-select-wrap::after { display: none; }
+}

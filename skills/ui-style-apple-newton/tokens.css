@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Apple Newton 2.0 (1996) — Design Tokens
+   Derived from "Newton 2.0 User Interface Guidelines" (Apple Computer, 1996).
+   Inspired by Apple Newton OS 2.0; not affiliated with or endorsed by Apple.
+   Default: 1-bit monochrome HIG display (#FFFFFF canvas, #000000 ink).
+   Optional: set data-theme="lcd" on <html> for MessagePad passive LCD tint.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Kalam:wght@400;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- 1-bit Monochrome HIG Palette [S/O] (pp. 2-6–2-9, newton/1..7.png) ---- */
+  --newton-mat: #d9ddd7;           /* [A] outer desk mat behind handheld screen */
+  --newton-bg: #ffffff;            /* [S/O] white view fill (p. 2-9) */
+  --newton-ink: #000000;           /* [S/O] pure black ink (1-bit display) */
+  --newton-ink-muted: #4a4a4a;     /* [A] secondary metadata for web readability */
+  --newton-gray: #808080;          /* [O] 50% checkerboard dither visual midpoint */
+  --newton-rule-light: #767676;    /* [A] dotted overview divider / disabled text */
+  --newton-invert-bg: #000000;     /* [S/O] solid black selection & tap inversion */
+  --newton-invert-ink: #ffffff;    /* [S/O] white text on inverted controls */
+  --newton-focus: #000000;         /* [A] crisp 1-bit keyboard focus outline */
+  --newton-error-bg: #ffffff;      /* [A] high-contrast inline validation box */
+  --newton-error-ink: #000000;     /* [A] 1-bit alert ink */
+
+  /* ---- Signature 1-bit Patterns [S/O] (pp. 2-6–2-8, Fig. 2-4, 2-5, 2-6) ---- */
+  /* 50% checkerboard dither for matte slip borders & disabled surfaces */
+  --newton-pattern-matte: conic-gradient(
+    var(--newton-ink) 25%,
+    var(--newton-bg) 0 50%,
+    var(--newton-ink) 0 75%,
+    var(--newton-bg) 0
+  );
+  /* 45-degree paired right-slanting airmail stripes for Routing Slips (p. 2-7) */
+  --newton-pattern-airmail: repeating-linear-gradient(
+    -45deg,
+    var(--newton-ink) 0 2px,
+    var(--newton-bg) 2px 4px,
+    var(--newton-ink) 4px 6px,
+    var(--newton-bg) 6px 11px
+  );
+  /* Diagonal barber-pole stripe for indeterminate progress indicator (7.png) */
+  --newton-pattern-progress: repeating-linear-gradient(
+    -45deg,
+    var(--newton-ink) 0 4px,
+    var(--newton-bg) 4px 9px
+  );
+  /* Dotted writing baseline (1px dot every 4px, newton/1.png, 2.png, p. 6-9) */
+  --newton-pattern-dotline: radial-gradient(
+    circle,
+    var(--newton-ink) 0.75px,
+    transparent 0.9px
+  );
+
+  /* ---- Typography [S]→[A] (p. A-4, p. 2-5, p. 3-3) ---- */
+  /* System voice (Espy Sans / Simple bold 9–10pt) → IBM Plex Sans */
+  --newton-font-system: "IBM Plex Sans", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  /* User-editable values & notes (Casual 10–12pt) → Kalam */
+  --newton-font-casual: "Kalam", "Marker Felt", cursive, sans-serif;
+  /* Technical specs / coordinates / timestamps → IBM Plex Mono */
+  --newton-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --newton-text-xs: 12px;          /* [A] folder tags, small metadata */
+  --newton-text-s: 13px;           /* [S]→[A] 9pt System buttons & labels */
+  --newton-text-m: 15px;           /* [S]→[A] 10pt System titles & body */
+  --newton-text-l: 18px;           /* [S]→[A] 12pt Casual user notes */
+  --newton-text-hero: clamp(20px, 4.5vw, 24px);
+  --newton-line: 1.45;
+  --newton-line-casual: 28px;      /* [A] ruled dotted-line vertical pitch */
+
+  /* ---- Borders & Radii [S]→[A] (pp. 2-6, 2-11, 3-3, 3-13, 3-14) ---- */
+  --newton-border-thin: 1px;       /* [S] outer matte edge & divider inset */
+  --newton-border-std: 2px;        /* [S] buttons, pickers, status bar, separator */
+  --newton-border-matte: 6px;      /* [S]→[A] 5px matte checkerboard band */
+  --newton-radius-btn: 5px;        /* [S] rounded button & view corners (p. 2-6) */
+  --newton-radius-tab: 8px;        /* [O] curved top folder tab & index tabs */
+
+  /* ---- Layout & Control Metrics [S]→[A] (pp. 1-12, 3-3, 3-13, A-2) ---- */
+  --newton-screen-w: 440px;        /* [A] MessagePad handheld column width */
+  --newton-pad-x: 12px;            /* [A] horizontal screen padding */
+  --newton-pad-y: 10px;            /* [A] vertical section padding */
+  --newton-gap-btn: 6px;           /* [S]→[A] 3px MessagePad button gap scaled 2x */
+  --newton-gap-edge: 8px;          /* [S]→[A] 4px view-edge margin scaled 2x */
+  --newton-gap-section: 16px;      /* [A] spacing between major notepad entries */
+  --newton-gap-option-group: 14px; /* [S]→[A] enforced gap after option groups */
+  --newton-btn-h: 28px;            /* [S]→[A] 13px+4px MessagePad button scaled */
+  --newton-close-sm: 20px;         /* [S]→[A] regular Close box (no adjacent btns) */
+  --newton-close-lg: 28px;         /* [S]→[A] large Close box (= text button h) */
+}
+
+/* ---------- Optional MessagePad 120/130 Passive LCD Theme [A] ---------- */
+[data-theme="lcd"] {
+  --newton-mat: #8d9788;
+  --newton-bg: #c8d0c4;
+  --newton-ink: #111711;
+  --newton-ink-muted: #2f3a2f;
+  --newton-gray: #6f7a6c;
+  --newton-rule-light: #475345;
+  --newton-invert-bg: #111711;
+  --newton-invert-ink: #c8d0c4;
+  --newton-focus: #111711;
+  --newton-error-bg: #c8d0c4;
+  --newton-error-ink: #111711;
+}

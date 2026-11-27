@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bluebell Glassware &amp; Botanical Lab — Java Metal (1999) Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Unprefixed classes are strictly for page layout inside this demo only. */
+    .page-stack { display: flex; flex-direction: column; gap: 12px; }
+    .page-grid-2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+    .page-h2 { margin: 0 0 8px; font-size: var(--jmetal-size-heading); font-weight: 700; color: var(--jmetal-ink); }
+    .page-h3 { margin: 12px 0 6px; font-size: var(--jmetal-size-control); font-weight: 700; color: var(--jmetal-ink-label); }
+    .page-p { margin: 0 0 10px; font-size: var(--jmetal-size-body); }
+    .page-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .page-inline-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .page-slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .page-readout { font-family: var(--jmetal-font-mono); font-size: var(--jmetal-size-control); font-weight: 600; color: var(--jmetal-ink); }
+    @media (max-width: 780px) {
+      .page-grid-2, .page-inline-pair { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body class="jmetal">
+  <div class="jmetal-desktop">
+    <!-- Primary JFrame Application Window -->
+    <div class="jmetal-frame" role="application" aria-label="Bluebell Glassware &amp; Botanical Lab Workspace">
+
+      <!-- Window Title Bar (non-heading chrome; page <h1> lives in .jmetal-hero__title) -->
+      <div class="jmetal-titlebar">
+        <span class="jmetal-titlebar__icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16">
+            <rect x="1" y="2" width="14" height="12" fill="#ffffff" stroke="#666699" stroke-width="1.2"/>
+            <rect x="2" y="3" width="12" height="3" fill="#9999cc"/>
+            <rect x="4" y="8" width="8" height="1.2" fill="#666699"/>
+            <rect x="4" y="10.5" width="5" height="1.2" fill="#9999cc"/>
+          </svg>
+        </span>
+        <span class="jmetal-titlebar__title">Bluebell Lab Bench — Java 2 SDK (Metal)</span>
+        <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+        <span class="jmetal-titlebar__controls">
+          <button type="button" class="jmetal-winbtn" title="Minimize (Alt-F9)" aria-label="Minimize window" data-alert="info">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <rect x="1" y="7" width="4" height="4" fill="none" stroke="#000000" stroke-width="1.2"/>
+              <path d="M10 2 L6 6 M6 3 L6 6 L9 6" fill="none" stroke="#000000" stroke-width="1.2"/>
+            </svg>
+          </button>
+          <button type="button" class="jmetal-winbtn" title="Maximize (Alt-F10)" aria-label="Maximize window" data-alert="info">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <rect x="1.5" y="4.5" width="6" height="6" fill="none" stroke="#000000" stroke-width="1.2"/>
+              <path d="M4.5 7.5 L10 2 M7 2 L10 2 L10 5" fill="none" stroke="#000000" stroke-width="1.2"/>
+            </svg>
+          </button>
+          <button type="button" class="jmetal-winbtn" title="Close" aria-label="Close window" data-alert="warn">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+              <rect x="1" y="1" width="10" height="10" fill="none" stroke="#666699" stroke-width="1"/>
+              <path d="M3.5 3.5 L8.5 8.5 M8.5 3.5 L3.5 8.5" stroke="#000000" stroke-width="1.4"/>
+            </svg>
+          </button>
+        </span>
+      </div>
+
+      <div class="jmetal-frame__body">
+        <!-- JMenuBar -->
+        <nav class="jmetal-menubar" aria-label="Application Menu Bar">
+          <div class="jmetal-menu-wrap">
+            <button type="button" class="jmetal-menu-trigger" aria-expanded="false" aria-haspopup="menu" data-menu="menu-lab">
+              <span class="jmetal-mnemonic">L</span>ab
+            </button>
+            <ul id="menu-lab" class="jmetal-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-tab-jump="tab-order"><span><span class="jmetal-mnemonic">N</span>ew Glassware Order...</span><span class="jmetal-menu__accel">Ctrl-N</span></button></li>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-tab-jump="tab-catalog"><span><span class="jmetal-mnemonic">O</span>pen Price List</span><span class="jmetal-menu__accel">Ctrl-O</span></button></li>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" disabled><span><span class="jmetal-mnemonic">S</span>ave Draft</span><span class="jmetal-menu__accel">Ctrl-S</span></button></li>
+              <li class="jmetal-menu__sep" role="separator"></li>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-alert="warn"><span><span class="jmetal-mnemonic">E</span>xit Bench...</span><span class="jmetal-menu__accel">Ctrl-Q</span></button></li>
+            </ul>
+          </div>
+
+          <div class="jmetal-menu-wrap">
+            <button type="button" class="jmetal-menu-trigger" aria-expanded="false" aria-haspopup="menu" data-menu="menu-view">
+              <span class="jmetal-mnemonic">V</span>iew
+            </button>
+            <ul id="menu-view" class="jmetal-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-tab-jump="tab-catalog"><span><span class="jmetal-mnemonic">G</span>lassware &amp; Pricing</span><span class="jmetal-menu__accel">Alt-1</span></button></li>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-tab-jump="tab-extraction"><span><span class="jmetal-mnemonic">B</span>otanical Extraction</span><span class="jmetal-menu__accel">Alt-2</span></button></li>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-tab-jump="tab-order"><span><span class="jmetal-mnemonic">C</span>ustom Commission</span><span class="jmetal-menu__accel">Alt-3</span></button></li>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-tab-jump="tab-contact"><span><span class="jmetal-mnemonic">S</span>tudio &amp; Contact</span><span class="jmetal-menu__accel">Alt-4</span></button></li>
+            </ul>
+          </div>
+
+          <div class="jmetal-menu-wrap">
+            <button type="button" class="jmetal-menu-trigger" aria-expanded="false" aria-haspopup="menu" data-menu="menu-theme">
+              <span class="jmetal-mnemonic">T</span>heme
+            </button>
+            <ul id="menu-theme" class="jmetal-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-set-theme="default"><span><span class="jmetal-mnemonic">S</span>teel (DefaultMetalTheme)</span><span class="jmetal-menu__accel">Fig. 23</span></button></li>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-set-theme="emerald"><span><span class="jmetal-mnemonic">E</span>merald Botanical</span><span class="jmetal-menu__accel">Fig. 25</span></button></li>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-set-theme="high-contrast"><span><span class="jmetal-mnemonic">H</span>igh Contrast</span><span class="jmetal-menu__accel">Fig. 26</span></button></li>
+            </ul>
+          </div>
+
+          <div class="jmetal-menu-wrap">
+            <button type="button" class="jmetal-menu-trigger" aria-expanded="false" aria-haspopup="menu" data-menu="menu-help">
+              <span class="jmetal-mnemonic">H</span>elp
+            </button>
+            <ul id="menu-help" class="jmetal-menu" role="menu" hidden>
+              <li role="none"><button type="button" class="jmetal-menu__item" role="menuitem" data-alert="info"><span><span class="jmetal-mnemonic">A</span>bout Bluebell Lab...</span></button></li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Mobile Navigation Strip (visible <= 780px when Split Pane sidebar collapses) -->
+        <nav class="jmetal-mobilenav" aria-label="Quick Section Navigation">
+          <a href="#panel-catalog" class="jmetal-mobilenav__link" aria-current="true" data-tab-jump="tab-catalog">Catalog</a>
+          <a href="#panel-extraction" class="jmetal-mobilenav__link" data-tab-jump="tab-extraction">Extraction</a>
+          <a href="#panel-order" class="jmetal-mobilenav__link" data-tab-jump="tab-order">Commission</a>
+          <a href="#panel-contact" class="jmetal-mobilenav__link" data-tab-jump="tab-contact">Contact</a>
+        </nav>
+
+        <!-- JToolBar with Metal Bump Drag Grip -->
+        <div class="jmetal-toolbar" role="toolbar" aria-label="Lab Bench Controls">
+          <span class="jmetal-toolbar__grip" aria-hidden="true" title="Drag toolbar"></span>
+
+          <div class="jmetal-toolbar__group" aria-label="Quick Actions">
+            <button type="button" class="jmetal-toolbtn" data-tab-jump="tab-catalog" title="Catalog &amp; Price List (Alt-1)">
+              <svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M6 2 H10 V5 L13.5 13 H2.5 L6 5 Z" fill="#ccccff" stroke="#666699" stroke-width="1.2"/>
+                <path d="M4.3 9.5 H11.7 L13 12.5 H3 Z" fill="#9999cc"/>
+              </svg>
+              <span>Catalog</span>
+            </button>
+            <button type="button" class="jmetal-toolbtn" data-tab-jump="tab-order" title="Request Custom Glassblowing (Ctrl-N)">
+              <svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="2.5" y="1.5" width="11" height="13" fill="#ffffff" stroke="#666699" stroke-width="1.2"/>
+                <path d="M5 5 H11 M5 8 H11 M5 11 H9" stroke="#666699" stroke-width="1.2"/>
+              </svg>
+              <span>Order...</span>
+            </button>
+          </div>
+
+          <div class="jmetal-toolbar__group" role="group" aria-label="Color Theme">
+            <button type="button" class="jmetal-toolbtn jmetal-toolbtn--toggle" aria-pressed="true" data-set-theme="default" title="DefaultMetalTheme Steel">Steel</button>
+            <button type="button" class="jmetal-toolbtn jmetal-toolbtn--toggle" aria-pressed="false" data-set-theme="emerald" title="Chapter 4 Figure 25 Green Theme">Emerald</button>
+            <button type="button" class="jmetal-toolbtn jmetal-toolbtn--toggle" aria-pressed="false" data-set-theme="high-contrast" title="Chapter 4 Figure 26 High-Contrast Theme">High Contrast</button>
+          </div>
+
+          <div class="jmetal-toolbar__group" aria-label="Dialogs">
+            <button type="button" class="jmetal-toolbtn" data-alert="warn" title="Preview JOptionPane Warning Dialog">Warning Alert...</button>
+            <button type="button" class="jmetal-toolbtn" data-alert="info" title="Lab Information Dialog">Info</button>
+          </div>
+        </div>
+
+        <!-- JSplitPane: Left JTree + Right Main Workspace -->
+        <div class="jmetal-split" id="main-split">
+          <aside class="jmetal-split__pane jmetal-split__pane--nav" aria-label="Laboratory Explorer">
+            <div class="page-stack">
+              <div>
+                <div class="jmetal-label" style="padding-top:0; margin-bottom:5px;">Apparatus Tree:</div>
+                <div class="jmetal-scrollpane">
+                  <div class="jmetal-scrollpane__view" id="tree-scroll-view" style="max-height:240px;">
+                    <ul class="jmetal-tree" role="tree" aria-label="Bluebell Lab Inventory">
+                      <li class="jmetal-tree__node" role="treeitem" aria-expanded="true">
+                        <button type="button" class="jmetal-tree__row" data-tree-toggle="branch-glass">
+                          <span class="jmetal-tree__turner" aria-hidden="true">-</span>
+                          <svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 H6 L7.5 5 H14.5 V13 H1.5 Z" fill="#ccccff" stroke="#666699" stroke-width="1.2"/></svg>
+                          <span>Borosilicate Vessels</span>
+                        </button>
+                        <ul id="branch-glass" class="jmetal-tree__branch" role="group">
+                          <li role="treeitem"><button type="button" class="jmetal-tree__row" aria-current="true" data-tab-jump="tab-catalog" data-row-focus="0"><span>Alembic Retorts</span></button></li>
+                          <li role="treeitem"><button type="button" class="jmetal-tree__row" data-tab-jump="tab-catalog" data-row-focus="1"><span>Soxhlet Extractors</span></button></li>
+                          <li role="treeitem"><button type="button" class="jmetal-tree__row" data-tab-jump="tab-catalog" data-row-focus="2"><span>Graham Condensers</span></button></li>
+                          <li role="treeitem"><button type="button" class="jmetal-tree__row" data-tab-jump="tab-catalog" data-row-focus="3"><span>Kjeldahl Flasks</span></button></li>
+                        </ul>
+                      </li>
+                      <li class="jmetal-tree__node" role="treeitem" aria-expanded="true">
+                        <button type="button" class="jmetal-tree__row" data-tree-toggle="branch-botanicals">
+                          <span class="jmetal-tree__turner" aria-hidden="true">-</span>
+                          <svg class="jmetal-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 H6 L7.5 5 H14.5 V13 H1.5 Z" fill="#ccccff" stroke="#666699" stroke-width="1.2"/></svg>
+                          <span>Extraction Runs</span>
+                        </button>
+                        <ul id="branch-botanicals" class="jmetal-tree__branch" role="group">
+                          <li role="treeitem"><button type="button" class="jmetal-tree__row" data-tab-jump="tab-extraction"><span>Hydrosol Telemetry</span></button></li>
+                          <li role="treeitem"><button type="button" class="jmetal-tree__row" data-tab-jump="tab-order"><span>Custom Blowing Form</span></button></li>
+                          <li role="treeitem"><button type="button" class="jmetal-tree__row" data-tab-jump="tab-contact"><span>Santa Clara Studio</span></button></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                  <!-- Iconic Metal Vertical Scrollbar with Bumped Periwinkle Thumb -->
+                  <div class="jmetal-scrollbar" aria-hidden="true">
+                    <button type="button" class="jmetal-scrollbar__arrow" tabindex="-1" data-scroll-target="tree-scroll-view" data-scroll-delta="-40">&#9650;</button>
+                    <div class="jmetal-scrollbar__track">
+                      <div class="jmetal-scrollbar__thumb" id="tree-thumb"></div>
+                    </div>
+                    <button type="button" class="jmetal-scrollbar__arrow" tabindex="-1" data-scroll-target="tree-scroll-view" data-scroll-delta="40">&#9660;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Secondary Inactive JInternalFrame Palette: Kiln & Annealing Notes -->
+              <section class="jmetal-iframe jmetal-iframe--inactive" aria-labelledby="kiln-palette-title">
+                <div class="jmetal-titlebar jmetal-titlebar--inactive">
+                  <span class="jmetal-titlebar__icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" fill="#ffffff" stroke="#666666"/><rect x="2" y="2" width="10" height="2.5" fill="#999999"/></svg>
+                  </span>
+                  <h2 id="kiln-palette-title" class="jmetal-titlebar__title">Kiln Status</h2>
+                  <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+                </div>
+                <div class="jmetal-iframe__body">
+                  <dl class="jmetal-kv">
+                    <div class="jmetal-kv__row">
+                      <dt class="jmetal-kv__key">Glass Grade:</dt>
+                      <dd class="jmetal-kv__val">3.3 Borosilicate</dd>
+                    </div>
+                    <div class="jmetal-kv__row">
+                      <dt class="jmetal-kv__key">Anneal Point:</dt>
+                      <dd class="jmetal-kv__val">560 &deg;C</dd>
+                    </div>
+                    <div class="jmetal-kv__row">
+                      <dt class="jmetal-kv__key">Lead Time:</dt>
+                      <dd class="jmetal-kv__val">5 business days</dd>
+                    </div>
+                  </dl>
+                </div>
+              </section>
+            </div>
+          </aside>
+
+          <!-- Bumped JSplitPane Divider with One-Touch Zoom Arrows -->
+          <div class="jmetal-split__divider" aria-hidden="true">
+            <button type="button" class="jmetal-split__zoom" tabindex="-1" id="split-collapse" title="Collapse tree pane">&#9664;</button>
+            <button type="button" class="jmetal-split__zoom" tabindex="-1" id="split-expand" title="Restore tree pane">&#9654;</button>
+          </div>
+
+          <!-- Primary Content Pane -->
+          <main class="jmetal-split__pane">
+            <!-- Content Pattern (c): Hero / Site Header with unambiguous <h1> + Side Facts -->
+            <header class="jmetal-hero">
+              <div class="jmetal-hero__main">
+                <p class="jmetal-hero__eyebrow">BENCH RECORD #BB-1999 &middot; SANTA CLARA, CA</p>
+                <h1 class="jmetal-hero__title">Bluebell Glassware &amp; Botanical Lab</h1>
+                <p class="jmetal-hero__lead">
+                  Hand-blown borosilicate distillation apparatus, precision Soxhlet extractors, and small-batch California botanical hydrosol analysis crafted to laboratory tolerances.
+                </p>
+                <div class="jmetal-btn-row jmetal-btn-row--start jmetal-btn-row--compact">
+                  <button type="button" class="jmetal-btn jmetal-btn--default" data-tab-jump="tab-order">Commission Glassware...</button>
+                  <button type="button" class="jmetal-btn" data-tab-jump="tab-catalog"><span class="jmetal-mnemonic">V</span>iew Price List</button>
+                </div>
+              </div>
+
+              <div class="jmetal-hero__facts">
+                <h2 class="jmetal-hero__facts-title">Bench Hours &amp; Intake</h2>
+                <!-- Content Pattern (a): Key-Value Rows -->
+                <dl class="jmetal-kv">
+                  <div class="jmetal-kv__row">
+                    <dt class="jmetal-kv__key">Tue &ndash; Fri:</dt>
+                    <dd class="jmetal-kv__val">08:30 &ndash; 17:30 PT</dd>
+                  </div>
+                  <div class="jmetal-kv__row">
+                    <dt class="jmetal-kv__key">Saturday:</dt>
+                    <dd class="jmetal-kv__val">10:00 &ndash; 15:00 PT</dd>
+                  </div>
+                  <div class="jmetal-kv__row">
+                    <dt class="jmetal-kv__key">Sun &ndash; Mon:</dt>
+                    <dd class="jmetal-kv__val">Annealing &amp; Closed</dd>
+                  </div>
+                  <div class="jmetal-kv__row">
+                    <dt class="jmetal-kv__key">Joint Standard:</dt>
+                    <dd class="jmetal-kv__val">24/40 &amp; 19/22 Taper</dd>
+                  </div>
+                </dl>
+              </div>
+            </header>
+
+            <!-- JTabbedPane with Iconic Diagonal-Cut Top-Left Corners -->
+            <div class="jmetal-tabs">
+              <div class="jmetal-tablist" role="tablist" aria-label="Laboratory Modules">
+                <button type="button" class="jmetal-tab" role="tab" id="tab-catalog" aria-controls="panel-catalog" aria-selected="true">
+                  <span class="jmetal-mnemonic">G</span>lassware &amp; Pricing
+                </button>
+                <button type="button" class="jmetal-tab" role="tab" id="tab-extraction" aria-controls="panel-extraction" aria-selected="false">
+                  <span class="jmetal-mnemonic">E</span>xtraction Bench
+                </button>
+                <button type="button" class="jmetal-tab" role="tab" id="tab-order" aria-controls="panel-order" aria-selected="false">
+                  <span class="jmetal-mnemonic">C</span>ustom Order
+                </button>
+                <button type="button" class="jmetal-tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">
+                  <span class="jmetal-mnemonic">S</span>tudio &amp; Contact
+                </button>
+              </div>
+
+              <!-- TAB 1: Glassware Catalog, Price List & JTable -->
+              <section id="panel-catalog" class="jmetal-tabpanel" role="tabpanel" aria-labelledby="tab-catalog">
+                <div class="page-stack">
+                  <div class="page-meta-row">
+                    <h2 class="page-h2" style="margin:0;">Standard Apparatus &amp; Calibration Fees</h2>
+                    <span class="jmetal-tooltip">Tip: Click any row in the inventory table to inspect tolerance notes.</span>
+                  </div>
+
+                  <!-- Content Pattern (b): Price List with body-size prices -->
+                  <ul class="jmetal-pricelist" aria-label="Laboratory Glassware Price List">
+                    <li class="jmetal-pricelist__item">
+                      <div class="jmetal-pricelist__info">
+                        <span class="jmetal-pricelist__name">500 mL Swan-Neck Alembic Retort</span>
+                        <span class="jmetal-pricelist__desc">Hand-pulled 3.3 borosilicate, 24/40 ground stopper, kiln-annealed for steam hydrosols.</span>
+                      </div>
+                      <span class="jmetal-pricelist__price">$148.00</span>
+                    </li>
+                    <li class="jmetal-pricelist__item">
+                      <div class="jmetal-pricelist__info">
+                        <span class="jmetal-pricelist__name">Soxhlet Botanical Extractor Assembly (250 mL)</span>
+                        <span class="jmetal-pricelist__desc">Includes Allihn condenser, siphon body, and flat-bottom boiling flask with PTFE sleeve.</span>
+                      </div>
+                      <span class="jmetal-pricelist__price">$215.00</span>
+                    </li>
+                    <li class="jmetal-pricelist__item">
+                      <div class="jmetal-pricelist__info">
+                        <span class="jmetal-pricelist__name">Coiled Graham Condenser (300 mm Jacket)</span>
+                        <span class="jmetal-pricelist__desc">High-surface helical inner coil for volatile citrus peel and lavender terpene recovery.</span>
+                      </div>
+                      <span class="jmetal-pricelist__price">$112.00</span>
+                    </li>
+                    <li class="jmetal-pricelist__item">
+                      <div class="jmetal-pricelist__info">
+                        <span class="jmetal-pricelist__name">GC-MS Botanical Purity Assay (Per Sample)</span>
+                        <span class="jmetal-pricelist__desc">Refractive index, specific gravity, and terpene retention report delivered within 72 hours.</span>
+                      </div>
+                      <span class="jmetal-pricelist__price">$85.00</span>
+                    </li>
+                  </ul>
+
+                  <!-- JTable in Scrollable Wrapper -->
+                  <div>
+                    <h3 class="page-h3">Stocked Bench Inventory (JTable)</h3>
+                    <div class="jmetal-table-wrap">
+                      <table class="jmetal-table" id="inventory-table">
+                        <thead>
+                          <tr>
+                            <th scope="col" aria-sort="ascending">Part Code</th>
+                            <th scope="col">Vessel</th>
+                            <th scope="col">Joint</th>
+                            <th scope="col" class="is-num">Wall (mm)</th>
+                            <th scope="col" class="is-num">Unit Price</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="is-selected" data-note="BB-104: Certified to 260 °C thermal shock delta; 6 units ready on shelf.">
+                            <td class="is-focused">BB-104</td>
+                            <td>Alembic Retort 500 mL</td>
+                            <td>24/40</td>
+                            <td class="is-num">2.4</td>
+                            <td class="is-num">$148.00</td>
+                          </tr>
+                          <tr data-note="BB-209: Siphon cycle calibrated to 11 minutes at 78 °C ethanol reflux.">
+                            <td>BB-209</td>
+                            <td>Soxhlet Extractor 250 mL</td>
+                            <td>45/50 &ndash; 24/40</td>
+                            <td class="is-num">2.8</td>
+                            <td class="is-num">$215.00</td>
+                          </tr>
+                          <tr data-note="BB-312: Removable GL14 hose barbs; pressure-tested to 1.8 bar.">
+                            <td>BB-312</td>
+                            <td>Graham Condenser 300 mm</td>
+                            <td>24/40</td>
+                            <td class="is-num">2.2</td>
+                            <td class="is-num">$112.00</td>
+                          </tr>
+                          <tr data-note="BB-418: Heavy-walled long-neck digestion flask for botanical nitrogen checks.">
+                            <td>BB-418</td>
+                            <td>Kjeldahl Flask 500 mL</td>
+                            <td>19/22</td>
+                            <td class="is-num">3.0</td>
+                            <td class="is-num">$64.00</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- TAB 2: Interactive Botanical Extraction Bench (Sliders, Progress, Internal Frame) -->
+              <section id="panel-extraction" class="jmetal-tabpanel" role="tabpanel" aria-labelledby="tab-extraction" hidden>
+                <div class="page-grid-2">
+                  <div class="page-stack">
+                    <h2 class="page-h2" style="margin:0;">Hydrosol Distillation Parameters</h2>
+
+                    <fieldset class="jmetal-fieldset">
+                      <legend>Thermal &amp; Flow Control</legend>
+                      <div class="page-stack">
+                        <div class="jmetal-slider-wrap">
+                          <div class="page-slider-head">
+                            <label for="slider-temp" class="jmetal-label" style="padding-top:0;">Mantle Temperature:</label>
+                            <span id="temp-readout" class="page-readout">94 &deg;C</span>
+                          </div>
+                          <input id="slider-temp" class="jmetal-slider" type="range" min="60" max="120" value="94" style="--jmetal-fill: 56%;">
+                          <div class="jmetal-slider__ticks" aria-hidden="true">
+                            <span>60</span><span>75</span><span>90</span><span>105</span><span>120</span>
+                          </div>
+                        </div>
+
+                        <div class="jmetal-slider-wrap">
+                          <div class="page-slider-head">
+                            <label for="slider-flow" class="jmetal-label" style="padding-top:0;">Condenser Cooling Flow:</label>
+                            <span id="flow-readout" class="page-readout">68%</span>
+                          </div>
+                          <input id="slider-flow" class="jmetal-slider" type="range" min="10" max="100" value="68" style="--jmetal-fill: 64%;">
+                          <div class="jmetal-slider__ticks" aria-hidden="true">
+                            <span>10%</span><span>40%</span><span>70%</span><span>100%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+
+                    <div>
+                      <div class="page-slider-head" style="margin-bottom:5px;">
+                        <span class="jmetal-label" style="padding-top:0;">Current Batch Yield (Coastal Rosemary #42):</span>
+                        <span id="yield-status" class="page-readout">74% complete</span>
+                      </div>
+                      <div class="jmetal-progress" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" id="yield-progress">
+                        <div class="jmetal-progress__bar" id="yield-bar" style="width:74%;"></div>
+                        <span class="jmetal-progress__text" id="yield-label">74% (370 / 500 mL)</span>
+                      </div>
+                    </div>
+
+                    <div class="jmetal-btn-row jmetal-btn-row--start jmetal-btn-row--compact">
+                      <button type="button" class="jmetal-btn jmetal-btn--default" id="btn-step-batch">Advance Cycle</button>
+                      <button type="button" class="jmetal-btn" id="btn-reset-batch"><span class="jmetal-mnemonic">R</span>eset</button>
+                    </div>
+                  </div>
+
+                  <!-- Active JInternalFrame inside Tab -->
+                  <section class="jmetal-iframe" aria-labelledby="batch-notes-title">
+                    <div class="jmetal-titlebar">
+                      <span class="jmetal-titlebar__icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" fill="#ffffff" stroke="#666699"/><rect x="2" y="2" width="10" height="2.5" fill="#9999cc"/></svg>
+                      </span>
+                      <h3 id="batch-notes-title" class="jmetal-titlebar__title">Botanical Lots</h3>
+                      <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+                    </div>
+                    <div class="jmetal-iframe__body">
+                      <p class="page-p">Select a lot to inspect distillation profile:</p>
+                      <ul class="jmetal-list" role="listbox" aria-label="Active Botanical Lots" id="lot-list">
+                        <li><button type="button" class="jmetal-list__item" role="option" aria-selected="true" data-temp="94" data-flow="68" data-yield="74"><span>Coastal Rosemary</span><span>94 &deg;C</span></button></li>
+                        <li><button type="button" class="jmetal-list__item" role="option" aria-selected="false" data-temp="88" data-flow="82" data-yield="52"><span>Santa Cruz Lavender</span><span>88 &deg;C</span></button></li>
+                        <li><button type="button" class="jmetal-list__item" role="option" aria-selected="false" data-temp="102" data-flow="60" data-yield="90"><span>California Bay Laurel</span><span>102 &deg;C</span></button></li>
+                      </ul>
+                    </div>
+                  </section>
+                </div>
+              </section>
+
+              <!-- TAB 3: Custom Glassblowing Order Form (Required fields, Option groups, Inline errors) -->
+              <section id="panel-order" class="jmetal-tabpanel" role="tabpanel" aria-labelledby="tab-order" hidden>
+                <h2 class="page-h2">Custom Glassware &amp; Assay Request</h2>
+                <!-- Content Pattern (e): Required legend -->
+                <p class="jmetal-required-legend">Fields marked with <span class="jmetal-req" aria-hidden="true">*</span> are required.</p>
+
+                <form id="commission-form" class="jmetal-form-grid" novalidate>
+                  <div class="jmetal-field-row">
+                    <label for="req-name" class="jmetal-label"><span class="jmetal-mnemonic">R</span>esearcher Name: <span class="jmetal-req" aria-hidden="true">*</span></label>
+                    <div class="jmetal-field-ctrl">
+                      <input id="req-name" name="name" type="text" class="jmetal-input" required autocomplete="name" placeholder="Dr. Clara Okafor" aria-describedby="err-name">
+                      <p id="err-name" class="jmetal-error" hidden>Enter a researcher or studio contact name before submitting.</p>
+                    </div>
+                  </div>
+
+                  <div class="jmetal-field-row">
+                    <label for="req-email" class="jmetal-label"><span class="jmetal-mnemonic">E</span>mail Address: <span class="jmetal-req" aria-hidden="true">*</span></label>
+                    <div class="jmetal-field-ctrl">
+                      <input id="req-email" name="email" type="email" class="jmetal-input" required autocomplete="email" placeholder="clara@botanical-bench.org" aria-describedby="err-email">
+                      <p id="err-email" class="jmetal-error" hidden>Enter a valid email address so we can send CAD drawings and quotes.</p>
+                    </div>
+                  </div>
+
+                  <div class="jmetal-field-row">
+                    <label for="req-vessel" class="jmetal-label">Apparatus <span class="jmetal-mnemonic">T</span>ype:</label>
+                    <div class="jmetal-field-ctrl">
+                      <select id="req-vessel" name="vessel" class="jmetal-select">
+                        <option value="alembic">500 mL Swan-Neck Alembic Retort</option>
+                        <option value="soxhlet">Soxhlet Botanical Extractor (250 mL)</option>
+                        <option value="graham">Coiled Graham Condenser (300 mm)</option>
+                        <option value="custom">Custom Drawing / Manifold Repair</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="jmetal-field-row">
+                    <label for="req-joint" class="jmetal-label"><span class="jmetal-mnemonic">J</span>oint Taper Size:</label>
+                    <div class="jmetal-field-ctrl">
+                      <div class="jmetal-combobox">
+                        <input id="req-joint" name="joint" type="text" class="jmetal-input" list="joint-sizes" value="24/40 Standard Taper">
+                        <button type="button" class="jmetal-combobox__btn" id="cycle-joint" aria-label="Cycle standard joint sizes">&#9660;</button>
+                      </div>
+                      <datalist id="joint-sizes">
+                        <option value="14/20 Microscale"></option>
+                        <option value="19/22 Medium Taper"></option>
+                        <option value="24/40 Standard Taper"></option>
+                        <option value="45/50 Soxhlet Top"></option>
+                      </datalist>
+                    </div>
+                  </div>
+
+                  <div class="jmetal-field-row">
+                    <label for="req-date" class="jmetal-label">Target <span class="jmetal-mnemonic">D</span>elivery Date:</label>
+                    <div class="jmetal-field-ctrl">
+                      <div class="page-inline-pair">
+                        <input id="req-date" name="date" type="date" class="jmetal-input" value="2026-12-10">
+                        <input id="req-ref" name="ref" type="text" class="jmetal-input jmetal-input--readonly" readonly value="Kiln Batch: SC-99B" aria-label="Assigned Kiln Batch">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Content Pattern (f): Option Groups with enforced 11px inter-group gap -->
+                  <div class="jmetal-field-row">
+                    <span class="jmetal-label" id="grp-finish-label">Glass <span class="jmetal-mnemonic">F</span>inish Options:</span>
+                    <div class="jmetal-field-ctrl">
+                      <div class="jmetal-option-group" role="group" aria-labelledby="grp-finish-label">
+                        <label class="jmetal-check"><input type="checkbox" name="finish" value="anneal" checked><span>Polariscope Strain Certificate</span></label>
+                        <label class="jmetal-check"><input type="checkbox" name="finish" value="amber"><span>Amber UV-Shielded Coating</span></label>
+                        <label class="jmetal-check"><input type="checkbox" name="finish" value="ptfe"><span>PTFE Grease-Free Joint Sleeves</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="jmetal-field-row">
+                    <span class="jmetal-label" id="grp-pickup-label">Fulfillment <span class="jmetal-mnemonic">M</span>ethod:</span>
+                    <div class="jmetal-field-ctrl">
+                      <div class="jmetal-option-group" role="radiogroup" aria-labelledby="grp-pickup-label">
+                        <label class="jmetal-radio"><input type="radio" name="fulfillment" value="pickup" checked><span>Santa Clara Bench Pickup</span></label>
+                        <label class="jmetal-radio"><input type="radio" name="fulfillment" value="crate"><span>Double-Boxed Foam Courier</span></label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="jmetal-field-row">
+                    <label for="req-notes" class="jmetal-label">Specification <span class="jmetal-mnemonic">N</span>otes:</label>
+                    <div class="jmetal-field-ctrl">
+                      <textarea id="req-notes" name="notes" class="jmetal-input" placeholder="Include neck length, side-arm angle, or botanical solvent details..."></textarea>
+                    </div>
+                  </div>
+
+                  <!-- Right-aligned command button row: default button leftmost (Ch. 8) -->
+                  <div class="jmetal-btn-row">
+                    <button type="submit" class="jmetal-btn jmetal-btn--default">Submit Request</button>
+                    <button type="reset" class="jmetal-btn">Reset</button>
+                    <button type="button" class="jmetal-btn" data-alert="info"><span class="jmetal-mnemonic">H</span>elp</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- TAB 4: Studio & Contact Block (Content Pattern d) -->
+              <section id="panel-contact" class="jmetal-tabpanel" role="tabpanel" aria-labelledby="tab-contact" hidden>
+                <div class="page-grid-2">
+                  <div>
+                    <h2 class="page-h2">Visit the Glassblowing Bench</h2>
+                    <p class="page-p">
+                      Walk-in repairs for chipped 24/40 joints and cracked condensers are accepted Tuesday through Friday mornings. Please purge and triple-rinse all botanical glassware before drop-off.
+                    </p>
+                    <!-- Content Pattern (d): Semantic <address> with full selectable tel:/mailto: -->
+                    <address class="jmetal-address">
+                      <span class="jmetal-address__name">Bluebell Glassware &amp; Botanical Lab</span>
+                      <span>1480 Martin Avenue, Suite B</span>
+                      <span>Santa Clara, CA 95050</span>
+                      <span>Phone: <a class="jmetal-address__link" href="tel:+14085550194">+1 (408) 555-0194</a></span>
+                      <span>Email: <a class="jmetal-address__link" href="mailto:bench@bluebellglasslab.example">bench@bluebellglasslab.example</a></span>
+                    </address>
+                  </div>
+
+                  <div class="jmetal-panel">
+                    <h3 class="page-h3" style="margin-top:0;">Calibration &amp; Quality Standards</h3>
+                    <dl class="jmetal-kv">
+                      <div class="jmetal-kv__row">
+                        <dt class="jmetal-kv__key">Glass Spec:</dt>
+                        <dd class="jmetal-kv__val">ASTM E438 Type I, Class A</dd>
+                      </div>
+                      <div class="jmetal-kv__row">
+                        <dt class="jmetal-kv__key">Strain Check:</dt>
+                        <dd class="jmetal-kv__val">Crossed-polarizer optical bench</dd>
+                      </div>
+                      <div class="jmetal-kv__row">
+                        <dt class="jmetal-kv__key">Assay Method:</dt>
+                        <dd class="jmetal-kv__val">FID / GC-MS botanical sweep</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
+
+        <!-- Status Bar Footer -->
+        <footer class="jmetal-footer">
+          <div class="jmetal-statusbar">
+            <span class="jmetal-statusbar__cell" id="status-msg">Ready &mdash; BB-104 selected (Certified to 260 &deg;C thermal shock delta).</span>
+            <span class="jmetal-statusbar__cell">DefaultMetalTheme &middot; Flush 3D</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOptionPane Warning Alert Dialog (<dialog>) -->
+  <dialog id="dialog-warn" class="jmetal-dialog" aria-labelledby="warn-title">
+    <div class="jmetal-titlebar">
+      <span class="jmetal-titlebar__title" id="warn-title">Bluebell Lab Bench: Warning</span>
+      <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+    </div>
+    <div class="jmetal-dialog__body">
+      <div class="jmetal-alert">
+        <span class="jmetal-alert__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34">
+            <polygon points="17,2 32,30 2,30" fill="#d8b838" stroke="#666666" stroke-width="1.6"/>
+            <polygon points="17,5 29.5,28 4.5,28" fill="none" stroke="#ffffff" stroke-width="1"/>
+            <rect x="15.5" y="11" width="3" height="10" fill="#000000"/>
+            <rect x="15.5" y="23.5" width="3" height="3" fill="#000000"/>
+          </svg>
+        </span>
+        <div>
+          <p class="jmetal-alert__heading">Discard Unsaved Specification?</p>
+          <p class="jmetal-alert__msg">You have active parameters on the bench. Closing this workspace will clear unsaved custom glassware entries.</p>
+        </div>
+      </div>
+      <!-- Unsafe action ("Discard") is NOT default button per Ch. 8 Fig. 81 -->
+      <form method="dialog" class="jmetal-btn-row">
+        <button type="submit" value="stay" class="jmetal-btn jmetal-btn--default">Keep Working</button>
+        <button type="submit" value="discard" class="jmetal-btn"><span class="jmetal-mnemonic">D</span>iscard</button>
+        <button type="submit" value="cancel" class="jmetal-btn">Cancel</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- JOptionPane Info Alert Dialog (<dialog>) -->
+  <dialog id="dialog-info" class="jmetal-dialog" aria-labelledby="info-title">
+    <div class="jmetal-titlebar">
+      <span class="jmetal-titlebar__title" id="info-title">Bluebell Lab Bench: Info</span>
+      <span class="jmetal-titlebar__bumps" aria-hidden="true"></span>
+    </div>
+    <div class="jmetal-dialog__body">
+      <div class="jmetal-alert">
+        <span class="jmetal-alert__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34">
+            <circle cx="17" cy="17" r="14.5" fill="#9999cc" stroke="#666699" stroke-width="1.6"/>
+            <circle cx="17" cy="17" r="13" fill="none" stroke="#ffffff" stroke-width="1"/>
+            <circle cx="17" cy="10.5" r="2" fill="#000000"/>
+            <rect x="15.5" y="14.5" width="3" height="11" fill="#000000"/>
+          </svg>
+        </span>
+        <div>
+          <p class="jmetal-alert__heading" id="info-heading">About Bluebell Glassware &amp; Botanical Lab</p>
+          <p class="jmetal-alert__msg" id="info-body">Scientific glassblowing bench and botanical hydrosol laboratory in Santa Clara, California. Interface inspired by the 1999 Java Look and Feel "Metal" guidelines.</p>
+        </div>
+      </div>
+      <form method="dialog" class="jmetal-btn-row">
+        <button type="submit" value="close" class="jmetal-btn jmetal-btn--default">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const statusMsg = document.getElementById("status-msg");
+      const setStatus = (text) => { if (statusMsg) statusMsg.textContent = text; };
+
+      // 1. Tabs (JTabbedPane)
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      const mobileLinks = Array.from(document.querySelectorAll(".jmetal-mobilenav__link"));
+
+      function activateTab(tabId) {
+        tabs.forEach((t) => {
+          const on = t.id === tabId;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach((p) => {
+          p.hidden = p.getAttribute("aria-labelledby") !== tabId;
+        });
+        mobileLinks.forEach((a) => {
+          if (a.dataset.tabJump === tabId) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      }
+
+      tabs.forEach((t, idx) => {
+        t.addEventListener("click", () => {
+          activateTab(t.id);
+          setStatus("Viewing pane: " + t.textContent.trim());
+        });
+        t.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); const n = tabs[(idx + 1) % tabs.length]; activateTab(n.id); n.focus(); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); const n = tabs[(idx - 1 + tabs.length) % tabs.length]; activateTab(n.id); n.focus(); }
+        });
+      });
+
+      document.querySelectorAll("[data-tab-jump]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (el.tagName === "A") e.preventDefault();
+          activateTab(el.dataset.tabJump);
+          closeAllMenus();
+          if (el.dataset.rowFocus !== undefined) {
+            selectTableRow(Number(el.dataset.rowFocus));
+          }
+          if (el.classList.contains("jmetal-tree__row")) {
+            document.querySelectorAll(".jmetal-tree__row").forEach((r) => r.removeAttribute("aria-current"));
+            el.setAttribute("aria-current", "true");
+          }
+        });
+      });
+
+      // 2. Sticky Drop-down Menus (Ch. 9)
+      const triggers = Array.from(document.querySelectorAll(".jmetal-menu-trigger"));
+      function closeAllMenus() {
+        triggers.forEach((btn) => {
+          btn.setAttribute("aria-expanded", "false");
+          const m = document.getElementById(btn.dataset.menu);
+          if (m) m.hidden = true;
+        });
+      }
+      triggers.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const m = document.getElementById(btn.dataset.menu);
+          const wasOpen = btn.getAttribute("aria-expanded") === "true";
+          closeAllMenus();
+          if (!wasOpen && m) {
+            btn.setAttribute("aria-expanded", "true");
+            m.hidden = false;
+          }
+        });
+      });
+      document.addEventListener("click", closeAllMenus);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllMenus(); });
+
+      // 3. Theme Switching (DefaultMetalTheme Steel, Fig. 25 Emerald, Fig. 26 High Contrast)
+      const themeBtns = Array.from(document.querySelectorAll(".jmetal-toolbtn--toggle[data-set-theme]"));
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const theme = btn.dataset.setTheme;
+          if (theme === "default") document.documentElement.removeAttribute("data-theme");
+          else document.documentElement.setAttribute("data-theme", theme);
+          themeBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.setTheme === theme ? "true" : "false"));
+          setStatus("Active Metal theme: " + theme);
+          closeAllMenus();
+        });
+      });
+
+      // 4. Tree View Expand / Collapse & Custom Metal Scrollbar Sync
+      document.querySelectorAll("[data-tree-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ul = document.getElementById(btn.dataset.treeToggle);
+          const li = btn.closest("li");
+          const turner = btn.querySelector(".jmetal-tree__turner");
+          if (!ul) return;
+          const nextHidden = !ul.hidden;
+          ul.hidden = nextHidden;
+          if (li) li.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+          if (turner) turner.textContent = nextHidden ? "+" : "-";
+        });
+      });
+
+      const treeView = document.getElementById("tree-scroll-view");
+      const treeThumb = document.getElementById("tree-thumb");
+      function syncThumb() {
+        if (!treeView || !treeThumb) return;
+        const maxScroll = Math.max(1, treeView.scrollHeight - treeView.clientHeight);
+        const pct = (treeView.scrollTop / maxScroll) * 56;
+        treeThumb.style.top = pct + "%";
+      }
+      if (treeView) treeView.addEventListener("scroll", syncThumb);
+      document.querySelectorAll("[data-scroll-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.scrollTarget);
+          if (target) { target.scrollTop += Number(btn.dataset.scrollDelta || 0); syncThumb(); }
+        });
+      });
+
+      // 5. Split Pane One-Touch Zoom Buttons
+      const splitEl = document.getElementById("main-split");
+      const colBtn = document.getElementById("split-collapse");
+      const expBtn = document.getElementById("split-expand");
+      if (colBtn && expBtn && splitEl) {
+        colBtn.addEventListener("click", () => { splitEl.style.gridTemplateColumns = "0px 10px minmax(0, 1fr)"; setStatus("Explorer pane collapsed."); });
+        expBtn.addEventListener("click", () => { splitEl.style.gridTemplateColumns = ""; setStatus("Explorer pane restored."); });
+      }
+
+      // 6. JTable Row Selection
+      const tableRows = Array.from(document.querySelectorAll("#inventory-table tbody tr"));
+      function selectTableRow(index) {
+        tableRows.forEach((tr, i) => {
+          tr.classList.toggle("is-selected", i === index);
+          const firstCell = tr.querySelector("td");
+          if (firstCell) firstCell.classList.toggle("is-focused", i === index);
+        });
+        if (tableRows[index]) setStatus(tableRows[index].dataset.note || "Row selected.");
+      }
+      tableRows.forEach((tr, i) => tr.addEventListener("click", () => selectTableRow(i)));
+
+      // 7. Sliders, Progress Bar & Botanical Lot List
+      const sTemp = document.getElementById("slider-temp");
+      const sFlow = document.getElementById("slider-flow");
+      const tOut = document.getElementById("temp-readout");
+      const fOut = document.getElementById("flow-readout");
+      const yBar = document.getElementById("yield-bar");
+      const yLbl = document.getElementById("yield-label");
+      const yStat = document.getElementById("yield-status");
+      const yProg = document.getElementById("yield-progress");
+      let yieldPct = 74;
+
+      function updateSliderFill(el) {
+        const min = Number(el.min), max = Number(el.max), val = Number(el.value);
+        el.style.setProperty("--jmetal-fill", (((val - min) / (max - min)) * 100).toFixed(1) + "%");
+      }
+      function renderYield() {
+        const ml = Math.round(yieldPct * 5);
+        yBar.style.width = yieldPct + "%";
+        yLbl.textContent = yieldPct + "% (" + ml + " / 500 mL)";
+        yStat.textContent = yieldPct + "% complete";
+        yProg.setAttribute("aria-valuenow", String(yieldPct));
+      }
+      if (sTemp) sTemp.addEventListener("input", () => { tOut.textContent = sTemp.value + " \u00b0C"; updateSliderFill(sTemp); });
+      if (sFlow) sFlow.addEventListener("input", () => { fOut.textContent = sFlow.value + "%"; updateSliderFill(sFlow); });
+
+      document.getElementById("btn-step-batch")?.addEventListener("click", () => {
+        yieldPct = Math.min(100, yieldPct + 8);
+        renderYield();
+        setStatus("Distillation cycle advanced to " + yieldPct + "%.");
+      });
+      document.getElementById("btn-reset-batch")?.addEventListener("click", () => {
+        yieldPct = 20;
+        renderYield();
+        setStatus("Distillation batch counter reset to 20%.");
+      });
+
+      const lotBtns = Array.from(document.querySelectorAll("#lot-list .jmetal-list__item"));
+      lotBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lotBtns.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+          sTemp.value = btn.dataset.temp; updateSliderFill(sTemp); tOut.textContent = sTemp.value + " \u00b0C";
+          sFlow.value = btn.dataset.flow; updateSliderFill(sFlow); fOut.textContent = sFlow.value + "%";
+          yieldPct = Number(btn.dataset.yield); renderYield();
+          setStatus("Loaded lot profile: " + btn.firstElementChild.textContent);
+        });
+      });
+
+      // 8. Editable Combo Box Cycle + Form Validation with aria-invalid / aria-describedby
+      const joints = ["14/20 Microscale", "19/22 Medium Taper", "24/40 Standard Taper", "45/50 Soxhlet Top"];
+      let jointIdx = 2;
+      document.getElementById("cycle-joint")?.addEventListener("click", () => {
+        jointIdx = (jointIdx + 1) % joints.length;
+        const inp = document.getElementById("req-joint");
+        if (inp) inp.value = joints[jointIdx];
+      });
+
+      const form = document.getElementById("commission-form");
+      const fName = document.getElementById("req-name");
+      const fEmail = document.getElementById("req-email");
+      const eName = document.getElementById("err-name");
+      const eEmail = document.getElementById("err-email");
+
+      function clearErrors() {
+        [fName, fEmail].forEach((f) => f && f.removeAttribute("aria-invalid"));
+        [eName, eEmail].forEach((e) => { if (e) e.hidden = true; });
+      }
+
+      if (form) {
+        form.addEventListener("reset", () => {
+          clearErrors();
+          setStatus("Order form reset to default bench values.");
+        });
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          clearErrors();
+          let firstBad = null;
+          if (!fName.value.trim()) {
+            fName.setAttribute("aria-invalid", "true");
+            eName.hidden = false;
+            firstBad = fName;
+          }
+          if (!fEmail.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim())) {
+            fEmail.setAttribute("aria-invalid", "true");
+            eEmail.hidden = false;
+            if (!firstBad) firstBad = fEmail;
+          }
+          if (firstBad) {
+            firstBad.focus();
+            setStatus("Error: Complete all required commission fields.");
+            return;
+          }
+          document.getElementById("info-heading").textContent = "Commission Logged (Batch SC-99B)";
+          document.getElementById("info-body").textContent =
+            "Thank you, " + fName.value.trim() + ". Your borosilicate quote and CAD check will be sent to " + fEmail.value.trim() + ".";
+          document.getElementById("dialog-info").showModal();
+          setStatus("Commission request queued for " + fName.value.trim() + ".");
+        });
+      }
+
+      // 9. JOptionPane Alert Dialogs
+      const dlgWarn = document.getElementById("dialog-warn");
+      const dlgInfo = document.getElementById("dialog-info");
+      document.querySelectorAll('[data-alert="warn"]').forEach((b) => {
+        b.addEventListener("click", () => { closeAllMenus(); dlgWarn.showModal(); });
+      });
+      document.querySelectorAll('[data-alert="info"]').forEach((b) => {
+        b.addEventListener("click", () => {
+          closeAllMenus();
+          document.getElementById("info-heading").textContent = "About Bluebell Glassware & Botanical Lab";
+          document.getElementById("info-body").textContent =
+            "Scientific glassblowing bench and botanical hydrosol laboratory in Santa Clara, California. Interface inspired by the 1999 Java Look and Feel \"Metal\" guidelines.";
+          dlgInfo.showModal();
+        });
+      });
+      dlgWarn?.addEventListener("close", () => {
+        if (dlgWarn.returnValue === "discard" && form) {
+          form.reset();
+          setStatus("Unsaved custom glassware parameters discarded.");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

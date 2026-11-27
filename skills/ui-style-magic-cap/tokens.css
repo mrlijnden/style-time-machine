@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Magic Cap (General Magic, 1995) — design tokens
+   Derived from "Magic Cap Concepts" (General Magic, September 1995) and
+   sampled from its 2-bit (4-shade) grayscale UI plates.
+   Inspired by Magic Cap; not affiliated with or endorsed by General Magic.
+   Default: Crisp 4-shade monochrome grayscale (#FFFFFF, #CCCCCC, #AAAAAA, #555555, #000000).
+   Optional: Set data-theme="envoy" on <html> for passive-matrix LCD tint.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@500;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- 2-bit 4-shade monochrome grayscale palette [S/O] (Graphics.html, plates 1-5) ---- */
+  --mcap-white: #ffffff;          /* [S/O] card face, name bar, button face, window interior */
+  --mcap-scene: #cccccc;          /* [O] room/scene wall backdrop (Storeroom, Hallway, Desk) */
+  --mcap-gray-light: #aaaaaa;     /* [S/O] 2-bit light gray: chrome bevels, slider track, control bar */
+  --mcap-gray-dark: #555555;      /* [S/O] 2-bit dark gray: drop shadows, deep bevels, active mode, STOP */
+  --mcap-black: #000000;          /* [S/O] primary ink, crisp 1-2px outlines, inverted selection */
+
+  /* ---- Semantic surface & ink aliases ---- */
+  --mcap-mat: #d8d8d8;            /* [A] outer page mat behind the communicator viewport */
+  --mcap-surface: var(--mcap-white);
+  --mcap-chrome: var(--mcap-scene);
+  --mcap-bevel-light: var(--mcap-white);
+  --mcap-bevel-mid: var(--mcap-gray-light);
+  --mcap-bevel-dark: var(--mcap-gray-dark);
+  --mcap-ink: var(--mcap-black);
+  --mcap-ink-muted: var(--mcap-gray-dark); /* 7.46:1 contrast on #ffffff (WCAG AAA) */
+  --mcap-ink-inverse: var(--mcap-white);
+  --mcap-select-bg: var(--mcap-black);
+  --mcap-select-ink: var(--mcap-white);
+  --mcap-rule: var(--mcap-gray-light);
+  --mcap-error-bg: var(--mcap-white);
+  --mcap-error-ink: var(--mcap-black);
+
+  /* ---- 50% checkerboard dither pattern [O] (plate 1, Concepts39/43/45) ---- */
+  --mcap-stipple: repeating-conic-gradient(
+      var(--mcap-gray-light) 0% 25%,
+      var(--mcap-white) 0% 50%
+    )
+    0 0 / 4px 4px;
+
+  /* ---- Typography [O]->[A] (Magic Serif UI + compact Sans tabs + Mono data) ---- */
+  --mcap-font-serif: "PT Serif", Georgia, "Times New Roman", serif;
+  --mcap-font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mcap-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --mcap-text-xs: 12px;           /* alphabet tabs, tiny stamps, STOP badge */
+  --mcap-text-s: 13.5px;          /* action tile captions, metadata, form hints */
+  --mcap-text-m: 15px;            /* body copy, buttons, inputs, prices (body size) */
+  --mcap-text-l: 18px;            /* scene & window titles, card headings */
+  --mcap-text-hero: clamp(22px, 3.5vw, 28px);
+  --mcap-line: 1.42;
+
+  /* ---- Layout, borders & shadows [S/O]->[A] (480x320 native -> 680px web frame) ---- */
+  --mcap-device-w: 680px;         /* [A] 480px communicator scaled ~1.4x for modern readability */
+  --mcap-namebar-h: 36px;         /* [O]->[A] top Name Bar height */
+  --mcap-controlbar-h: 52px;      /* [O]->[A] bottom 7-gadget Control Bar height */
+  --mcap-actionbar-w: 80px;       /* [O]->[A] right-edge vertical action button strip */
+  --mcap-border-1: 1px solid var(--mcap-ink);
+  --mcap-border-2: 2px solid var(--mcap-ink);
+  --mcap-radius-card: 10px;       /* [O] rounded Rolodex Name Card corners (plate 5) */
+  --mcap-radius-btn: 3px;         /* [O] crisp beveled command button corners */
+  --mcap-radius-tab: 4px;         /* [O] slanted/stepped Rolodex index tabs */
+  --mcap-shadow-card: 3px 3px 0 var(--mcap-bevel-dark);
+  --mcap-shadow-window: 4px 4px 0 var(--mcap-bevel-dark);
+  --mcap-shadow-btn: 2px 2px 0 var(--mcap-ink);
+
+  /* ---- Spacing ---- */
+  --mcap-space-xs: 4px;
+  --mcap-space-s: 8px;
+  --mcap-space-m: 12px;
+  --mcap-space-l: 16px;
+  --mcap-field-gap: 12px;
+  --mcap-group-gap: 18px;         /* enforced separation after radio/checkbox groups */
+}
+
+/* ---------- Optional Passive-Matrix LCD Theme (Sony Magic Link / Motorola Envoy) ---------- */
+[data-theme="envoy"] {
+  --mcap-mat: #9ea496;
+  --mcap-white: #e5eadb;
+  --mcap-scene: #bcc4b0;
+  --mcap-gray-light: #9ea693;
+  --mcap-gray-dark: #4b5245;
+  --mcap-black: #121610;
+}

@@ -1,0 +1,136 @@
+/*
+ * 2007 Microsoft Office "Fluent" UI (Luna-Office blue colour scheme) design tokens
+ * Built from "2007 Microsoft Office System User Interface Design Guidelines" (Microsoft, 2006).
+ * stated   = the guide gives the number (pages in SOURCES.md)
+ * observed = pixel-sampled from the 1:1 screenshots embedded in the guide PDF
+ * adapted  = changed for the web (contrast, focus, responsive)
+ *
+ * Prefix: --fluent-
+ */
+@import url("https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Caladea:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 1. Type ---------- */
+  --fluent-font-ui: "Segoe UI", "Open Sans", Tahoma, "Noto Sans", sans-serif;     /* Segoe UI 9 pt chrome font; Open Sans = closest free sibling */
+  --fluent-font-body: Calibri, Carlito, "Segoe UI", "Open Sans", sans-serif;       /* Office theme body font; Carlito is metric-compatible */
+  --fluent-font-head: Cambria, Caladea, Georgia, serif;                            /* Office theme heading font; Caladea is metric-compatible */
+  --fluent-size-ui: 12px;        /* 9 pt chrome text: tabs, groups, menus (observed) */
+  --fluent-size-ui-small: 11px;  /* group labels, status bar (observed) */
+  --fluent-size-body: 15px;      /* Calibri 11 pt document text = 14.67px */
+  --fluent-size-h1: 35px;        /* Word 2007 "Title" style, Cambria 26 pt */
+  --fluent-size-h2: 19px;        /* "Heading 1", Cambria 14 pt bold */
+  --fluent-size-h3: 17px;        /* "Heading 2", Cambria/Calibri 13 pt bold */
+  --fluent-line: 1.15;           /* Word 2007 default line spacing */
+
+  /* ---------- 2. Text colours ---------- */
+  --fluent-text: #000000;
+  --fluent-text-ui: #15428b;        /* tab names, menu/QAT glyph ink (observed, dark navy) */
+  --fluent-text-menu: #00156e;      /* menu items and menu headings (observed p. 52 figure) */
+  --fluent-text-group: #2e5c9a;     /* group labels + application name (observed #3e6aaa, darkened to 4.6:1 — adapted) */
+  --fluent-text-docname: #4d5560;   /* document name in title bar: monochrome (stated p. 65) — darkened from #696f79 for contrast */
+  --fluent-text-disabled: #8d8d8d;
+  --fluent-text-heading: #365f91;   /* Office theme "Heading 1" ink */
+  --fluent-text-title: #17365d;     /* Office theme "Title" ink (Text 2, darker 25%) */
+  --fluent-link: #0b4fb3;           /* adapted: Office "Hyperlink" #0000ff toned to the blue family */
+  --fluent-error: #c00000;          /* Office "Dark Red" standard colour */
+
+  /* ---------- 3. Office 2007 theme colours (document content) ---------- */
+  --fluent-theme-text2: #1f497d;
+  --fluent-theme-bg2: #eeece1;
+  --fluent-accent1: #4f81bd;
+  --fluent-accent1-text: #2f5f9e;   /* adapted: accent 1 darkened for heading/subtitle text on white (4.0:1 → 6.5:1) */
+  --fluent-accent1-light: #dbe5f1;  /* accent 1, lighter 80% */
+  --fluent-accent1-band: #d3dfee;
+  --fluent-accent2: #c0504d;
+  --fluent-accent3: #9bbb59;
+  --fluent-accent4: #8064a2;
+  --fluent-accent5: #4bacc6;
+  --fluent-accent6: #f79646;
+
+  /* ---------- 4. Application frame ---------- */
+  --fluent-frame: #3b5a82;          /* dark outer line of the restored window (stated p. 64, colour observed) */
+  --fluent-titlebar: linear-gradient(#e3ebf6 0%, #dae9fd 8%, #d4e5fa 30%, #cddff6 45%, #d4e6fe 60%, #dce9fa 80%, #e1f0ff 100%); /* observed, "beveled" (stated p. 63) */
+  --fluent-titlebar-line: #9ebfdb;  /* border at base of title bar (stated p. 64) */
+  --fluent-tabstrip: #bfdbff;       /* flat tab background, no gradient (stated p. 65; colour observed) */
+  --fluent-workspace: linear-gradient(#a0bfe9 0%, #8fb0db 30%, #7b9dcb 52%, #547cb0 72%, #5a85bc 86%, #6590cb 100%); /* observed p. 9 figure */
+
+  /* ---------- 5. Ribbon ---------- */
+  --fluent-ribbon-border: #8db2e3;  /* observed */
+  --fluent-ribbon-bg: linear-gradient(#dbe6f4 0%, #cfddef 28%, #c9d9ed 50%, #d4e3f2 78%, #e7f2ff 100%); /* beveled (stated p. 69), observed */
+  --fluent-group-border-dark: #9ebfdb;  /* carved: dark line (stated p. 71; colour observed) */
+  --fluent-group-border-light: #f1f7fd; /* carved: light line */
+  --fluent-group-hover-bg: linear-gradient(#e8f0fa 0%, #dce8f6 45%, #d7e5f5 60%, #eef6ff 100%);
+  --fluent-group-label-bg: #c1d8f1;     /* flat label strip (stated pp. 72–73; colour observed) */
+  --fluent-group-label-hover: #c9def5;
+  --fluent-selected-tab: linear-gradient(#ffffff 0%, #f3f7fd 30%, #e4edf9 100%);
+  --fluent-launcher-ink: #668bb4;       /* dialog box launcher glyph (observed) */
+
+  /* ---------- 6. Orange interaction states ---------- */
+  --fluent-hover-border: #dbce99;       /* observed p. 117 figure */
+  --fluent-hover-bg: linear-gradient(#fffdeb 0%, #fff6cc 40%, #ffe590 41%, #ffd54f 75%, #ffe69a 100%);
+  --fluent-pressed-border: #c2a26e;
+  --fluent-pressed-bg: linear-gradient(#f8c98a 0%, #f7b766 40%, #f59f2f 41%, #f28d1b 75%, #fcbf63 100%);
+  --fluent-checked-border: #c2a26e;
+  --fluent-checked-bg: linear-gradient(#fde6be 0%, #fcd391 40%, #fbc26a 41%, #fbb846 75%, #fdd88a 100%);
+  --fluent-checked-hover-bg: linear-gradient(#fbd7a8 0%, #f9c37e 40%, #f7b04b 41%, #f5a33c 75%, #fbcf80 100%);
+
+  /* ---------- 7. Application button ---------- */
+  --fluent-appbtn-size: 36px;           /* stated p. 55 */
+  --fluent-appbtn-bg: radial-gradient(circle at 50% 30%, #ffffff 0%, #f3f6fa 35%, #d9e0e6 52%, #e3e8ec 60%, #fbfbfb 85%, #ffffff 100%);
+  --fluent-appbtn-hover: radial-gradient(circle at 50% 28%, #ffffe6 0%, #fcf4c5 30%, #fde27a 48%, #fdd03f 55%, #fbe32b 75%, #fffb99 100%);
+  --fluent-appbtn-pressed: radial-gradient(circle at 50% 28%, #fffcda 0%, #ead6b5 30%, #e1bd69 48%, #dd9413 55%, #ea8e21 75%, #ffc36e 100%);
+  --fluent-appbtn-ring: #6e717a;
+
+  /* ---------- 8. Menus, ScreenTips, galleries ---------- */
+  --fluent-menu-bg: #fafafa;            /* observed */
+  --fluent-menu-icon-col: #e9eeee;      /* observed icon gutter */
+  --fluent-menu-border: #868686;        /* observed */
+  --fluent-menu-sep: #c5c5c5;           /* observed */
+  --fluent-menu-heading: #dde7ee;       /* gallery/menu category strip (observed) */
+  --fluent-appmenu-frame: linear-gradient(#d1e0f5, #b6c8e0);
+  --fluent-appmenu-right: #e8eaed;      /* recent documents pane (observed) */
+  --fluent-tip-bg: linear-gradient(#ffffff 0%, #e4ecf7 55%, #c9d9ef 100%); /* observed p. 117 */
+  --fluent-tip-border: #767676;         /* observed */
+  --fluent-tip-ink: #4c4c4c;            /* observed */
+  --fluent-tip-width: 210px;            /* stated p. 117 */
+  --fluent-tip-width-image: 318px;      /* stated p. 117 */
+
+  /* ---------- 9. Fields & small controls ---------- */
+  --fluent-field-border: #abc1de;       /* combo/spinner/checkbox outline (observed) */
+  --fluent-field-bg: #eaf2fb;           /* combo at rest inside the Ribbon (observed) */
+  --fluent-field-bg-active: #ffffff;
+  --fluent-check-inner: #a2acb9;
+  --fluent-check-ink: #4a6b96;
+
+  /* ---------- 10. Status bar & scrollbars ---------- */
+  --fluent-status-left: linear-gradient(#e2edfd 0%, #cddcf3 45%, #c1d5f3 50%, #cbddf8 85%, #d6e6fe 100%);
+  --fluent-status-right: linear-gradient(#c6dcf8 0%, #b5cef2 45%, #a3bfe9 50%, #a1bde7 85%, #b6cdef 100%); /* observed darker half, lightened slightly for text contrast */
+  --fluent-status-ink: #15428b;
+  --fluent-scroll-track: linear-gradient(90deg, #e3eef9 0%, #eff5fb 40%, #f6faff 100%);
+  --fluent-scroll-thumb: linear-gradient(90deg, #ddebf9 0%, #c9dcf3 50%, #b6cfef 51%, #c6daf4 100%);
+  --fluent-scroll-thumb-border: #9bb3d4;
+
+  /* ---------- 11. Metrics (96 dpi px) ---------- */
+  --fluent-titlebar-h: 30px;    /* stated p. 63 */
+  --fluent-qat-h: 22px;         /* stated p. 58 */
+  --fluent-qat-gap: 8px;        /* 6–10px from the Application Button (stated p. 58) */
+  --fluent-tabstrip-h: 23px;    /* stated p. 65 */
+  --fluent-ribbon-h: 91px;      /* stated p. 69 */
+  --fluent-ribbon-inset: 5px;   /* gap to window sides (stated p. 69) */
+  --fluent-group-gap: 2px;      /* stated p. 72 */
+  --fluent-group-label-h: 15px; /* stated p. 72 */
+  --fluent-launcher: 15px;      /* stated p. 74 */
+  --fluent-icon-large: 32px;    /* stated p. 29 */
+  --fluent-icon-small: 16px;    /* stated p. 29 */
+  --fluent-small-ctl-h: 22px;   /* height of one of three stacked small controls (observed) */
+  --fluent-status-h: 23px;      /* stated p. 79 */
+  --fluent-scroll-w: 17px;      /* stated p. 74 */
+  --fluent-radius-ribbon: 4px;  /* observed */
+  --fluent-radius-group: 3px;   /* observed */
+  --fluent-radius-ctl: 3px;     /* observed */
+  --fluent-space-group: 12px;   /* gap after an option group (adapted from Word dialog spacing) */
+  --fluent-focus: 0 0 0 1px #ffffff, 0 0 0 3px #1f5fbf; /* adapted: web focus ring */
+  --fluent-fade: 250ms;         /* hover fade in/out (stated pp. 57, 74: gradual, not instant) */
+}

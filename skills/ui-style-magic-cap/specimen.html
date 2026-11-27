@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Cap — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Device style: each stage is a 480px-wide communicator screen on the grey scene wall */
+  .spec-sheet, .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec, .spec-note { min-width: 0; overflow-wrap: anywhere; }
+  .spec-head h1 { margin: 0 0 4px; font-size: 22px; }
+  .spec-head p { margin: 0; font-size: 14px; }
+  .spec-stage { box-sizing: border-box; width: 480px; max-width: 100%; min-width: 0; background: var(--mcap-scene); border: var(--mcap-border-2); }
+  .spec-stage--flush { padding: 0; display: block; }
+  .spec-col { flex: 1 1 100%; min-width: 0; }
+  .spec-stack { display: grid; gap: 12px; align-content: start; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; }
+  .spec-pop { padding-top: 196px; }
+  .spec-scroll { max-height: 150px; }
+  .spec-tile { width: 72px; }
+</style>
+</head>
+<body class="mcap">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Magic Cap</h1>
+    <p>General Magic personal communicator, 1994–95. Scenes, 2-bit grays, hard shadows, stippled controls.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--flush">
+      <header class="mcap-namebar" aria-label="Scene bar">
+        <div class="mcap-namebar__left"><button class="mcap-info-btn" type="button" aria-label="About this scene">?</button><span class="mcap-namebar__scene">Desk</span></div>
+        <div class="mcap-namebar__center"><span>Sun, Apr 9</span></div>
+        <nav class="mcap-namebar__nav" aria-label="Scenes"><button class="mcap-scene-link" type="button" aria-current="page">Desk</button><button class="mcap-scene-link" type="button">Hallway</button></nav>
+      </header>
+      <div class="mcap-stage mcap-stage--full">
+        <div class="mcap-scene-main">
+          <dialog class="mcap-window" open aria-labelledby="win-t">
+            <div class="mcap-window__titlebar">
+              <div class="mcap-window__titlewrap"><button class="mcap-info-btn" type="button" aria-label="About">?</button><h3 class="mcap-window__title" id="win-t">Storeroom</h3></div>
+              <button class="mcap-close-btn" type="button" aria-label="Close">×</button>
+            </div>
+            <div class="mcap-window__body">A floating window: grey title bar, boxed close button, hard offset shadow. Magic Cap has no inactive window state; only one window floats at a time.</div>
+          </dialog>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-namebar, .mcap-stage--full, .mcap-scene-main, .mcap-window[open], __titlebar, __titlewrap, __title, __body, .mcap-close-btn, .mcap-info-btn</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <button class="mcap-btn" type="button">discard</button>
+      <button class="mcap-btn mcap-btn--default" type="button">done</button>
+      <button class="mcap-btn" type="button" disabled>send</button>
+      <button class="mcap-btn" type="button" aria-pressed="true">stamp</button>
+      <button class="mcap-btn mcap-btn--next" type="button">next</button>
+      <button class="mcap-btn mcap-btn--stop" type="button">Stop</button>
+      <button class="mcap-tile spec-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M12 7v8M8 11h8" stroke="#000" stroke-width="2"/></svg><span>new</span></button>
+    </div>
+    <p class="spec-note">.mcap-btn, --default (double ring), :disabled, [aria-pressed="true"], --next, --stop, .mcap-tile (action button)</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="mcap-form spec-col">
+        <p class="mcap-legend"><span class="mcap-req" aria-hidden="true">*</span> required fields</p>
+        <div class="mcap-field-row"><label class="mcap-label" for="f1">Subject</label><input class="mcap-field" id="f1" placeholder="lunch on Friday"></div>
+        <div class="mcap-field-row"><label class="mcap-label" for="f2">Your name</label><input class="mcap-field" id="f2" value="Naoko Yamano"></div>
+        <div class="mcap-field-row"><label class="mcap-label" for="f3">Telecard address<span class="mcap-req" aria-hidden="true">*</span></label><input class="mcap-field" id="f3" type="email" value="naoko@" required aria-invalid="true" aria-describedby="f3-e"><p class="mcap-error" id="f3-e">Enter a full address, such as naoko@sunnyvale.example.</p></div>
+        <div class="mcap-field-row"><label class="mcap-label" for="f4">Account</label><input class="mcap-field" id="f4" value="PersonaLink" disabled></div>
+        <div class="mcap-field-row"><label class="mcap-label" for="f5">Pickup date</label><input class="mcap-field" id="f5" type="date" value="1995-04-10"></div>
+        <div class="mcap-field-row"><label class="mcap-label" for="f6">Note</label><textarea class="mcap-field mcap-field--ruled" id="f6">Meet at the Sunnyvale desk.</textarea></div>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-form, .mcap-legend, .mcap-req, .mcap-field-row, .mcap-label, .mcap-field, [aria-invalid="true"], .mcap-error, :disabled, .mcap-field--ruled</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <fieldset class="mcap-optgroup">
+        <legend>Extras</legend>
+        <div class="mcap-optgroup__list">
+          <label class="mcap-option"><input class="mcap-check" type="checkbox"><span>signed receipt</span></label>
+          <label class="mcap-option"><input class="mcap-check" type="checkbox" checked><span>notify by telecard</span></label>
+          <label class="mcap-option"><input class="mcap-check" type="checkbox" disabled><span>insured pouch</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="spec-note">.mcap-optgroup, __list, .mcap-option, .mcap-check (no mixed state). Magic Cap itself favoured the sliding switch for on/off, see Range.</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="mcap-form spec-col">
+        <fieldset class="mcap-optgroup">
+          <legend>Delivery speed</legend>
+          <div class="mcap-optgroup__list">
+            <label class="mcap-option"><input class="mcap-radio" type="radio" name="sp" checked><span>standard</span></label>
+            <label class="mcap-option"><input class="mcap-radio" type="radio" name="sp"><span>rush</span></label>
+            <label class="mcap-option"><input class="mcap-radio" type="radio" name="sp" disabled><span>overnight</span></label>
+          </div>
+        </fieldset>
+        <div class="mcap-field-row"><label class="mcap-label" for="r-n">Recipient</label><input class="mcap-field" id="r-n" value="Kenji Takahashi"></div>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-radio inside .mcap-optgroup; --mcap-group-gap (18px) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <div class="spec-pop">
+          <div class="mcap-control-stack">
+                        <div class="mcap-choicebox-wrap">
+              <div class="mcap-choicebox" role="group" aria-label="Pickup hub">
+                <button class="mcap-choicebox__arrow" type="button" aria-label="Previous">◄</button>
+                <button class="mcap-choicebox__value" type="button" aria-haspopup="listbox" aria-expanded="true">Sunnyvale</button>
+                <button class="mcap-choicebox__arrow" type="button" aria-label="Next">►</button>
+              </div>
+              <div class="mcap-choices-menu">
+                <div class="mcap-choices-menu__hdr"><span>Choices:</span><button class="mcap-close-btn" type="button" aria-label="Close choices">×</button></div>
+                <ul class="mcap-choices-menu__list" role="listbox" aria-label="Pickup hub">
+                  <li><button class="mcap-choices-menu__item" type="button" role="option" aria-selected="true">Sunnyvale</button></li>
+                  <li><button class="mcap-choices-menu__item" type="button" role="option" aria-selected="false">Palo Alto</button></li>
+                  <li><button class="mcap-choices-menu__item" type="button" role="option" aria-selected="false">Mountain View</button></li>
+                  <li><button class="mcap-choices-menu__item" type="button" role="option" aria-selected="false">Cupertino</button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mcap-field-row"><label class="mcap-label" for="sel">Service class</label><select class="mcap-select" id="sel"><option>Same-Day Hand Carry</option><option>Airport Transfer</option></select></div>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-choicebox-wrap, .mcap-choicebox, __arrow, __value; spouted .mcap-choices-menu (shown, no [hidden]), __hdr, __list, __item[aria-selected]; .mcap-select for native fallback</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <p class="spec-na">No menu bar: commands live in the Magic Lamp's Commands window, opened from the Control Bar. No separators, shortcuts or submenus.</p>
+      <dialog class="mcap-window mcap-window--gadget" open aria-labelledby="lamp-t">
+        <div class="mcap-window__titlebar">
+          <div class="mcap-window__titlewrap"><button class="mcap-info-btn" type="button" aria-label="About Commands">?</button><h3 class="mcap-window__title" id="lamp-t">Commands</h3></div>
+          <button class="mcap-close-btn" type="button" aria-label="Close Commands">×</button>
+        </div>
+        <div class="mcap-window__body">
+          <div class="mcap-command-grid">
+            <button class="mcap-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="10" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M7 12h10" stroke="#000" stroke-width="2"/></svg><span>stamp</span></button>
+            <button class="mcap-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M8 11h8M8 15h6" stroke="#000" stroke-width="1.5"/></svg><span>file</span></button>
+            <button class="mcap-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M9 3v4M15 3v4" stroke="#000" stroke-width="1.5"/></svg><span>copy</span></button>
+            <button class="mcap-tile" type="button" disabled><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#000" stroke-width="2"/></svg><span>clear</span></button>
+          </div>
+          <p class="mcap-window__subhead">Desk commands</p>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.mcap-window--gadget (spout points at the Lamp), .mcap-command-grid, .mcap-tile, .mcap-window__subhead</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <section class="mcap-rolodex spec-col" aria-label="Name cards">
+        <div class="mcap-rolodex-tabs" role="tablist">
+          <button class="mcap-rolodex-tab" type="button" role="tab" aria-selected="true">AB–DE</button>
+          <button class="mcap-rolodex-tab" type="button" role="tab" aria-selected="false">FG–KL</button>
+          <button class="mcap-rolodex-tab" type="button" role="tab" aria-selected="false">MN–RS</button>
+          <button class="mcap-rolodex-tab" type="button" role="tab" aria-selected="false">TU–YZ</button>
+        </div>
+        <div class="mcap-card mcap-card--rolodex" role="tabpanel">
+          <span class="mcap-diamond-label">◆◆◆ work ◆◆◆</span>
+          <p>Ada Boone, Sunnyvale courier desk.</p>
+          <div class="mcap-pager"><button class="mcap-pager__btn" type="button" aria-label="Previous card">◄</button><span>1 of 4</span><button class="mcap-pager__btn" type="button" aria-label="Next card">►</button></div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mcap-rolodex, .mcap-rolodex-tabs, .mcap-rolodex-tab[aria-selected="true"], .mcap-card--rolodex, .mcap-diamond-label, .mcap-pager</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <ul class="mcap-list" role="listbox" aria-label="Runs">
+          <li><button class="mcap-list__item" type="button" role="option" aria-selected="true"><span>Sunnyvale → SJC</span><span>11:45 AM</span></button></li>
+          <li><button class="mcap-list__item" type="button" role="option" aria-selected="false"><span>Palo Alto → SFO</span><span>1:15 PM</span></button></li>
+          <li><button class="mcap-list__item" type="button" role="option" aria-selected="false"><span>Mountain View → SF</span><span>2:30 PM</span></button></li>
+          <li><button class="mcap-list__item" type="button" role="option" aria-selected="false"><span>Cupertino → Oakland</span><span>4:00 PM</span></button></li>
+        </ul>
+        <div class="mcap-table-wrap">
+          <table class="mcap-table">
+            <thead><tr><th>Route</th><th>Leaves</th><th>Seats</th></tr></thead>
+            <tbody>
+              <tr><td>Sunnyvale</td><td>9:00</td><td>4</td></tr>
+              <tr aria-selected="true"><td>Palo Alto</td><td>10:30</td><td>2</td></tr>
+              <tr><td>Cupertino</td><td>12:15</td><td>6</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-list, .mcap-list__item[aria-selected="true"], .mcap-table-wrap, .mcap-table, tr[aria-selected="true"]</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="mcap-scrollbox spec-col spec-scroll" tabindex="0" aria-label="Scrolling list">
+        <ul class="mcap-list">
+          <li><button class="mcap-list__item" type="button"><span>Ada Boone</span><span>work</span></button></li>
+          <li><button class="mcap-list__item" type="button" aria-selected="true"><span>Kenji Takahashi</span><span>runner</span></button></li>
+          <li><button class="mcap-list__item" type="button"><span>Miriam Okafor</span><span>travel</span></button></li>
+          <li><button class="mcap-list__item" type="button"><span>Naoko Yamano</span><span>home</span></button></li>
+          <li><button class="mcap-list__item" type="button"><span>Ravi Shah</span><span>work</span></button></li>
+          <li><button class="mcap-list__item" type="button"><span>Tess Ulloa</span><span>family</span></button></li>
+          <li><button class="mcap-list__item" type="button"><span>Yuri Zane</span><span>work</span></button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-scrollbox: stippled track, white beveled thumb</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="spec-row">
+        <div class="mcap-control-stack">
+          <span class="mcap-control-caption" id="m-l">pouches</span>
+          <div class="mcap-meter" role="group" aria-labelledby="m-l">
+            <button class="mcap-meter__step" type="button" aria-label="Decrease">−</button>
+            <span class="mcap-meter__val">2</span>
+            <button class="mcap-meter__step" type="button" aria-label="Increase">+</button>
+          </div>
+        </div>
+        <div class="mcap-control-stack">
+          <span class="mcap-control-caption">rush stamp</span>
+          <button class="mcap-switch" type="button" role="switch" aria-checked="true"><span class="mcap-switch__track" aria-hidden="true"><span class="mcap-switch__thumb"></span></span><span>on</span></button>
+        </div>
+        <div class="mcap-control-stack">
+          <span class="mcap-control-caption">sound</span>
+          <button class="mcap-switch" type="button" role="switch" aria-checked="false"><span class="mcap-switch__track" aria-hidden="true"><span class="mcap-switch__thumb"></span></span><span>off</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-meter, __step, __val (stippled stepper); .mcap-switch[aria-checked], __track, __thumb. No progress bar in the skill.</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <dialog class="mcap-dialog" open aria-labelledby="d-t">
+        <div class="mcap-window__titlebar">
+          <div class="mcap-window__titlewrap"><h3 class="mcap-window__title" id="d-t">Discard telecard</h3></div>
+          <button class="mcap-close-btn" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <div class="mcap-window__body">
+          <div class="mcap-announce"><span class="mcap-announce__badge" aria-hidden="true">!</span><p>Throw away the unsent telecard and clear the form?</p></div>
+          <div class="mcap-buttons mcap-buttons--between">
+            <button class="mcap-btn mcap-btn--stop" type="button">Stop</button>
+            <div class="mcap-buttons">
+              <button class="mcap-btn" type="button">discard</button>
+              <button class="mcap-btn mcap-btn--default" type="button">keep draft</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.mcap-dialog[open], .mcap-announce, __badge, .mcap-buttons--between: STOP left, safe default (double ring) far right</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--flush">
+      <nav class="mcap-controlbar" aria-label="Control bar">
+        <button class="mcap-gadget" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v10M19 10v10M5 14h14" fill="#fff" stroke="#000" stroke-width="1.6"/></svg><span>Desk</span></button>
+        <button class="mcap-gadget" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 114 0c0 2-1 3-1 5h-2c0-2-1-3-1-5zM5 14h14v4H5zM4 18h16v2H4z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg><span>Stamps</span></button>
+        <button class="mcap-gadget" type="button" aria-expanded="true"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c3 0 4-3 8-3s6 2 8-1c-1 5-4 7-9 7-4 0-6-1-7-3zM8 17h6v2H8z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg><span>Lamp</span></button>
+        <button class="mcap-gadget" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7a3 3 0 016 0" fill="none" stroke="#000" stroke-width="1.6"/><path d="M5 9h14l2 10H3z" fill="#fff" stroke="#000" stroke-width="1.6"/></svg><span>Tote</span></button>
+        <button class="mcap-gadget" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13h10l-1 7H8zM9 5l2 8M15 5l-1 8M12 4v9" fill="#fff" stroke="#000" stroke-width="1.5"/></svg><span>Tools</span></button>
+        <button class="mcap-gadget" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="1" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M6 10h2M10 10h2M14 10h2M6 14h12" stroke="#000" stroke-width="1.6"/></svg><span>Keys</span></button>
+        <button class="mcap-gadget" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11v8H3zM14 11h4l3 3v3h-7z" fill="#fff" stroke="#000" stroke-width="1.5"/><circle cx="7" cy="18" r="2" fill="#000"/><circle cx="17" cy="18" r="2" fill="#000"/></svg><span>Trash</span></button>
+      </nav>
+    </div>
+    <p class="spec-note">.mcap-controlbar, .mcap-gadget ([aria-expanded="true"] while its window is open), .mcap-icon. Scene nav lives in .mcap-namebar (see Window); per-scene actions in .mcap-actionbar.</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="mcap-command-grid spec-col">
+      <button class="mcap-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M6 10h6M6 14h10M15 8h3v3h-3z" stroke="#000" stroke-width="1.5" fill="#ccc"/></svg><span>cards</span></button>
+      <button class="mcap-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M3 6l9 7 9-7" fill="none" stroke="#000" stroke-width="1.5"/></svg><span>in box</span></button>
+      <button class="mcap-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M4 9h16" stroke="#000" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="#000" stroke-width="1.5"/><rect x="8" y="12" width="3" height="3" fill="#555"/></svg><span>datebook</span></button>
+      <button class="mcap-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7z" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M10 7h4M10 11h4" stroke="#000" stroke-width="1.5"/><circle cx="12" cy="17" r="1.5" fill="#000"/></svg><span>phone</span></button>
+      <button class="mcap-tile" type="button" aria-pressed="true"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#000">?</text></svg><span>get info</span></button>
+      <button class="mcap-tile" type="button"><svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11z" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="10" y="14" width="4" height="6" fill="#aaa" stroke="#000" stroke-width="1.2"/></svg><span>hallway</span></button>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-tile with .mcap-icon: 22px black-stroke, white/grey fill drawings; [aria-pressed="true"] inverts</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="mcap-card spec-col">
+        <dl class="mcap-kv">
+          <div><dt>Mon – Fri</dt><dd>7:30 AM – 7:00 PM</dd></div>
+          <div><dt>Saturday</dt><dd>9:00 AM – 2:00 PM</dd></div>
+          <div><dt>Sunday</dt><dd>closed</dd></div>
+        </dl>
+      </div>
+      <div class="mcap-card spec-col">
+        <ul class="mcap-pricelist">
+          <li><div class="mcap-pricelist__row"><h3 class="mcap-pricelist__name">Same-Day Hand Carry</h3><span class="mcap-pricelist__price">$45.00</span></div><p class="mcap-pricelist__desc">Door to door anywhere in the South Bay.</p></li>
+          <li><div class="mcap-pricelist__row"><h3 class="mcap-pricelist__name">Airport Gate Transfer</h3><span class="mcap-pricelist__price">$85.00</span></div><p class="mcap-pricelist__desc">Met at SJC or SFO with a stamped receipt.</p></li>
+        </ul>
+      </div>
+      <div class="mcap-card spec-col">
+        <address class="mcap-address">420 N. Mary Ave<br>Sunnyvale, CA 94086<br><a href="tel:+14085550195">(408) 555-0195</a><br><a href="mailto:desk@postmarkdispatch.example">desk@postmarkdispatch.example</a></address>
+      </div>
+    </div>
+    <p class="spec-note">.mcap-kv, .mcap-pricelist, __row, __name, __price, __desc, .mcap-address (inside .mcap-card)</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

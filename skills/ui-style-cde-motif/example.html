@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helios Radio Observatory — CDE / OSF Motif Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Unprefixed classes below are strictly for demo page layout only */
+    .obs-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .obs-stack > * {
+      min-width: 0;
+    }
+
+    .obs-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .obs-section-title {
+      margin: 0 0 10px;
+      font-size: var(--cde-text-lg);
+      line-height: 1.2;
+      color: var(--cde-ink);
+    }
+
+    .obs-inline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .obs-two-col,
+      .obs-inline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="cde">
+  <div class="cde-desktop">
+    <main class="obs-stack">
+
+      <!-- =================================================================
+           PRIMARY MOTIF WINDOW (Active — Dusty Terracotta-Mauve Frame)
+           Rule: Window title bar is chrome (<span>); page <h1> lives in Hero.
+           ================================================================= -->
+      <section class="cde-window cde-window--active" id="main-window" aria-label="Helios Radio Observatory Primary Console">
+        <div class="cde-window__inner">
+          <header class="cde-window__titlebar">
+            <button type="button" class="cde-window__wmenu" aria-label="Window menu" data-dialog="about-dialog" title="Window Menu / About"></button>
+            <span class="cde-window__title">Helios Radio Observatory — Array Console (Boulder)</span>
+            <button type="button" class="cde-window__min" aria-label="Minimize window" title="Minimize" data-action="status-min"></button>
+            <button type="button" class="cde-window__max" aria-label="Maximize window" title="Maximize" data-action="status-max"></button>
+          </header>
+
+          <!-- Motif Menu Bar: Help strictly right-justified -->
+          <nav class="cde-menubar" id="main-menubar" aria-label="Application menu">
+            <button type="button" class="cde-btn cde-btn--sm cde-nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-menubar">
+              ☰ Menus
+            </button>
+
+            <div class="cde-menubar__group">
+              <button type="button" class="cde-menubar__item" aria-haspopup="true" aria-expanded="false">
+                <span class="cde-mnemonic">F</span>ile
+              </button>
+              <ul class="cde-menu" role="menu" hidden>
+                <li class="cde-menu__tearoff" aria-hidden="true"></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-scroll="#calibration-form"><span><span class="cde-mnemonic">N</span>ew Calibration Run…</span><span class="cde-menu__accel">Ctrl+N</span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-action="export-fits"><span><span class="cde-mnemonic">E</span>xport FITS Log…</span><span class="cde-menu__accel">Ctrl+E</span></button></li>
+                <li class="cde-menu__sep" role="separator"></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-dialog="logout-dialog"><span>E<span class="cde-mnemonic">x</span>it Session…</span><span class="cde-menu__accel">Alt+F4</span></button></li>
+              </ul>
+            </div>
+
+            <div class="cde-menubar__group">
+              <button type="button" class="cde-menubar__item" aria-haspopup="true" aria-expanded="false">
+                <span class="cde-mnemonic">V</span>iew
+              </button>
+              <ul class="cde-menu" role="menu" hidden>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-scroll="#telemetry-section"><span><span class="cde-mnemonic">T</span>elemetry Monitor</span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-scroll="#tariffs-section"><span><span class="cde-mnemonic">O</span>bserving Tariffs</span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-scroll="#contact-section"><span><span class="cde-mnemonic">S</span>tation Contact</span></button></li>
+              </ul>
+            </div>
+
+            <div class="cde-menubar__group">
+              <button type="button" class="cde-menubar__item" aria-haspopup="true" aria-expanded="false">
+                <span class="cde-mnemonic">O</span>ptions
+              </button>
+              <ul class="cde-menu" role="menu" hidden>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-theme-set="default"><span>CDE <span class="cde-mnemonic">D</span>efault (1996)</span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-theme-set="teal"><span>CDE <span class="cde-mnemonic">T</span>eal (Icon Editor)</span></button></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-theme-set="motif-gray"><span>OSF/<span class="cde-mnemonic">M</span>otif 1.2 Gray</span></button></li>
+                <li class="cde-menu__sep" role="separator"></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" disabled><span>Remote Cryo Override</span></button></li>
+              </ul>
+            </div>
+
+            <div class="cde-menubar__group cde-menubar__group--help">
+              <button type="button" class="cde-menubar__item" aria-haspopup="true" aria-expanded="false">
+                <span class="cde-mnemonic">H</span>elp
+              </button>
+              <ul class="cde-menu" role="menu" hidden>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-dialog="error-dialog"><span>Test <span class="cde-mnemonic">E</span>rror Dialog…</span></button></li>
+                <li class="cde-menu__sep" role="separator"></li>
+                <li role="none"><button type="button" class="cde-menu__item" role="menuitem" data-dialog="about-dialog"><span><span class="cde-mnemonic">A</span>bout Helios Console…</span></button></li>
+              </ul>
+            </div>
+          </nav>
+
+          <!-- CDE Tool Bar (redundant quick access to menu commands, Fig. 6-1) -->
+          <div class="cde-toolbar" role="toolbar" aria-label="Quick actions">
+            <button type="button" class="cde-btn cde-btn--sm" data-scroll="#calibration-form">New Run…</button>
+            <button type="button" class="cde-btn cde-btn--sm" data-dialog="error-dialog">Error Dialog…</button>
+            <span class="cde-sep--v" aria-hidden="true"></span>
+            <span style="font-size: var(--cde-text-sm); font-weight: 700;">Palette:</span>
+            <button type="button" class="cde-btn cde-btn--sm" data-theme-set="default" aria-pressed="true">Default</button>
+            <button type="button" class="cde-btn cde-btn--sm" data-theme-set="teal" aria-pressed="false">Teal</button>
+            <button type="button" class="cde-btn cde-btn--sm" data-theme-set="motif-gray" aria-pressed="false">Motif Gray</button>
+            <span class="cde-toolbar__spacer">
+              <span class="cde-badge cde-badge--ok">ARRAY LOCKED</span>
+            </span>
+          </div>
+
+          <div class="cde-window__body obs-stack">
+            <!-- (c) Hero / Site Header with Side Facts -->
+            <section class="cde-hero" aria-labelledby="site-heading">
+              <div class="cde-hero__main">
+                <h1 id="site-heading">Helios Radio Observatory</h1>
+                <p class="cde-hero__lead">
+                  Solar telemetry, decimetric burst monitoring, and precision antenna calibration along the Boulder foothills. Six 12-meter parabolic dishes operate continuously on L, S, and X bands for visiting university investigators and space-weather forecasters.
+                </p>
+                <div class="cde-btn-row cde-btn-row--start">
+                  <span class="cde-btn-moat">
+                    <a href="#calibration-form" class="cde-btn">Book Calibration…</a>
+                  </span>
+                  <a href="#tariffs-section" class="cde-btn">Observing Tariffs</a>
+                  <button type="button" class="cde-btn" data-dialog="about-dialog">Station Info…</button>
+                </div>
+              </div>
+
+              <!-- Side Facts Panel (stacks immediately after headline on mobile) -->
+              <aside class="cde-hero__facts" aria-label="Station quick facts">
+                <h2 class="cde-hero__facts-title">Station Status &amp; Hours</h2>
+                <dl class="cde-kv">
+                  <div class="cde-kv__row">
+                    <dt class="cde-kv__key">Observing Window</dt>
+                    <dd class="cde-kv__val">06:00–20:00 MST</dd>
+                  </div>
+                  <div class="cde-kv__row">
+                    <dt class="cde-kv__key">Elevation</dt>
+                    <dd class="cde-kv__val">1,742 m ASL</dd>
+                  </div>
+                  <div class="cde-kv__row">
+                    <dt class="cde-kv__key">Solar Flux (10.7 cm)</dt>
+                    <dd class="cde-kv__val">148.4 sfu</dd>
+                  </div>
+                  <div class="cde-kv__row">
+                    <dt class="cde-kv__key">Active Dishes</dt>
+                    <dd class="cde-kv__val">6 / 6 Online</dd>
+                  </div>
+                </dl>
+              </aside>
+            </section>
+
+            <hr class="cde-sep">
+
+            <!-- Telemetry Monitor with Motif Tabs, Table & Scrolling List -->
+            <section id="telemetry-section" aria-labelledby="telemetry-heading">
+              <h2 class="obs-section-title" id="telemetry-heading">Live Telemetry &amp; Dish Channels</h2>
+
+              <div class="cde-tabs">
+                <div class="cde-tabs__list" role="tablist" aria-label="Telemetry views">
+                  <button type="button" class="cde-tabs__tab" role="tab" id="tab-channels" aria-controls="panel-channels" aria-selected="true">Array Channels</button>
+                  <button type="button" class="cde-tabs__tab" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false">Calibration Log</button>
+                  <button type="button" class="cde-tabs__tab" role="tab" id="tab-rfi" aria-controls="panel-rfi" aria-selected="false">RFI Advisories</button>
+                </div>
+
+                <div class="cde-tabs__panel" role="tabpanel" id="panel-channels" aria-labelledby="tab-channels">
+                  <div class="cde-table-wrap">
+                    <table class="cde-table">
+                      <thead>
+                        <tr>
+                          <th>Dish</th>
+                          <th>Band</th>
+                          <th>Center Freq</th>
+                          <th>Az / El</th>
+                          <th>Sys Temp</th>
+                          <th>State</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="is-selected">
+                          <td>HRO-01</td>
+                          <td>L-Band</td>
+                          <td>1420.4 MHz</td>
+                          <td>178.4° / 34.2°</td>
+                          <td>24.1 K</td>
+                          <td>TRACK</td>
+                        </tr>
+                        <tr>
+                          <td>HRO-02</td>
+                          <td>S-Band</td>
+                          <td>2800.0 MHz</td>
+                          <td>178.4° / 34.2°</td>
+                          <td>28.6 K</td>
+                          <td>TRACK</td>
+                        </tr>
+                        <tr>
+                          <td>HRO-03</td>
+                          <td>X-Band</td>
+                          <td>8425.0 MHz</td>
+                          <td>178.5° / 34.1°</td>
+                          <td>31.0 K</td>
+                          <td>CAL</td>
+                        </tr>
+                        <tr>
+                          <td>HRO-04</td>
+                          <td>L-Band</td>
+                          <td>1420.4 MHz</td>
+                          <td>178.4° / 34.2°</td>
+                          <td>23.8 K</td>
+                          <td>TRACK</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="cde-tabs__panel" role="tabpanel" id="panel-log" aria-labelledby="tab-log" hidden>
+                  <div class="cde-scrollpane">
+                    <ul class="cde-list" role="listbox" aria-label="Recent calibration runs" id="cal-log-list">
+                      <li class="cde-list__item" role="option" aria-selected="true" tabindex="0"><span>14:02 UTC — HRO-03 Phase Sweep (8.4 GHz)</span><span>PASS ±0.12°</span></li>
+                      <li class="cde-list__item" role="option" aria-selected="false" tabindex="0"><span>13:30 UTC — HRO-01 Noise Diode Injection</span><span>PASS 24.1 K</span></li>
+                      <li class="cde-list__item" role="option" aria-selected="false" tabindex="0"><span>12:45 UTC — Cygnus A Pointing Offset Check</span><span>PASS 1.8″</span></li>
+                      <li class="cde-list__item" role="option" aria-selected="false" tabindex="0"><span>11:15 UTC — S-Band Polarizer Isolation</span><span>PASS -34 dB</span></li>
+                      <li class="cde-list__item" role="option" aria-selected="false" tabindex="0"><span>09:50 UTC — Cold Sky Tipping Curve</span><span>PASS τ=0.014</span></li>
+                    </ul>
+                    <div class="cde-scrollbar" aria-hidden="true">
+                      <button type="button" class="cde-scrollbar__arrow" tabindex="-1" data-scroll-list="-40">▲</button>
+                      <div class="cde-scrollbar__track"><div class="cde-scrollbar__thumb"></div></div>
+                      <button type="button" class="cde-scrollbar__arrow" tabindex="-1" data-scroll-list="40">▼</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cde-tabs__panel" role="tabpanel" id="panel-rfi" aria-labelledby="tab-rfi" hidden>
+                  <dl class="cde-kv">
+                    <div class="cde-kv__row">
+                      <dt class="cde-kv__key">1400–1427 MHz Protected Band</dt>
+                      <dd class="cde-kv__val">Quiet (-118 dBm floor)</dd>
+                    </div>
+                    <div class="cde-kv__row">
+                      <dt class="cde-kv__key">2790–2810 MHz Solar Patrol</dt>
+                      <dd class="cde-kv__val">Clear (0 notches active)</dd>
+                    </div>
+                    <div class="cde-kv__row">
+                      <dt class="cde-kv__key">Next Automated RFI Sweep</dt>
+                      <dd class="cde-kv__val">15:00 UTC</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </section>
+
+            <hr class="cde-sep">
+
+            <!-- Two-column section: (a) Specs + (b) Price List | (d) Address & Contact -->
+            <div class="obs-two-col" id="tariffs-section">
+              <section aria-labelledby="tariffs-heading">
+                <h2 class="obs-section-title" id="tariffs-heading">Observing &amp; Calibration Tariffs</h2>
+                <!-- (b) Price list: item, description, body-size tabular price -->
+                <ul class="cde-pricelist">
+                  <li class="cde-pricelist__item">
+                    <div class="cde-pricelist__info">
+                      <span class="cde-pricelist__name">Solar Flux Sweep (L / S Band)</span>
+                      <span class="cde-pricelist__desc">30-minute calibrated meridian transit with Stokes I/V FITS export.</span>
+                    </div>
+                    <span class="cde-pricelist__price">$140</span>
+                  </li>
+                  <li class="cde-pricelist__item">
+                    <div class="cde-pricelist__info">
+                      <span class="cde-pricelist__name">Dual-Polarization Feed Calibration</span>
+                      <span class="cde-pricelist__desc">Noise-diode and cold-sky tipping verification across all 6 dishes.</span>
+                    </div>
+                    <span class="cde-pricelist__price">$295</span>
+                  </li>
+                  <li class="cde-pricelist__item">
+                    <div class="cde-pricelist__info">
+                      <span class="cde-pricelist__name">Dedicated Dish Window (1 Hour)</span>
+                      <span class="cde-pricelist__desc">Private tracking slot with operator telemetry watch and live stripchart.</span>
+                    </div>
+                    <span class="cde-pricelist__price">$420</span>
+                  </li>
+                  <li class="cde-pricelist__item">
+                    <div class="cde-pricelist__info">
+                      <span class="cde-pricelist__name">Raw Baseband Archive Tape (DAT)</span>
+                      <span class="cde-pricelist__desc">Uncompressed 16-bit IQ dump couriered or staged to campus FTP.</span>
+                    </div>
+                    <span class="cde-pricelist__price">$65</span>
+                  </li>
+                </ul>
+              </section>
+
+              <section id="contact-section" aria-labelledby="specs-heading" class="obs-stack">
+                <div>
+                  <h2 class="obs-section-title" id="specs-heading">Instrument Specifications</h2>
+                  <!-- (a) Key–value rows -->
+                  <dl class="cde-kv">
+                    <div class="cde-kv__row">
+                      <dt class="cde-kv__key">Array Baseline</dt>
+                      <dd class="cde-kv__val">480 m E–W / 210 m N–S</dd>
+                    </div>
+                    <div class="cde-kv__row">
+                      <dt class="cde-kv__key">Receiver Cryo Stage</dt>
+                      <dd class="cde-kv__val">18 K Closed-Cycle He</dd>
+                    </div>
+                    <div class="cde-kv__row">
+                      <dt class="cde-kv__key">Time Standard</dt>
+                      <dd class="cde-kv__val">Rubidium + GPSDO (10 MHz)</dd>
+                    </div>
+                    <div class="cde-kv__row">
+                      <dt class="cde-kv__key">Data Format</dt>
+                      <dd class="cde-kv__val">FITS 1.1 / ASCII Telemetry</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div>
+                  <h2 class="obs-section-title">Control Room &amp; Contact</h2>
+                  <!-- (d) Semantic <address> with full selectable tel:/mailto: text -->
+                  <address class="cde-address">
+                    <p class="cde-address__line"><strong>Helios Radio Observatory — Mesa Operations</strong></p>
+                    <p class="cde-address__line">3140 Table Mesa Spur, Boulder, CO 80305</p>
+                    <p class="cde-address__line">Control Desk: <a class="cde-address__link" href="tel:+13035550194">+1 (303) 555-0194</a></p>
+                    <p class="cde-address__line">Scheduling: <a class="cde-address__link" href="mailto:ops@helios-radio.example">ops@helios-radio.example</a></p>
+                  </address>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Lower-margin status bar & concise CDE footer -->
+          <div class="cde-window__status" id="status-bar" role="status" aria-live="polite">
+            <span>Workspace: One · Ready · Local host: helios-sun01</span>
+            <span>UTC <time id="status-utc">14:18:00</time></span>
+          </div>
+          <footer class="cde-footer">
+            <span>Helios Radio Observatory · Boulder, Colorado</span>
+            <span>Inspired by Common Desktop Environment 1.0 / OSF Motif (1996)</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECONDARY MOTIF WINDOW (Calibration Request Form — Fig. 5-2)
+           No Minimize/Maximize buttons per CDE Rule ad.
+           ================================================================= -->
+      <section class="cde-window cde-window--secondary" id="calibration-form" aria-labelledby="form-win-title">
+        <div class="cde-window__inner">
+          <header class="cde-window__titlebar">
+            <button type="button" class="cde-window__wmenu" aria-label="Dialog window menu" data-dialog="about-dialog"></button>
+            <h2 class="cde-window__title" id="form-win-title">Helios : Calibration Run Properties</h2>
+          </header>
+
+          <form class="cde-window__body" id="cal-form" novalidate>
+            <!-- (e) Required field legend -->
+            <p class="cde-legend"><span class="cde-req" aria-hidden="true">*</span> Required field for array scheduling.</p>
+
+            <div class="cde-field-row">
+              <label class="cde-label" for="pi-name">Investigator:<span class="cde-req" aria-hidden="true">*</span></label>
+              <div class="cde-field-control">
+                <input class="cde-field" id="pi-name" name="pi-name" type="text" required value="Dr. M. Alverez" aria-describedby="pi-name-err">
+                <p class="cde-error" id="pi-name-err" role="alert" hidden><span aria-hidden="true">⊘</span><span>Enter the principal investigator name before submitting.</span></p>
+              </div>
+            </div>
+
+            <div class="cde-field-row">
+              <label class="cde-label" for="pi-email">Return Email:<span class="cde-req" aria-hidden="true">*</span></label>
+              <div class="cde-field-control">
+                <input class="cde-field" id="pi-email" name="pi-email" type="email" required value="alverez@colorado-astro.example" aria-describedby="pi-email-err">
+                <p class="cde-error" id="pi-email-err" role="alert" hidden><span aria-hidden="true">⊘</span><span>Provide a valid return email address for FITS delivery notices.</span></p>
+              </div>
+            </div>
+
+            <!-- Demonstrated inline error state with aria-invalid + aria-describedby -->
+            <div class="cde-field-row">
+              <label class="cde-label" for="target-freq">Center Freq (MHz):<span class="cde-req" aria-hidden="true">*</span></label>
+              <div class="cde-field-control">
+                <input class="cde-field" id="target-freq" name="target-freq" type="number" min="1000" max="12000" required value="18500" aria-invalid="true" aria-describedby="target-freq-err">
+                <p class="cde-error" id="target-freq-err" role="alert">
+                  <span aria-hidden="true">⊘</span>
+                  <span>18500 MHz exceeds the X-band feed limit (1000–12000 MHz). Enter a frequency inside the receiver passband.</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="cde-field-row">
+              <label class="cde-label" for="obs-date">Slot Date / UTC:<span class="cde-req" aria-hidden="true">*</span></label>
+              <div class="cde-field-control obs-inline-grid">
+                <input class="cde-field" id="obs-date" name="obs-date" type="date" required value="2026-11-28">
+                <input class="cde-field" id="obs-time" name="obs-time" type="time" required value="14:30" aria-label="Start time UTC">
+              </div>
+            </div>
+
+            <!-- Motif Option Menu with iconic horizontal bar indicator -->
+            <div class="cde-field-row">
+              <label class="cde-label" for="cal-mode">Calibration Mode:</label>
+              <div class="cde-field-control">
+                <div class="cde-option-menu">
+                  <select class="cde-option-menu__select" id="cal-mode" name="cal-mode">
+                    <option value="standard" selected>Noise Diode + Cold Sky</option>
+                    <option value="cygnus">Cygnus A Flux Reference</option>
+                    <option value="solar">Full-Disk Solar Transit</option>
+                    <option value="phase">6-Dish Baseline Phase</option>
+                  </select>
+                  <span class="cde-option-menu__bar" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- (f) Option Groups with enforced spacing (--cde-space-group) -->
+            <div class="obs-inline-grid">
+              <fieldset class="cde-optgroup">
+                <legend class="cde-optgroup__legend">Receiver Band (Diamond Radio)</legend>
+                <div class="cde-optgroup__items cde-optgroup__items--stack">
+                  <label class="cde-radio"><input type="radio" name="band" value="L" checked><span>L-Band (1420 MHz)</span></label>
+                  <label class="cde-radio"><input type="radio" name="band" value="S"><span>S-Band (2800 MHz)</span></label>
+                  <label class="cde-radio"><input type="radio" name="band" value="X"><span>X-Band (8425 MHz)</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="cde-optgroup">
+                <legend class="cde-optgroup__legend">Output Products (Check Box)</legend>
+                <div class="cde-optgroup__items cde-optgroup__items--stack">
+                  <label class="cde-check"><input type="checkbox" name="prod" value="fits" checked><span>Calibrated Stokes I/V FITS</span></label>
+                  <label class="cde-check"><input type="checkbox" name="prod" value="rfi" checked><span>RFI Notch Mask Log</span></label>
+                  <label class="cde-check"><input type="checkbox" name="prod" value="strip"><span>Quicklook Stripchart</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="cde-field-row">
+              <label class="cde-label" for="obs-notes">Operator Notes:</label>
+              <div class="cde-field-control">
+                <textarea class="cde-field" id="obs-notes" name="obs-notes" placeholder="Optional slew constraints or cadence notes…">Prioritize HRO-01 through HRO-04 during transit.</textarea>
+              </div>
+            </div>
+
+            <hr class="cde-sep">
+
+            <!-- Dialog action buttons: OK (default in recessed moat), Reset, Cancel, Help -->
+            <div class="cde-btn-row">
+              <span class="cde-btn-moat">
+                <button type="submit" class="cde-btn">Schedule Run</button>
+              </span>
+              <button type="button" class="cde-btn" id="btn-fix-freq">Set 2800 MHz</button>
+              <button type="reset" class="cde-btn">Reset</button>
+              <button type="button" class="cde-btn" data-dialog="about-dialog">Help</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =================================================================
+         SIGNATURE CDE FRONT PANEL (Docked Bottom-Center, Fig. 4-4)
+         4-workspace switcher (One/Two/Three/Four), clock, lock/exit, subpanel
+         ================================================================= -->
+    <div class="cde-frontpanel-dock">
+      <aside class="cde-frontpanel" aria-label="CDE Front Panel">
+        <!-- Left ribbed handle -->
+        <div class="cde-fp__handle" aria-hidden="true">
+          <button type="button" class="cde-fp__handle-btn" tabindex="-1"></button>
+          <div class="cde-fp__ribs"></div>
+        </div>
+
+        <div class="cde-fp__controls">
+          <!-- Slot 1: Clock -->
+          <div class="cde-fp__slot">
+            <div class="cde-fp__drawer-bar" aria-hidden="true"></div>
+            <div class="cde-fp__clock" aria-label="Observatory clock">
+              <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                <rect x="2" y="2" width="22" height="22" fill="#d8d6d2" stroke="#5a5854" stroke-width="1.5"/>
+                <circle cx="13" cy="13" r="8" fill="#f5f4f0" stroke="#000" stroke-width="1"/>
+                <line x1="13" y1="13" x2="13" y2="8" stroke="#000" stroke-width="1.5"/>
+                <line x1="13" y1="13" x2="17" y2="14" stroke="#8c515d" stroke-width="1.5"/>
+              </svg>
+              <span id="fp-time">14:18</span>
+            </div>
+          </div>
+
+          <!-- Slot 2: Calendar -->
+          <div class="cde-fp__slot">
+            <div class="cde-fp__drawer-bar" aria-hidden="true"></div>
+            <button type="button" class="cde-fp__icon-btn" data-scroll="#calibration-form" title="Open Calibration Schedule">
+              <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                <rect x="3" y="4" width="20" height="19" fill="#f5f4f0" stroke="#2a2927" stroke-width="1.5"/>
+                <rect x="3" y="4" width="20" height="5" fill="#8c515d"/>
+                <text x="13" y="19" text-anchor="middle" font-size="9" font-weight="700" fill="#000">27</text>
+              </svg>
+              <span>Sched</span>
+            </button>
+          </div>
+
+          <!-- Slot 3: Tools with Interactive Slide-Up Subpanel Drawer (Fig. 4-4) -->
+          <div class="cde-fp__slot">
+            <button type="button" class="cde-fp__drawer-btn" id="tools-drawer-btn" aria-expanded="false" aria-controls="tools-subpanel" aria-label="Toggle Observatory Tools subpanel">
+              ▲
+            </button>
+
+            <!-- Pop-Up Subpanel -->
+            <div class="cde-subpanel" id="tools-subpanel" hidden>
+              <div class="cde-subpanel__hdr">
+                <span aria-hidden="true">—</span>
+                <span>Observatory Tools</span>
+              </div>
+              <div class="cde-subpanel__dropzone">Install Icon</div>
+              <ul class="cde-subpanel__list">
+                <li><button type="button" class="cde-subpanel__item" data-scroll="#telemetry-section"><span aria-hidden="true">▤</span><span>Telemetry Monitor</span></button></li>
+                <li><button type="button" class="cde-subpanel__item" data-scroll="#calibration-form"><span aria-hidden="true">✎</span><span>Calibration Editor</span></button></li>
+                <li><button type="button" class="cde-subpanel__item" data-theme-cycle><span aria-hidden="true">◩</span><span>Style Manager Palette</span></button></li>
+                <li><button type="button" class="cde-subpanel__item" data-dialog="error-dialog"><span aria-hidden="true">⊘</span><span>Buffer Fault Alert</span></button></li>
+              </ul>
+            </div>
+
+            <button type="button" class="cde-fp__icon-btn" data-scroll="#telemetry-section" title="Telemetry Monitor">
+              <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                <rect x="3" y="4" width="20" height="14" fill="#2a3e41" stroke="#000" stroke-width="1.5"/>
+                <polyline points="5,13 9,13 11,8 14,15 17,10 21,10" fill="none" stroke="#5ce082" stroke-width="1.5"/>
+                <rect x="7" y="19" width="12" height="3" fill="#969696" stroke="#2a2927" stroke-width="1"/>
+              </svg>
+              <span>Tools</span>
+            </button>
+          </div>
+
+          <!-- Center Workspace Switcher (Lock | One Two / Three Four | Exit) -->
+          <div class="cde-fp__switcher" role="group" aria-label="Workspace switcher">
+            <div class="cde-fp__side-col">
+              <button type="button" class="cde-fp__side-btn" title="Lock Display" aria-label="Lock display" data-dialog="lock-dialog">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <path d="M4 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="3" y="6" width="8" height="6" fill="currentColor"/>
+                </svg>
+              </button>
+              <span class="cde-fp__led" title="Telemetry heartbeat active" aria-hidden="true"></span>
+            </div>
+
+            <div class="cde-fp__ws-grid">
+              <button type="button" class="cde-fp__ws-btn" data-ws="One" aria-pressed="true">One</button>
+              <button type="button" class="cde-fp__ws-btn" data-ws="Two" aria-pressed="false">Two</button>
+              <button type="button" class="cde-fp__ws-btn" data-ws="Three" aria-pressed="false">Three</button>
+              <button type="button" class="cde-fp__ws-btn" data-ws="Four" aria-pressed="false">Four</button>
+            </div>
+
+            <div class="cde-fp__side-col">
+              <button type="button" class="cde-fp__side-btn" title="Exit Session" aria-label="Exit session" data-dialog="logout-dialog">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <rect x="2" y="2" width="7" height="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M7 7h5m-2-2 2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                </svg>
+              </button>
+              <span style="font-size: 9px; font-weight: 700; color: var(--cde-ink-muted);">EXIT</span>
+            </div>
+          </div>
+
+          <!-- Slot 4: Mail / Contact -->
+          <div class="cde-fp__slot">
+            <div class="cde-fp__drawer-bar" aria-hidden="true"></div>
+            <button type="button" class="cde-fp__icon-btn" data-scroll="#contact-section" title="Control Room Contact">
+              <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                <rect x="3" y="7" width="20" height="13" fill="#f5f4f0" stroke="#2a2927" stroke-width="1.5"/>
+                <polyline points="3,8 13,15 23,8" fill="none" stroke="#8c515d" stroke-width="1.5"/>
+              </svg>
+              <span>Mail</span>
+            </button>
+          </div>
+
+          <!-- Slot 5: Help -->
+          <div class="cde-fp__slot">
+            <div class="cde-fp__drawer-bar" aria-hidden="true"></div>
+            <button type="button" class="cde-fp__icon-btn" data-dialog="about-dialog" title="Help &amp; About">
+              <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                <rect x="4" y="4" width="18" height="18" fill="#5e888c" stroke="#2a2927" stroke-width="1.5"/>
+                <text x="13" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">?</text>
+              </svg>
+              <span>Help</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right ribbed handle -->
+        <div class="cde-fp__handle cde-fp__handle--right" aria-hidden="true">
+          <button type="button" class="cde-fp__handle-btn" tabindex="-1"></button>
+          <div class="cde-fp__ribs"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MOTIF MESSAGEBOX DIALOGS (ErrorDialog, About, Lock, Logout)
+       ================================================================= -->
+  <dialog class="cde-dialog" id="error-dialog" aria-labelledby="err-dlg-title">
+    <div class="cde-window cde-window--active cde-window--secondary">
+      <div class="cde-window__inner">
+        <header class="cde-window__titlebar">
+          <button type="button" class="cde-window__wmenu" aria-label="Close dialog" data-close-dialog></button>
+          <h2 class="cde-window__title" id="err-dlg-title">Helios : Telemetry Error</h2>
+        </header>
+        <div class="cde-dialog__body">
+          <div class="cde-dialog__icon" aria-hidden="true">⊘</div>
+          <div class="cde-dialog__content">
+            <p><strong>The stream 'HRO-03_XBand.fits' was not archived because the ring buffer overflowed.</strong></p>
+            <p>Retry archiving the current buffer before starting the next sweep?</p>
+          </div>
+        </div>
+        <hr class="cde-sep" style="margin: 0;">
+        <form method="dialog" class="cde-dialog__actions cde-btn-row">
+          <span class="cde-btn-moat"><button class="cde-btn" value="retry">Retry</button></span>
+          <button class="cde-btn" value="cancel">Cancel</button>
+          <button type="button" class="cde-btn" data-dialog="about-dialog">Help</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="cde-dialog" id="about-dialog" aria-labelledby="about-dlg-title">
+    <div class="cde-window cde-window--active cde-window--secondary">
+      <div class="cde-window__inner">
+        <header class="cde-window__titlebar">
+          <button type="button" class="cde-window__wmenu" aria-label="Close dialog" data-close-dialog></button>
+          <h2 class="cde-window__title" id="about-dlg-title">Helios : About Array Console</h2>
+        </header>
+        <div class="cde-dialog__body">
+          <div class="cde-dialog__icon" style="color: var(--cde-select-bg); background: var(--cde-field);" aria-hidden="true">i</div>
+          <div class="cde-dialog__content">
+            <p><strong>Helios Radio Observatory Console 2.1</strong></p>
+            <p>Solar telemetry &amp; calibration workstation interface styled in the Common Desktop Environment (CDE) / OSF Motif 1996 idiom.</p>
+          </div>
+        </div>
+        <hr class="cde-sep" style="margin: 0;">
+        <form method="dialog" class="cde-dialog__actions cde-btn-row">
+          <span class="cde-btn-moat"><button class="cde-btn" value="ok">OK</button></span>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="cde-dialog" id="lock-dialog" aria-labelledby="lock-dlg-title">
+    <div class="cde-window cde-window--active cde-window--secondary">
+      <div class="cde-window__inner">
+        <header class="cde-window__titlebar">
+          <button type="button" class="cde-window__wmenu" aria-label="Close dialog" data-close-dialog></button>
+          <h2 class="cde-window__title" id="lock-dlg-title">Workspace Manager : Lock Display</h2>
+        </header>
+        <div class="cde-dialog__body">
+          <div class="cde-dialog__icon" style="color: var(--cde-ink); background: var(--cde-surface-alt);" aria-hidden="true">!</div>
+          <div class="cde-dialog__content">
+            <p>Display lock is disabled while an active dish tracking pass is running on HRO-01.</p>
+          </div>
+        </div>
+        <hr class="cde-sep" style="margin: 0;">
+        <form method="dialog" class="cde-dialog__actions cde-btn-row">
+          <span class="cde-btn-moat"><button class="cde-btn" value="ok">OK</button></span>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="cde-dialog" id="logout-dialog" aria-labelledby="logout-dlg-title">
+    <div class="cde-window cde-window--active cde-window--secondary">
+      <div class="cde-window__inner">
+        <header class="cde-window__titlebar">
+          <button type="button" class="cde-window__wmenu" aria-label="Close dialog" data-close-dialog></button>
+          <h2 class="cde-window__title" id="logout-dlg-title">Logout Confirmation</h2>
+        </header>
+        <div class="cde-dialog__body">
+          <div class="cde-dialog__icon" style="color: var(--cde-ink); background: var(--cde-surface-alt);" aria-hidden="true">?</div>
+          <div class="cde-dialog__content">
+            <p><strong>Exit Helios Array Console session?</strong></p>
+            <p>Unsaved calibration parameters in the Properties window will be discarded.</p>
+          </div>
+        </div>
+        <hr class="cde-sep" style="margin: 0;">
+        <form method="dialog" class="cde-dialog__actions cde-btn-row">
+          <span class="cde-btn-moat"><button class="cde-btn" value="cancel">Cancel</button></span>
+          <button class="cde-btn" value="logout">Logout</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const statusBar = document.getElementById('status-bar');
+      const statusLead = statusBar.querySelector('span');
+      const themes = ['default', 'teal', 'motif-gray'];
+      let currentTheme = 'default';
+      let currentWs = 'One';
+
+      function setStatus(msg) {
+        statusLead.textContent = `Workspace: ${currentWs} · ${msg}`;
+      }
+
+      function applyTheme(name) {
+        currentTheme = name;
+        if (name === 'default') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', name);
+        }
+        document.querySelectorAll('.cde-toolbar [data-theme-set]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === name));
+        });
+        setStatus(`Palette switched to ${name}`);
+      }
+
+      /* Menu bar pull-downs */
+      function closeMenus() {
+        document.querySelectorAll('.cde-menubar__item[aria-expanded="true"]').forEach((b) => {
+          b.setAttribute('aria-expanded', 'false');
+          const menu = b.nextElementSibling;
+          if (menu) menu.hidden = true;
+        });
+      }
+
+      document.querySelectorAll('.cde-menubar__item').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+          closeMenus();
+          if (!wasOpen) {
+            btn.setAttribute('aria-expanded', 'true');
+            const menu = btn.nextElementSibling;
+            if (menu) menu.hidden = false;
+          }
+        });
+      });
+
+      /* Mobile nav toggle */
+      const navToggle = document.getElementById('nav-toggle');
+      const menubar = document.getElementById('main-menubar');
+      if (navToggle) {
+        navToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = menubar.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      /* Subpanel drawer toggle */
+      const drawerBtn = document.getElementById('tools-drawer-btn');
+      const subpanel = document.getElementById('tools-subpanel');
+      function closeSubpanel() {
+        drawerBtn.setAttribute('aria-expanded', 'false');
+        drawerBtn.textContent = '▲';
+        subpanel.hidden = true;
+      }
+
+      drawerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const opening = subpanel.hidden;
+        closeMenus();
+        subpanel.hidden = !opening;
+        drawerBtn.setAttribute('aria-expanded', String(opening));
+        drawerBtn.textContent = opening ? '▼' : '▲';
+      });
+
+      document.addEventListener('click', () => {
+        closeMenus();
+        closeSubpanel();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMenus();
+          closeSubpanel();
+        }
+      });
+
+      /* Theme buttons */
+      document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.themeSet);
+          closeMenus();
+        });
+      });
+
+      document.querySelectorAll('[data-theme-cycle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = themes[(themes.indexOf(currentTheme) + 1) % themes.length];
+          applyTheme(next);
+          closeSubpanel();
+        });
+      });
+
+      /* Scroll shortcuts */
+      document.querySelectorAll('[data-scroll]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.querySelector(btn.dataset.scroll);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          closeMenus();
+          closeSubpanel();
+        });
+      });
+
+      /* Dialog triggers */
+      document.querySelectorAll('[data-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dlg = document.getElementById(btn.dataset.dialog);
+          closeMenus();
+          closeSubpanel();
+          if (dlg && typeof dlg.showModal === 'function') {
+            if (dlg.open) dlg.close();
+            dlg.showModal();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dlg = btn.closest('dialog');
+          if (dlg) dlg.close('cancel');
+        });
+      });
+
+      document.querySelectorAll('dialog.cde-dialog').forEach((dlg) => {
+        dlg.addEventListener('close', () => {
+          if (dlg.returnValue && dlg.returnValue !== 'cancel') {
+            setStatus(`Dialog action: ${dlg.returnValue}`);
+          }
+        });
+      });
+
+      /* Tabs (XmNotebook) */
+      document.querySelectorAll('.cde-tabs__tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const tabs = tab.closest('.cde-tabs');
+          tabs.querySelectorAll('.cde-tabs__tab').forEach((t) => {
+            t.setAttribute('aria-selected', String(t === tab));
+          });
+          tabs.querySelectorAll('.cde-tabs__panel').forEach((p) => {
+            p.hidden = p.id !== tab.getAttribute('aria-controls');
+          });
+        });
+      });
+
+      /* Selectable scrolling list & scrollbar arrows */
+      const calList = document.getElementById('cal-log-list');
+      if (calList) {
+        calList.querySelectorAll('.cde-list__item').forEach((item) => {
+          item.addEventListener('click', () => {
+            calList.querySelectorAll('.cde-list__item').forEach((i) => i.setAttribute('aria-selected', 'false'));
+            item.setAttribute('aria-selected', 'true');
+            setStatus(`Selected log: ${item.firstElementChild.textContent}`);
+          });
+        });
+        document.querySelectorAll('[data-scroll-list]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            calList.scrollTop += Number(btn.dataset.scrollList);
+          });
+        });
+      }
+
+      /* Workspace switcher (One / Two / Three / Four) */
+      const wsLabels = {
+        One: 'Array Console active · Local host: helios-sun01',
+        Two: 'Telemetry Monitor focused · 6 dishes locked',
+        Three: 'Calibration Queue · 1 slot pending',
+        Four: 'Administration & Tariffs · Read-only'
+      };
+      document.querySelectorAll('.cde-fp__ws-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentWs = btn.dataset.ws;
+          document.querySelectorAll('.cde-fp__ws-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          setStatus(wsLabels[currentWs] || 'Ready');
+        });
+      });
+
+      /* Calibration form inline validation */
+      const calForm = document.getElementById('cal-form');
+      const freqInput = document.getElementById('target-freq');
+      const freqErr = document.getElementById('target-freq-err');
+      const nameInput = document.getElementById('pi-name');
+      const nameErr = document.getElementById('pi-name-err');
+      const emailInput = document.getElementById('pi-email');
+      const emailErr = document.getElementById('pi-email-err');
+
+      function validateField(input, errEl, customOk) {
+        const ok = customOk !== undefined ? customOk : input.checkValidity();
+        input.setAttribute('aria-invalid', String(!ok));
+        errEl.hidden = ok;
+        return ok;
+      }
+
+      function validateFreq() {
+        const val = Number(freqInput.value);
+        const ok = freqInput.value !== '' && !Number.isNaN(val) && val >= 1000 && val <= 12000;
+        return validateField(freqInput, freqErr, ok);
+      }
+
+      freqInput.addEventListener('input', validateFreq);
+      nameInput.addEventListener('input', () => validateField(nameInput, nameErr));
+      emailInput.addEventListener('input', () => validateField(emailInput, emailErr));
+
+      document.getElementById('btn-fix-freq').addEventListener('click', () => {
+        freqInput.value = '2800';
+        validateFreq();
+        setStatus('Center frequency corrected to 2800 MHz (S-band)');
+      });
+
+      calForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok1 = validateField(nameInput, nameErr);
+        const ok2 = validateField(emailInput, emailErr);
+        const ok3 = validateFreq();
+        if (ok1 && ok2 && ok3) {
+          setStatus(`Calibration run queued for ${nameInput.value} at ${freqInput.value} MHz`);
+        } else {
+          setStatus('Validation error: correct highlighted fields before scheduling');
+        }
+      });
+
+      calForm.addEventListener('reset', () => {
+        setTimeout(() => {
+          validateField(nameInput, nameErr);
+          validateField(emailInput, emailErr);
+          validateFreq();
+          setStatus('Calibration form reset to defaults');
+        }, 0);
+      });
+
+      /* Window chrome demo feedback */
+      document.querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.action;
+          if (act === 'export-fits') setStatus('Exported helios_telemetry.fits (48 KB)');
+          if (act === 'status-min') setStatus('Primary window minimize requested');
+          if (act === 'status-max') setStatus('Primary window maximized to desktop bounds');
+          closeMenus();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

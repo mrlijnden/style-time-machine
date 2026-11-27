@@ -1,0 +1,152 @@
+/* ==========================================================================
+   CDE / OSF Motif (1996) — Design Tokens
+   Source: Common Desktop Environment Style Guide (1996) & Motif 2.1 (1997)
+   Prefix: --cde-*
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root {
+  color-scheme: light;
+
+  /* --- Palette: CDE Default (1996) — sampled from CDE Icon Editor & Front Panel plates --- */
+  --cde-desktop: #5e888c;          /* Slate teal-blue X11 workspace backdrop (cde-1.png) */
+  --cde-desktop-dot: #51777b;      /* Subtle woven stipple accent on workspace */
+
+  --cde-active: #8c515d;           /* Dusty terracotta-mauve active window border (cde-1.png) */
+  --cde-active-light: #c48a96;     /* Active frame top/left 2px bevel */
+  --cde-active-dark: #4b242c;      /* Active frame bottom/right 2px bevel */
+  --cde-active-ink: #ffffff;       /* Active title bar text (6.07:1 on #8c515d) */
+
+  --cde-inactive: #969696;         /* Inactive window frame gray (cde-1.png) */
+  --cde-inactive-light: #cccccc;   /* Inactive frame top/left bevel */
+  --cde-inactive-dark: #525252;    /* Inactive frame bottom/right bevel */
+  --cde-inactive-ink: #000000;     /* High-contrast inactive title text (7.0:1) */
+
+  --cde-surface: #c2c0bc;          /* Warm stone-putty Motif window interior & controls */
+  --cde-surface-alt: #b3b1ad;      /* Recessed panel, menu bar strip & inactive tabs */
+  --cde-trough: #a2a09c;           /* Scrollbar trough, armed button fill, default-button moat */
+  --cde-field: #f5f4f0;            /* Editable text input & scrolling list pane (Figs. 7-1, 7-2) */
+
+  --cde-bevel-light: #efede9;      /* 2px Motif top/left highlight */
+  --cde-bevel-dark: #5a5854;       /* 2px Motif bottom/right shadow */
+  --cde-bevel-deep: #2a2927;       /* Crisp inner frame hairline */
+
+  --cde-ink: #000000;              /* Primary foreground ink (11.5:1 on surface) */
+  --cde-ink-muted: #383633;        /* Secondary labels & metadata (7.1:1 on surface) */
+  --cde-ink-disabled: #6a6864;     /* Stippled/dimmed insensitive control text */
+  --cde-ink-disabled-shadow: #eeece8; /* Embossed highlight beneath dimmed Motif text */
+
+  --cde-select-bg: #45666b;        /* Selected list row & dynamic Select swatch (cde-1.png) */
+  --cde-select-ink: #ffffff;       /* Text on selected row (6.3:1 on #45666b) */
+
+  --cde-accent: #8c515d;           /* Indicator fill for checked diamonds, boxes & active WS */
+  --cde-accent-ink: #ffffff;
+
+  --cde-error: #7b1d2e;            /* Error emblem & inline validation text (8.1:1 on error-bg) */
+  --cde-error-bg: #f4e2e5;         /* Pale rose inline error container */
+  --cde-ok: #1f5c49;               /* Positive status indicator / LED */
+  --cde-led-on: #5ce082;           /* Front Panel activity LED */
+  --cde-focus: #000000;            /* Motif keyboard traversal focus border */
+
+  /* --- Typography (Arimo ≈ Helvetica; IBM Plex Mono ≈ Lucida Typewriter) --- */
+  --cde-font-ui: 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --cde-font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+
+  --cde-text-xs: 12px;             /* Status bar, hints, keycap accelerators */
+  --cde-text-sm: 13px;             /* Compact labels, toolbar captions, Front Panel WS */
+  --cde-text-base: 14px;           /* Standard Motif UI controls, body copy, prices */
+  --cde-text-md: 15px;             /* Window title bar, section subheadings */
+  --cde-text-lg: 18px;             /* Panel / group headings */
+  --cde-text-xl: 22px;             /* Page hero H1 inside main window */
+
+  --cde-leading-tight: 1.25;
+  --cde-leading-base: 1.45;
+
+  /* --- Geometry & Spacing --- */
+  --cde-radius: 0px;               /* Motif/CDE controls are strictly square-cornered */
+  --cde-bevel: 2px;                /* Signature 2px chiseled shadow thickness */
+  --cde-frame: 6px;                /* Outer dtwm resize border thickness */
+  --cde-titlebar-h: 26px;          /* Window title bar height */
+  --cde-control-min-h: 30px;       /* Accessible minimum control height */
+
+  --cde-space-1: 4px;
+  --cde-space-2: 8px;
+  --cde-space-3: 12px;
+  --cde-space-4: 16px;
+  --cde-space-5: 20px;
+  --cde-space-6: 24px;
+  --cde-space-group: 16px;         /* Enforced gap after checkbox/radio option groups */
+
+  /* --- Elevation / Z-index --- */
+  --cde-z-base: 1;
+  --cde-z-menu: 30;
+  --cde-z-panel: 40;
+  --cde-z-subpanel: 50;
+  --cde-z-dialog: 100;
+}
+
+/* --- Alternate Theme 1: CDE Teal Interior (exact cde-1.png Icon Editor palette) --- */
+[data-theme="teal"] {
+  color-scheme: dark;
+  --cde-desktop: #425c61;
+  --cde-desktop-dot: #364d52;
+
+  --cde-active: #8c515d;
+  --cde-active-light: #c48a96;
+  --cde-active-dark: #4b242c;
+  --cde-active-ink: #ffffff;
+
+  --cde-inactive: #74787a;
+  --cde-inactive-light: #a6aaac;
+  --cde-inactive-dark: #3b3e40;
+  --cde-inactive-ink: #ffffff;
+
+  --cde-surface: #5d8a8d;          /* Sampled dyn_bg from cde-1.png */
+  --cde-surface-alt: #4f777a;
+  --cde-trough: #45666b;           /* Sampled dyn_select from cde-1.png */
+  --cde-field: #f5f4f0;            /* Keep text inputs light for maximum legibility */
+
+  --cde-bevel-light: #90cbd1;      /* Sampled dyn_top_shadow from cde-1.png */
+  --cde-bevel-dark: #2a3e41;       /* Sampled dyn_bot_shadow from cde-1.png */
+  --cde-bevel-deep: #182527;
+
+  --cde-ink: #ffffff;              /* Sampled dyn_fg from cde-1.png */
+  --cde-ink-muted: #e0f0f2;
+  --cde-ink-disabled: #345053;
+  --cde-ink-disabled-shadow: #7fb2b7;
+
+  --cde-select-bg: #8c515d;
+  --cde-select-ink: #ffffff;
+
+  --cde-error: #7b1d2e;
+  --cde-error-bg: #f6e4e7;
+  --cde-focus: #ffffff;
+}
+
+/* --- Alternate Theme 2: Classic OSF/Motif 1.2 Gray (motif-2.png & motif-3.png) --- */
+[data-theme="motif-gray"] {
+  color-scheme: light;
+  --cde-desktop: #4d6a82;
+  --cde-desktop-dot: #415b70;
+
+  --cde-active: #5e7d99;           /* Classic Motif slate-blue active border */
+  --cde-active-light: #96b4cf;
+  --cde-active-dark: #2f4457;
+  --cde-active-ink: #ffffff;
+
+  --cde-surface: #b8b8b8;          /* Sampled motif-2.png neutral Motif gray */
+  --cde-surface-alt: #a8a8a8;
+  --cde-trough: #969696;
+  --cde-field: #ffffff;
+
+  --cde-bevel-light: #e8e8e8;
+  --cde-bevel-dark: #545454;
+  --cde-bevel-deep: #222222;
+
+  --cde-ink: #000000;
+  --cde-ink-muted: #2e2e2e;
+  --cde-select-bg: #000000;        /* Inverted selection as in motif-4.png */
+  --cde-select-ink: #ffffff;
+  --cde-accent: #2f4457;
+}

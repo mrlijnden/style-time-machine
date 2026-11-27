@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" class="mac">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jane Doe — Illustrator</title>
+  <meta name="description" content="Portfolio of Jane Doe, editorial and picture-book illustrator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page layout only – every visual comes from tokens.css / components.css.
+       Unprefixed classes below (site-head, hero, about, tabbed, facts, projects,
+       project, copy, rates, contact, queue) are this page's own grid/spacing and
+       are NOT part of the skill's API; every mac-* class is listed in SKILL.md. */
+    .site-head { position: sticky; top: 0; z-index: 5; }
+    main { max-width: 1040px; margin: 0 auto; padding: var(--space-section) 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-section); }
+    section { scroll-margin-top: 48px; }
+
+    .hero h1 span { display: block; font-size: max(16px, 0.45em); font-weight: 700; color: var(--text-dim); margin-top: 8px; }
+
+    .about .mac-window__body { display: grid; gap: var(--space-group); grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .about .mac-window__body { grid-template-columns: 220px 1fr; } }
+    .about p { margin: 0 0 var(--space-gap); max-width: 62ch; }
+    .tabbed { min-width: 0; }
+    .facts { margin: 0; padding-left: 1.2em; }
+    .facts li { margin-bottom: 4px; }
+
+    [hidden] { display: none !important; }
+    .browser { display: grid; gap: 8px; grid-template-columns: minmax(145px, 1fr) minmax(0, 1.65fr); align-items: start; }
+    .project-index { margin: 0; padding: 0; list-style: none; background: var(--surface-content); }
+    .project-index button {
+      display: block; width: 100%; min-height: 32px; padding: 4px 8px;
+      border: 0; border-bottom: 1px solid var(--plat-300);
+      color: inherit; background: none; text-align: left; font: inherit; cursor: pointer;
+    }
+    .project-index button[aria-pressed="true"] { color: #fff; background: var(--accent-highlight); }
+    .project-index button::before { content: "▤"; margin-right: 6px; }
+    .project-index button:focus-visible { outline-offset: -2px; }
+    .project-list .mac-window__body { padding: 0; }
+    .project-count { margin: 0; padding: 3px 8px; border-top: 1px solid var(--plat-600); font-size: 12px; }
+    .project-windows { min-width: 0; }
+    .mac-menubar a[aria-current="page"] { font-weight: 800; }
+    @media (max-width: 510px) { .browser { grid-template-columns: minmax(0, 1fr); } }
+    .project .mac-window__body { padding: 0; display: grid; }
+    .project .mac-well { margin: var(--space-dialog) var(--space-dialog) 0; }
+    .project .copy { padding: var(--space-dialog); display: grid; gap: var(--space-gap); }
+    .project p { margin: 0; font-size: 14px; }
+    .rates .mac-window__body { padding: var(--space-dialog) calc(var(--space-dialog) * 1.5); }
+
+    .contact .mac-window__body { display: grid; gap: var(--space-group); }
+    @media (min-width: 820px) { .contact .mac-window__body { grid-template-columns: 1fr 260px; } }
+    .contact form { display: grid; gap: 0; }
+    .queue p { margin: 0 0 var(--space-gap); font-size: 14px; }
+    .queue .mac-progress { margin-bottom: var(--space-gap); }
+
+    footer { max-width: 1040px; margin: 0 auto; padding: 0 16px var(--space-section); }
+    .queue .mac-kv { margin-bottom: var(--space-gap); }
+
+    @media (max-width: 520px) {
+      main { padding-top: var(--space-group); }
+    }
+  </style>
+</head>
+<body>
+  <a class="mac-skip mac-btn" href="#main">Skip to Content</a>
+
+  <header class="site-head">
+    <nav class="mac-menubar" aria-label="Main">
+      <a class="mac-menubar__brand" href="#top" aria-label="Jane Doe, home">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14l2-5 7-7 3 3-7 7z" fill="#cc6633" stroke="#000"/><path d="M2 14l2-5 3 3z" fill="#ffcc66" stroke="#000"/></svg>
+        Jane Doe
+      </a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#rates">Rates</a>
+      <a href="#contact">Contact</a>
+      <span class="mac-menubar__spacer"></span>
+      <span class="mac-menubar__text">Jane Doe Studio</span>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title" hidden>
+      <article class="mac-window">
+        <div class="mac-titlebar">
+          <span class="mac-box mac-box--close" aria-hidden="true"></span>
+          <span class="mac-titlebar__title" aria-hidden="true">Portfolio</span>
+          <span class="mac-box mac-box--collapse" aria-hidden="true"></span>
+        </div>
+        <div class="mac-window__body mac-window__body--platinum mac-hero">
+          <div>
+            <h1 class="mac-hero__title" id="hero-title">Jane Doe<span>Illustrator for editorial, picture books and posters</span></h1>
+            <p class="mac-hero__lede">I draw small, careful worlds with flat colour and lots of pattern. Clients include magazines, publishers and one very patient bakery.</p>
+            <div class="mac-buttons mac-buttons--start">
+              <a class="mac-btn mac-btn--default" href="#work">See the Work</a>
+              <a class="mac-btn" href="#contact">Get in Touch</a>
+            </div>
+          </div>
+          <fieldset class="mac-groupbox">
+            <legend>Studio Hours</legend>
+            <dl class="mac-kv">
+              <div><dt>Mon–Thu:</dt><dd>9:00–17:00</dd></div>
+              <div><dt>Friday:</dt><dd>9:00–13:00</dd></div>
+              <div><dt>Weekend:</dt><dd>Closed</dd></div>
+            </dl>
+          </fieldset>
+        </div>
+      </article>
+    </section>
+
+    <!-- Work -->
+    <section id="work" aria-labelledby="work-title">
+      <div class="browser">
+        <div class="mac-window mac-window--inactive project-list">
+          <div class="mac-titlebar">
+            <h2 class="mac-titlebar__title" id="work-title">Portfolio</h2>
+          </div>
+          <div class="mac-window__body">
+            <ul class="project-index" aria-label="Illustrations">
+              <li><button type="button" aria-controls="night-market" aria-pressed="true">Night Market</button></li>
+              <li><button type="button" aria-controls="lighthouse-cat" aria-pressed="false">The Lighthouse Cat</button></li>
+              <li><button type="button" aria-controls="spring-fair" aria-pressed="false">Spring Fair</button></li>
+            </ul>
+            <p class="project-count">3 items</p>
+          </div>
+        </div>
+        <div class="project-windows">
+          <article class="mac-window project" id="night-market">
+            <div class="mac-titlebar">
+              <span class="mac-box mac-box--close" aria-hidden="true"></span>
+              <h3 class="mac-titlebar__title">Night Market</h3>
+            </div>
+            <div class="mac-window__body">
+              <div class="mac-header" aria-hidden="true"><span>Editorial</span><span>2024</span></div>
+              <div class="mac-well">
+                <svg viewBox="0 0 300 180" role="img" aria-label="Lanterns strung over market stalls at night">
+                  <rect width="300" height="180" fill="#2b2f5a"/>
+                  <path d="M0 40 Q150 90 300 40" stroke="#ddd" fill="none"/>
+                  <g fill="#ffcc66" stroke="#000"><circle cx="50" cy="56" r="10"/><circle cx="110" cy="68" r="10"/><circle cx="170" cy="70" r="10"/><circle cx="230" cy="60" r="10"/></g>
+                  <g stroke="#000"><rect x="20" y="120" width="80" height="60" fill="#cc6633"/><rect x="110" y="110" width="80" height="70" fill="#669999"/><rect x="200" y="125" width="80" height="55" fill="#cc9966"/></g>
+                  <g fill="#fff" opacity=".85"><path d="M20 120l40-18 40 18z"/><path d="M110 110l40-18 40 18z"/><path d="M200 125l40-18 40 18z"/></g>
+                </svg>
+              </div>
+              <div class="copy">
+                <p>A six-page spread for a city magazine’s food issue: twelve stalls, one rainy evening.</p>
+                <div class="mac-buttons mac-buttons--start"><a class="mac-bevel" href="#contact">Ask About This Project</a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mac-window project" id="lighthouse-cat" hidden>
+            <div class="mac-titlebar">
+              <span class="mac-box mac-box--close" aria-hidden="true"></span>
+              <h3 class="mac-titlebar__title">The Lighthouse Cat</h3>
+            </div>
+            <div class="mac-window__body">
+              <div class="mac-header" aria-hidden="true"><span>Picture book</span><span>2023</span></div>
+              <div class="mac-well">
+                <svg viewBox="0 0 300 180" role="img" aria-label="A lighthouse on a rock with a cat silhouette in the lamp room">
+                  <rect width="300" height="180" fill="#99ccdd"/>
+                  <rect y="130" width="300" height="50" fill="#336699"/>
+                  <path d="M120 140l15-100h30l15 100z" fill="#fff" stroke="#000"/>
+                  <path d="M124 112h52M128 84h44M132 58h36" stroke="#cc3333" stroke-width="10"/>
+                  <rect x="132" y="24" width="36" height="18" fill="#ffcc66" stroke="#000"/>
+                  <path d="M144 42v-8l3 3 3-3v8z" fill="#000"/>
+                  <path d="M90 150q60-22 120 0z" fill="#666" stroke="#000"/>
+                </svg>
+              </div>
+              <div class="copy">
+                <p>32 pages, gouache and digital. A cat keeps the light burning while the keeper is away.</p>
+                <div class="mac-buttons mac-buttons--start"><a class="mac-bevel" href="#contact">Ask About This Project</a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mac-window project" id="spring-fair" hidden>
+            <div class="mac-titlebar">
+              <span class="mac-box mac-box--close" aria-hidden="true"></span>
+              <h3 class="mac-titlebar__title">Spring Fair</h3>
+            </div>
+            <div class="mac-window__body">
+              <div class="mac-header" aria-hidden="true"><span>Poster</span><span>2025</span></div>
+              <div class="mac-well">
+                <svg viewBox="0 0 300 180" role="img" aria-label="Poster with large flowers and a ferris wheel">
+                  <rect width="300" height="180" fill="#eeeeaa"/>
+                  <circle cx="210" cy="80" r="56" fill="none" stroke="#000" stroke-width="3"/>
+                  <g stroke="#000" stroke-width="2"><path d="M210 24v112M154 80h112M170 40l80 80M250 40l-80 80"/></g>
+                  <g stroke="#000"><circle cx="60" cy="110" r="26" fill="#ff9999"/><circle cx="60" cy="110" r="9" fill="#ffcc33"/><circle cx="110" cy="140" r="18" fill="#9999ff"/><circle cx="110" cy="140" r="6" fill="#ffcc33"/></g>
+                  <path d="M60 136v44M110 158v22" stroke="#336633" stroke-width="4"/>
+                </svg>
+              </div>
+              <div class="copy">
+                <p>Poster and banner set for a neighbourhood fair, printed in three spot colours.</p>
+                <div class="mac-buttons mac-buttons--start"><a class="mac-bevel" href="#contact">Ask About This Project</a></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about" aria-labelledby="about-title" hidden>
+      <h2 class="mac-desktop-heading" id="about-title">About</h2>
+      <article class="mac-window">
+        <div class="mac-titlebar">
+          <span class="mac-box mac-box--close" aria-hidden="true"></span>
+          <span class="mac-titlebar__title" aria-hidden="true">About Jane</span>
+          <span class="mac-box mac-box--zoom" aria-hidden="true"></span>
+          <span class="mac-box mac-box--collapse" aria-hidden="true"></span>
+        </div>
+        <div class="mac-window__body mac-window__body--platinum">
+          <div class="mac-well">
+            <svg viewBox="0 0 200 220" role="img" aria-label="Illustrated self-portrait: a person with a fringe and round glasses">
+              <rect width="200" height="220" fill="#ccccff"/>
+              <path d="M30 220q70-90 140 0z" fill="#cc6633" stroke="#000"/>
+              <circle cx="100" cy="100" r="48" fill="#ffcc99" stroke="#000"/>
+              <path d="M52 96q4-56 48-56t48 56q-30-26-96 0z" fill="#333" stroke="#000"/>
+              <g fill="none" stroke="#000" stroke-width="3"><circle cx="82" cy="106" r="11"/><circle cx="118" cy="106" r="11"/><path d="M93 106h14"/></g>
+              <path d="M88 132q12 8 24 0" fill="none" stroke="#000" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="tabbed">
+            <ul class="mac-tabs" role="tablist" aria-label="About Jane">
+              <li class="mac-tab" role="presentation"><button role="tab" id="t-bio" aria-selected="true" aria-controls="p-bio">Bio</button></li>
+              <li class="mac-tab" role="presentation"><button role="tab" id="t-tools" aria-selected="false" aria-controls="p-tools" tabindex="-1">Tools</button></li>
+              <li class="mac-tab" role="presentation"><button role="tab" id="t-clients" aria-selected="false" aria-controls="p-clients" tabindex="-1">Clients</button></li>
+            </ul>
+            <div class="mac-tabpanel" role="tabpanel" id="p-bio" aria-labelledby="t-bio">
+              <p>I grew up drawing maps of places that did not exist. These days I make pictures for magazines, children’s books and the occasional festival poster.</p>
+              <p>I work from a small studio by the canal, mostly in gouache, finished on the computer.</p>
+            </div>
+            <div class="mac-tabpanel" role="tabpanel" id="p-tools" aria-labelledby="t-tools" hidden>
+              <fieldset class="mac-groupbox">
+                <legend>In the Studio</legend>
+                <dl class="mac-kv">
+                  <div><dt>Paint:</dt><dd>Gouache and coloured pencil</dd></div>
+                  <div><dt>Prints:</dt><dd>Risograph</dd></div>
+                  <div><dt>Finishing:</dt><dd>A tablet for clean-up and colour</dd></div>
+                </dl>
+              </fieldset>
+            </div>
+            <div class="mac-tabpanel" role="tabpanel" id="p-clients" aria-labelledby="t-clients" hidden>
+              <ul class="facts"><li>The Weekend Review</li><li>Harbour Books</li><li>Northside Spring Fair</li><li>Crumb &amp; Co. Bakery</li></ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Rates: the title bar is this window's only label, so it is a real heading -->
+    <section class="rates" id="rates" aria-labelledby="rates-title" hidden>
+      <article class="mac-window">
+        <div class="mac-titlebar">
+          <span class="mac-box mac-box--close" aria-hidden="true"></span>
+          <h2 class="mac-titlebar__title" id="rates-title">Rates</h2>
+        </div>
+        <div class="mac-window__body">
+          <ul class="mac-pricelist">
+            <li><h3 class="mac-pricelist__name">Spot Illustration</h3><span class="mac-pricelist__price">from €250</span><p class="mac-pricelist__desc">One small drawing for an article or a product page.</p></li>
+            <li><h3 class="mac-pricelist__name">Editorial Spread</h3><span class="mac-pricelist__price">from €900</span><p class="mac-pricelist__desc">A full-page or double-page piece, two rounds of sketches.</p></li>
+            <li><h3 class="mac-pricelist__name">Picture Book</h3><span class="mac-pricelist__price">on request</span><p class="mac-pricelist__desc">32 pages including cover; quoted per project.</p></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-title" hidden>
+      <h2 class="mac-desktop-heading" id="contact-title">Contact</h2>
+      <article class="mac-window">
+        <div class="mac-titlebar">
+          <span class="mac-titlebar__title" aria-hidden="true">New Commission</span>
+        </div>
+        <div class="mac-window__body mac-window__body--platinum">
+          <form action="#" method="post" novalidate>
+            <p class="mac-small">* Required</p>
+            <div class="mac-formrow mac-formrow--inline">
+              <label for="f-name">Name:<span class="mac-required" aria-hidden="true">*</span></label>
+              <input class="mac-field" id="f-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="mac-formrow mac-formrow--inline">
+              <label for="f-email">Email:<span class="mac-required" aria-hidden="true">*</span></label>
+              <input class="mac-field" id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+              <p class="mac-error" id="f-email-err" hidden>Type an address like name@example.com.</p>
+            </div>
+            <div class="mac-formrow mac-formrow--inline">
+              <label for="f-type">Project:</label>
+              <select class="mac-select" id="f-type" name="type">
+                <option>Editorial</option><option>Picture book</option><option>Poster</option><option>Something else</option>
+              </select>
+            </div>
+            <div class="mac-formrow mac-formrow--inline">
+              <label for="f-date">Deadline:</label>
+              <input class="mac-field" id="f-date" name="deadline" type="date">
+            </div>
+            <fieldset class="mac-groupbox">
+              <legend>Timeline</legend>
+              <div class="mac-choices">
+                <label class="mac-radio"><input type="radio" name="when" value="soon" checked> Within a Month</label>
+                <label class="mac-radio"><input type="radio" name="when" value="later"> Later This Year</label>
+                <label class="mac-radio"><input type="radio" name="when" value="unsure"> Not Sure Yet</label>
+              </div>
+            </fieldset>
+            <div class="mac-formrow">
+              <label for="f-msg">Tell me about it:</label>
+              <textarea class="mac-field" id="f-msg" name="message" rows="5"></textarea>
+            </div>
+            <label class="mac-check"><input type="checkbox" name="news"> Send Me the Studio Newsletter</label>
+            <hr class="mac-separator">
+            <div class="mac-buttons">
+              <button class="mac-btn" type="reset">Clear</button>
+              <button class="mac-btn mac-btn--default" type="submit">Send</button>
+            </div>
+          </form>
+
+          <aside class="queue" aria-labelledby="queue-title">
+            <fieldset class="mac-groupbox">
+              <legend id="queue-title">Studio Calendar</legend>
+              <p>March is mostly booked.</p>
+              <progress class="mac-progress" max="100" value="70" aria-label="March bookings">70%</progress>
+              <dl class="mac-kv">
+                <div><dt>Turnaround:</dt><dd>2–4 weeks</dd></div>
+                <div><dt>Replies:</dt><dd>Within 2 days</dd></div>
+              </dl>
+              <p class="mac-dim">Prefer email? Write to <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+            </fieldset>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <!-- Address: its own small window; the title bar is its only label, so it is the heading. -->
+    <section id="visit" aria-labelledby="visit-title" hidden>
+      <article class="mac-window">
+        <div class="mac-titlebar">
+          <span class="mac-box mac-box--close" aria-hidden="true"></span>
+          <h2 class="mac-titlebar__title" id="visit-title">Visit Us</h2>
+        </div>
+        <div class="mac-window__body">
+          <address class="mac-address">Jane Doe Studio<br>Witte de Withstraat 1<br>3012 BL Rotterdam<br><a href="tel:+31101234567">+31 10 123 4567</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer hidden class="mac-desktop-text">
+    <p>© Jane Doe. Interface styling inspired by the 1997 Mac OS 8 platinum appearance; not affiliated with Apple.</p>
+  </footer>
+
+  <script>
+    const windows = [...document.querySelectorAll('#main > section')];
+    const menuLinks = document.querySelectorAll('.mac-menubar a');
+
+    function showWindow(moveFocus) {
+      const id = location.hash.slice(1);
+      if (moveFocus && id === 'main') return;
+      const current = windows.find(panel => panel.id === id) || document.getElementById('work');
+      const showAddress = current.id === 'contact' || current.id === 'visit';
+      windows.forEach(panel => { panel.hidden = panel !== current && !(showAddress && panel.id === 'visit'); });
+      document.querySelector('footer').hidden = !showAddress;
+      menuLinks.forEach(link => {
+        if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (moveFocus) window.scrollTo(0, 0);
+    }
+
+    const projectButtons = [...document.querySelectorAll('.project-index button')];
+    projectButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        projectButtons.forEach(item => {
+          item.setAttribute('aria-pressed', String(item === button));
+          document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+        });
+      });
+    });
+
+    window.addEventListener('hashchange', () => showWindow(true));
+    showWindow(false);
+
+    // Accessible tabs: click + arrow keys, one tab stop.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      tab.focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length]); }
+      });
+    });
+    // Inline error: check the email field when the user leaves it.
+    const email = document.getElementById('f-email'), emailErr = document.getElementById('f-email-err');
+    email.addEventListener('blur', () => {
+      const bad = email.value !== '' && !email.checkValidity();
+      email.setAttribute('aria-invalid', String(bad)); emailErr.hidden = !bad;
+    });
+    // Mac-style keyboard flash: Return activates the default button, which
+    // shows its pressed state for ~1/8 s (8 ticks) before submitting.
+    document.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const b = e.target.querySelector('.mac-btn--default');
+      b.classList.add('is-pressed');
+      setTimeout(() => { b.classList.remove('is-pressed'); b.textContent = 'Sent'; b.disabled = true; }, 125);
+    });
+  </script>
+</body>
+</html>

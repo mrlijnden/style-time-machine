@@ -1,0 +1,86 @@
+/* ==========================================================================
+   GNOME 2 (GNOME Human Interface Guidelines 1.0, 2002) — design tokens
+   Values sampled from the screenshots in the HIG 1.0 PDF (default GTK2 widget
+   theme + the Crux window-manager frame used for the guide's figures) and from
+   the HIG's own stated metrics (12px borders, 6/12/18px spacing, 32-colour
+   palette, Table 8.1). Inspired by GNOME 2; not affiliated with the GNOME
+   Foundation.
+   [S] = stated in the guide, [M] = measured from a guide figure, [A] = adapted.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Widget surfaces [M] (figs 3.7, 3.8, 6.23 — background pixel #D6D6D6) ---- */
+  --gnome-bg: #d6d6d6;            /* window / dialog / panel background */
+  --gnome-base: #ffffff;          /* entries, lists, text views */
+  --gnome-row-alt: #eeeeee;       /* alternating list rows [M] fig 6.21 */
+  --gnome-tab-inactive: #c3c3c3;  /* unselected notebook tabs, scrollbar trough [M] fig 3.7 */
+  --gnome-trough: #c3c3c3;
+  --gnome-prelight: #eaeaea;      /* hovered menu item / menubar title [M] fig 2.1, 4.3 */
+
+  /* ---- Bevel pairs [M]: GTK "default" theme, 2px each side ---- */
+  --gnome-light: #ffffff;         /* top/left highlight on raised widgets */
+  --gnome-mid: #969696;           /* inner bottom/right shadow; outer top/left of sunken */
+  --gnome-dark: #000000;          /* outer bottom/right shadow; inner top/left of sunken */
+  --gnome-prelight-mid: #a4a4a4;  /* inner shadow of a prelit menu item */
+  --gnome-scroll-mid: #888888;    /* trough shadow [M] fig 6.21 */
+
+  /* ---- Text [M] ---- */
+  --gnome-fg: #000000;
+  --gnome-fg-insensitive: #757575;     /* figs 3.7, 5.3 — with a 1px white emboss */
+  --gnome-emboss: #ffffff;
+
+  /* ---- Selection ("blue selection") ---- */
+  --gnome-sel: #4b6983;           /* [S] palette "Blue Dark", Table 8.1 — focused selection */
+  --gnome-sel-fg: #ffffff;
+  --gnome-sel-unfocused: #bcd2ee; /* [M] fig 6.18 / 6.21 — list selection */
+
+  /* ---- Crux frame (title bar used in every window figure) [M] fig 3.1, 6.29 ---- */
+  --gnome-frame-hi: #4242b5;
+  --gnome-frame-mid: #000096;
+  --gnome-frame-lo: #00006b;
+  --gnome-title-top: #7a7acb;
+  --gnome-title-blue: linear-gradient(180deg, #7a7acb 0, #3434b0 8%, #2b2bac 22%, #1414a3 38%, #000098 46%, #00008b 58%, #00007d 72%, #000071 86%, #00006b 100%);
+  --gnome-title-grey: linear-gradient(180deg, #b1b1b1 0, #dcdcdc 8%, #efefef 18%, #e1e1e1 30%, #d6d6d6 40%, #d0d0d0 54%, #c5c5c5 68%, #b0b0b0 82%, #9c9c9c 100%);
+  --gnome-title-inactive: linear-gradient(180deg, #ececec 0, #d6d6d6 50%, #bdbdbd 100%);
+  --gnome-title-fg: #ffffff;
+  --gnome-title-h: 24px;          /* [M] figure 6.29: 24px from frame top to client */
+
+  /* ---- Accents (GNOME 32-colour palette, Table 8.1) [S] ---- */
+  --gnome-progress: #000096;      /* [M] status-bar progress blocks, fig 6.28 */
+  --gnome-desktop-hi: #7590ae;    /* Blue Medium */
+  --gnome-desktop-lo: #314e6c;    /* Blue Shadow */
+  --gnome-accent-red: #990000;    /* Accent Red Dark — error text, 6.1:1 on #d6d6d6 */
+  --gnome-accent-yellow: #eed680; /* Accent Yellow — tooltip / warning icon */
+  --gnome-accent-green: #267726;  /* Accent Green Dark */
+  --gnome-green-mid: #83a67f;     /* Green Medium */
+  --gnome-skin-hi: #efe0cd;       /* Face Skin Highlight */
+  --gnome-tooltip: #ffffbf;       /* [A] classic GTK tooltip yellow */
+
+  /* ---- Type [A]: "Sans 10" theme font → free stacks ---- */
+  --gnome-font: "DejaVu Sans", "Bitstream Vera Sans", "Verdana", "Luxi Sans", "Tahoma", sans-serif;
+  --gnome-mono: "DejaVu Sans Mono", "Bitstream Vera Sans Mono", "Menlo", "Consolas", monospace;
+  --gnome-size: 13px;             /* Sans 10pt @ 96dpi */
+  --gnome-size-small: 12px;
+  --gnome-size-large: 16px;       /* pango size="larger" — alert primary text [S] */
+  --gnome-size-h1: 20px;          /* x-large heading for web hero [A] */
+  --gnome-line: 1.38;
+
+  /* ---- Spacing: 6px increments [S] HIG ch.8 §2.3 ---- */
+  --gnome-space-1: 6px;           /* label ↔ checkbox, button ↔ button */
+  --gnome-space-2: 12px;          /* window border, label ↔ control, indent */
+  --gnome-space-3: 18px;          /* between groups */
+  --gnome-space-4: 24px;          /* alert: below primary text (Glade value) */
+  --gnome-indent: 12px;           /* indent group members under bold heading */
+
+  /* ---- Metrics [M] ---- */
+  --gnome-control-h: 25px;        /* buttons ~ 25–27px tall incl. bevel */
+  --gnome-entry-h: 23px;
+  --gnome-button-pad: 12px;       /* [S] 12px padding either side of label */
+  --gnome-check: 13px;            /* check/radio indicator */
+  --gnome-scroll-w: 15px;
+  --gnome-panel-h: 26px;          /* GNOME 2.0 panel, medium */
+  --gnome-radius: 0px;            /* everything is square */
+  --gnome-focus: 1px dotted #000000; /* GTK dotted focus rectangle [M] figs 3.7, 3.11 */
+}

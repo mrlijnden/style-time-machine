@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulseframe Audio &amp; Video Post — BeOS R4 Style Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Unprefixed classes are strictly for page-level desktop layout, not design-system components. */
+    .workspace {
+      max-width: var(--beos-max-w);
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 238px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .windows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .side-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 14px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 12px;
+    }
+
+    .status-note {
+      margin: 10px 0 0;
+      padding: 7px 10px;
+      background: var(--beos-surface);
+      border: 1px solid var(--beos-bevel-gray);
+      font-size: var(--beos-text-xs);
+      color: var(--beos-ink);
+    }
+
+    .status-note[hidden] {
+      display: none;
+    }
+
+    .footer-wrap {
+      margin-top: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .desktop-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .side-rail {
+        position: static;
+      }
+
+      .deskbar-desktop {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .workspace {
+        padding: 12px 10px 22px;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="beos">
+  <a class="beos-skip" href="#main-window">Skip to studio window</a>
+
+  <!-- Compact Mobile Navigation (replaces top-right Deskbar below 760px) -->
+  <nav class="beos-mobilenav" aria-label="Workspace navigation">
+    <span class="beos-deskbar__brand" aria-hidden="true">
+      <span class="beos-deskbar__mark"><i></i><i></i><i></i><i></i></span>
+      Pulseframe
+    </span>
+    <div class="beos-mobilenav__links">
+      <a class="beos-mobilenav__link" href="#main-window">Studio</a>
+      <a class="beos-mobilenav__link" href="#booking-window">Booking</a>
+      <a class="beos-mobilenav__link" href="#contact-window">Contact</a>
+    </div>
+  </nav>
+
+  <div class="workspace">
+    <div class="desktop-grid">
+      <!-- Primary Desktop Windows Column -->
+      <main class="windows-stack">
+        <!-- 1. Main Document Window (Active Golden Yellow Tab) -->
+        <section id="main-window" class="beos-window" data-window-id="main" aria-labelledby="hero-heading">
+          <div class="beos-window__tabrow">
+            <div class="beos-tab" data-activate-window="main">
+              <button type="button" class="beos-tab__close" aria-label="Close Pulseframe Post window" data-alert-trigger="close-main"></button>
+              <span class="beos-tab__title">Pulseframe Post — Master Reel 04</span>
+              <button type="button" class="beos-tab__zoom" aria-label="Zoom Pulseframe Post window" data-zoom-window="main"></button>
+            </div>
+          </div>
+
+          <div class="beos-window__frame">
+            <div class="beos-window__inner">
+              <!-- Inside-Window BeOS Menu Bar -->
+              <div class="beos-menubar" role="menubar" aria-label="Window menu bar">
+                <div class="beos-menuwrap">
+                  <button type="button" class="beos-menubar__item" aria-haspopup="true" aria-expanded="false" data-menu-btn="menu-studio">Studio</button>
+                  <ul id="menu-studio" class="beos-menu" role="menu" hidden>
+                    <li role="none"><button type="button" class="beos-menu__item" role="menuitem" data-goto="#booking-window">New Session Booking… <span class="beos-menu__shortcut">Alt+N</span></button></li>
+                    <li role="none"><button type="button" class="beos-menu__item" role="menuitem" data-alert-trigger="tape-lock">Verify Tape Lock… <span class="beos-menu__shortcut">Alt+L</span></button></li>
+                    <li role="separator" class="beos-menu__sep"></li>
+                    <li role="none"><button type="button" class="beos-menu__item" role="menuitem" id="toggle-workspace-btn">Switch Desktop Backdrop</button></li>
+                  </ul>
+                </div>
+
+                <div class="beos-menuwrap">
+                  <button type="button" class="beos-menubar__item" aria-haspopup="true" aria-expanded="false" data-menu-btn="menu-views">Panels</button>
+                  <ul id="menu-views" class="beos-menu" role="menu" hidden>
+                    <li role="none"><button type="button" class="beos-menu__item" role="menuitem" data-open-tab="tab-rates">Rate Card &amp; Services</button></li>
+                    <li role="none"><button type="button" class="beos-menu__item" role="menuitem" data-open-tab="tab-specs">Media Bay Specs</button></li>
+                    <li role="none"><button type="button" class="beos-menu__item" role="menuitem" data-open-tab="tab-reels">Reel Tracker</button></li>
+                  </ul>
+                </div>
+
+                <div class="beos-menuwrap">
+                  <button type="button" class="beos-menubar__item" aria-haspopup="true" aria-expanded="false" data-menu-btn="menu-help">Help</button>
+                  <ul id="menu-help" class="beos-menu" role="menu" hidden>
+                    <li role="none"><button type="button" class="beos-menu__item" role="menuitem" data-goto="#contact-window">Studio Directions &amp; Phone</button></li>
+                    <li role="none"><button type="button" class="beos-menu__item" role="menuitem" data-alert-trigger="about">About Pulseframe…</button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="beos-window__body">
+                <!-- (c) Hero / Site Header with unambiguous <h1> + Side Facts -->
+                <header class="beos-hero">
+                  <div>
+                    <p class="beos-hero__kicker">Menlo Park, California · Multithreaded Mastering</p>
+                    <h1 id="hero-heading" class="beos-hero__title">Pulseframe Audio &amp; Video Post</h1>
+                    <p class="beos-hero__lead">
+                      Frame-accurate broadcast finishing, 24-bit PCM mastering, and multi-stream nonlinear editorial running on low-latency dual-processor media workstations.
+                    </p>
+                    <div class="beos-buttons beos-buttons--start">
+                      <span class="beos-btn-default-wrap">
+                        <a class="beos-btn beos-btn--default" href="#booking-window" data-activate-window="booking">Book a Bay…</a>
+                      </span>
+                      <button type="button" class="beos-btn" data-alert-trigger="tape-lock">Check Sync Alert…</button>
+                    </div>
+                  </div>
+
+                  <!-- Side Facts: stacks directly beneath hero on mobile before tabs/forms -->
+                  <aside class="beos-hero__facts" aria-label="Studio hours and availability">
+                    <h2 class="beos-hero__facts-title">Today at Bay A &amp; B</h2>
+                    <dl class="beos-kv">
+                      <dt>Hours</dt>
+                      <dd>Mon–Sat, 08:00–22:00 PT</dd>
+                      <dt>Bay Status</dt>
+                      <dd><span class="beos-status-dot" aria-hidden="true"></span> Bay B Open 14:00</dd>
+                      <dt>Audio Bus</dt>
+                      <dd>24-bit / 96 kHz PCM</dd>
+                      <dt>Sync Ref</dt>
+                      <dd>29.97 DF SMPTE</dd>
+                    </dl>
+                  </aside>
+                </header>
+
+                <!-- BTabView: Rate Card (b), Media Bay Specs (a), Reel Tracker (table + scrollbar) -->
+                <div class="beos-tabs">
+                  <div class="beos-tabs__bar" role="tablist" aria-label="Studio sections">
+                    <button type="button" class="beos-tabs__tab" role="tab" id="tab-rates" aria-controls="panel-rates" aria-selected="true">Rates &amp; Services</button>
+                    <button type="button" class="beos-tabs__tab" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false">Bay Specs</button>
+                    <button type="button" class="beos-tabs__tab" role="tab" id="tab-reels" aria-controls="panel-reels" aria-selected="false">Reel Tracker</button>
+                  </div>
+
+                  <!-- Tab 1: (b) Price List -->
+                  <div id="panel-rates" class="beos-tabs__panel" role="tabpanel" aria-labelledby="tab-rates">
+                    <ul class="beos-pricelist">
+                      <li class="beos-pricelist__row">
+                        <span class="beos-pricelist__name">Stereo Mastering &amp; DDP Authoring</span>
+                        <span class="beos-pricelist__desc">Analog trim, linear-phase EQ, ISRC/PQ subcode logging, and verified DDP 2.0 master delivery.</span>
+                        <span class="beos-pricelist__price">$185 / hr</span>
+                      </li>
+                      <li class="beos-pricelist__row">
+                        <span class="beos-pricelist__name">5.1 Broadcast Surround Mix</span>
+                        <span class="beos-pricelist__desc">Calibrated 85 dB SPL suite with real-time dialogue leveling, M&amp;E stem bounce, and ITU loudness report.</span>
+                        <span class="beos-pricelist__price">$240 / hr</span>
+                      </li>
+                      <li class="beos-pricelist__row">
+                        <span class="beos-pricelist__name">Online Video Conform &amp; Color Pass</span>
+                        <span class="beos-pricelist__desc">Uncompressed 10-bit SDI ingest, frame-accurate EDL assembly, and waveform-legal broadcast color grading.</span>
+                        <span class="beos-pricelist__price">$265 / hr</span>
+                      </li>
+                      <li class="beos-pricelist__row">
+                        <span class="beos-pricelist__name">Archival Tape Transfer (DAT / DigiBeta)</span>
+                        <span class="beos-pricelist__desc">Timebase-corrected capture to 24-bit WAV or QuickTime uncompressed master with SHA-256 manifest.</span>
+                        <span class="beos-pricelist__price">$140 / reel</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Tab 2: (a) Key-Value Specs + Interactive BeOS Sliders -->
+                  <div id="panel-specs" class="beos-tabs__panel" role="tabpanel" aria-labelledby="tab-specs" hidden>
+                    <fieldset class="beos-groupbox">
+                      <legend class="beos-groupbox__legend">Signal Chain &amp; Hardware Architecture</legend>
+                      <dl class="beos-kv">
+                        <dt>Compute Nodes</dt>
+                        <dd>Dual-SMP 550 MHz Media Workstations (preemptive real-time threads)</dd>
+                        <dt>Storage Array</dt>
+                        <dd>4-drive Ultra2 SCSI RAID-0 with 64-bit journaled filesystem</dd>
+                        <dt>Converters</dt>
+                        <dd>8-channel AES/EBU 24-bit / 96 kHz + Word Clock master generator</dd>
+                        <dt>Monitoring</dt>
+                        <dd>Tri-amped nearfields + soffit mains, ±1.5 dB 38 Hz–22 kHz</dd>
+                      </dl>
+                    </fieldset>
+
+                    <fieldset class="beos-groupbox">
+                      <legend class="beos-groupbox__legend">Reference Monitor Calibration</legend>
+                      <div class="beos-slider-group">
+                        <div class="beos-slider-group__top">
+                          <label class="beos-label" for="slider-trim">Monitor Trim Level</label>
+                          <span class="beos-slider-group__val" id="val-trim">82 dB SPL</span>
+                        </div>
+                        <input id="slider-trim" class="beos-slider" type="range" min="68" max="92" value="82">
+                        <div class="beos-slider-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                        <div class="beos-slider-limits"><span>Quiet (68 dB)</span><span>Reference (85 dB)</span><span>Max (92 dB)</span></div>
+                      </div>
+
+                      <div class="beos-slider-group">
+                        <div class="beos-slider-group__top">
+                          <label class="beos-label" for="slider-dither">Noise-Shaping Depth</label>
+                          <span class="beos-slider-group__val" id="val-dither">24-bit</span>
+                        </div>
+                        <input id="slider-dither" class="beos-slider" type="range" min="16" max="24" step="4" value="24">
+                        <div class="beos-slider-ticks" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <div class="beos-slider-limits"><span>16-bit CD</span><span>20-bit Broadcast</span><span>24-bit Master</span></div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <!-- Tab 3: Tracker-Style Table + Double-Arrow Scrollbar -->
+                  <div id="panel-reels" class="beos-tabs__panel" role="tabpanel" aria-labelledby="tab-reels" hidden>
+                    <div class="beos-scrollpane">
+                      <div class="beos-scrollpane__viewport">
+                        <table class="beos-table" aria-label="Active studio reels">
+                          <thead>
+                            <tr>
+                              <th scope="col">Reel Name</th>
+                              <th scope="col">Format</th>
+                              <th scope="col">Size</th>
+                              <th scope="col" class="is-sorted">Modified</th>
+                            </tr>
+                          </thead>
+                          <tbody id="reel-rows">
+                            <tr class="is-selected">
+                              <td>BayA_Spot30_Master.wav</td>
+                              <td>24-bit / 96 kHz</td>
+                              <td>412.4 MB</td>
+                              <td>Today, 09:42</td>
+                            </tr>
+                            <tr>
+                              <td>DocFeature_Reel02_51.aiff</td>
+                              <td>5.1 Surround</td>
+                              <td>1.84 GB</td>
+                              <td>Today, 08:15</td>
+                            </tr>
+                            <tr>
+                              <td>Keynote_Opening_Color.mov</td>
+                              <td>10-bit SDI</td>
+                              <td>6.20 GB</td>
+                              <td>Yesterday, 19:05</td>
+                            </tr>
+                            <tr>
+                              <td>VinylEP_SideA_DDP.img</td>
+                              <td>DDP 2.0</td>
+                              <td>318.9 MB</td>
+                              <td>Yesterday, 16:30</td>
+                            </tr>
+                            <tr>
+                              <td>TapeArchive_1997_Live.wav</td>
+                              <td>24-bit / 48 kHz</td>
+                              <td>924.0 MB</td>
+                              <td>Tue, 14:12</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="beos-scrollbar" aria-hidden="true">
+                        <span class="beos-scrollbar__btn">▲</span>
+                        <span class="beos-scrollbar__btn">▼</span>
+                        <div class="beos-scrollbar__track">
+                          <div class="beos-scrollbar__thumb"><i></i><i></i><i></i></div>
+                        </div>
+                        <span class="beos-scrollbar__btn">▲</span>
+                        <span class="beos-scrollbar__btn">▼</span>
+                      </div>
+                      <div class="beos-scrollpane__footer">
+                        <span>5 items · 1 selected</span>
+                        <span>BFS Volume: /MediaRAID_01</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="beos-resize-box" aria-hidden="true"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Secondary Titled Window (Starts Inactive Grey Tab + Shifted Tab Position) -->
+        <section id="booking-window" class="beos-window beos-window--inactive beos-window--tab-shifted" data-window-id="booking" aria-labelledby="booking-tab-title">
+          <div class="beos-window__tabrow">
+            <div class="beos-tab" data-activate-window="booking">
+              <button type="button" class="beos-tab__close" aria-label="Close Session Booking window" data-alert-trigger="reset-booking"></button>
+              <h2 id="booking-tab-title" class="beos-tab__title">Session Booking</h2>
+              <button type="button" class="beos-tab__zoom" aria-label="Zoom Session Booking window" data-zoom-window="booking"></button>
+            </div>
+          </div>
+
+          <div class="beos-window__frame">
+            <div class="beos-window__inner">
+              <div class="beos-window__body">
+                <!-- (e) Required fields legend + native validation + aria-describedby / aria-invalid -->
+                <p class="beos-legend-note"><span class="beos-req" aria-hidden="true">*</span> Required field — click any field to see BeOS cobalt focus border.</p>
+
+                <form id="booking-form" novalidate>
+                  <div class="field-grid">
+                    <div class="beos-field-row">
+                      <label class="beos-label" for="client-name">Producer / Client <span class="beos-req" aria-hidden="true">*</span></label>
+                      <input id="client-name" name="clientName" type="text" class="beos-field" required placeholder="e.g. Elena Vasquez" aria-describedby="err-client-name">
+                      <p id="err-client-name" class="beos-error" role="alert"></p>
+                    </div>
+
+                    <div class="beos-field-row">
+                      <label class="beos-label" for="client-email">Email Address <span class="beos-req" aria-hidden="true">*</span></label>
+                      <input id="client-email" name="clientEmail" type="email" class="beos-field" required placeholder="producer@studio.example" aria-describedby="err-client-email">
+                      <p id="err-client-email" class="beos-error" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div class="field-grid">
+                    <div class="beos-field-row">
+                      <label class="beos-label" for="session-date">Session Date <span class="beos-req" aria-hidden="true">*</span></label>
+                      <input id="session-date" name="sessionDate" type="date" class="beos-field" required aria-describedby="err-session-date">
+                      <p id="err-session-date" class="beos-error" role="alert"></p>
+                    </div>
+
+                    <div class="beos-field-row">
+                      <label class="beos-label" for="session-time">Start Time</label>
+                      <input id="session-time" name="sessionTime" type="time" class="beos-field" value="10:00">
+                    </div>
+                  </div>
+
+                  <div class="beos-field-row">
+                    <label class="beos-label" for="service-select">Room &amp; Service</label>
+                    <select id="service-select" name="service" class="beos-select">
+                      <option value="mastering">Bay A — Stereo Mastering &amp; DDP ($185 / hr)</option>
+                      <option value="surround">Bay B — 5.1 Broadcast Surround Mix ($240 / hr)</option>
+                      <option value="color">Bay C — Online Video Conform &amp; Color ($265 / hr)</option>
+                      <option value="archive">Transfer Suite — Archival Tape Capture ($140 / reel)</option>
+                    </select>
+                  </div>
+
+                  <!-- (f) Option Groups with enforced 16px gap before next field -->
+                  <fieldset class="beos-groupbox">
+                    <legend class="beos-groupbox__legend">Delivery Format &amp; Add-ons</legend>
+
+                    <div class="beos-options beos-options--inline" role="radiogroup" aria-label="Primary master format">
+                      <label class="beos-option"><input class="beos-radio" type="radio" name="format" value="wav" checked> 24-bit / 96 kHz WAV</label>
+                      <label class="beos-option"><input class="beos-radio" type="radio" name="format" value="ddp"> DDP 2.0 Master</label>
+                      <label class="beos-option"><input class="beos-radio" type="radio" name="format" value="digibeta"> Digital Betacam</label>
+                    </div>
+
+                    <div class="beos-options beos-options--inline" role="group" aria-label="Session add-ons">
+                      <label class="beos-option"><input class="beos-check" type="checkbox" name="addon" value="smpte" checked> SMPTE Timecode Sync</label>
+                      <label class="beos-option"><input class="beos-check" type="checkbox" name="addon" value="stems"> M&amp;E Stem Bounce</label>
+                      <label class="beos-option"><input class="beos-check" type="checkbox" name="addon" value="courier"> Same-Day Courier</label>
+                    </div>
+
+                    <div class="beos-field-row">
+                      <label class="beos-label" for="session-notes">Source Media &amp; Timecode Notes</label>
+                      <textarea id="session-notes" name="notes" class="beos-field" placeholder="List tape formats, sample rates, or target loudness spec…"></textarea>
+                    </div>
+                  </fieldset>
+
+                  <div class="beos-buttons">
+                    <button type="button" class="beos-btn" disabled>Revert</button>
+                    <button type="button" class="beos-btn" data-alert-trigger="reset-booking">Reset…</button>
+                    <span class="beos-btn-default-wrap">
+                      <button type="submit" class="beos-btn beos-btn--default">Book Session</button>
+                    </span>
+                  </div>
+
+                  <p id="booking-status" class="status-note" role="status" aria-live="polite" hidden></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Desktop Rail: Iconic BeOS Deskbar + Floating Contact Palette -->
+      <aside class="side-rail" aria-label="Deskbar and floating studio contact palette">
+        <!-- Iconic BeOS R4 Deskbar -->
+        <nav class="beos-deskbar deskbar-desktop" aria-label="Deskbar window switcher">
+          <div class="beos-deskbar__top">
+            <button type="button" class="beos-deskbar__brand" data-alert-trigger="about">
+              <span class="beos-deskbar__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              Desk
+            </button>
+            <time id="deskbar-clock" class="beos-deskbar__clock" datetime="10:15">10:15 AM</time>
+          </div>
+          <ul class="beos-deskbar__list">
+            <li>
+              <button type="button" class="beos-deskbar__item is-active" aria-current="true" data-deskbar-target="main">
+                <span class="beos-deskbar__swatch" style="background: #f8c800;" aria-hidden="true"></span>
+                Pulseframe Post
+              </button>
+            </li>
+            <li>
+              <button type="button" class="beos-deskbar__item" data-deskbar-target="booking">
+                <span class="beos-deskbar__swatch" style="background: #5a8fd6;" aria-hidden="true"></span>
+                Session Booking
+              </button>
+            </li>
+            <li>
+              <button type="button" class="beos-deskbar__item" data-deskbar-target="contact">
+                <span class="beos-deskbar__swatch" style="background: #48a868;" aria-hidden="true"></span>
+                Studio Contact
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- 3. Floating Tool Palette (Thin 3px Border, Small Yellow Tab, Close Box Only) -->
+        <section id="contact-window" class="beos-window beos-window--floating" data-window-id="contact" aria-labelledby="contact-tab-title">
+          <div class="beos-window__tabrow">
+            <div class="beos-tab" data-activate-window="contact">
+              <button type="button" class="beos-tab__close" aria-label="Hide Studio Contact palette" data-alert-trigger="about"></button>
+              <h2 id="contact-tab-title" class="beos-tab__title">Studio Contact</h2>
+            </div>
+          </div>
+          <div class="beos-window__frame">
+            <div class="beos-window__inner">
+              <div class="beos-window__body">
+                <!-- (d) Semantic <address> with full selectable tel:/mailto: text -->
+                <address class="beos-address">
+                  <strong class="beos-address__line">Pulseframe Post LLC</strong>
+                  <span class="beos-address__line">800 El Camino Real, Suite 210</span>
+                  <span class="beos-address__line">Menlo Park, CA 94025</span>
+                  <hr class="beos-rule">
+                  <span class="beos-address__line">Phone: <a class="beos-address__link" href="tel:+16505550194">+1 (650) 555-0194</a></span>
+                  <span class="beos-address__line">Booking: <a class="beos-address__link" href="mailto:booking@pulseframepost.example">booking@pulseframepost.example</a></span>
+                </address>
+
+                <hr class="beos-rule">
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <span class="beos-badge">SMPTE Lock Ready</span>
+                  <button type="button" class="beos-btn" data-alert-trigger="tape-lock">Alert…</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Tracker-Style Status Footer -->
+    <footer class="beos-footer footer-wrap">
+      <span>Pulseframe Audio &amp; Video Post · Menlo Park, CA</span>
+      <span>UI style inspired by BeOS R4 (1999) · Not affiliated with Be Inc.</span>
+    </footer>
+  </div>
+
+  <!-- Iconic BeOS BAlert Modal Dialog (No title tab, thick border, #b8b8b8 left stripe) -->
+  <dialog id="beos-alert-dialog" class="beos-alert" aria-labelledby="alert-title" aria-describedby="alert-message">
+    <div class="beos-alert__inner">
+      <div class="beos-alert__strip" aria-hidden="true">
+        <div class="beos-alert__icon">
+          <span class="beos-alert__icon-bar"></span>
+          <span class="beos-alert__icon-dot"></span>
+        </div>
+      </div>
+      <div class="beos-alert__content">
+        <h2 id="alert-title" class="beos-alert__title">Confirm Action</h2>
+        <p id="alert-message" class="beos-alert__msg">Save changes to the session sheet before closing?</p>
+        <form method="dialog" class="beos-buttons">
+          <button type="submit" class="beos-btn" value="cancel">Cancel</button>
+          <button type="submit" class="beos-btn" id="alert-secondary-btn" value="secondary">Reset Fields</button>
+          <span class="beos-btn-default-wrap">
+            <button type="submit" class="beos-btn beos-btn--default" id="alert-primary-btn" value="primary">Keep Editing</button>
+          </span>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      // 1. Live Deskbar clock
+      var clockEl = document.getElementById("deskbar-clock");
+      function updateClock() {
+        var now = new Date();
+        var h = now.getHours();
+        var m = String(now.getMinutes()).padStart(2, "0");
+        var ampm = h >= 12 ? "PM" : "AM";
+        var h12 = h % 12 || 12;
+        if (clockEl) {
+          clockEl.textContent = h12 + ":" + m + " " + ampm;
+          clockEl.setAttribute("datetime", String(h).padStart(2, "0") + ":" + m);
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // 2. Active / Inactive Window Tab Switching (Yellow Active vs Grey Inactive)
+      var normalWindows = document.querySelectorAll('.beos-window[data-window-id="main"], .beos-window[data-window-id="booking"]');
+      var deskbarItems = document.querySelectorAll("[data-deskbar-target]");
+
+      function activateWindow(id) {
+        if (id === "main" || id === "booking") {
+          normalWindows.forEach(function (win) {
+            var isTarget = win.getAttribute("data-window-id") === id;
+            win.classList.toggle("beos-window--inactive", !isTarget);
+          });
+        }
+        deskbarItems.forEach(function (btn) {
+          var isTarget = btn.getAttribute("data-deskbar-target") === id;
+          btn.classList.toggle("is-active", isTarget);
+          if (isTarget) {
+            btn.setAttribute("aria-current", "true");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-activate-window]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          activateWindow(el.getAttribute("data-activate-window"));
+        });
+      });
+
+      document.querySelectorAll(".beos-window").forEach(function (win) {
+        win.addEventListener("pointerdown", function () {
+          var id = win.getAttribute("data-window-id");
+          if (id) activateWindow(id);
+        });
+      });
+
+      deskbarItems.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-deskbar-target");
+          activateWindow(id);
+          var win = document.querySelector('.beos-window[data-window-id="' + id + '"]');
+          if (win && win.scrollIntoView) {
+            win.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      });
+
+      // 3. Menu Bar Dropdowns
+      var menuBtns = document.querySelectorAll("[data-menu-btn]");
+      function closeAllMenus() {
+        menuBtns.forEach(function (btn) {
+          btn.setAttribute("aria-expanded", "false");
+          var menu = document.getElementById(btn.getAttribute("data-menu-btn"));
+          if (menu) menu.hidden = true;
+        });
+      }
+
+      menuBtns.forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var menu = document.getElementById(btn.getAttribute("data-menu-btn"));
+          var wasOpen = btn.getAttribute("aria-expanded") === "true";
+          closeAllMenus();
+          if (!wasOpen && menu) {
+            btn.setAttribute("aria-expanded", "true");
+            menu.hidden = false;
+          }
+        });
+      });
+
+      document.addEventListener("click", closeAllMenus);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAllMenus();
+      });
+
+      document.querySelectorAll("[data-goto]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeAllMenus();
+          var target = document.querySelector(btn.getAttribute("data-goto"));
+          if (target) {
+            var wid = target.getAttribute("data-window-id");
+            if (wid) activateWindow(wid);
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      var toggleWorkspaceBtn = document.getElementById("toggle-workspace-btn");
+      if (toggleWorkspaceBtn) {
+        toggleWorkspaceBtn.addEventListener("click", function () {
+          closeAllMenus();
+          var html = document.documentElement;
+          if (html.getAttribute("data-workspace") === "neutral") {
+            html.removeAttribute("data-workspace");
+          } else {
+            html.setAttribute("data-workspace", "neutral");
+          }
+        });
+      }
+
+      // 4. BTabView Switching
+      var tabs = document.querySelectorAll(".beos-tabs__tab");
+      var panels = document.querySelectorAll(".beos-tabs__panel");
+      function openTab(tabId) {
+        tabs.forEach(function (t) {
+          var selected = t.id === tabId;
+          t.setAttribute("aria-selected", String(selected));
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute("aria-labelledby") !== tabId;
+        });
+      }
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () { openTab(tab.id); });
+      });
+      document.querySelectorAll("[data-open-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeAllMenus();
+          openTab(btn.getAttribute("data-open-tab"));
+        });
+      });
+
+      // 5. Sliders & Reel Row Selection
+      var trimSlider = document.getElementById("slider-trim");
+      var trimVal = document.getElementById("val-trim");
+      if (trimSlider && trimVal) {
+        trimSlider.addEventListener("input", function () {
+          trimVal.textContent = trimSlider.value + " dB SPL";
+        });
+      }
+      var ditherSlider = document.getElementById("slider-dither");
+      var ditherVal = document.getElementById("val-dither");
+      if (ditherSlider && ditherVal) {
+        ditherSlider.addEventListener("input", function () {
+          ditherVal.textContent = ditherSlider.value + "-bit";
+        });
+      }
+
+      var reelRows = document.querySelectorAll("#reel-rows tr");
+      reelRows.forEach(function (row) {
+        row.addEventListener("click", function () {
+          reelRows.forEach(function (r) { r.classList.remove("is-selected"); });
+          row.classList.add("is-selected");
+        });
+      });
+
+      // 6. BeOS BAlert Dialog
+      var alertDialog = document.getElementById("beos-alert-dialog");
+      var alertTitle = document.getElementById("alert-title");
+      var alertMsg = document.getElementById("alert-message");
+      var alertSec = document.getElementById("alert-secondary-btn");
+      var alertPri = document.getElementById("alert-primary-btn");
+      var currentAlertMode = "";
+
+      var alertConfigs = {
+        "reset-booking": {
+          title: "Reset Session Booking",
+          msg: "Discard unsaved entries in \"Session Booking\" and restore the default options?",
+          secondary: "Discard Entries",
+          primary: "Keep Editing"
+        },
+        "tape-lock": {
+          title: "SMPTE Word Clock Check",
+          msg: "Bay A word clock is locked at 96.000 kHz with 29.97 DF drop-frame reference. No jitter faults detected.",
+          secondary: "Recalibrate",
+          primary: "OK"
+        },
+        "close-main": {
+          title: "Close Master Window",
+          msg: "Closing the last content window quits the application in BeOS. Keep \"Pulseframe Post\" open?",
+          secondary: "Hide Tab",
+          primary: "Keep Open"
+        },
+        "about": {
+          title: "About Pulseframe Post",
+          msg: "Pulseframe Audio & Video Post — Multithreaded digital mastering and broadcast finishing in Menlo Park, CA.",
+          secondary: "Copy Email",
+          primary: "OK"
+        }
+      };
+
+      document.querySelectorAll("[data-alert-trigger]").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          closeAllMenus();
+          currentAlertMode = btn.getAttribute("data-alert-trigger");
+          var cfg = alertConfigs[currentAlertMode] || alertConfigs["about"];
+          alertTitle.textContent = cfg.title;
+          alertMsg.textContent = cfg.msg;
+          alertSec.textContent = cfg.secondary;
+          alertPri.textContent = cfg.primary;
+          if (alertDialog && typeof alertDialog.showModal === "function") {
+            alertDialog.showModal();
+          }
+        });
+      });
+
+      if (alertDialog) {
+        alertDialog.addEventListener("close", function () {
+          if (currentAlertMode === "reset-booking" && alertDialog.returnValue === "secondary") {
+            var form = document.getElementById("booking-form");
+            if (form) form.reset();
+            clearValidation();
+            var status = document.getElementById("booking-status");
+            if (status) {
+              status.textContent = "Session Booking fields restored to defaults.";
+              status.hidden = false;
+            }
+          }
+        });
+      }
+
+      // 7. Form Validation with aria-invalid + aria-describedby
+      var form = document.getElementById("booking-form");
+      var statusNote = document.getElementById("booking-status");
+      var requiredFields = [
+        { id: "client-name", errId: "err-client-name", msg: "Enter the producer or client name." },
+        { id: "client-email", errId: "err-client-email", msg: "Enter a valid email address (for example, name@studio.example)." },
+        { id: "session-date", errId: "err-session-date", msg: "Select a preferred session date." }
+      ];
+
+      function clearValidation() {
+        requiredFields.forEach(function (f) {
+          var input = document.getElementById(f.id);
+          var err = document.getElementById(f.errId);
+          if (input) input.removeAttribute("aria-invalid");
+          if (err) err.textContent = "";
+        });
+      }
+
+      function validateField(f) {
+        var input = document.getElementById(f.id);
+        var err = document.getElementById(f.errId);
+        if (!input || !err) return true;
+        var valid = input.value.trim().length > 0 && input.checkValidity();
+        if (!valid) {
+          input.setAttribute("aria-invalid", "true");
+          err.textContent = f.msg;
+          return false;
+        }
+        input.removeAttribute("aria-invalid");
+        err.textContent = "";
+        return true;
+      }
+
+      requiredFields.forEach(function (f) {
+        var input = document.getElementById(f.id);
+        if (input) {
+          input.addEventListener("blur", function () { validateField(f); });
+          input.addEventListener("input", function () {
+            if (input.getAttribute("aria-invalid") === "true") validateField(f);
+          });
+        }
+      });
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var firstBad = null;
+          requiredFields.forEach(function (f) {
+            if (!validateField(f) && !firstBad) {
+              firstBad = document.getElementById(f.id);
+            }
+          });
+          if (firstBad) {
+            firstBad.focus();
+            if (statusNote) {
+              statusNote.textContent = "Check the highlighted fields above before booking.";
+              statusNote.hidden = false;
+            }
+            return;
+          }
+          var nameVal = document.getElementById("client-name").value.trim();
+          var dateVal = document.getElementById("session-date").value;
+          if (statusNote) {
+            statusNote.textContent = "Tentative hold logged for " + nameVal + " on " + dateVal + ". Confirmation will arrive via email.";
+            statusNote.hidden = false;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Macintosh 1987 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Sheet on white; each stage sits on the 50% stippled desktop (tokens only). */
+  .spec-sheet { background: var(--mac87-white); color: var(--mac87-ink); }
+  .spec-head h1 { margin: 0 0 4px; font-family: var(--mac87-font-sys); font-size: var(--mac87-text-hero); }
+  .spec-head p { margin: 0; font-size: var(--mac87-text-s); }
+  .spec-stage {
+    border: 1px solid var(--mac87-border);
+    background-color: var(--mac87-stipple-light);
+    background-image:
+      linear-gradient(45deg, var(--mac87-stipple-dark) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--mac87-stipple-dark) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--mac87-stipple-dark) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--mac87-stipple-dark) 75%);
+    background-size: 4px 4px;
+    background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  }
+  html.spec-only .spec-stage { border: 0; }
+  .spec-w { width: min(100%, 400px); flex: 0 1 400px; }
+  .spec-wide { width: 100%; flex: 1 1 100%; }
+  .spec-scroll { height: 150px; width: min(100%, 340px); padding: 10px 12px; }
+  .spec-scroll p { margin: 0 0 10px; }
+  .spec-tall { min-height: 110px; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .spec-stack { display: grid; gap: 12px; }
+  #menu .spec-stage { min-height: 260px; }
+  .spec-stage .spec-na { background: var(--mac87-white); border: 1px solid var(--mac87-border); padding: 6px 10px; }
+</style>
+</head>
+<body class="mac87">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Classic Macintosh</h1>
+    <p>Apple Desktop Interface, 1987. 1-bit black on white, pinstriped title bars, rounded push buttons, double-outlined default button.</p>
+  </header>
+
+  <!-- 1. Window -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <section class="mac87-window spec-w" aria-labelledby="w1-t">
+        <div class="mac87-window__titlebar">
+          <button class="mac87-closebox" type="button" aria-label="Close"></button>
+          <h3 class="mac87-window__title" id="w1-t">Alder HD</h3>
+          <button class="mac87-zoombox" type="button" aria-label="Zoom"></button>
+        </div>
+        <div class="mac87-infobar"><span>6 items</span><span>1,204K in disk</span><span>2,880K available</span></div>
+        <div class="mac87-scrollframe">
+          <div class="mac87-window__body spec-tall">Active window: six pinstripes, close box at left, zoom box at right, live scroll bars.</div>
+          <div class="mac87-scrollbar" aria-hidden="true">
+            <button type="button" class="mac87-scrollbar__arrow" tabindex="-1"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 2L1.5 6.5H4V10H8V6.5H10.5L6 2Z"/></svg></button>
+            <div class="mac87-scrollbar__track"><div class="mac87-scrollbar__thumb"></div></div>
+            <button type="button" class="mac87-scrollbar__arrow" tabindex="-1"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 10L10.5 5.5H8V2H4V5.5H1.5L6 10Z"/></svg></button>
+          </div>
+        </div>
+        <div class="mac87-hscroll" aria-hidden="true">
+          <div class="mac87-hscroll__arrow"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6L6.5 1.5V4H10V8H6.5V10.5L2 6Z"/></svg></div>
+          <div class="mac87-hscroll__track"><div class="mac87-hscroll__thumb"></div></div>
+          <div class="mac87-hscroll__arrow mac87-hscroll__arrow--right"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10 6L5.5 10.5V8H2V4H5.5V1.5L10 6Z"/></svg></div>
+          <div class="mac87-sizebox"></div>
+        </div>
+      </section>
+      <section class="mac87-window mac87-window--inactive spec-w" aria-labelledby="w2-t">
+        <div class="mac87-window__titlebar">
+          <button class="mac87-closebox" type="button" aria-label="Close"></button>
+          <h3 class="mac87-window__title" id="w2-t">Note Pad</h3>
+          <button class="mac87-zoombox" type="button" aria-label="Zoom"></button>
+        </div>
+        <div class="mac87-notepad__body">
+          <p class="mac87-notepad__heading">Inactive</p>
+          Background window: no pinstripes, no boxes.
+        </div>
+        <div class="mac87-notepad__foot"><button class="mac87-notepad__dogear" type="button" aria-label="Turn page"></button><span class="mac87-notepad__page">1</span></div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-window, --inactive, __titlebar, __title, .mac87-closebox, .mac87-zoombox, .mac87-infobar, .mac87-scrollframe, __body · Note Pad DA: .mac87-notepad__body, __heading, __foot, __dogear, __page</p>
+  </section>
+
+  <!-- 2. Buttons -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <section class="mac87-window" aria-label="Buttons">
+        <div class="mac87-window__body spec-stack">
+          <div class="spec-row">
+            <button class="mac87-btn" type="button">Cancel</button>
+            <button class="mac87-btn mac87-btn--default" type="button">OK</button>
+            <button class="mac87-btn" type="button" disabled>Print</button>
+            <button class="mac87-btn is-pressed" type="button">Pressed</button>
+          </div>
+          <div class="mac87-palette" role="group" aria-label="Pattern">
+            <button class="mac87-palette__cell" type="button" aria-pressed="true">White</button>
+            <button class="mac87-palette__cell" type="button" aria-pressed="false">Gray</button>
+            <button class="mac87-palette__cell" type="button" aria-pressed="false">Black</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-btn, --default (white gap + 3px ring), .is-pressed / :active, :disabled · row .mac87-buttons (right-aligned; --start) · palette .mac87-palette__cell[aria-pressed]</p>
+  </section>
+
+  <!-- 3. Fields -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <section class="mac87-window spec-w" aria-label="Fields">
+        <div class="mac87-window__body">
+          <p class="mac87-legend"><span class="mac87-req">*</span> Required fields</p>
+          <div class="mac87-field-row"><label class="mac87-label" for="f1">Company</label><input class="mac87-field" id="f1" type="text"></div>
+          <div class="mac87-field-row"><label class="mac87-label" for="f2">Job title</label><input class="mac87-field" id="f2" type="text" value="Wedding invitations"></div>
+          <div class="mac87-field-row">
+            <label class="mac87-label" for="f3">Name<span class="mac87-req">*</span></label>
+            <input class="mac87-field" id="f3" type="text" required aria-invalid="true" aria-describedby="f3-e">
+            <p class="mac87-error" id="f3-e">Enter your name so we can file the estimate.</p>
+          </div>
+          <div class="mac87-field-row"><label class="mac87-label" for="f4">Estimate no.</label><input class="mac87-field" id="f4" type="text" value="Assigned later" disabled></div>
+          <div class="mac87-field-row"><label class="mac87-label" for="f5">Due date</label><input class="mac87-field" id="f5" type="date" value="1987-09-18"></div>
+          <div class="mac87-field-row"><label class="mac87-label" for="f6">Notes</label><textarea class="mac87-field" id="f6">Two-color, 120 lb cover stock.</textarea></div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-field-row, .mac87-label, .mac87-field (input, date, textarea), .mac87-req, .mac87-legend, .mac87-error, [aria-invalid], :disabled</p>
+  </section>
+
+  <!-- 4. Checkboxes -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <section class="mac87-window" aria-label="Checkboxes">
+        <div class="mac87-window__body">
+          <div class="mac87-optgroup__list">
+            <label class="mac87-option"><input class="mac87-check" type="checkbox"><span>Deboss</span></label>
+            <label class="mac87-option"><input class="mac87-check" type="checkbox" checked><span>Deckled edge</span></label>
+            <label class="mac87-option"><input class="mac87-check" type="checkbox" disabled><span>Foil (press busy)</span></label>
+            <label class="mac87-option"><input class="mac87-check" type="checkbox" checked disabled><span>Proof (always)</span></label>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-option, .mac87-check (X when checked) · no mixed state in 1987</p>
+  </section>
+
+  <!-- 5. Radios -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <section class="mac87-window spec-w" aria-label="Radios">
+        <div class="mac87-window__body">
+          <fieldset class="mac87-optgroup">
+            <legend>Stock</legend>
+            <div class="mac87-optgroup__list">
+              <label class="mac87-option"><input class="mac87-radio" type="radio" name="stk" checked><span>Lettra</span></label>
+              <label class="mac87-option"><input class="mac87-radio" type="radio" name="stk"><span>Cotton</span></label>
+              <label class="mac87-option"><input class="mac87-radio" type="radio" name="stk" disabled><span>Kraft (out of stock)</span></label>
+            </div>
+          </fieldset>
+          <div class="mac87-field-row"><label class="mac87-label" for="r-q">Quantity</label><input class="mac87-field" id="r-q" type="text" value="250"></div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-optgroup (legend), __list, .mac87-radio · gap to next field = --mac87-group-gap (18px)</p>
+  </section>
+
+  <!-- 6. Select -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <section class="mac87-window" aria-label="Pop-up menu">
+        <div class="mac87-window__body spec-stack">
+          <div class="mac87-popup-row"><label class="mac87-label" for="s1">Press:</label><select class="mac87-select" id="s1"><option>Vandercook</option><option>Heidelberg</option><option>Chandler</option></select></div>
+          <ul class="mac87-menu mac87-menu--popup" role="listbox" aria-label="Press (open)">
+            <li role="none"><button class="mac87-menu__cmd" type="button" role="option" aria-checked="true">Vandercook</button></li>
+            <li role="none"><button class="mac87-menu__cmd" type="button" role="option">Heidelberg</button></li>
+            <li role="none"><button class="mac87-menu__cmd" type="button" role="option">Chandler</button></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-popup-row, .mac87-select (shadowed box) · open: .mac87-menu.mac87-menu--popup, __cmd[aria-checked="true"]</p>
+  </section>
+
+  <!-- 7. Menu -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <header class="mac87-menubar spec-wide">
+        <ul class="mac87-menubar__list" role="menubar">
+          <li class="mac87-menubar__item" role="none"><button class="mac87-menubar__trigger" type="button" role="menuitem" aria-label="Apple menu">✱</button></li>
+          <li class="mac87-menubar__item" role="none">
+            <button class="mac87-menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="true" aria-controls="sm-file">File</button>
+            <ul class="mac87-menu" id="sm-file" role="menu">
+              <li role="none"><button class="mac87-menu__cmd" type="button" role="menuitem"><span>New</span><span class="mac87-menu__key">⌘N</span></button></li>
+              <li role="none"><button class="mac87-menu__cmd" type="button" role="menuitem"><span>Open…</span><span class="mac87-menu__key">⌘O</span></button></li>
+              <li class="mac87-menu__sep" role="separator"></li>
+              <li role="none"><button class="mac87-menu__cmd" type="button" role="menuitem" disabled><span>Save</span><span class="mac87-menu__key">⌘S</span></button></li>
+              <li role="none"><button class="mac87-menu__cmd" type="button" role="menuitem"><span>Save As…</span></button></li>
+              <li role="none"><button class="mac87-menu__cmd" type="button" role="menuitem"><span>Font</span><span class="mac87-menu__sub" aria-hidden="true">▶</span></button></li>
+              <li class="mac87-menu__sep" role="separator"></li>
+              <li role="none"><button class="mac87-menu__cmd" type="button" role="menuitem"><span>Quit</span><span class="mac87-menu__key">⌘Q</span></button></li>
+            </ul>
+          </li>
+          <li class="mac87-menubar__item" role="none"><button class="mac87-menubar__trigger" type="button" role="menuitem" aria-expanded="false">Edit</button></li>
+          <li class="mac87-menubar__item" role="none"><button class="mac87-menubar__trigger" type="button" role="menuitem" aria-expanded="false">View</button></li>
+          <li class="mac87-menubar__item" role="none"><button class="mac87-menubar__trigger" type="button" role="menuitem" aria-expanded="false" disabled>Special</button></li>
+        </ul>
+        <div class="mac87-menubar__status">10:42 AM</div>
+      </header>
+    </div>
+    <p class="spec-note">.mac87-menubar, __list, __item, __trigger[aria-expanded], __status, .mac87-menu, __cmd, __key, __sub, __sep</p>
+  </section>
+
+  <!-- 8. Tabs -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <section class="mac87-window spec-w" aria-label="Tabs">
+        <div class="mac87-window__titlebar"><button class="mac87-closebox" type="button" aria-label="Close"></button><h3 class="mac87-window__title">Rates</h3><button class="mac87-zoombox" type="button" aria-label="Zoom"></button></div>
+        <div class="mac87-tabs" role="tablist">
+          <button class="mac87-tab" type="button" role="tab" aria-selected="true" id="tb1" aria-controls="tp1">Letterpress</button>
+          <button class="mac87-tab" type="button" role="tab" aria-selected="false">Offset</button>
+          <button class="mac87-tab" type="button" role="tab" aria-selected="false">Desktop</button>
+        </div>
+        <div class="mac87-tabpanel mac87-window__body" role="tabpanel" id="tp1" aria-labelledby="tb1">Hand-set and photopolymer plates on cotton stock. (Tabs are a web adaptation of the 1987 palette idiom.)</div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-tabs, .mac87-tab[aria-selected="true"], .mac87-tabpanel</p>
+  </section>
+
+  <!-- 9. List -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <section class="mac87-window spec-w" aria-label="List">
+        <div class="mac87-window__titlebar"><button class="mac87-closebox" type="button" aria-label="Close"></button><h3 class="mac87-window__title">Jobs</h3><button class="mac87-zoombox" type="button" aria-label="Zoom"></button></div>
+        <div class="mac87-window__body">
+          <div class="mac87-table-wrap">
+            <table class="mac87-table">
+              <thead><tr><th>Name</th><th>Size</th><th>Kind</th></tr></thead>
+              <tbody>
+                <tr><td>Menu Card</td><td>12K</td><td>MacWrite</td></tr>
+                <tr aria-selected="true"><td>Invitation</td><td>34K</td><td>PageMaker</td></tr>
+                <tr><td>Letterhead</td><td>8K</td><td>MacDraw</td></tr>
+                <tr><td>Price Sheet</td><td>21K</td><td>Excel</td></tr>
+                <tr><td>Logo</td><td>16K</td><td>MacPaint</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-table-wrap, .mac87-table, tbody tr[aria-selected="true"] (inverted)</p>
+  </section>
+
+  <!-- 10. Scrollbar -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <section class="mac87-window spec-w" aria-labelledby="sc-t">
+        <div class="mac87-window__titlebar"><button class="mac87-closebox" type="button" aria-label="Close"></button><h3 class="mac87-window__title" id="sc-t">Read Me</h3><button class="mac87-zoombox" type="button" aria-label="Zoom"></button></div>
+        <div class="mac87-scrollframe">
+          <div class="mac87-window__body spec-tall">16px scroll bars: hollow arrows, light stippled shaft, white scroll box, size box in the corner.</div>
+          <div class="mac87-scrollbar" aria-hidden="true">
+            <button type="button" class="mac87-scrollbar__arrow" tabindex="-1"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 2L1.5 6.5H4V10H8V6.5H10.5L6 2Z"/></svg></button>
+            <div class="mac87-scrollbar__track"><div class="mac87-scrollbar__thumb"></div></div>
+            <button type="button" class="mac87-scrollbar__arrow" tabindex="-1"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 10L10.5 5.5H8V2H4V5.5H1.5L6 10Z"/></svg></button>
+          </div>
+        </div>
+        <div class="mac87-hscroll" aria-hidden="true">
+          <div class="mac87-hscroll__arrow"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6L6.5 1.5V4H10V8H6.5V10.5L2 6Z"/></svg></div>
+          <div class="mac87-hscroll__track"><div class="mac87-hscroll__thumb"></div></div>
+          <div class="mac87-hscroll__arrow mac87-hscroll__arrow--right"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10 6L5.5 10.5V8H2V4H5.5V1.5L10 6Z"/></svg></div>
+          <div class="mac87-sizebox"></div>
+        </div>
+      </section>
+      <div class="mac87-scrollbox spec-scroll" tabindex="0" aria-label="Scrolling text">
+        <p>Native scrolling pane styled with a 16px channel and white thumb.</p>
+        <p>Proofs are pulled on the Vandercook before every run and mailed for approval.</p>
+        <p>Paper is ordered once the proof is signed. Allow two weeks for cotton stock.</p>
+        <p>Ink colors are mixed by hand to match your swatch.</p>
+      </div>
+    </div>
+    <p class="spec-note">.mac87-scrollbar (__arrow, __track, __thumb), .mac87-hscroll (__arrow, --right, __track, __thumb), .mac87-sizebox · native: .mac87-scrollbox</p>
+  </section>
+
+  <!-- 11. Range -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <section class="mac87-window spec-w" aria-label="Dials">
+        <div class="mac87-window__body">
+          <div class="mac87-field-row"><label class="mac87-label" for="d1">Ink density</label><input class="mac87-dial" id="d1" type="range" min="0" max="100" value="40"></div>
+          <div class="mac87-field-row"><label class="mac87-label" for="d2">Impression (locked)</label><input class="mac87-dial" id="d2" type="range" min="0" max="100" value="60" disabled></div>
+          <div class="mac87-progress" role="progressbar" aria-label="Printing" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+            <div class="mac87-progress__bar"><div class="mac87-progress__fill" style="width: 60%;"></div></div>
+            <span class="mac87-progress__label">Time remaining: about a minute.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-dial (scroll-bar-style dial) · .mac87-progress, __bar, __fill (width = value), __label</p>
+  </section>
+
+  <!-- 12. Dialog -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <dialog class="mac87-alert mac87-alert--static" open aria-labelledby="dl-t">
+        <div class="mac87-alert__inner">
+          <div class="mac87-alert__grid">
+            <svg class="mac87-alert__icon" viewBox="0 0 38 38" fill="none" aria-hidden="true"><path d="M19 3L35 33H3L19 3Z" fill="#fff" stroke="#000" stroke-width="2.2"/><rect x="17.5" y="13" width="3" height="11" fill="#000"/><rect x="17.5" y="26.5" width="3" height="3" fill="#000"/></svg>
+            <div>
+              <h3 class="mac87-alert__title" id="dl-t">Clear the estimate?</h3>
+              <p class="mac87-alert__msg">All fields will be emptied. You can't undo this.</p>
+            </div>
+          </div>
+          <div class="mac87-buttons">
+            <button class="mac87-btn" type="button">Clear</button>
+            <button class="mac87-btn mac87-btn--default" type="button">Don't Clear</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.mac87-alert (--static + [open] here), __inner, __grid, __icon (Caution), __title, __msg · buttons lower right, safest is default</p>
+  </section>
+
+  <!-- 13. Toolbar -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-wide">No toolbar in 1987: commands live in the menu bar (see Menu); tools sit in a palette, shown here.</p>
+      <section class="mac87-window spec-w" aria-label="Tool palette">
+        <div class="mac87-window__titlebar"><button class="mac87-closebox" type="button" aria-label="Close"></button><h3 class="mac87-window__title">Patterns</h3></div>
+        <div class="mac87-palette" role="group" aria-label="Fill pattern">
+          <button class="mac87-palette__cell" type="button" aria-pressed="false">White</button>
+          <button class="mac87-palette__cell" type="button" aria-pressed="true">Light</button>
+          <button class="mac87-palette__cell" type="button" aria-pressed="false">Gray</button>
+          <button class="mac87-palette__cell" type="button" aria-pressed="false">Dark</button>
+          <button class="mac87-palette__cell" type="button" aria-pressed="false">Black</button>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-palette, __cell[aria-pressed="true"]</p>
+  </section>
+
+  <!-- 14. Icons -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="mac87-icons">
+        <button type="button" class="mac87-icon" aria-pressed="true">
+          <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="4" y="3" width="26" height="30" rx="1" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="9" y="3" width="14" height="10" fill="#000"/><rect x="17" y="5" width="4" height="6" fill="#fff"/><rect x="8" y="19" width="18" height="14" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+          <span class="mac87-icon__label">Alder HD</span>
+        </button>
+        <button type="button" class="mac87-icon" aria-pressed="false">
+          <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 9H13L16 12H33V31H3Z" fill="#fff" stroke="#000" stroke-width="1.5"/><line x1="3" y1="15" x2="33" y2="15" stroke="#000" stroke-width="1.5"/></svg>
+          <span class="mac87-icon__label">Jobs</span>
+        </button>
+        <button type="button" class="mac87-icon" aria-pressed="false">
+          <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 3H23L29 9V33H7V3Z" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M23 3V9H29" stroke="#000" stroke-width="1.5"/><line x1="11" y1="14" x2="25" y2="14" stroke="#000" stroke-width="1.5"/><line x1="11" y1="19" x2="25" y2="19" stroke="#000" stroke-width="1.5"/><line x1="11" y1="24" x2="21" y2="24" stroke="#000" stroke-width="1.5"/></svg>
+          <span class="mac87-icon__label">Price Sheet</span>
+        </button>
+        <button type="button" class="mac87-icon" aria-pressed="false">
+          <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 6H31V24H5Z" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M9 10H27V20H9Z" fill="#000"/><path d="M3 24H33V30H3Z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+          <span class="mac87-icon__label">MacPaint</span>
+        </button>
+        <button type="button" class="mac87-icon" aria-pressed="false">
+          <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="8" y="4" width="20" height="10" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="3" y="14" width="30" height="12" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="8" y="22" width="20" height="10" fill="#fff" stroke="#000" stroke-width="1.5"/><line x1="11" y1="27" x2="25" y2="27" stroke="#000"/></svg>
+          <span class="mac87-icon__label">ImageWriter</span>
+        </button>
+        <button type="button" class="mac87-icon" aria-pressed="false">
+          <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="13" y="4" width="10" height="3" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="8" y="7" width="20" height="3" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M10 10H26L25 32H11L10 10Z" fill="#fff" stroke="#000" stroke-width="1.5"/><line x1="14" y1="14" x2="14.5" y2="28" stroke="#000" stroke-width="1.5"/><line x1="18" y1="14" x2="18" y2="28" stroke="#000" stroke-width="1.5"/><line x1="22" y1="14" x2="21.5" y2="28" stroke="#000" stroke-width="1.5"/></svg>
+          <span class="mac87-icon__label">Trash</span>
+        </button>
+      </div>
+    </div>
+    <p class="spec-note">.mac87-icons, .mac87-icon[aria-pressed="true"] (inverted caption), __glyph (36px 1-bit SVG), __label</p>
+  </section>
+
+  <!-- 15. Patterns -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <section class="mac87-window spec-w" aria-label="Hours">
+        <div class="mac87-window__titlebar"><h3 class="mac87-window__title">Hours</h3></div>
+        <div class="mac87-window__body">
+          <dl class="mac87-kv">
+            <div><dt>Mon – Fri</dt><dd>8:30 AM – 5:30 PM</dd></div>
+            <div><dt>Saturday</dt><dd>10:00 AM – 2:00 PM</dd></div>
+            <div><dt>Sunday</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="mac87-window spec-w" aria-label="Rates">
+        <div class="mac87-window__titlebar"><h3 class="mac87-window__title">Rates</h3></div>
+        <div class="mac87-window__body">
+          <ul class="mac87-pricelist">
+            <li><div class="mac87-pricelist__row"><h4 class="mac87-pricelist__name">Business Cards</h4><span class="mac87-pricelist__price">$95.00</span></div><p class="mac87-pricelist__desc">250 cards, one color, cotton stock.</p></li>
+            <li><div class="mac87-pricelist__row"><h4 class="mac87-pricelist__name">Invitations</h4><span class="mac87-pricelist__price">$240.00</span></div><p class="mac87-pricelist__desc">100 sets with envelopes.</p></li>
+            <li><div class="mac87-pricelist__row"><h4 class="mac87-pricelist__name">Laser Proof</h4><span class="mac87-pricelist__price">$12.00</span></div><p class="mac87-pricelist__desc">300 dpi LaserWriter page.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="mac87-window spec-w" aria-label="Contact">
+        <div class="mac87-window__titlebar"><h3 class="mac87-window__title">Contact</h3></div>
+        <div class="mac87-window__body">
+          <address class="mac87-address">Alder Press<br>418 NW 11th Ave, Portland, OR<br><a href="tel:+15035550194">(503) 555-0194</a><br><a href="mailto:press@alderpress.example">press@alderpress.example</a></address>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.mac87-kv (div > dt + dd), .mac87-pricelist, __row, __name, __price (body size), __desc, .mac87-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

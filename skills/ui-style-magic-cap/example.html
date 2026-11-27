@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postmark Dispatch &amp; Travel Desk — Magic Cap (1995) Demo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page-layout-only helpers (unprefixed classes strictly for layout arrangement) */
+  .card-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .person-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .person-portrait {
+    width: 38px;
+    height: 38px;
+    border: var(--mcap-border-1);
+    background: var(--mcap-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .person-name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px 18px;
+    margin-bottom: 6px;
+  }
+  .scene-banner-text {
+    margin: 0;
+    flex: 1;
+  }
+  .status-readout {
+    margin: 0;
+    padding: 8px 10px;
+    background: var(--mcap-chrome);
+    border: var(--mcap-border-1);
+    font-family: var(--mcap-font-sans);
+    font-size: var(--mcap-text-xs);
+    font-weight: 700;
+  }
+  .telecard-box {
+    border: var(--mcap-border-1);
+    padding: 10px 12px;
+    background: var(--mcap-surface);
+    box-shadow: 2px 2px 0 var(--mcap-bevel-mid);
+  }
+  .telecard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 560px) {
+    .card-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+</head>
+<body class="mcap">
+<a class="mcap-skip" href="#main-scene">Skip to dispatch desk</a>
+
+<div class="mcap-shell">
+  <div class="mcap-device">
+    <!-- Top Name Bar: Circled "?" Info, Scene Name (span chrome), Date/Plug Status, Scene Navigation -->
+    <header class="mcap-namebar" aria-label="Magic Cap scene bar">
+      <div class="mcap-namebar__left">
+        <button class="mcap-info-btn" type="button" id="open-info-btn" aria-label="About this scene">?</button>
+        <span class="mcap-namebar__scene" id="active-scene-label">Desk</span>
+      </div>
+
+      <div class="mcap-namebar__center" aria-label="Communicator date and power">
+        <span>Sun, Apr 9</span>
+        <svg class="mcap-status-icon" viewBox="0 0 28 16" aria-hidden="true">
+          <rect x="7" y="3" width="13" height="10" rx="2" fill="#000"/>
+          <path d="M1 8h6M20 5h6M20 11h6" stroke="#000" stroke-width="2"/>
+          <path d="M12 5l-2 3h3l-1 3 3-4h-3l1-2z" fill="#fff"/>
+        </svg>
+      </div>
+
+      <nav class="mcap-namebar__nav" aria-label="Scenes">
+        <button class="mcap-scene-link" type="button" data-scene="Desk" aria-current="page">Desk</button>
+        <button class="mcap-scene-link" type="button" data-scene="Hallway">Hallway</button>
+        <button class="mcap-scene-link" type="button" data-scene="Downtown">☞ Downtown</button>
+        <button class="mcap-scene-link" type="button" id="nav-info-btn">Info</button>
+      </nav>
+    </header>
+
+    <!-- Middle Stage: Scene Cards + Right Vertical Action Tile Strip -->
+    <div class="mcap-stage">
+      <main class="mcap-scene-main" id="main-scene">
+
+        <!-- Live Public Address Announcement Strip (switches when changing scenes or submitting) -->
+        <div class="mcap-announce" role="status" aria-live="polite" id="scene-announce">
+          <span class="mcap-announce__badge" aria-hidden="true">!</span>
+          <p class="scene-banner-text" id="announce-text">Desk ready — Sunnyvale pouch pickup leaves at 4:30 PM. Tap the Magic Lamp below for quick actions.</p>
+        </div>
+
+        <!-- Pattern (c) Hero / Site Header + Side Facts inside Primary Desk Card -->
+        <section class="mcap-card" id="desk-overview" aria-labelledby="site-title">
+          <div class="mcap-hero">
+            <div>
+              <p class="mcap-hero__kicker">Sunnyvale, CA · Personal Communicator Concierge</p>
+              <h1 class="mcap-hero__title" id="site-title">Postmark Dispatch &amp; Travel Desk</h1>
+              <p class="mcap-hero__lead">Hand-carried Bay Area couriers, airport gate transfers, and stamped travel itineraries dispatched from Mary Avenue to San Jose, San Francisco, and Oakland.</p>
+              <div class="mcap-buttons mcap-buttons--start">
+                <a class="mcap-btn mcap-btn--default" href="#booking-section">send telecard</a>
+                <button class="mcap-btn" type="button" id="hero-lamp-btn">magic lamp…</button>
+              </div>
+            </div>
+
+            <!-- Side Facts: stacks right under hero lead before other sections on mobile -->
+            <aside class="mcap-hero__facts" aria-labelledby="facts-heading">
+              <h2 class="mcap-hero__facts-title" id="facts-heading">Desk hours &amp; runs</h2>
+              <!-- Pattern (a) Key-value rows -->
+              <dl class="mcap-kv">
+                <div><dt>Mon – Fri</dt><dd>7:30a – 7:00p</dd></div>
+                <div><dt>Saturday</dt><dd>9:00a – 3:00p</dd></div>
+                <div><dt>Next SJC run</dt><dd>11:45 AM</dd></div>
+                <div><dt>Open pouches</dt><dd>3 of 8</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Rolodex Name Cards & Telecard Stack (plates 5, Concepts48) -->
+        <section class="mcap-rolodex" id="namecards-section" aria-labelledby="namecards-heading">
+          <div class="mcap-rolodex-tabs" role="tablist" aria-label="Name card index">
+            <button class="mcap-rolodex-tab" type="button" role="tab" aria-selected="true" data-card="0">AB–DE</button>
+            <button class="mcap-rolodex-tab" type="button" role="tab" aria-selected="false" data-card="1">FG–KL</button>
+            <button class="mcap-rolodex-tab" type="button" role="tab" aria-selected="false" data-card="2">MN–RS</button>
+            <button class="mcap-rolodex-tab" type="button" role="tab" aria-selected="false" data-card="3">TU–YZ</button>
+          </div>
+
+          <div class="mcap-card mcap-card--rolodex" role="tabpanel" id="namecard-panel">
+            <div class="card-header-row">
+              <div class="person-row">
+                <span class="person-portrait" aria-hidden="true">
+                  <svg class="mcap-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4" fill="#ccc" stroke="#000" stroke-width="1.5"/>
+                    <path d="M5 20c0-4 3-6 7-6s7 2 7 6" fill="#aaa" stroke="#000" stroke-width="1.5"/>
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="person-name" id="namecards-heading">Postmark Dispatch HQ</h2>
+                  <span class="mcap-diamond-label" id="card-category">◆◆◆ desk &amp; courier ◆◆◆</span>
+                </div>
+              </div>
+
+              <div class="mcap-pager" aria-label="Card stack position">
+                <button class="mcap-pager__btn" type="button" id="card-prev" aria-label="Previous card">◄</button>
+                <span id="card-count">1 of 4</span>
+                <button class="mcap-pager__btn" type="button" id="card-next" aria-label="Next card">►</button>
+              </div>
+            </div>
+
+            <div class="card-split">
+              <!-- Pattern (d) Semantic <address> with full selectable tel:/mailto: -->
+              <div>
+                <address class="mcap-address" id="card-address">
+                  420 N. Mary Ave, Suite 104<br>
+                  Sunnyvale, CA 94086<br>
+                  <a href="tel:+14085550195">(408) 555-0195</a><br>
+                  <a href="mailto:desk@postmarkdispatch.example">desk@postmarkdispatch.example</a>
+                </address>
+              </div>
+
+              <!-- Telecard preview right beside Name Card -->
+              <div class="telecard-box">
+                <div class="telecard-top">
+                  <strong id="card-role-title">Telecard route</strong>
+                  <span class="mcap-stamp" id="card-stamp">EXPRESS</span>
+                </div>
+                <p style="margin:0;font-size:13.5px" id="card-note">Direct hand-carry between Sunnyvale, Palo Alto, SJC terminal gates, and downtown San Francisco.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pattern (b) Price List + Route Directory Scrollbox -->
+        <section class="mcap-card" id="rates-section" aria-labelledby="rates-heading">
+          <div class="mcap-section-head">
+            <h2 class="mcap-section-title" id="rates-heading">Dispatch &amp; travel tariffs</h2>
+            <span class="mcap-section-meta">Flat USD · Stamped receipt</span>
+          </div>
+
+          <ul class="mcap-pricelist">
+            <li>
+              <div class="mcap-pricelist__row">
+                <h3 class="mcap-pricelist__name">Bay Area Same-Day Hand Carry</h3>
+                <span class="mcap-pricelist__price">$45.00</span>
+              </div>
+              <p class="mcap-pricelist__desc">Point-to-point courier pouch across Silicon Valley, Peninsula, or downtown San Jose within 3 hours.</p>
+            </li>
+            <li>
+              <div class="mcap-pricelist__row">
+                <h3 class="mcap-pricelist__name">Airport Gate-to-Desk Transfer</h3>
+                <span class="mcap-pricelist__price">$85.00</span>
+              </div>
+              <p class="mcap-pricelist__desc">Meet-and-greet driver at SJC or SFO with printed boarding packet and luggage transfer.</p>
+            </li>
+            <li>
+              <div class="mcap-pricelist__row">
+                <h3 class="mcap-pricelist__name">Telescript Itinerary Concierge</h3>
+                <span class="mcap-pricelist__price">$120.00</span>
+              </div>
+              <p class="mcap-pricelist__desc">Complete multi-leg rail, hotel, and flight packet synced to your communicator Datebook and Name Cards.</p>
+            </li>
+            <li>
+              <div class="mcap-pricelist__row">
+                <h3 class="mcap-pricelist__name">Overnight Diplomatic Pouch</h3>
+                <span class="mcap-pricelist__price">$165.00</span>
+              </div>
+              <p class="mcap-pricelist__desc">Wax-sealed courier bag for signed contracts, hardware prototypes, or customs documentation.</p>
+            </li>
+          </ul>
+
+          <div class="mcap-section-head" style="margin-top:14px">
+            <h3 class="mcap-section-title" style="font-size:16px">Active corridor schedule</h3>
+            <span class="mcap-section-meta">Tap a row to prefill</span>
+          </div>
+          <div class="mcap-scrollbox">
+            <ul class="mcap-list" role="listbox" aria-label="Corridor runs" id="route-list">
+              <li><button class="mcap-list__item" type="button" role="option" aria-selected="true" data-hub="Sunnyvale"><span>Sunnyvale → San Jose (SJC)</span><span>11:45 AM</span></button></li>
+              <li><button class="mcap-list__item" type="button" role="option" aria-selected="false" data-hub="Palo Alto"><span>Palo Alto → San Francisco (SFO)</span><span>1:15 PM</span></button></li>
+              <li><button class="mcap-list__item" type="button" role="option" aria-selected="false" data-hub="Mountain View"><span>Mountain View → Financial District</span><span>2:30 PM</span></button></li>
+              <li><button class="mcap-list__item" type="button" role="option" aria-selected="false" data-hub="Cupertino"><span>Cupertino → Oakland Port</span><span>4:00 PM</span></button></li>
+              <li><button class="mcap-list__item" type="button" role="option" aria-selected="false" data-hub="Sunnyvale"><span>Sunnyvale Evening Express</span><span>5:30 PM</span></button></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Ruled Postcard / Telecard Dispatch Booking Form: Patterns (e) & (f) + Magic Cap Controls -->
+        <section class="mcap-card mcap-card--ruled" id="booking-section" aria-labelledby="booking-heading">
+          <div class="mcap-section-head">
+            <h2 class="mcap-section-title" id="booking-heading">Send a dispatch telecard</h2>
+            <span class="mcap-stamp" id="form-stamp">AIR MAIL</span>
+          </div>
+
+          <form class="mcap-form" id="dispatch-form" novalidate>
+            <p class="mcap-legend"><span class="mcap-req" aria-hidden="true">*</span> required fields</p>
+
+            <!-- Interactive Magic Cap Hardware Controls: Meter, Choice Box with Choices popup, Sliding Switch -->
+            <div class="controls-strip">
+              <div class="mcap-control-stack">
+                <span class="mcap-control-caption" id="pieces-label">pouches</span>
+                <div class="mcap-meter" role="group" aria-labelledby="pieces-label">
+                  <button class="mcap-meter__step" type="button" id="meter-dec" aria-label="Decrease pouches">−</button>
+                  <span class="mcap-meter__val" id="meter-val" aria-live="polite">2</span>
+                  <button class="mcap-meter__step" type="button" id="meter-inc" aria-label="Increase pouches">+</button>
+                </div>
+              </div>
+
+              <div class="mcap-control-stack">
+                <span class="mcap-control-caption" id="hub-label">pickup hub</span>
+                <div class="mcap-choicebox-wrap">
+                  <div class="mcap-choicebox" role="group" aria-labelledby="hub-label">
+                    <button class="mcap-choicebox__arrow" type="button" id="hub-prev" aria-label="Previous pickup hub">◄</button>
+                    <button class="mcap-choicebox__value" type="button" id="hub-btn" aria-haspopup="listbox" aria-expanded="false">Sunnyvale</button>
+                    <button class="mcap-choicebox__arrow" type="button" id="hub-next" aria-label="Next pickup hub">►</button>
+                  </div>
+                  <div class="mcap-choices-menu" id="hub-menu" hidden>
+                    <div class="mcap-choices-menu__hdr">
+                      <span>Choices:</span>
+                      <button class="mcap-close-btn" type="button" id="hub-menu-close" aria-label="Close choices">×</button>
+                    </div>
+                    <ul class="mcap-choices-menu__list" role="listbox" aria-label="Pickup hub choices">
+                      <li><button class="mcap-choices-menu__item" type="button" role="option" aria-selected="true" data-choice="Sunnyvale">Sunnyvale</button></li>
+                      <li><button class="mcap-choices-menu__item" type="button" role="option" aria-selected="false" data-choice="Palo Alto">Palo Alto</button></li>
+                      <li><button class="mcap-choices-menu__item" type="button" role="option" aria-selected="false" data-choice="Mountain View">Mountain View</button></li>
+                      <li><button class="mcap-choices-menu__item" type="button" role="option" aria-selected="false" data-choice="Cupertino">Cupertino</button></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mcap-control-stack">
+                <span class="mcap-control-caption">rush stamp</span>
+                <button class="mcap-switch" type="button" role="switch" aria-checked="true" id="rush-switch">
+                  <span class="mcap-switch__track" aria-hidden="true"><span class="mcap-switch__thumb"></span></span>
+                  <span id="rush-state">on</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pattern (e) Required text & email inputs with inline aria-describedby errors -->
+            <div class="mcap-field-grid">
+              <div class="mcap-field-row">
+                <label class="mcap-label" for="sender-name">Your name<span class="mcap-req" aria-hidden="true">*</span></label>
+                <input class="mcap-field" id="sender-name" name="senderName" type="text" required autocomplete="name" placeholder="Naoko Yamano" aria-describedby="sender-name-err">
+                <p class="mcap-error" id="sender-name-err" hidden>Enter your full name for the waybill.</p>
+              </div>
+
+              <div class="mcap-field-row">
+                <label class="mcap-label" for="sender-email">Telecard address<span class="mcap-req" aria-hidden="true">*</span></label>
+                <input class="mcap-field" id="sender-email" name="senderEmail" type="email" required autocomplete="email" placeholder="naoko@sunnyvale.example" aria-describedby="sender-email-err">
+                <p class="mcap-error" id="sender-email-err" hidden>Enter a valid email address (for example, name@domain.com).</p>
+              </div>
+            </div>
+
+            <div class="mcap-field-grid">
+              <div class="mcap-field-row">
+                <label class="mcap-label" for="pickup-date">Pickup date<span class="mcap-req" aria-hidden="true">*</span></label>
+                <input class="mcap-field" id="pickup-date" name="pickupDate" type="date" required value="1995-04-10" aria-describedby="pickup-date-err">
+                <p class="mcap-error" id="pickup-date-err" hidden>Choose a pickup date.</p>
+              </div>
+
+              <div class="mcap-field-row">
+                <label class="mcap-label" for="pickup-time">Pickup time</label>
+                <input class="mcap-field" id="pickup-time" name="pickupTime" type="time" value="11:45">
+              </div>
+            </div>
+
+            <div class="mcap-field-row">
+              <label class="mcap-label" for="service-select">Service desk class</label>
+              <select class="mcap-select" id="service-select" name="serviceClass">
+                <option value="hand-carry">Bay Area Same-Day Hand Carry ($45.00)</option>
+                <option value="airport">Airport Gate-to-Desk Transfer ($85.00)</option>
+                <option value="itinerary">Telescript Itinerary Concierge ($120.00)</option>
+                <option value="diplomatic">Overnight Diplomatic Pouch ($165.00)</option>
+              </select>
+            </div>
+
+            <!-- Pattern (f) Option Groups with enforced 18px bottom separation (--mcap-group-gap) -->
+            <fieldset class="mcap-optgroup">
+              <legend>Delivery speed</legend>
+              <div class="mcap-optgroup__list">
+                <label class="mcap-option"><input class="mcap-radio" type="radio" name="speed" value="standard" checked><span>Standard pouch</span></label>
+                <label class="mcap-option"><input class="mcap-radio" type="radio" name="speed" value="runner"><span>Same-day runner</span></label>
+                <label class="mcap-option"><input class="mcap-radio" type="radio" name="speed" value="air"><span>Priority air</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="mcap-optgroup">
+              <legend>Telecard extras</legend>
+              <div class="mcap-optgroup__list">
+                <label class="mcap-option"><input class="mcap-check" type="checkbox" name="extras" value="receipt" checked><span>Signed receipt</span></label>
+                <label class="mcap-option"><input class="mcap-check" type="checkbox" name="extras" value="waybill"><span>Stamped waybill</span></label>
+                <label class="mcap-option"><input class="mcap-check" type="checkbox" name="extras" value="return"><span>Return telecard</span></label>
+              </div>
+            </fieldset>
+
+            <div class="mcap-field-row">
+              <label class="mcap-label" for="dispatch-notes">Courier instructions</label>
+              <textarea class="mcap-field" id="dispatch-notes" name="notes" placeholder="Leave sealed envelope with reception at Building 2..."></textarea>
+            </div>
+
+            <p class="status-readout" id="form-feedback" aria-live="polite">Draft ready · 2 pouches from Sunnyvale · rush stamp on.</p>
+
+            <div class="mcap-buttons mcap-buttons--between">
+              <button class="mcap-btn" type="button" id="discard-btn">discard…</button>
+              <div class="mcap-buttons">
+                <button class="mcap-btn" type="button" id="validate-demo-btn">check form</button>
+                <button class="mcap-btn mcap-btn--default mcap-btn--next" type="submit">send</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+      </main>
+
+      <!-- Right-edge vertical Magic Cap Action Button Strip (plates 4 & 5) -->
+      <aside class="mcap-actionbar" aria-label="Scene actions">
+        <a class="mcap-tile" href="#booking-section">
+          <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M12 7v8M8 11h8" stroke="#000" stroke-width="2"/></svg>
+          <span>new</span>
+        </a>
+        <a class="mcap-tile" href="#namecards-section">
+          <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M6 10h6M6 14h10M15 8h3v3h-3z" stroke="#000" stroke-width="1.5" fill="#ccc"/></svg>
+          <span>cards</span>
+        </a>
+        <a class="mcap-tile" href="#rates-section">
+          <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M4 9h16M4 14h16M10 9v11" stroke="#000" stroke-width="1.5"/></svg>
+          <span>rates</span>
+        </a>
+        <button class="mcap-tile" type="button" id="tile-info-btn">
+          <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#000">?</text></svg>
+          <span>get info</span>
+        </button>
+        <button class="mcap-tile" type="button" id="tile-discard-btn">
+          <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M8 8l8 8M16 8l-8 8" stroke="#000" stroke-width="2"/></svg>
+          <span>discard</span>
+        </button>
+      </aside>
+    </div>
+
+    <!-- Footer Status Line -->
+    <footer class="mcap-footer">
+      <span>Postmark Dispatch &amp; Travel Desk · Sunnyvale, CA</span>
+      <span>Inspired by Magic Cap (1995) · 4-shade monochrome UI</span>
+    </footer>
+
+    <!-- Bottom 7-Gadget Control Bar (plates 3-5: Desk, Stamps, Magic Lamp, Tote, Tools, Keyboard, Trash) -->
+    <nav class="mcap-controlbar" aria-label="Magic Cap control bar">
+      <button class="mcap-gadget" type="button" data-gadget="desk">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v10M19 10v10M5 14h14" fill="#fff" stroke="#000" stroke-width="1.6"/></svg>
+        <span>Desk</span>
+      </button>
+      <button class="mcap-gadget" type="button" data-gadget="stamps">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 114 0c0 2-1 3-1 5h-2c0-2-1-3-1-5zM5 14h14v4H5zM4 18h16v2H4z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+        <span>Stamps</span>
+      </button>
+      <button class="mcap-gadget" type="button" data-gadget="lamp" id="lamp-gadget-btn" aria-haspopup="dialog">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c3 0 4-3 8-3s6 2 8-1c-1 5-4 7-9 7-4 0-6-1-7-3zM8 17h6v2H8z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+        <span>Lamp</span>
+      </button>
+      <button class="mcap-gadget" type="button" data-gadget="tote">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7a3 3 0 016 0" fill="none" stroke="#000" stroke-width="1.6"/><path d="M5 9h14l2 10H3z" fill="#fff" stroke="#000" stroke-width="1.6"/></svg>
+        <span>Tote</span>
+      </button>
+      <button class="mcap-gadget" type="button" data-gadget="tools" id="envoy-toggle-btn" aria-pressed="false">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13h10l-1 7H8zM9 5l2 8M15 5l-1 8M12 4v9" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+        <span>LCD</span>
+      </button>
+      <button class="mcap-gadget" type="button" data-gadget="keyboard">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="1" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M6 10h2M10 10h2M14 10h2M6 14h12" stroke="#000" stroke-width="1.6"/></svg>
+        <span>Keys</span>
+      </button>
+      <button class="mcap-gadget" type="button" data-gadget="trash" id="trash-gadget-btn">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11v8H3zM14 11h4l3 3v3h-7z" fill="#fff" stroke="#000" stroke-width="1.5"/><circle cx="7" cy="18" r="2" fill="#000"/><circle cx="17" cy="18" r="2" fill="#000"/></svg>
+        <span>Trash</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- Magic Lamp Commands Gadget Window (Windows.html, Concepts32) -->
+<dialog class="mcap-window mcap-window--gadget" id="lamp-dialog" aria-labelledby="lamp-title">
+  <div class="mcap-window__titlebar">
+    <div class="mcap-window__titlewrap">
+      <button class="mcap-info-btn" type="button" id="lamp-help-btn" aria-label="About Commands">?</button>
+      <h2 class="mcap-window__title" id="lamp-title">Commands</h2>
+    </div>
+    <button class="mcap-close-btn" type="button" data-close-dialog="lamp-dialog" aria-label="Close Commands">×</button>
+  </div>
+  <div class="mcap-window__body">
+    <div class="mcap-command-grid">
+      <button class="mcap-tile" type="button" data-cmd="stamp">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="10" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M7 12h10" stroke="#000" stroke-width="2"/></svg>
+        <span>stamp</span>
+      </button>
+      <button class="mcap-tile" type="button" data-cmd="envoy">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M8 9h8M8 13h5" stroke="#000" stroke-width="1.5"/></svg>
+        <span>envoy lcd</span>
+      </button>
+      <button class="mcap-tile" type="button" data-cmd="sample">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M8 11h8M8 15h6" stroke="#000" stroke-width="1.5"/></svg>
+        <span>fill sample</span>
+      </button>
+      <button class="mcap-tile" type="button" data-cmd="clear">
+        <svg class="mcap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#000" stroke-width="2"/></svg>
+        <span>clear form</span>
+      </button>
+    </div>
+
+    <p class="mcap-window__subhead">Desk commands</p>
+    <p style="margin:0 0 12px;font-size:13.5px">Touch any tile above to cycle telecard stamps, switch to passive-matrix Envoy LCD glass, or prefill a sample Sunnyvale dispatch.</p>
+    <div class="mcap-buttons">
+      <button class="mcap-btn mcap-btn--default" type="button" data-close-dialog="lamp-dialog">done</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Information Window (opened by circled "?" button, Windows.html) -->
+<dialog class="mcap-window" id="info-dialog" aria-labelledby="info-title">
+  <div class="mcap-window__titlebar">
+    <div class="mcap-window__titlewrap">
+      <h2 class="mcap-window__title" id="info-title">About Postmark Dispatch</h2>
+    </div>
+    <button class="mcap-close-btn" type="button" data-close-dialog="info-dialog" aria-label="Close Info">×</button>
+  </div>
+  <div class="mcap-window__body">
+    <p style="margin-top:0">Postmark Dispatch &amp; Travel Desk is a Sunnyvale personal courier and itinerary office modeled after General Magic's 1995 Magic Cap communicator interface.</p>
+    <p style="margin-bottom:12px">Tap the alphabet tabs to flip through Rolodex Name Cards, tap the Magic Lamp for scene commands, or tap <strong>LCD</strong> on the bottom bar to compare crisp 2-bit grayscale against passive-matrix Envoy glass.</p>
+    <div class="mcap-buttons">
+      <button class="mcap-btn mcap-btn--default" type="button" data-close-dialog="info-dialog">done</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Confirmation Dialog with Magic Cap STOP octagon + double-ring safe default (plate 2, Windows.html) -->
+<dialog class="mcap-dialog" id="discard-dialog" aria-labelledby="discard-title">
+  <div class="mcap-window__titlebar">
+    <div class="mcap-window__titlewrap">
+      <h2 class="mcap-window__title" id="discard-title">Discard telecard draft</h2>
+    </div>
+    <button class="mcap-close-btn" type="button" data-close-dialog="discard-dialog" aria-label="Close dialog">×</button>
+  </div>
+  <div class="mcap-window__body">
+    <p style="margin-top:0">Are you sure you want to throw away the unsent dispatch telecard and reset the form fields?</p>
+    <div class="mcap-buttons mcap-buttons--between" style="margin-top:14px">
+      <button class="mcap-btn mcap-btn--stop" type="button" id="confirm-discard-btn">STOP</button>
+      <div class="mcap-buttons">
+        <button class="mcap-btn" type="button" id="confirm-trash-btn">discard</button>
+        <button class="mcap-btn mcap-btn--default" type="button" data-close-dialog="discard-dialog">keep draft</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var cards = [
+    {
+      name: "Postmark Dispatch HQ",
+      category: "◆◆◆ desk & courier ◆◆◆",
+      addressHtml: '420 N. Mary Ave, Suite 104<br>Sunnyvale, CA 94086<br><a href="tel:+14085550195">(408) 555-0195</a><br><a href="mailto:desk@postmarkdispatch.example">desk@postmarkdispatch.example</a>',
+      roleTitle: "Telecard route",
+      stamp: "EXPRESS",
+      note: "Direct hand-carry between Sunnyvale, Palo Alto, SJC terminal gates, and downtown San Francisco."
+    },
+    {
+      name: "Kenji Takahashi",
+      category: "◆◆◆ airport runner ◆◆◆",
+      addressHtml: 'Terminal B Desk, San Jose Int\'l<br>San Jose, CA 95110<br><a href="tel:+14085550142">(408) 555-0142</a><br><a href="mailto:kenji@postmarkdispatch.example">kenji@postmarkdispatch.example</a>',
+      roleTitle: "SJC gate courier",
+      stamp: "AIR SIDE",
+      note: "Meets morning shuttle flights with boarding passes, prototype pouches, and stamped receipts."
+    },
+    {
+      name: "Miriam Okafor",
+      category: "◆◆◆ travel desk ◆◆◆",
+      addressHtml: '215 University Ave, Floor 2<br>Palo Alto, CA 94301<br><a href="tel:+16505550188">(650) 555-0188</a><br><a href="mailto:miriam@postmarkdispatch.example">miriam@postmarkdispatch.example</a>',
+      roleTitle: "Itinerary planner",
+      stamp: "PRIORITY",
+      note: "Builds multi-city rail and flight itineraries formatted cleanly for Magic Cap Datebook cards."
+    },
+    {
+      name: "Tomasz Zielinski",
+      category: "◆◆◆ customs pouch ◆◆◆",
+      addressHtml: '550 Market St, Mailroom C<br>San Francisco, CA 94104<br><a href="tel:+14155550164">(415) 555-0164</a><br><a href="mailto:tomasz@postmarkdispatch.example">tomasz@postmarkdispatch.example</a>',
+      roleTitle: "Overnight vault",
+      stamp: "SEALED",
+      note: "Handles wax-sealed diplomatic pouches and signed legal packets leaving before 6:00 PM."
+    }
+  ];
+
+  var sceneNotes = {
+    Desk: "Desk ready — Sunnyvale pouch pickup leaves at 4:30 PM. Tap the Magic Lamp below for quick actions.",
+    Hallway: "Hallway view — Switch between Name Cards, Corridor Tariffs, or your Telecard Out Box.",
+    Downtown: "Downtown Sunnyvale — Mary Ave dispatch counter open until 7:00 PM; SJC shuttle boarding at 11:45 AM."
+  };
+
+  var stamps = ["AIR MAIL", "EXPRESS", "RUSH", "HAND CARRY"];
+  var stampIndex = 0;
+  var hubs = ["Sunnyvale", "Palo Alto", "Mountain View", "Cupertino"];
+  var hubIndex = 0;
+  var pouches = 2;
+  var cardIndex = 0;
+
+  var announceText = document.getElementById("announce-text");
+  var activeSceneLabel = document.getElementById("active-scene-label");
+  var formFeedback = document.getElementById("form-feedback");
+
+  function updateFeedback(custom) {
+    var rushOn = document.getElementById("rush-switch").getAttribute("aria-checked") === "true";
+    formFeedback.textContent = custom || ("Draft ready · " + pouches + " pouch" + (pouches === 1 ? "" : "es") + " from " + hubs[hubIndex] + " · rush stamp " + (rushOn ? "on" : "off") + ".");
+  }
+
+  /* Scene switcher in top Name Bar */
+  document.querySelectorAll(".mcap-scene-link[data-scene]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var scene = btn.getAttribute("data-scene");
+      activeSceneLabel.textContent = scene;
+      announceText.textContent = sceneNotes[scene] || sceneNotes.Desk;
+      document.querySelectorAll(".mcap-scene-link[data-scene]").forEach(function (b) {
+        b.removeAttribute("aria-current");
+      });
+      btn.setAttribute("aria-current", "page");
+    });
+  });
+
+  /* Rolodex Name Card tabs + stack arrows */
+  function renderCard(idx) {
+    cardIndex = (idx + cards.length) % cards.length;
+    var c = cards[cardIndex];
+    document.getElementById("namecards-heading").textContent = c.name;
+    document.getElementById("card-category").textContent = c.category;
+    document.getElementById("card-address").innerHTML = c.addressHtml;
+    document.getElementById("card-role-title").textContent = c.roleTitle;
+    document.getElementById("card-stamp").textContent = c.stamp;
+    document.getElementById("card-note").textContent = c.note;
+    document.getElementById("card-count").textContent = (cardIndex + 1) + " of " + cards.length;
+    document.querySelectorAll(".mcap-rolodex-tab").forEach(function (tab, i) {
+      tab.setAttribute("aria-selected", i === cardIndex ? "true" : "false");
+    });
+  }
+
+  document.querySelectorAll(".mcap-rolodex-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      renderCard(Number(tab.getAttribute("data-card")));
+    });
+  });
+  document.getElementById("card-prev").addEventListener("click", function () { renderCard(cardIndex - 1); });
+  document.getElementById("card-next").addEventListener("click", function () { renderCard(cardIndex + 1); });
+
+  /* Corridor schedule list selection */
+  document.querySelectorAll("#route-list .mcap-list__item").forEach(function (item) {
+    item.addEventListener("click", function () {
+      document.querySelectorAll("#route-list .mcap-list__item").forEach(function (el) {
+        el.setAttribute("aria-selected", "false");
+      });
+      item.setAttribute("aria-selected", "true");
+      var hub = item.getAttribute("data-hub");
+      var found = hubs.indexOf(hub);
+      if (found >= 0) setHub(found);
+      announceText.textContent = "Corridor selected: " + item.firstElementChild.textContent + " (" + item.lastElementChild.textContent + ").";
+    });
+  });
+
+  /* Meter control */
+  document.getElementById("meter-dec").addEventListener("click", function () {
+    pouches = Math.max(1, pouches - 1);
+    document.getElementById("meter-val").textContent = String(pouches);
+    updateFeedback();
+  });
+  document.getElementById("meter-inc").addEventListener("click", function () {
+    pouches = Math.min(12, pouches + 1);
+    document.getElementById("meter-val").textContent = String(pouches);
+    updateFeedback();
+  });
+
+  /* Choice Box + Spouted Choices Menu */
+  var hubBtn = document.getElementById("hub-btn");
+  var hubMenu = document.getElementById("hub-menu");
+  function setHub(idx) {
+    hubIndex = (idx + hubs.length) % hubs.length;
+    hubBtn.textContent = hubs[hubIndex];
+    hubMenu.querySelectorAll(".mcap-choices-menu__item").forEach(function (opt, i) {
+      opt.setAttribute("aria-selected", i === hubIndex ? "true" : "false");
+    });
+    updateFeedback();
+  }
+  function closeHubMenu() {
+    hubMenu.hidden = true;
+    hubBtn.setAttribute("aria-expanded", "false");
+  }
+  hubBtn.addEventListener("click", function () {
+    var open = hubMenu.hidden;
+    hubMenu.hidden = !open;
+    hubBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.getElementById("hub-menu-close").addEventListener("click", closeHubMenu);
+  document.getElementById("hub-prev").addEventListener("click", function () { setHub(hubIndex - 1); });
+  document.getElementById("hub-next").addEventListener("click", function () { setHub(hubIndex + 1); });
+  hubMenu.querySelectorAll(".mcap-choices-menu__item").forEach(function (opt, i) {
+    opt.addEventListener("click", function () {
+      setHub(i);
+      closeHubMenu();
+    });
+  });
+
+  /* Sliding Rush Stamp switch */
+  var rushSwitch = document.getElementById("rush-switch");
+  rushSwitch.addEventListener("click", function () {
+    var next = rushSwitch.getAttribute("aria-checked") !== "true";
+    rushSwitch.setAttribute("aria-checked", next ? "true" : "false");
+    document.getElementById("rush-state").textContent = next ? "on" : "off";
+    document.getElementById("form-stamp").textContent = next ? stamps[stampIndex] : "STANDARD";
+    updateFeedback();
+  });
+
+  /* Envoy passive-matrix LCD theme toggle */
+  var envoyBtn = document.getElementById("envoy-toggle-btn");
+  function toggleEnvoyTheme() {
+    var isEnvoy = document.documentElement.getAttribute("data-theme") === "envoy";
+    if (isEnvoy) {
+      document.documentElement.removeAttribute("data-theme");
+      envoyBtn.setAttribute("aria-pressed", "false");
+      announceText.textContent = "Display switched to crisp 4-shade Magic Cap grayscale.";
+    } else {
+      document.documentElement.setAttribute("data-theme", "envoy");
+      envoyBtn.setAttribute("aria-pressed", "true");
+      announceText.textContent = "Display switched to passive-matrix Envoy LCD tint.";
+    }
+  }
+
+  /* Dialog helpers (Magic Lamp, Info Window, Discard Confirmation) */
+  var lampDialog = document.getElementById("lamp-dialog");
+  var infoDialog = document.getElementById("info-dialog");
+  var discardDialog = document.getElementById("discard-dialog");
+
+  function openDialog(dlg) {
+    [lampDialog, infoDialog, discardDialog].forEach(function (d) {
+      if (d !== dlg && d.open) d.close();
+    });
+    if (!dlg.open) dlg.showModal();
+  }
+
+  document.getElementById("open-info-btn").addEventListener("click", function () { openDialog(infoDialog); });
+  document.getElementById("nav-info-btn").addEventListener("click", function () { openDialog(infoDialog); });
+  document.getElementById("tile-info-btn").addEventListener("click", function () { openDialog(infoDialog); });
+  document.getElementById("lamp-help-btn").addEventListener("click", function () { openDialog(infoDialog); });
+  document.getElementById("lamp-gadget-btn").addEventListener("click", function () { openDialog(lampDialog); });
+  document.getElementById("hero-lamp-btn").addEventListener("click", function () { openDialog(lampDialog); });
+  document.getElementById("discard-btn").addEventListener("click", function () { openDialog(discardDialog); });
+  document.getElementById("tile-discard-btn").addEventListener("click", function () { openDialog(discardDialog); });
+  document.getElementById("trash-gadget-btn").addEventListener("click", function () { openDialog(discardDialog); });
+
+  document.querySelectorAll("[data-close-dialog]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-close-dialog");
+      var d = document.getElementById(id);
+      if (d && d.open) d.close();
+    });
+  });
+
+  /* Bottom Control Bar gadgets */
+  document.querySelectorAll(".mcap-gadget").forEach(function (g) {
+    g.addEventListener("click", function () {
+      var kind = g.getAttribute("data-gadget");
+      if (kind === "desk") {
+        activeSceneLabel.textContent = "Desk";
+        announceText.textContent = sceneNotes.Desk;
+        document.getElementById("desk-overview").scrollIntoView({ behavior: "smooth" });
+      } else if (kind === "stamps") {
+        stampIndex = (stampIndex + 1) % stamps.length;
+        document.getElementById("form-stamp").textContent = stamps[stampIndex];
+        announceText.textContent = "Telecard stamp changed to " + stamps[stampIndex] + ".";
+      } else if (kind === "tote") {
+        announceText.textContent = "Tote bag holds 1 stamped waybill and 4 Sunnyvale Name Cards.";
+      } else if (kind === "tools") {
+        toggleEnvoyTheme();
+      } else if (kind === "keyboard") {
+        document.getElementById("sender-name").focus();
+        announceText.textContent = "Keyboard focused on dispatch telecard recipient field.";
+      }
+    });
+  });
+
+  /* Magic Lamp commands */
+  document.querySelectorAll("[data-cmd]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cmd = btn.getAttribute("data-cmd");
+      if (cmd === "stamp") {
+        stampIndex = (stampIndex + 1) % stamps.length;
+        document.getElementById("form-stamp").textContent = stamps[stampIndex];
+        announceText.textContent = "Stamped telecard with " + stamps[stampIndex] + ".";
+      } else if (cmd === "envoy") {
+        toggleEnvoyTheme();
+      } else if (cmd === "sample") {
+        document.getElementById("sender-name").value = "Naoko Yamano";
+        document.getElementById("sender-email").value = "naoko@sunnyvale.example";
+        document.getElementById("dispatch-notes").value = "Deliver sealed contract pouch to Building 2 reception before 4:30 PM.";
+        clearValidation();
+        updateFeedback("Sample telecard filled — ready to send.");
+      } else if (cmd === "clear") {
+        resetDraft();
+      }
+      if (lampDialog.open) lampDialog.close();
+    });
+  });
+
+  /* Validation & Reset */
+  var form = document.getElementById("dispatch-form");
+  var reqFields = [
+    { input: document.getElementById("sender-name"), err: document.getElementById("sender-name-err"), test: function (v) { return v.trim().length > 0; } },
+    { input: document.getElementById("sender-email"), err: document.getElementById("sender-email-err"), test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+    { input: document.getElementById("pickup-date"), err: document.getElementById("pickup-date-err"), test: function (v) { return v.trim().length > 0; } }
+  ];
+
+  function clearValidation() {
+    reqFields.forEach(function (f) {
+      f.input.removeAttribute("aria-invalid");
+      f.err.hidden = true;
+    });
+  }
+
+  function validateForm() {
+    var firstBad = null;
+    reqFields.forEach(function (f) {
+      var ok = f.test(f.input.value);
+      if (!ok) {
+        f.input.setAttribute("aria-invalid", "true");
+        f.err.hidden = false;
+        if (!firstBad) firstBad = f.input;
+      } else {
+        f.input.removeAttribute("aria-invalid");
+        f.err.hidden = true;
+      }
+    });
+    if (firstBad) {
+      firstBad.focus();
+      updateFeedback("Please fix the marked required fields before sending.");
+      return false;
+    }
+    return true;
+  }
+
+  function resetDraft() {
+    form.reset();
+    clearValidation();
+    pouches = 2;
+    document.getElementById("meter-val").textContent = "2";
+    setHub(0);
+    updateFeedback("Telecard draft discarded and form reset.");
+    announceText.textContent = "Unsent telecard moved to Trash.";
+  }
+
+  document.getElementById("confirm-trash-btn").addEventListener("click", function () {
+    resetDraft();
+    discardDialog.close();
+  });
+  document.getElementById("confirm-discard-btn").addEventListener("click", function () {
+    discardDialog.close();
+    announceText.textContent = "Action stopped — your telecard draft is untouched.";
+  });
+
+  document.getElementById("validate-demo-btn").addEventListener("click", function () {
+    if (validateForm()) {
+      updateFeedback("All required telecard fields look valid — ready to send.");
+    }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validateForm()) return;
+    var name = document.getElementById("sender-name").value.trim();
+    var msg = "Telecard queued for " + name + " (" + pouches + " pouch" + (pouches === 1 ? "" : "es") + " from " + hubs[hubIndex] + ").";
+    updateFeedback(msg);
+    announceText.textContent = msg;
+  });
+})();
+</script>
+</body>
+</html>

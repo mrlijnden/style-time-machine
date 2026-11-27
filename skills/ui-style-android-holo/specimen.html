@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Holo — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Phone screen: 360dp wide, Holo Dark window background */
+  *, *::before, *::after { box-sizing: border-box; }
+  .spec-stage { width: 360px; max-width: 100%; padding: 16px; background-color: var(--holo-bg); background-image: var(--holo-bg-image); }
+  .spec-stage--flush { padding: 0; }
+  .spec-col { display: grid; width: 100%; min-width: 0; }
+  .spec-col--gap { gap: 16px; }
+  .spec-menu-room { padding-bottom: 260px; }
+  .spec-scroll { width: 100%; height: 200px; overflow-y: scroll; }
+  .spec-pad { padding: 16px; }
+  .spec-head p { margin: 0; }
+</style>
+</head>
+<body class="holo">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <p class="holo-text-large">Android Holo <span class="holo-text-secondary">· Ice Cream Sandwich / Jelly Bean · 2012</span></p>
+    <p class="holo-text-secondary">Component sheet: Holo Dark, #33b5e5 blue, 48dp rhythm.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <header class="holo-actionbar">
+          <a class="holo-actionbar__home" href="#window" aria-label="Up">
+            <span class="holo-actionbar__up" aria-hidden="true"></span>
+            <svg class="holo-actionbar__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="2" fill="#33b5e5"/><path d="M10 22l9-12 3 2-9 12-4 1z" fill="#fff"/></svg>
+            <span class="holo-actionbar__title">Settings<span class="holo-actionbar__subtitle">Display</span></span>
+          </a>
+          <span class="holo-actionbar__spacer"></span>
+        </header>
+        <div class="spec-pad">
+          <div class="holo-surface spec-pad">
+            <p class="holo-text-medium" style="margin:0">A Holo screen is an activity: the action bar replaces the title bar, content sits on the window background or a flat surface.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.holo-actionbar, __home, __up, __icon, __title, __subtitle, __spacer; .holo-surface — no inactive state: one activity on screen</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="holo-actions" style="margin:0; justify-content:flex-start">
+        <button class="holo-btn" type="button">Send</button>
+        <button class="holo-btn holo-btn--pressed" type="button">Pressed</button>
+        <button class="holo-btn" type="button" disabled>Disabled</button>
+        <button class="holo-btn holo-btn--small" type="button">Small</button>
+        <button class="holo-btn holo-btn--borderless" type="button">Borderless</button>
+        <button class="holo-action" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 0 1 4.8 9.6l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1 1 10 4zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></button>
+      </div>
+    </div>
+    <p class="spec-note">.holo-btn, --pressed, :disabled, --small, --borderless, .holo-action (icon) — no default button: the affirmative action sits on the right</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <form class="spec-col" novalidate onsubmit="return false">
+        <p class="holo-hint"><span class="holo-required" aria-hidden="true">*</span> Required</p>
+        <label class="holo-label" for="f-empty">Company</label><input class="holo-field" id="f-empty" placeholder="Example Ltd">
+        <label class="holo-label" for="f-filled">Name</label><input class="holo-field" id="f-filled" value="Jane Doe">
+        <label class="holo-label" for="f-email">Email<span class="holo-required" aria-hidden="true">*</span></label><input class="holo-field" id="f-email" type="email" value="jane@" required aria-invalid="true" aria-describedby="f-email-err"><p class="holo-error" id="f-email-err">Add an address like name@example.com</p>
+        <label class="holo-label" for="f-dis">Account</label><input class="holo-field" id="f-dis" value="NL-0042" disabled>
+        <label class="holo-label" for="f-date">Deadline</label><input class="holo-field" id="f-date" type="date" value="2027-03-15">
+        <label class="holo-label" for="f-msg">Message</label><textarea class="holo-field" id="f-msg" placeholder="A few lines is plenty"></textarea>
+      </form>
+    </div>
+    <p class="spec-note">.holo-label, .holo-field, .holo-required, .holo-error + aria-invalid, .holo-hint, input[type=date], textarea.holo-field</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <label class="holo-option"><input class="holo-check" type="checkbox"> Auto-sync</label>
+        <label class="holo-option"><input class="holo-check" type="checkbox" checked> Vibrate on touch</label>
+        <label class="holo-option"><input class="holo-check" type="checkbox" disabled> Disabled</label>
+        <label class="holo-option"><input class="holo-check" type="checkbox" checked disabled> Disabled, checked</label>
+        <label class="holo-switch holo-switch--row"><span class="holo-text-medium">Wi-Fi</span><input type="checkbox" role="switch" checked><span class="holo-switch__track" aria-hidden="true"><span>Off</span><span>On</span></span></label>
+        <label class="holo-switch holo-switch--row"><span class="holo-text-medium">Bluetooth</span><input type="checkbox" role="switch"><span class="holo-switch__track" aria-hidden="true"><span>Off</span><span>On</span></span></label>
+      </div>
+    </div>
+    <p class="spec-note">.holo-option, .holo-check (:checked, :disabled); on/off switch: .holo-switch --row, __track — no mixed state in Holo</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <fieldset class="holo-fieldset" style="padding:0">
+          <legend class="holo-label">Format</legend>
+          <label class="holo-option"><input class="holo-radio" type="radio" name="fmt" checked> Print</label>
+          <label class="holo-option"><input class="holo-radio" type="radio" name="fmt"> Digital</label>
+          <label class="holo-option"><input class="holo-radio" type="radio" name="fmt" disabled> Fax</label>
+        </fieldset>
+        <label class="holo-label" for="r-next">Copies</label><input class="holo-field" id="r-next" value="2">
+      </div>
+    </div>
+    <p class="spec-note">.holo-fieldset, .holo-option, .holo-radio — the fieldset keeps 16px before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <label class="holo-label" for="s-closed">Project type</label>
+        <select class="holo-select" id="s-closed"><option>Editorial</option><option>Book cover</option></select>
+        <p class="holo-label" id="s-open-l" style="margin-top:24px">Project type (open)</p>
+        <select class="holo-select" aria-labelledby="s-open-l" tabindex="-1"><option>Book cover</option></select>
+        <ul class="holo-menu holo-menu--static" role="listbox" aria-labelledby="s-open-l">
+          <li><span class="holo-menu__item" role="option">Editorial</span></li>
+          <li><span class="holo-menu__item" role="option" aria-selected="true">Book cover</span></li>
+          <li><span class="holo-menu__item" role="option">Picture book</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.holo-select (spinner), .holo-menu--static + .holo-menu__item[aria-selected] (its dropdown)</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--flush spec-menu-room">
+      <p class="spec-na spec-pad">No menu bar: the action bar's ⋮ overflow opens a flat popup. Holo menus have no shortcuts, submenu arrows or ellipses; dividers separate every row.</p>
+      <header class="holo-actionbar" style="width:100%">
+        <span class="holo-actionbar__home"><svg class="holo-actionbar__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="2" fill="#33b5e5"/></svg><span class="holo-actionbar__title">Gallery</span></span>
+        <span class="holo-actionbar__spacer"></span>
+        <details class="holo-overflow" open>
+          <summary class="holo-action" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v4h-4zm0 7h4v4h-4zm0 7h4v4h-4z"/></svg></summary>
+          <ul class="holo-menu">
+            <li><button class="holo-menu__item" type="button">Refresh</button></li>
+            <li><button class="holo-menu__item" type="button" role="menuitemcheckbox" aria-checked="true">Show hidden</button></li>
+            <li><button class="holo-menu__item" type="button" disabled>Slideshow</button></li>
+            <li><button class="holo-menu__item" type="button">Settings</button></li>
+            <li><button class="holo-menu__item" type="button">Help</button></li>
+          </ul>
+        </details>
+      </header>
+    </div>
+    <p class="spec-note">.holo-overflow[open] &gt; summary.holo-action, .holo-menu, .holo-menu__item (aria-checked, :disabled)</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <ul class="holo-tabs" role="tablist">
+          <li><button class="holo-tab" role="tab" aria-selected="true" type="button">Albums</button></li>
+          <li><button class="holo-tab" role="tab" aria-selected="false" type="button">Artists</button></li>
+          <li><button class="holo-tab" role="tab" aria-selected="false" type="button">Songs</button></li>
+        </ul>
+        <div class="spec-pad" role="tabpanel">
+          <h3 class="holo-section-header">Recently added</h3>
+          <ul class="holo-list">
+            <li><div class="holo-list__item"><span><span class="holo-list__primary">Night Garden</span><span class="holo-list__secondary">12 tracks</span></span></div></li>
+            <li><div class="holo-list__item"><span><span class="holo-list__primary">Harbour Lights</span><span class="holo-list__secondary">6 tracks</span></span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.holo-tabs, .holo-tab[aria-selected] (6px blue indicator), --scroll for scrollable tabs</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col spec-pad">
+        <h3 class="holo-section-header">Projects</h3>
+        <ul class="holo-list">
+          <li><a class="holo-list__item" href="#list"><span><span class="holo-list__primary">Harbour Lights</span><span class="holo-list__secondary">Editorial, 6 pieces</span></span><span class="holo-list__meta">Oct</span></a></li>
+          <li><a class="holo-list__item" href="#list" aria-current="true"><span><span class="holo-list__primary">Night Garden</span><span class="holo-list__secondary">12 posters</span></span><span class="holo-list__meta">Sep</span></a></li>
+          <li><a class="holo-list__item" href="#list"><span><span class="holo-list__primary">The Allotment</span><span class="holo-list__secondary">Picture book</span></span><span class="holo-list__meta">Jul</span></a></li>
+          <li><a class="holo-list__item" href="#list"><span><span class="holo-list__primary">City Archive Map</span><span class="holo-list__secondary">Museum</span></span><span class="holo-list__meta">May</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.holo-section-header, .holo-list, __item (aria-current = activated), __primary, __secondary, __meta</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="spec-scroll" tabindex="0" aria-label="Scrolling list">
+        <ul class="holo-list">
+          <li><div class="holo-list__item"><span class="holo-list__primary">Airplane mode</span></div></li>
+          <li><div class="holo-list__item"><span class="holo-list__primary">Wi-Fi</span></div></li>
+          <li><div class="holo-list__item"><span class="holo-list__primary">Bluetooth</span></div></li>
+          <li><div class="holo-list__item"><span class="holo-list__primary">Data usage</span></div></li>
+          <li><div class="holo-list__item"><span class="holo-list__primary">Sound</span></div></li>
+          <li><div class="holo-list__item"><span class="holo-list__primary">Display</span></div></li>
+          <li><div class="holo-list__item"><span class="holo-list__primary">Storage</span></div></li>
+          <li><div class="holo-list__item"><span class="holo-list__primary">Battery</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">automatic under .holo — thin translucent indicator, no track or arrows</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-col--gap">
+        <div><label class="holo-label" for="rg">Brightness</label><input class="holo-seek" id="rg" type="range" value="40" style="--holo-seek:40%"></div>
+        <div><p class="holo-label">Downloading 62%</p><progress class="holo-progress" max="100" value="62">62%</progress></div>
+        <div><p class="holo-label">Syncing</p><progress class="holo-progress">syncing</progress></div>
+      </div>
+    </div>
+    <p class="spec-note">.holo-seek (--holo-seek), .holo-progress, .holo-progress:indeterminate</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <dialog open class="holo-dialog holo-dialog--inline" aria-labelledby="d-t">
+        <h3 class="holo-dialog__title" id="d-t"><svg class="holo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm-1 7h2v6h-2V9zm0 8h2v2h-2v-2z"/></svg>Delete draft</h3>
+        <div class="holo-dialog__body">This draft and its two sketches will be deleted.</div>
+        <div class="holo-btnbar">
+          <button class="holo-btn" type="button">Cancel</button>
+          <button class="holo-btn" type="button">Delete</button>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.holo-dialog, .holo-dialog--inline, __title (icon + blue rule), __body, .holo-btnbar — dismissive left, affirmative right</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--flush">
+      <header class="holo-actionbar" style="width:100%">
+        <span class="holo-actionbar__home"><svg class="holo-actionbar__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="2" fill="#33b5e5"/></svg><span class="holo-actionbar__title">Mail</span></span>
+        <span class="holo-actionbar__spacer"></span>
+        <ul class="holo-actionbar__actions">
+          <li><button class="holo-action" type="button" aria-label="Compose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.2V20h2.8l8.3-8.3-2.8-2.8L4 17.2zM19.7 7.1a1 1 0 0 0 0-1.4l-1.4-1.4a1 1 0 0 0-1.4 0l-1.6 1.6 2.8 2.8 1.6-1.6z"/></svg></button></li>
+          <li><button class="holo-action" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 0 1 4.8 9.6l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1 1 10 4zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></button></li>
+          <li><button class="holo-action" type="button" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v4h-4zm0 7h4v4h-4zm0 7h4v4h-4z"/></svg></button></li>
+        </ul>
+      </header>
+      <nav class="spec-col" aria-label="Sections" style="margin-top:16px">
+        <ul class="holo-tabs">
+          <li><a class="holo-tab" href="#toolbar" aria-current="page">Inbox</a></li>
+          <li><a class="holo-tab" href="#toolbar">Sent</a></li>
+          <li><a class="holo-tab" href="#toolbar">Drafts</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="spec-note">.holo-actionbar__actions, .holo-action (icon actions, ⋮ last); stacked tabs: .holo-stacked-tabs &gt; .holo-tabs</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <svg class="holo-icon" viewBox="0 0 24 24" role="img" aria-label="Add"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+      <svg class="holo-icon" viewBox="0 0 24 24" role="img" aria-label="Search"><path d="M10 4a6 6 0 0 1 4.8 9.6l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1 1 10 4zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+      <svg class="holo-icon" viewBox="0 0 24 24" role="img" aria-label="Edit"><path d="M4 17.2V20h2.8l8.3-8.3-2.8-2.8L4 17.2zM19.7 7.1a1 1 0 0 0 0-1.4l-1.4-1.4a1 1 0 0 0-1.4 0l-1.6 1.6 2.8 2.8 1.6-1.6z"/></svg>
+      <svg class="holo-icon" viewBox="0 0 24 24" role="img" aria-label="Delete"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 8h12l-1 13H7L6 8z"/></svg>
+      <svg class="holo-icon" viewBox="0 0 24 24" role="img" aria-label="Share"><path d="M18 16a3 3 0 1 1-2.9 3.7l-6.3-3.2a3 3 0 1 1 0-5l6.3-3.2A3 3 0 1 1 16 9.9l-6.2 3.2v.1l6.2 3.1c.5-.2 1.2-.3 2-.3z"/></svg>
+      <svg class="holo-icon" viewBox="0 0 24 24" role="img" aria-label="Refresh"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+      <svg class="holo-icon" viewBox="0 0 24 24" role="img" aria-label="Settings"><path d="M10 2h4l.6 3 2.2 1.3 2.9-1 2 3.4-2.3 2v2.6l2.3 2-2 3.4-2.9-1-2.2 1.3L14 22h-4l-.6-3-2.2-1.3-2.9 1-2-3.4 2.3-2v-2.6l-2.3-2 2-3.4 2.9 1L9.4 5 10 2zm2 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+      <svg class="holo-icon" viewBox="0 0 24 24" role="img" aria-label="Disabled: camera" aria-disabled="true"><path d="M9 4h6l2 2h3v13H4V6h3l2-2zm3 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg>
+    </div>
+    <p class="spec-note">.holo-icon (white @80% on dark, 30% when aria-disabled), --small</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-col--gap">
+        <div>
+          <h3 class="holo-section-header">Opening hours</h3>
+          <dl class="holo-kv">
+            <div><dt>Mon – Thu</dt><dd>9:00–17:00</dd></div>
+            <div><dt>Friday</dt><dd>9:00–13:00</dd></div>
+            <div><dt>Sat &amp; Sun</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 class="holo-section-header">Rates</h3>
+          <ul class="holo-pricelist">
+            <li><h4 class="holo-pricelist__name">Spot illustration</h4><span class="holo-pricelist__price">€250</span><p class="holo-pricelist__desc">One small drawing</p></li>
+            <li><h4 class="holo-pricelist__name">Editorial spread</h4><span class="holo-pricelist__price">€900</span><p class="holo-pricelist__desc">Full page, two sketch rounds</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="holo-section-header">Visit us</h3>
+          <address class="holo-address">Jane Doe Illustration<br>Witte de Withstraat 1<br>3012 BL Rotterdam<br><a href="tel:+31101234567">+31 10 123 4567</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.holo-kv, .holo-pricelist (__name, __price, __desc), .holo-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

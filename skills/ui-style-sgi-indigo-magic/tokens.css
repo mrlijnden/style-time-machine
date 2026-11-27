@@ -1,0 +1,111 @@
+/* ==========================================================================
+   SGI Indigo Magic (Silicon Graphics IRIX 5.x, 1994) — design tokens
+   Derived from "Indigo Magic User Interface Guidelines" (Document 007-2167-001,
+   Silicon Graphics, Inc., 1994) and companion IRIX scheme references.
+   Not affiliated with or endorsed by Silicon Graphics, Inc. or HPE.
+   Default scheme: IndigoMagic (burnished aluminum + terracotta-rose active 4Dwm).
+   Optional schemes on <html>: data-scheme="pacific" | data-scheme="gotham".
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Workspace & IndigoMagic burnished aluminum palette ---- */
+  /* [O] Sampled from SGI IRIX desktop & Color Scheme Browser figures */
+  --sgi-desk-top: #324f63;
+  --sgi-desk-bot: #47687d;
+  --sgi-desk-grid: rgba(255, 255, 255, 0.045);
+
+  /* Burnished aluminum chrome [S] (Ch. 3 p.38) / [O] (#c0c0c0 cool-tinted) */
+  --sgi-chrome: #c2c5ca;
+  --sgi-chrome-hi: #d6d9de;      /* Locate highlight on pointer hover [S] (p.39) */
+  --sgi-chrome-lo: #adb1b8;      /* Pressed button / subtle trough */
+  --sgi-well: #a3a8b0;           /* Scrollbar trough & recessed frame well */
+  --sgi-pane: #d2d6dc;           /* List/table/document interior (high legibility) */
+  --sgi-catalog: #5d7e89;        /* [O] Sampled #5f8088 SGI canvas / Icon Catalog */
+  --sgi-viewport: #101c28;       /* 3D OpenGL / Inventor dark viewport */
+
+  /* Bevel shading (light from upper-left) & crisp widget outlines [S] (p.38) */
+  --sgi-bevel-light: #eef0f3;
+  --sgi-bevel-mid: #d7dade;
+  --sgi-bevel-dark: #6d7178;
+  --sgi-bevel-deep: #484c52;
+  --sgi-outline: #000000;
+
+  /* Active 4Dwm window frame & titlebar — IndigoMagic terracotta-rose [O] */
+  --sgi-active-frame: #b78787;
+  --sgi-active-light: #e2c2c2;
+  --sgi-active-dark: #6e4545;
+  --sgi-active-ink: #000000;
+
+  /* Inactive 4Dwm window frame & titlebar [O] */
+  --sgi-inactive-frame: #98a0aa;
+  --sgi-inactive-light: #cfd5dc;
+  --sgi-inactive-dark: #585f68;
+  --sgi-inactive-ink: #1b1f24;
+
+  /* Editable vs. non-editable text field backgrounds [S] (Ch. 9 p.192) [O] */
+  --sgi-field-edit: #d2b2b2;     /* [O] Lightened rose-clay (#b98e8e) for 10:1 AA/AAA */
+  --sgi-field-edit-focus: #ddc1c1;
+  --sgi-field-readonly: #a9aeb6; /* [O] Sampled #989899 neutral slate */
+  --sgi-field-error: #f0c2c2;
+
+  /* Semantic inks & signature Indigo Magic toggle decals [S] (Ch. 3 p.39–40) */
+  --sgi-ink: #000000;
+  --sgi-ink-muted: #383d44;
+  --sgi-ink-disabled: #686d75;
+  --sgi-ink-inverse: #ffffff;
+  --sgi-select-bg: #000000;      /* [O] List selection solid black (Fig 3-2) */
+  --sgi-select-ink: #ffffff;
+  --sgi-check-red: #dc1414;      /* [S] Red check mark (p.39–40) / [O] #e80202 */
+  --sgi-radio-blue: #274da6;     /* [S] Blue triangle (p.39–40) / [O] #385fb7 */
+  --sgi-error: #a80e0e;
+  --sgi-focus: #1d4498;
+  --sgi-warn-amber: #c87b08;
+
+  /* ---- Typography [S]→[A] (Helvetica / Bold Oblique → Arimo) ---- */
+  --sgi-font: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sgi-mono: "IBM Plex Mono", "Courier New", monospace;
+  --sgi-text-xs: 12px;
+  --sgi-text-s: 13px;
+  --sgi-text-m: 14px;
+  --sgi-text-l: 16px;
+  --sgi-text-hero: clamp(20px, 2.8vw, 26px);
+  --sgi-line: 1.42;
+
+  /* ---- Geometry & Spacing [O] / [A] ---- */
+  --sgi-max-w: 1080px;
+  --sgi-frame-w: 6px;            /* 4Dwm resize border width */
+  --sgi-corner-l: 22px;          /* 4Dwm mitered corner grip length */
+  --sgi-title-h: 26px;           /* 4Dwm title bar height */
+  --sgi-radius-ctrl: 2px;        /* Softly rounded toggle/button corners [S] (p.38) */
+  --sgi-pad: 14px;
+  --sgi-gap: 10px;
+  --sgi-group-gap: 14px;         /* Enforced gap after checkbox/radio option groups */
+}
+
+/* ---------- Alternate SGI Scheme: Pacific (Periwinkle-Teal 4Dwm) ---------- */
+[data-scheme="pacific"] {
+  --sgi-desk-top: #264857;
+  --sgi-desk-bot: #3c6978;
+  --sgi-active-frame: #7b9fb2;
+  --sgi-active-light: #b8d3e0;
+  --sgi-active-dark: #436273;
+  --sgi-field-edit: #c2d4de;
+  --sgi-field-edit-focus: #d2e1e9;
+  --sgi-catalog: #4f7382;
+}
+
+/* ---------- Alternate SGI Scheme: Gotham (Burnished Slate) ---------- */
+[data-scheme="gotham"] {
+  --sgi-desk-top: #383b4a;
+  --sgi-desk-bot: #4b4f61;
+  --sgi-active-frame: #99a3b4;
+  --sgi-active-light: #cdd4e0;
+  --sgi-active-dark: #545c6a;
+  --sgi-field-edit: #cdd2da;
+  --sgi-field-edit-focus: #dce0e6;
+  --sgi-catalog: #596370;
+}

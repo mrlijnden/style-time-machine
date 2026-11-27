@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taligent CommonPoint — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Ground: labels on the dotted workspace; control stages are a panel interior (#efefef) */
+  .spec-sheet, .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec-note { overflow-wrap: anywhere; }
+  .spec-head h1 { margin: 0 0 4px; font-size: 22px; }
+  .spec-head p { margin: 0; }
+  .spec-stage { background: var(--tal-surface-light); border: 1px solid var(--tal-border); }
+  .spec-stage--desk { background: transparent; border-color: transparent; padding-left: 0; }
+  .spec-col { flex: 1 1 280px; min-width: 0; max-width: 460px; }
+  .spec-stack { display: grid; gap: 12px; align-content: start; }
+  .spec-w { width: 340px; max-width: 100%; }
+  .spec-menu { width: 168px; padding-bottom: 64px; }
+</style>
+</head>
+<body class="tal">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Taligent CommonPoint</h1>
+    <p>Taligent / IBM CommonPoint, 1995. People, Places and Things; title tabs, grouped scroll arrows, yellow selection.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desk">
+      <section class="tal-window spec-w" aria-labelledby="w1">
+        <div class="tal-window__tab">
+          <button type="button" class="tal-window__ctrl tal-window__close" aria-label="Close">×</button>
+          <span class="tal-window__proxy" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M1 1H9.5L13 4.5V15H1V1Z" fill="#fff" stroke="#000"/><path d="M9.5 1V4.5H13" fill="#ddd" stroke="#000"/><line x1="3" y1="7" x2="11" y2="7" stroke="#000"/><line x1="3" y1="10" x2="11" y2="10" stroke="#000"/></svg></span>
+          <span class="tal-window__title" id="w1">Prospectus.doc</span>
+          <div class="tal-window__actions">
+            <button type="button" class="tal-window__ctrl" aria-label="Minimize to title tab">—</button>
+            <button type="button" class="tal-window__ctrl" aria-label="Zoom">┘</button>
+          </div>
+        </div>
+        <div class="tal-window__main">
+          <div class="tal-window__body">Active document window: title tab, proxy icon, grouped scroll arrows and the bottom drag bar.</div>
+          <div class="tal-scrollbar tal-scrollbar--v" aria-hidden="true"><div class="tal-scrollbar__channel"><div class="tal-scrollbar__thumb"></div></div><div class="tal-scrollbar__arrows"><span class="tal-scrollbar__arrow">▲</span><span class="tal-scrollbar__arrow">▼</span></div></div>
+          <div class="tal-scrollbar tal-scrollbar--h" aria-hidden="true"><div class="tal-scrollbar__channel"><div class="tal-scrollbar__thumb"></div></div><div class="tal-scrollbar__arrows"><span class="tal-scrollbar__arrow">◀</span><span class="tal-scrollbar__arrow">▶</span></div></div>
+          <div class="tal-scrollbar__corner" aria-hidden="true"></div>
+        </div>
+        <div class="tal-window__dragbar" aria-hidden="true"><span class="tal-window__dragbar-notch"></span></div>
+      </section>
+      <section class="tal-window tal-window--inactive spec-w" aria-labelledby="w2">
+        <div class="tal-window__tab">
+          <button type="button" class="tal-window__ctrl tal-window__close" aria-label="Close">×</button>
+          <span class="tal-window__title" id="w2">Paper_Stock.doc</span>
+          <div class="tal-window__actions"><button type="button" class="tal-window__ctrl" aria-label="Minimize">—</button></div>
+        </div>
+        <div class="tal-window__main tal-window__main--plain"><div class="tal-window__body">Inactive: grey tab, controls hidden.</div></div>
+        <div class="tal-window__dragbar" aria-hidden="true"><span class="tal-window__dragbar-notch"></span></div>
+      </section>
+      <section class="tal-window tal-window--minimized" aria-labelledby="w3">
+        <div class="tal-window__tab">
+          <button type="button" class="tal-window__ctrl tal-window__close" aria-label="Close">×</button>
+          <span class="tal-window__title" id="w3">Invoices</span>
+          <div class="tal-window__actions"><button type="button" class="tal-window__ctrl" aria-label="Restore" aria-pressed="true">—</button></div>
+        </div>
+        <div class="tal-window__main tal-window__main--plain"><div class="tal-window__body">Hidden while minimized.</div></div>
+      </section>
+    </div>
+    <p class="spec-note">.tal-window, --inactive, --minimized, __tab, __ctrl, __close, __proxy, __title, __actions, __main(--plain), __body, __dragbar, __dragbar-notch</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <button type="button" class="tal-btn">Cancel</button>
+      <button type="button" class="tal-btn tal-btn--default">OK</button>
+      <button type="button" class="tal-btn" disabled>Apply</button>
+      <button type="button" class="tal-btn" aria-pressed="true">Show Borders</button>
+      <button type="button" class="tal-btn tal-btn--compact">About…</button>
+      <button type="button" class="tal-window__ctrl" aria-label="Close">×</button>
+    </div>
+    <p class="spec-note">.tal-btn, --default (2px navy ring), :disabled, [aria-pressed="true"], --compact, .tal-window__ctrl (title-tab control)</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <p class="tal-legend-req"><span class="tal-required" aria-hidden="true">*</span> Required field</p>
+        <div class="tal-field"><label class="tal-label" for="f1">Project Name</label><input class="tal-input" id="f1" placeholder="e.g., Kestrel Folio"></div>
+        <div class="tal-field"><label class="tal-label" for="f2">Client Name</label><input class="tal-input" id="f2" value="Eleanor Holloway"></div>
+        <div class="tal-field"><label class="tal-label" for="f3">Email Address<span class="tal-required" aria-hidden="true">*</span></label><input class="tal-input" id="f3" type="email" value="eleanor@" required aria-invalid="true" aria-describedby="f3-e"><p class="tal-error" id="f3-e">Enter a complete address, such as eleanor@example.org.</p></div>
+      </div>
+      <div class="spec-stack spec-col">
+        <div class="tal-field"><label class="tal-label" for="f4">Account</label><input class="tal-input" id="f4" value="KB-0042" disabled></div>
+        <div class="tal-field"><label class="tal-label" for="f5">Consultation Date</label><input class="tal-input" id="f5" type="date" value="1995-11-14"></div>
+        <div class="tal-field"><label class="tal-label" for="f6">Condition Notes</label><textarea class="tal-textarea" id="f6">Sewing intact; spine cracked at head.</textarea></div>
+      </div>
+    </div>
+    <p class="spec-note">.tal-legend-req, .tal-required, .tal-field, .tal-label, .tal-input, [aria-invalid="true"], .tal-error, :disabled, .tal-textarea</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <fieldset class="tal-option-group">
+        <legend class="tal-option-group__legend">Archival Treatments</legend>
+        <label class="tal-check"><input type="checkbox"><span>Custom Clamshell Box</span></label>
+        <label class="tal-check"><input type="checkbox" checked><span>Aqueous Deacidification</span></label>
+        <label class="tal-check"><input type="checkbox" disabled><span>Gold Spine Titling</span></label>
+      </fieldset>
+    </div>
+    <p class="spec-note">.tal-option-group, __legend, .tal-check (no mixed state drawn)</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <fieldset class="tal-option-group">
+          <legend class="tal-option-group__legend">Cover Material</legend>
+          <label class="tal-radio"><input type="radio" name="cm" checked><span>Chagrin Goatskin</span></label>
+          <label class="tal-radio"><input type="radio" name="cm"><span>Japanese Bookcloth</span></label>
+          <label class="tal-radio"><input type="radio" name="cm" disabled><span>Limp Vellum</span></label>
+        </fieldset>
+        <div class="tal-field"><label class="tal-label" for="r-n">Edition Size</label><input class="tal-input" id="r-n" value="24"></div>
+      </div>
+    </div>
+    <p class="spec-note">.tal-radio in .tal-option-group; --tal-option-gap (16px) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <div class="tal-field"><label class="tal-label" for="s1">Binding Style</label><div class="tal-popup-wrap"><select class="tal-select" id="s1"><option>Full Morocco Leather</option><option>Quarter Linen Case</option></select></div></div>
+        <div class="tal-menu" role="listbox" aria-label="Binding Style choices">
+          <ul class="tal-menu__list">
+            <li><button type="button" class="tal-menu__item" role="option" aria-selected="true"><span>✓ Full Morocco Leather</span></button></li>
+            <li><button type="button" class="tal-menu__item" role="option"><span>Quarter Linen Case</span></button></li>
+            <li><button type="button" class="tal-menu__item" role="option"><span>Japanese Stab Binding</span></button></li>
+            <li><button type="button" class="tal-menu__item" role="option" disabled><span>Archival Clamshell Box</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.tal-popup-wrap, .tal-select (bottom-centre ▾); its open list is a plain .tal-menu</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--desk">
+      <div class="spec-menu">
+        <nav class="tal-menupalette" aria-label="Menu palette">
+          <div class="tal-menupalette__drag"></div>
+          <ul class="tal-menupalette__list">
+            <li class="tal-menupalette__item">
+              <button type="button" class="tal-menupalette__btn" aria-expanded="true" aria-controls="m-doc"><span>Document</span><span class="tal-menupalette__tri" aria-hidden="true">▶</span></button>
+              <div class="tal-menu tal-menu--popup is-open" id="m-doc" role="menu">
+                <div class="tal-menu__hdr"><button type="button" class="tal-menu__close" aria-label="Close Document menu">×</button><span class="tal-menu__title">Document</span></div>
+                <ul class="tal-menu__list">
+                  <li><button type="button" class="tal-menu__item" role="menuitem"><span>Make New</span><span class="tal-menu__key">⌘N</span></button></li>
+                  <li><button type="button" class="tal-menu__item" role="menuitem"><span>Print…</span><span class="tal-menu__key">⌘P</span></button></li>
+                  <li class="tal-menu__sep" role="separator"></li>
+                  <li><button type="button" class="tal-menu__item" role="menuitem" disabled><span>Revert</span></button></li>
+                  <li><button type="button" class="tal-menu__item" role="menuitem"><span>Show Frame Borders</span><span class="tal-menu__key">⌘B</span></button></li>
+                </ul>
+              </div>
+            </li>
+            <li class="tal-menupalette__item"><button type="button" class="tal-menupalette__btn"><span>Edit</span><span class="tal-menupalette__tri" aria-hidden="true">▶</span></button></li>
+            <li class="tal-menupalette__item"><button type="button" class="tal-menupalette__btn"><span>Window</span><span class="tal-menupalette__tri" aria-hidden="true">▶</span></button></li>
+            <li class="tal-menupalette__item"><button type="button" class="tal-menupalette__btn" disabled><span>Special</span><span class="tal-menupalette__tri" aria-hidden="true">▶</span></button></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <p class="spec-note">.tal-menupalette, __drag, __list, __item, __btn[aria-expanded="true"], __tri (pull-right ▶); .tal-menu--popup.is-open, .tal-menu__hdr (tear-off), __close, __title, __item, __key, __sep. No menu bar: menus live in a floating palette.</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage spec-stage--desk">
+      <section class="tal-window spec-col" aria-label="Notebook tabs">
+        <div class="tal-tabs" role="tablist">
+          <button type="button" class="tal-tab" role="tab" aria-selected="true">Prospectus</button>
+          <button type="button" class="tal-tab" role="tab" aria-selected="false">Stationery</button>
+          <button type="button" class="tal-tab" role="tab" aria-selected="false">Commission</button>
+        </div>
+        <div class="tal-window__main tal-window__main--plain"><div class="tal-window__body tal-tabpanel" role="tabpanel">The selected tab merges into the white document canvas.</div></div>
+      </section>
+    </div>
+    <p class="spec-note">.tal-tabs, .tal-tab[aria-selected="true"], .tal-tabpanel</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <div class="tal-list-box">
+          <ul class="tal-list" role="listbox" aria-label="Paper stock">
+            <li><button type="button" class="tal-list__btn" role="option" aria-selected="false">Arches Text Wove 120g</button></li>
+            <li><button type="button" class="tal-list__btn" role="option" aria-selected="true">Gifu Kozo Mulberry 45g</button></li>
+            <li><button type="button" class="tal-list__btn" role="option" aria-selected="false">Zerkall Ingres Laid 100g</button></li>
+            <li><button type="button" class="tal-list__btn" role="option" aria-selected="false">Fabriano Roma 130g</button></li>
+          </ul>
+          <div class="tal-scrollbar tal-scrollbar--v" aria-hidden="true"><div class="tal-scrollbar__channel"><div class="tal-scrollbar__thumb"></div></div><div class="tal-scrollbar__arrows"><span class="tal-scrollbar__arrow">▲</span><span class="tal-scrollbar__arrow">▼</span></div></div>
+        </div>
+      </div>
+      <div class="spec-stack spec-col">
+        <table class="tal-table">
+          <thead><tr><th scope="col">Property</th><th scope="col">Specification</th></tr></thead>
+          <tbody>
+            <tr><td>Mill</td><td>Gifu, Japan</td></tr>
+            <tr><td>Weight</td><td>45 g/m²</td></tr>
+            <tr><td>Grain</td><td>Long</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="spec-note">.tal-list-box, .tal-list, .tal-list__btn[aria-selected="true"] (yellow), .tal-table</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="tal-list-box spec-w">
+        <ul class="tal-list" role="listbox" aria-label="Collection">
+          <li><button type="button" class="tal-list__btn" role="option">Book of Hours</button></li>
+          <li><button type="button" class="tal-list__btn" role="option">Herbarium Folio</button></li>
+          <li><button type="button" class="tal-list__btn" role="option" aria-selected="true">Kelmscott Chaucer</button></li>
+          <li><button type="button" class="tal-list__btn" role="option">Nuremberg Chronicle</button></li>
+          <li><button type="button" class="tal-list__btn" role="option">Psalter, 1457</button></li>
+          <li><button type="button" class="tal-list__btn" role="option">Hypnerotomachia</button></li>
+          <li><button type="button" class="tal-list__btn" role="option">Doves Bible</button></li>
+          <li><button type="button" class="tal-list__btn" role="option">Ashendene Dante</button></li>
+        </ul>
+        <div class="tal-scrollbar tal-scrollbar--v" aria-hidden="true"><div class="tal-scrollbar__channel"><div class="tal-scrollbar__thumb"></div></div><div class="tal-scrollbar__arrows"><span class="tal-scrollbar__arrow">▲</span><span class="tal-scrollbar__arrow">▼</span></div></div>
+      </div>
+    </div>
+    <p class="spec-note">.tal-scrollbar--v / --h, __channel, __thumb (centred grip), __arrows (both arrows grouped at the end), __corner</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="tal-slider-wrap spec-col">
+        <label class="tal-label" for="sl">Spine Thickness: 28 mm</label>
+        <input class="tal-slider" id="sl" type="range" min="12" max="60" step="4" value="28">
+        <div class="tal-slider__ticks" aria-hidden="true"><span>12</span><span>24</span><span>36</span><span>48</span><span>60</span></div>
+      </div>
+    </div>
+    <p class="spec-note">.tal-slider-wrap, .tal-slider, .tal-slider__ticks. No progress bar in the skill.</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desk">
+      <dialog class="tal-dialog" open aria-labelledby="d-t">
+        <div class="tal-dialog__hdr">
+          <span class="tal-window__proxy" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M1 1H9.5L13 4.5V15H1V1Z" fill="#fff" stroke="#000"/><path d="M9.5 1V4.5H13" fill="#ddd" stroke="#000"/></svg></span>
+          <span id="d-t">Close Prospectus.doc</span>
+          <button type="button" class="tal-window__ctrl" aria-label="Close dialog">×</button>
+        </div>
+        <div class="tal-dialog__body">
+          <p class="tal-dialog__msg">Save changes to Prospectus.doc before closing? Unsaved frame edits will be lost.</p>
+          <form method="dialog" class="tal-buttons">
+            <button class="tal-btn" value="discard">Don’t Save</button>
+            <button class="tal-btn" value="cancel">Cancel</button>
+            <button class="tal-btn tal-btn--default" value="save">Save</button>
+          </form>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.tal-dialog[open], __hdr, __body, __msg, .tal-buttons (right-aligned, default last). CommonPoint dialogs carry no alert glyph; the header shows the object's proxy icon.</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--desk">
+      <header class="tal-place-bar spec-col" aria-label="Place bar">
+        <div class="tal-place-bar__id"><span class="tal-place-bar__badge">PLACE</span><span>Cupertino Workshop</span></div>
+        <div class="tal-place-bar__people"><span class="tal-person-chip"><span class="tal-person-chip__dot" aria-hidden="true"></span>Clara Vance</span></div>
+        <div class="tal-place-bar__tools"><button type="button" class="tal-btn tal-btn--compact" aria-pressed="true">Show Borders</button></div>
+      </header>
+      <div class="tal-palette" role="toolbar" aria-label="Tool palette">
+        <div class="tal-palette__hdr"><span class="tal-menu__close" aria-hidden="true">×</span></div>
+        <div class="tal-palette__tools">
+          <button type="button" class="tal-palette__tool" aria-pressed="true" aria-label="Selector"><span class="tal-palette__glyph" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M2 1L12 10H6.5L9 14.5L7 15.5L4.5 10.5L2 13V1Z" fill="#000"/></svg></span><span class="tal-palette__sub" aria-hidden="true">▸</span></button>
+          <button type="button" class="tal-palette__tool" aria-pressed="false" aria-label="Text"><span class="tal-palette__glyph" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M4 2H10M7 2V14M4 14H10" stroke="#000" stroke-width="1.5"/></svg></span><span class="tal-palette__sub" aria-hidden="true">▸</span></button>
+          <button type="button" class="tal-palette__tool" aria-pressed="false" aria-label="Frame"><span class="tal-palette__glyph" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14" fill="none"><rect x="2" y="2" width="12" height="10" fill="#ddd" stroke="#000" stroke-width="1.3"/></svg></span><span class="tal-palette__sub" aria-hidden="true">▸</span></button>
+          <button type="button" class="tal-palette__tool" aria-pressed="false" aria-label="Measure"><span class="tal-palette__glyph" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M2 12L14 2M8 2V12M2 7H14" stroke="#000" stroke-width="1.2"/></svg></span><span class="tal-palette__sub" aria-hidden="true">▸</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.tal-place-bar, __id, __badge, __people, __tools, .tal-person-chip; .tal-palette, __hdr, __tools, __tool[aria-pressed="true"], __glyph, __sub</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="tal-icon-grid spec-col" role="listbox" aria-label="Workspace items">
+        <button type="button" class="tal-icon" role="option" aria-selected="true"><span class="tal-icon__art" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="8" y="6" width="18" height="23" fill="#ddd" stroke="#000"/><rect x="6" y="4" width="18" height="23" fill="#efefef" stroke="#000"/><rect x="4" y="2" width="18" height="23" fill="#fff" stroke="#000"/><line x1="7" y1="8" x2="19" y2="8" stroke="#000" stroke-width="1.2"/><line x1="7" y1="12" x2="19" y2="12" stroke="#000"/></svg></span><span class="tal-icon__label">Letter-stationery</span></button>
+        <button type="button" class="tal-icon" role="option" aria-selected="false"><span class="tal-icon__art" aria-hidden="true"><svg width="32" height="28" viewBox="0 0 32 28" fill="none"><path d="M2 7H11L13.5 4H29V24H2V7Z" fill="#ddd" stroke="#000" stroke-width="1.2"/><path d="M2 9H29V24H2V9Z" fill="#efefef" stroke="#000" stroke-width="1.2"/></svg></span><span class="tal-icon__label">Editions</span></button>
+        <button type="button" class="tal-icon" role="option" aria-selected="false"><span class="tal-icon__art" aria-hidden="true"><svg width="28" height="32" viewBox="0 0 28 32" fill="none"><path d="M4 2H18L24 8V29H4V2Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M18 2V8H24" fill="#ddd" stroke="#000" stroke-width="1.2"/><line x1="7" y1="12" x2="21" y2="12" stroke="#000"/><line x1="7" y1="16" x2="21" y2="16" stroke="#000"/></svg></span><span class="tal-icon__label">Care.doc</span></button>
+        <button type="button" class="tal-icon" role="option" aria-selected="false"><span class="tal-icon__art" aria-hidden="true"><svg width="36" height="34" viewBox="0 0 36 34" fill="none"><polygon points="6,12 30,12 34,17 2,17" fill="#efefef" stroke="#000" stroke-width="1.2"/><rect x="2" y="17" width="32" height="10" fill="#ddd" stroke="#000" stroke-width="1.2"/><rect x="9" y="4" width="18" height="8" fill="#fff" stroke="#000" stroke-width="1.2"/></svg></span><span class="tal-icon__label">Printer</span></button>
+        <button type="button" class="tal-icon" role="option" aria-selected="false"><span class="tal-icon__art" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="6" fill="#efefef" stroke="#000" stroke-width="1.2"/><path d="M5 29C5 21 10 18 16 18C22 18 27 21 27 29Z" fill="#ddd" stroke="#000" stroke-width="1.2"/></svg></span><span class="tal-icon__label">Clara Vance</span></button>
+        <button type="button" class="tal-icon" role="option" aria-selected="false"><span class="tal-icon__art" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 14L16 4L28 14V28H4Z" fill="#efefef" stroke="#000" stroke-width="1.2"/><rect x="13" y="19" width="6" height="9" fill="#ddd" stroke="#000" stroke-width="1.2"/></svg></span><span class="tal-icon__label">Workshop Place</span></button>
+      </div>
+    </div>
+    <p class="spec-note">.tal-icon-grid, .tal-icon[aria-selected="true"], __art, __label: flat 2D documents, stationery pads, folders, 3D appliances</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col">
+        <dl class="tal-kv"><dt>Tue – Fri</dt><dd>09:30 – 17:30</dd><dt>Saturday</dt><dd>10:00 – 15:00</dd><dt>Sun – Mon</dt><dd>By appointment</dd></dl>
+      </div>
+      <div class="spec-stack spec-col">
+        <ul class="tal-pricelist">
+          <li class="tal-pricelist__row"><span class="tal-pricelist__name">Full Leather Binding</span><span class="tal-pricelist__price">$420.00</span><p class="tal-pricelist__desc">Sewn on five raised cords, pared goatskin boards.</p></li>
+          <li class="tal-pricelist__row"><span class="tal-pricelist__name">Quarter Linen Case</span><span class="tal-pricelist__price">$140.00</span><p class="tal-pricelist__desc">Linen spine, marbled paper sides.</p></li>
+        </ul>
+      </div>
+      <section class="tal-panel spec-col" aria-labelledby="pc">
+        <div class="tal-panel__hdr"><span class="tal-menu__close" aria-hidden="true">×</span><h3 class="tal-panel__title" id="pc">People: Bindery Card</h3></div>
+        <div class="tal-panel__body">
+          <address class="tal-address"><span class="tal-address__name">Clara Vance</span><span>10240 N. De Anza Blvd, #4</span><span>Cupertino, CA 95014</span><a class="tal-address__link" href="tel:+14085550194">+1 (408) 555-0194</a><a class="tal-address__link" href="mailto:bindery@kestrelbookarts.example">bindery@kestrelbookarts.example</a></address>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.tal-kv, .tal-pricelist, __row, __name, __price, __desc, .tal-panel, __hdr, __title, __body, .tal-address, __name, __link</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

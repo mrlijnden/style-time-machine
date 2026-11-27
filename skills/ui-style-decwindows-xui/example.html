@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maynard Signal Lab — DECwindows XUI (1988) Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Unprefixed classes below are page-layout helpers only;
+       all UI controls and chrome use .xui-* classes from components.css. */
+    .desk-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .desk-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .bench-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .section-heading {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .bench-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--xui-ink-dim);
+    }
+
+    .readout-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border: 1px solid var(--xui-border);
+      background: var(--xui-surface-alt);
+      font-family: var(--xui-mono);
+      font-size: 12px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .desk-split,
+      .bench-split,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="xui">
+  <div class="xui-workspace">
+    <div class="desk-stack">
+      <!-- ================================================================
+           PRIMARY APPLICATION WINDOW (Active solid black title bar)
+           Title bar is chrome (<span>); sole <h1> lives inside .xui-hero.
+           ================================================================ -->
+      <main class="xui-window" id="win-main" data-window="main">
+        <header class="xui-titlebar">
+          <button type="button" class="xui-titlebar__btn" data-shrink="main" aria-label="Shrink Lab Console to icon" title="Shrink to icon">
+            <svg viewBox="0 0 14 14" aria-hidden="true">
+              <rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </button>
+          <span class="xui-titlebar__title">Lab_Console: MAYNARD_SIGNAL.DAT</span>
+          <div class="xui-titlebar__actions">
+            <button type="button" class="xui-titlebar__btn" data-back="main" aria-label="Push Lab Console to back" title="Push to back">
+              <svg viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="1" y="1" width="8" height="8" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.3"/>
+                <rect x="5" y="5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+            </button>
+            <button type="button" class="xui-titlebar__btn" data-resize="main" aria-label="Toggle compact width" title="Resize window">
+              <svg viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <polyline points="1,6 8,6 8,13" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <polyline points="1,9 5,9 5,13" fill="none" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Menu Bar: File, Bench, Customize on left; Help flush right [S] Section 2.2 -->
+        <nav class="xui-menubar" aria-label="Application menu bar">
+          <div class="xui-menubar__group">
+            <button type="button" class="xui-menubar__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="menu-file">File</button>
+            <ul class="xui-menu" id="menu-file" role="menu" hidden>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-action="scroll-booking"><span class="xui-menu__label">New Request...</span><span class="xui-menu__accel">Alt/N</span></button></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-action="export-sheet"><span class="xui-menu__label">Export Calibration Sheet...</span><span class="xui-menu__accel">Alt/S</span></button></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" disabled><span class="xui-menu__label">Revert</span></button></li>
+              <li role="none"><hr class="xui-menu__sep"></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-action="print-summary"><span class="xui-menu__label">Print</span><span class="xui-menu__accel">Alt/P</span></button></li>
+            </ul>
+          </div>
+
+          <div class="xui-menubar__group">
+            <button type="button" class="xui-menubar__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="menu-bench">Bench</button>
+            <ul class="xui-menu" id="menu-bench" role="menu" hidden>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-tab-jump="rates"><span class="xui-menu__label">Calibration Rates</span><span class="xui-menu__accel">F1</span></button></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-tab-jump="standards"><span class="xui-menu__label">Reference Standards</span><span class="xui-menu__accel">F2</span></button></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-tab-jump="panel"><span class="xui-menu__label">Attenuator Control Panel</span><span class="xui-menu__accel">F3</span></button></li>
+              <li role="none"><hr class="xui-menu__sep"></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-action="toggle-trace"><span class="xui-menu__mark" id="mark-trace">■</span><span class="xui-menu__label">Auto-Log Bench Trace</span><span class="xui-menu__accel">F6</span></button></li>
+            </ul>
+          </div>
+
+          <div class="xui-menubar__group">
+            <button type="button" class="xui-menubar__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="menu-customize">Customize</button>
+            <ul class="xui-menu" id="menu-customize" role="menu" hidden>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitemradio" aria-checked="true" data-theme-set="mono"><span class="xui-menu__mark" data-theme-mark="mono">●</span><span class="xui-menu__label">1988 Monochrome</span></button></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitemradio" aria-checked="false" data-theme-set="color"><span class="xui-menu__mark" data-theme-mark="color"></span><span class="xui-menu__label">VAXstation Color</span></button></li>
+              <li role="none"><hr class="xui-menu__sep"></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-action="restore-all"><span class="xui-menu__label">Restore All Windows</span></button></li>
+            </ul>
+          </div>
+
+          <div class="xui-menubar__group xui-menubar__help">
+            <button type="button" class="xui-menubar__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="menu-help">Help</button>
+            <ul class="xui-menu" id="menu-help" role="menu" hidden>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-action="open-overview"><span class="xui-menu__label">Overview</span></button></li>
+              <li role="none"><button type="button" class="xui-menu__item" role="menuitem" data-action="open-about"><span class="xui-menu__label">About</span></button></li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Paned Work Area -->
+        <div class="xui-window__body xui-window__body--flush">
+          <div class="xui-paned">
+            <!-- Top Pane: Hero + Side Facts (Content Pattern c & a) -->
+            <section class="xui-pane" aria-labelledby="hero-heading">
+              <div class="xui-hero">
+                <div class="xui-hero__main">
+                  <p class="xui-hero__kicker">DUA0:[MAYNARD.ACOUSTICS] BENCH_REV_4</p>
+                  <h1 class="xui-hero__title" id="hero-heading">Maynard Signal Lab</h1>
+                  <p class="xui-hero__lead">
+                    Independent acoustic measurement and transducer calibration workshop on the Assabet River. We verify condenser microphones, sound level meters, and audio analyzers against NIST-traceable reference standards.
+                  </p>
+                  <div class="xui-buttons">
+                    <a href="#win-booking" class="xui-btn xui-btn--default" data-action="scroll-booking">Book Calibration...</a>
+                    <button type="button" class="xui-btn" data-action="export-sheet">Export Rate Sheet...</button>
+                  </div>
+                </div>
+
+                <aside class="xui-hero__facts" aria-label="Workshop specifications and hours">
+                  <h2 class="xui-hero__facts-title">Bench Status &amp; Hours</h2>
+                  <dl class="xui-kv">
+                    <div class="xui-kv__row">
+                      <dt class="xui-kv__key">Bench Hours</dt>
+                      <dd class="xui-kv__val">Mon–Fri 08:00–17:30</dd>
+                    </div>
+                    <div class="xui-kv__row">
+                      <dt class="xui-kv__key">Chamber Floor</dt>
+                      <dd class="xui-kv__val">-4.2 dBA (100 Hz–20 kHz)</dd>
+                    </div>
+                    <div class="xui-kv__row">
+                      <dt class="xui-kv__key">Traceability</dt>
+                      <dd class="xui-kv__val">IEC 61672 / ANSI S1.4</dd>
+                    </div>
+                    <div class="xui-kv__row">
+                      <dt class="xui-kv__key">Turnaround</dt>
+                      <dd class="xui-kv__val">3 Business Days</dd>
+                    </div>
+                  </dl>
+                </aside>
+              </div>
+            </section>
+
+            <div class="xui-sash" role="separator" aria-orientation="horizontal"></div>
+
+            <!-- Bottom Pane: Mode Tabs (Rates / Standards / Control Panel) -->
+            <section aria-label="Workshop workspace views">
+              <div class="xui-tabs" role="tablist" aria-label="Bench views">
+                <button type="button" class="xui-tab" role="tab" id="tab-rates" aria-selected="true" aria-controls="panel-rates">Calibration Rates</button>
+                <button type="button" class="xui-tab" role="tab" id="tab-standards" aria-selected="false" aria-controls="panel-standards">Reference Standards</button>
+                <button type="button" class="xui-tab" role="tab" id="tab-panel" aria-selected="false" aria-controls="panel-panel">Attenuator Panel</button>
+              </div>
+
+              <!-- Tab 1: Price List (Content Pattern b — body-size prices) -->
+              <div class="xui-tabpanel" id="panel-rates" role="tabpanel" aria-labelledby="tab-rates">
+                <h2 class="section-heading">Standard Calibration Services</h2>
+                <ul class="xui-pricelist">
+                  <li class="xui-pricelist__item">
+                    <span class="xui-pricelist__name">Class 1 Condenser Microphone Sweep</span>
+                    <p class="xui-pricelist__desc">Electrostatic actuator + free-field reciprocity curve from 20 Hz to 20 kHz with printed plot.</p>
+                    <span class="xui-pricelist__price">$185.00</span>
+                  </li>
+                  <li class="xui-pricelist__item">
+                    <span class="xui-pricelist__name">Sound Level Meter Full Verification</span>
+                    <p class="xui-pricelist__desc">A/C/Z weighting linearity, crest-factor tone bursts, and 94/114 dB pistonphone verification.</p>
+                    <span class="xui-pricelist__price">$240.00</span>
+                  </li>
+                  <li class="xui-pricelist__item">
+                    <span class="xui-pricelist__name">Audio Analyzer THD+N Bench Audit</span>
+                    <p class="xui-pricelist__desc">Ultra-low-distortion oscillator check, balanced input CMRR, and gain step verification.</p>
+                    <span class="xui-pricelist__price">$310.00</span>
+                  </li>
+                  <li class="xui-pricelist__item">
+                    <span class="xui-pricelist__name">Field Calibrator Pistonphone Recertification</span>
+                    <p class="xui-pricelist__desc">Barometric correction check at 250 Hz and 1 kHz with traceable certificate.</p>
+                    <span class="xui-pricelist__price">$125.00</span>
+                  </li>
+                </ul>
+                <p class="bench-note">All rates include an ISO-formatted calibration certificate and 12-month recall notice. Rush 48-hour bench service adds $65.00.</p>
+              </div>
+
+              <!-- Tab 2: List Box with authentic XUI Scrollbar + Reference Table -->
+              <div class="xui-tabpanel" id="panel-standards" role="tabpanel" aria-labelledby="tab-standards" hidden>
+                <div class="bench-split">
+                  <div>
+                    <h2 class="section-heading">Files in DUA0:[BENCH.CERT]</h2>
+                    <div class="xui-scrollpane">
+                      <ul class="xui-listbox" id="cert-listbox" role="listbox" aria-label="Calibration certificate archive">
+                        <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="true" data-cert="BK4189_CAL.DAT;4 — Free-field 1/2-inch ref, -26.02 dB re 1V/Pa"><span>BK4189_CAL.DAT;4</span><span>14 KB</span></button></li>
+                        <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false" data-cert="GRAS40AC_REC.DAT;2 — Pressure cavity ref, 12.6 mV/Pa"><span>GRAS40AC_REC.DAT;2</span><span>11 KB</span></button></li>
+                        <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false" data-cert="PISTON_4228.LOG;9 — 124.00 dB @ 251.2 Hz, 101.3 kPa"><span>PISTON_4228.LOG;9</span><span>8 KB</span></button></li>
+                        <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false" data-cert="CHAMBER_FLOOR.FFT;7 — -4.2 dBA weighted ambient sweep"><span>CHAMBER_FLOOR.FFT;7</span><span>42 KB</span></button></li>
+                        <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false" data-cert="HP3561A_VERIFY.DAT;3 — Dynamic signal analyzer flatness +/-0.04 dB"><span>HP3561A_VERIFY.DAT;3</span><span>19 KB</span></button></li>
+                        <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false" data-cert="ATTEN_STEP60.TBL;1 — 1 dB precision resistive ladder audit"><span>ATTEN_STEP60.TBL;1</span><span>6 KB</span></button></li>
+                        <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false" data-cert="NIST_TRACE_88.TXT;5 — Primary lab transfer cert #88-4109"><span>NIST_TRACE_88.TXT;5</span><span>5 KB</span></button></li>
+                      </ul>
+                      <div class="xui-scrollbar" aria-label="Certificate list scrollbar">
+                        <button type="button" class="xui-scrollbar__arrow" id="scroll-up" aria-label="Scroll list up">
+                          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,6 7,6 7,9 3,9 3,6 1,6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                        </button>
+                        <div class="xui-scrollbar__region" id="scroll-region">
+                          <div class="xui-scrollbar__slider" id="scroll-slider"></div>
+                        </div>
+                        <button type="button" class="xui-scrollbar__arrow" id="scroll-down" aria-label="Scroll list down">
+                          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,9 9,4 7,4 7,1 3,1 3,4 1,4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="readout-bar" id="cert-readout">Selected: BK4189_CAL.DAT;4 — Free-field 1/2-inch ref, -26.02 dB re 1V/Pa</div>
+                  </div>
+
+                  <div>
+                    <h2 class="section-heading">Primary Reference Instruments</h2>
+                    <div class="xui-table-wrap">
+                      <table class="xui-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Instrument</th>
+                            <th scope="col">Range</th>
+                            <th scope="col">Uncertainty</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>LS2P Reference Mic</td>
+                            <td>20 Hz–20 kHz</td>
+                            <td>±0.08 dB</td>
+                          </tr>
+                          <tr>
+                            <td>Pistonphone 4228</td>
+                            <td>251.2 Hz</td>
+                            <td>±0.05 dB</td>
+                          </tr>
+                          <tr>
+                            <td>FFT Signal Analyzer</td>
+                            <td>0.1 Hz–100 kHz</td>
+                            <td>±0.04 dB</td>
+                          </tr>
+                          <tr>
+                            <td>Step Attenuator</td>
+                            <td>0 to -60 dB</td>
+                            <td>±0.02 dB</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Control Panel with Radio Icons + XUI Scale -->
+              <div class="xui-tabpanel" id="panel-panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
+                <div class="bench-split">
+                  <div class="xui-panel">
+                    <h2 class="xui-panel__title">Source Waveform (Radio Icons)</h2>
+                    <div class="xui-radio-icons" role="group" aria-label="Source waveform selection">
+                      <button type="button" class="xui-radio-icon" aria-pressed="true" data-wave="Sine (1 kHz)">
+                        <span class="xui-radio-icon__glyph" aria-hidden="true">~</span>
+                        <span>Sine</span>
+                      </button>
+                      <button type="button" class="xui-radio-icon" aria-pressed="false" data-wave="Pink Noise">
+                        <span class="xui-radio-icon__glyph" aria-hidden="true">▒</span>
+                        <span>Pink</span>
+                      </button>
+                      <button type="button" class="xui-radio-icon" aria-pressed="false" data-wave="Log Sweep">
+                        <span class="xui-radio-icon__glyph" aria-hidden="true">/|</span>
+                        <span>Sweep</span>
+                      </button>
+                      <button type="button" class="xui-radio-icon" aria-pressed="false" data-wave="Dirac Pulse">
+                        <span class="xui-radio-icon__glyph" aria-hidden="true">_|_</span>
+                        <span>Impulse</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="xui-panel">
+                    <div class="xui-scale">
+                      <div class="xui-scale__header">
+                        <label for="atten-scale">Output Attenuation</label>
+                        <output class="xui-scale__readout" id="atten-out" for="atten-scale">-12 dB</output>
+                      </div>
+                      <div class="xui-scale__ticks" aria-hidden="true">
+                        <span class="xui-scale__tick">-60</span>
+                        <span class="xui-scale__tick">-45</span>
+                        <span class="xui-scale__tick">-30</span>
+                        <span class="xui-scale__tick">-15</span>
+                        <span class="xui-scale__tick">0 dB</span>
+                      </div>
+                      <input type="range" class="xui-scale__range" id="atten-scale" min="-60" max="0" step="1" value="-12">
+                    </div>
+                    <div class="readout-bar" id="panel-readout">Generator: Sine (1 kHz) @ -12 dB (0.251 Vrms)</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer class="xui-footer">
+          <span id="status-line">READY :: VAXstation XUI :: Auto-Log ON</span>
+          <span>Maynard, MA — Est. 1988</span>
+        </footer>
+      </main>
+
+      <!-- ================================================================
+           LOWER ROW: MODELESS BOOKING DIALOG + CONTACT / ADDRESS WINDOW
+           ================================================================ -->
+      <div class="desk-split">
+        <!-- Modeless Dialog Window: Calibration Request Form (Patterns e & f) -->
+        <section class="xui-window xui-window--inactive" id="win-booking" data-window="booking" aria-labelledby="booking-heading">
+          <header class="xui-titlebar">
+            <span class="xui-titlebar__title">Booking: CALIBRATION_REQ</span>
+            <div class="xui-titlebar__actions">
+              <button type="button" class="xui-titlebar__btn" data-back="booking" aria-label="Push Booking window to back" title="Push to back">
+                <svg viewBox="0 0 14 14" aria-hidden="true">
+                  <rect x="1" y="1" width="8" height="8" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.3"/>
+                  <rect x="5" y="5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="xui-window__body">
+            <h2 class="section-heading" id="booking-heading">Schedule Bench Calibration</h2>
+            <p class="xui-legend"><span class="xui-req" aria-hidden="true">*</span> Required field</p>
+
+            <form id="booking-form" novalidate>
+              <div class="xui-field">
+                <label class="xui-field__label" for="f-instrument">Instrument Model &amp; Serial<span class="xui-req" aria-hidden="true">*</span></label>
+                <input class="xui-field__input" id="f-instrument" name="instrument" type="text" required value="B&amp;K 4189-A-021 #241908" aria-describedby="err-instrument">
+                <span class="xui-field__error" id="err-instrument" role="alert" hidden>Enter the instrument model and serial number.</span>
+              </div>
+
+              <div class="xui-field">
+                <label class="xui-field__label" for="f-email">Contact Email<span class="xui-req" aria-hidden="true">*</span></label>
+                <input class="xui-field__input" id="f-email" name="email" type="email" required placeholder="engineer@example.org" aria-invalid="false" aria-describedby="hint-email err-email">
+                <span class="xui-field__hint" id="hint-email">Calibration sheet and bench intake number are sent here.</span>
+                <span class="xui-field__error" id="err-email" role="alert" hidden>Enter a valid email address (for example, bench@example.org).</span>
+              </div>
+
+              <div class="xui-field">
+                <label class="xui-field__label" for="f-date">Preferred Drop-Off Date<span class="xui-req" aria-hidden="true">*</span></label>
+                <input class="xui-field__input" id="f-date" name="date" type="date" required value="1988-12-14" aria-describedby="err-date">
+                <span class="xui-field__error" id="err-date" role="alert" hidden>Choose a weekday bench drop-off date.</span>
+              </div>
+
+              <!-- Option Menu [O] Figure 5-5 -->
+              <div class="xui-optionmenu">
+                <label class="xui-optionmenu__label" for="f-tier">Service Tier</label>
+                <select class="xui-optionmenu__select" id="f-tier" name="tier">
+                  <option value="mic">Class 1 Microphone Sweep ($185)</option>
+                  <option value="slm">Sound Level Meter Verification ($240)</option>
+                  <option value="thd">Audio Analyzer THD+N Audit ($310)</option>
+                  <option value="piston">Pistonphone Recertification ($125)</option>
+                </select>
+              </div>
+
+              <!-- Radio Button Option Group (Content Pattern f: enforced gap below) -->
+              <fieldset class="xui-option-group">
+                <legend class="xui-option-group__legend">Excitation Signal</legend>
+                <div class="xui-option-group__grid">
+                  <label class="xui-radio"><input type="radio" name="signal" value="sine" checked><span>Log Sine Sweep</span></label>
+                  <label class="xui-radio"><input type="radio" name="signal" value="pink"><span>Pink Noise (1/3 Oct)</span></label>
+                  <label class="xui-radio"><input type="radio" name="signal" value="tone"><span>Stepped Pure Tone</span></label>
+                </div>
+              </fieldset>
+
+              <!-- Toggle Button Option Group (Content Pattern f: enforced gap below) -->
+              <fieldset class="xui-option-group">
+                <legend class="xui-option-group__legend">Deliverables</legend>
+                <div class="xui-option-group__grid">
+                  <label class="xui-toggle"><input type="checkbox" name="cert" checked><span>Printed NIST Certificate</span></label>
+                  <label class="xui-toggle"><input type="checkbox" name="disk"><span>Raw FFT .DAT Diskette</span></label>
+                  <label class="xui-toggle"><input type="checkbox" name="rush"><span>Rush 48-Hour Bench</span></label>
+                </div>
+              </fieldset>
+
+              <!-- Section 5.4.1.2 Push Button order: OK (default) left, Reset middle, Cancel right -->
+              <div class="xui-buttons xui-buttons--spread">
+                <button type="submit" class="xui-btn xui-btn--default">OK</button>
+                <button type="button" class="xui-btn" id="btn-reset-req">Reset</button>
+                <button type="button" class="xui-btn" id="btn-cancel-req">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Secondary Window: Workshop Contact & Semantic <address> (Content Pattern d) -->
+        <aside class="xui-window xui-window--inactive" id="win-contact" data-window="contact" aria-labelledby="contact-heading">
+          <header class="xui-titlebar">
+            <button type="button" class="xui-titlebar__btn" data-shrink="contact" aria-label="Shrink Workshop Directory to icon" title="Shrink to icon">
+              <svg viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                <line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </button>
+            <span class="xui-titlebar__title">Directory: MAYNARD_MILL5</span>
+            <div class="xui-titlebar__actions">
+              <button type="button" class="xui-titlebar__btn" data-back="contact" aria-label="Push Workshop Directory to back" title="Push to back">
+                <svg viewBox="0 0 14 14" aria-hidden="true">
+                  <rect x="1" y="1" width="8" height="8" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.3"/>
+                  <rect x="5" y="5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="xui-window__body">
+            <h2 class="section-heading" id="contact-heading">Bench Receiving &amp; Contact</h2>
+
+            <address class="xui-address">
+              <span class="xui-address__org">Maynard Signal Lab</span>
+              <p class="xui-address__line">146 Main Street, Mill Building 5</p>
+              <p class="xui-address__line">Maynard, MA 01754, USA</p>
+              <p class="xui-address__line">Tel: <a class="xui-address__link" href="tel:+19785550142">+1 (978) 555-0142</a></p>
+              <p class="xui-address__line">Mail: <a class="xui-address__link" href="mailto:bench@maynardsignallab.example">bench@maynardsignallab.example</a></p>
+            </address>
+
+            <div style="margin-top: 14px;">
+              <h3 class="xui-panel__title">Shipping &amp; Intake Notes</h3>
+              <dl class="xui-kv">
+                <div class="xui-kv__row">
+                  <dt class="xui-kv__key">Receiving Dock</dt>
+                  <dd class="xui-kv__val">Clocktower Gate B</dd>
+                </div>
+                <div class="xui-kv__row">
+                  <dt class="xui-kv__key">Acclimatization</dt>
+                  <dd class="xui-kv__val">4 hrs @ 23°C / 50% RH</dd>
+                </div>
+                <div class="xui-kv__row">
+                  <dt class="xui-kv__key">Case Handling</dt>
+                  <dd class="xui-kv__val">Anti-static transit wrap</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div style="margin-top: 14px;">
+              <h3 class="xui-panel__title">Active Bench Queue (DUA0:[QUEUE])</h3>
+              <div class="xui-scrollpane">
+                <ul class="xui-listbox" id="queue-listbox" role="listbox" aria-label="Active calibration queue" style="max-height: 112px;">
+                  <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="true"><span>BK4189_241908.REQ</span><span>IN CHAMBER</span></button></li>
+                  <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>GRAS40AC_0912.REQ</span><span>SOAKING</span></button></li>
+                  <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>HP3561A_0441.REQ</span><span>QUEUED</span></button></li>
+                  <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>PISTON_4228B.REQ</span><span>CERT READY</span></button></li>
+                  <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>NTi_XL2_8810.REQ</span><span>QUEUED</span></button></li>
+                </ul>
+                <div class="xui-scrollbar" aria-label="Bench queue scrollbar">
+                  <button type="button" class="xui-scrollbar__arrow" id="q-up" aria-label="Scroll queue up">
+                    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,6 7,6 7,9 3,9 3,6 1,6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </button>
+                  <div class="xui-scrollbar__region">
+                    <div class="xui-scrollbar__slider" id="q-slider"></div>
+                  </div>
+                  <button type="button" class="xui-scrollbar__arrow" id="q-down" aria-label="Scroll queue down">
+                    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,9 9,4 7,4 7,1 3,1 3,4 1,4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="bench-note">For multi-channel studio arrays, see our <a href="#panel-rates" data-tab-jump="rates">standard calibration schedule</a> or call the bench desk directly.</p>
+            </div>
+          </div>
+
+          <footer class="xui-footer">
+            <span>LAT 42.4334 N / LON 71.4495 W</span>
+            <span>NIST Lab #88-4109</span>
+          </footer>
+        </aside>
+      </div>
+
+      <!-- ================================================================
+           DECWINDOWS ICON BOX [O] Figure 2-3 (Window Switcher / Mobile Nav)
+           ================================================================ -->
+      <nav class="xui-iconbox" aria-label="DECwindows Icon Box">
+        <div class="xui-titlebar xui-titlebar--inactive">
+          <span class="xui-titlebar__title">Icon Box</span>
+        </div>
+        <div class="xui-iconbox__grid">
+          <button type="button" class="xui-iconbox__item" data-icon-for="main" aria-pressed="false">
+            <span class="xui-iconbox__glyph" aria-hidden="true">LC</span>
+            <span>Lab_Console</span>
+          </button>
+          <button type="button" class="xui-iconbox__item" data-icon-for="booking" aria-pressed="false">
+            <span class="xui-iconbox__glyph" aria-hidden="true">BK</span>
+            <span>Booking</span>
+          </button>
+          <button type="button" class="xui-iconbox__item" data-icon-for="contact" aria-pressed="false">
+            <span class="xui-iconbox__glyph" aria-hidden="true">DR</span>
+            <span>Directory</span>
+          </button>
+          <button type="button" class="xui-iconbox__item" data-action="open-about" aria-pressed="true">
+            <span class="xui-iconbox__glyph" aria-hidden="true">?</span>
+            <span>Help: About</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL CAUTION DIALOG BOX [O] Figure 6-11
+       Double-line frame, no title bar, solid black "!" badge.
+       Default push button = least destructive action (Cancel) [S] Sec 6.2.3
+       ==================================================================== -->
+  <dialog class="xui-dialog xui-dialog--modal" id="dlg-caution" aria-labelledby="caution-msg">
+    <div class="xui-dialog__inner">
+      <div class="xui-dialog__head">
+        <span class="xui-dialog__badge" aria-hidden="true">!</span>
+        <div style="flex: 1;">
+          <p class="xui-dialog__msg" id="caution-msg">Reset all calibration request fields to defaults?</p>
+          <p class="xui-dialog__sub">Unsaved instrument details and contact entries in Booking: CALIBRATION_REQ will be cleared.</p>
+        </div>
+      </div>
+      <form method="dialog" class="xui-buttons xui-buttons--spread">
+        <button type="submit" class="xui-btn" value="yes">Yes</button>
+        <button type="submit" class="xui-btn xui-btn--default" value="cancel">Cancel</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
+       MESSAGE DIALOG BOX [O] Figure 6-10
+       Double-line frame, solid black "*" starburst badge, centered primary
+       message, flush-left instruction, single Acknowledged default button.
+       ==================================================================== -->
+  <dialog class="xui-dialog xui-dialog--modal" id="dlg-message" aria-labelledby="msg-primary">
+    <div class="xui-dialog__inner">
+      <div class="xui-dialog__head">
+        <span class="xui-dialog__badge" aria-hidden="true">✳</span>
+        <div style="flex: 1;">
+          <p class="xui-dialog__msg" id="msg-primary">Calibration request logged.</p>
+          <p class="xui-dialog__path" id="msg-path">[MAYNARD.QUEUE]CAL_REQ_1988.DAT</p>
+          <p class="xui-dialog__sub" id="msg-sub">Bring the instrument to Mill Building 5 on your scheduled drop-off date for acclimatization and bench verification.</p>
+        </div>
+      </div>
+      <form method="dialog" class="xui-buttons xui-buttons--center">
+        <button type="submit" class="xui-btn xui-btn--default" value="ack">Acknowledged</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const statusLine = document.getElementById("status-line");
+      const dlgCaution = document.getElementById("dlg-caution");
+      const dlgMessage = document.getElementById("dlg-message");
+      const msgPrimary = document.getElementById("msg-primary");
+      const msgPath = document.getElementById("msg-path");
+      const msgSub = document.getElementById("msg-sub");
+
+      function showMessage(primary, pathText, subText) {
+        msgPrimary.textContent = primary;
+        msgPath.textContent = pathText;
+        msgPath.hidden = !pathText;
+        msgSub.textContent = subText;
+        if (typeof dlgMessage.showModal === "function") {
+          dlgMessage.showModal();
+        }
+      }
+
+      /* ---- Click-to-focus active window title bar [S] Section 7.1 ---- */
+      const windows = Array.from(document.querySelectorAll("[data-window]"));
+      function focusWindow(winId) {
+        windows.forEach((w) => {
+          const isTarget = w.dataset.window === winId;
+          w.classList.toggle("xui-window--inactive", !isTarget);
+          if (isTarget) {
+            w.classList.remove("xui-window--shrunk");
+            const iconBtn = document.querySelector(`[data-icon-for="${winId}"]`);
+            if (iconBtn) iconBtn.setAttribute("aria-pressed", "false");
+          }
+        });
+      }
+
+      windows.forEach((w) => {
+        w.addEventListener("pointerdown", () => focusWindow(w.dataset.window));
+      });
+
+      /* ---- Shrink-to-Icon & Push-to-Back buttons [S] Section 2.1 ---- */
+      document.querySelectorAll("[data-shrink]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.shrink;
+          const win = document.querySelector(`[data-window="${id}"]`);
+          const icon = document.querySelector(`[data-icon-for="${id}"]`);
+          if (!win) return;
+          const shrunk = win.classList.toggle("xui-window--shrunk");
+          if (icon) icon.setAttribute("aria-pressed", shrunk ? "true" : "false");
+          statusLine.textContent = shrunk
+            ? `SHRUNK :: ${id.toUpperCase()} placed in Icon Box`
+            : `RESTORED :: ${id.toUpperCase()} expanded`;
+        });
+      });
+
+      document.querySelectorAll("[data-back]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.back;
+          const win = document.querySelector(`[data-window="${id}"]`);
+          if (win) win.classList.add("xui-window--inactive");
+        });
+      });
+
+      document.querySelectorAll("[data-icon-for]").forEach((iconBtn) => {
+        iconBtn.addEventListener("click", () => {
+          const id = iconBtn.dataset.iconFor;
+          const win = document.querySelector(`[data-window="${id}"]`);
+          if (!win) return;
+          focusWindow(id);
+          win.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      /* ---- Pull-down Menu Bar [S] Section 4.2 ---- */
+      const triggers = Array.from(document.querySelectorAll(".xui-menubar__trigger"));
+      function closeMenus() {
+        triggers.forEach((t) => {
+          t.setAttribute("aria-expanded", "false");
+          const menu = document.getElementById(t.getAttribute("aria-controls"));
+          if (menu) menu.hidden = true;
+        });
+      }
+
+      triggers.forEach((t) => {
+        t.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = t.getAttribute("aria-expanded") === "true";
+          closeMenus();
+          if (!isOpen) {
+            t.setAttribute("aria-expanded", "true");
+            const menu = document.getElementById(t.getAttribute("aria-controls"));
+            if (menu) menu.hidden = false;
+          }
+        });
+      });
+
+      document.addEventListener("click", closeMenus);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenus();
+      });
+
+      /* ---- Theme Switcher in Customize Menu ---- */
+      document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.themeSet;
+          if (mode === "color") {
+            root.setAttribute("data-theme", "color");
+          } else {
+            root.removeAttribute("data-theme");
+          }
+          document.querySelectorAll("[data-theme-set]").forEach((item) => {
+            const active = item.dataset.themeSet === mode;
+            item.setAttribute("aria-checked", active ? "true" : "false");
+            const mark = item.querySelector(".xui-menu__mark");
+            if (mark) mark.textContent = active ? "●" : "";
+          });
+          statusLine.textContent = mode === "color"
+            ? "DISPLAY :: VAXstation GPX Color Palette"
+            : "DISPLAY :: 1988 1-Bit Monochrome Palette";
+          closeMenus();
+        });
+      });
+
+      /* ---- Tabs (Control-panel mode bar) ---- */
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      function activateTab(tabId) {
+        tabs.forEach((tab) => {
+          const selected = tab.id === `tab-${tabId}`;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          const panel = document.getElementById(tab.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !selected;
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activateTab(tab.id.replace("tab-", ""));
+        });
+      });
+
+      document.querySelectorAll("[data-tab-jump]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (el.tagName === "A") e.preventDefault();
+          activateTab(el.dataset.tabJump);
+          focusWindow("main");
+          closeMenus();
+        });
+      });
+
+      /* ---- Menu & Button Actions ---- */
+      let autoLog = true;
+      document.querySelectorAll("[data-action]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          const act = el.dataset.action;
+          if (act === "scroll-booking") {
+            e.preventDefault();
+            focusWindow("booking");
+            const field = document.getElementById("f-email");
+            document.getElementById("win-booking").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            if (field) field.focus();
+          } else if (act === "export-sheet") {
+            showMessage(
+              "Rate sheet prepared for export.",
+              "DUA0:[MAYNARD.OUT]RATES_1988.TXT",
+              "Includes Class 1 microphone, sound level meter, analyzer THD+N, and pistonphone bench pricing."
+            );
+          } else if (act === "print-summary") {
+            showMessage(
+              "Spooling bench summary to LN03.",
+              "SYS$PRINT:MAYNARD_SUMMARY.PS",
+              "Standard calibration rates and reference instrument uncertainties queued for printing."
+            );
+          } else if (act === "toggle-trace") {
+            autoLog = !autoLog;
+            const mark = document.getElementById("mark-trace");
+            if (mark) mark.textContent = autoLog ? "■" : "";
+            statusLine.textContent = `READY :: VAXstation XUI :: Auto-Log ${autoLog ? "ON" : "OFF"}`;
+          } else if (act === "restore-all") {
+            windows.forEach((w) => w.classList.remove("xui-window--shrunk"));
+            document.querySelectorAll("[data-icon-for]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+            focusWindow("main");
+          } else if (act === "open-overview") {
+            showMessage(
+              "Maynard Signal Lab Console",
+              "",
+              "Use the Bench menu or tabs to switch between Calibration Rates, Reference Standards, and the Attenuator Panel. Click any window title bar to transfer input focus."
+            );
+          } else if (act === "open-about") {
+            showMessage(
+              "Maynard Signal Lab — XUI Console",
+              "Inspired by DECwindows XUI (1988)",
+              "Fictional acoustic calibration workshop demonstrating the 1988 XUI Style Guide visual language. Not affiliated with Digital Equipment Corporation."
+            );
+          }
+          closeMenus();
+        });
+      });
+
+      /* ---- List Box + Synchronized XUI Scrollbar ---- */
+      const listbox = document.getElementById("cert-listbox");
+      const certReadout = document.getElementById("cert-readout");
+      const slider = document.getElementById("scroll-slider");
+      const scrollUp = document.getElementById("scroll-up");
+      const scrollDown = document.getElementById("scroll-down");
+
+      function syncScrollbar() {
+        if (!listbox || !slider) return;
+        const maxScroll = Math.max(1, listbox.scrollHeight - listbox.clientHeight);
+        const ratio = Math.min(1, listbox.clientHeight / Math.max(1, listbox.scrollHeight));
+        const sliderH = Math.max(18, Math.round(ratio * 100));
+        const topPct = Math.round((listbox.scrollTop / maxScroll) * (100 - sliderH));
+        slider.style.height = `${sliderH}%`;
+        slider.style.top = `${topPct}%`;
+      }
+
+      if (listbox) {
+        listbox.addEventListener("scroll", syncScrollbar);
+        listbox.querySelectorAll('[role="option"]').forEach((opt) => {
+          opt.addEventListener("click", () => {
+            listbox.querySelectorAll('[role="option"]').forEach((o) => o.setAttribute("aria-selected", "false"));
+            opt.setAttribute("aria-selected", "true");
+            certReadout.textContent = `Selected: ${opt.dataset.cert}`;
+          });
+        });
+        syncScrollbar();
+      }
+
+      if (scrollUp && listbox) {
+        scrollUp.addEventListener("click", () => { listbox.scrollTop -= 34; syncScrollbar(); });
+      }
+      if (scrollDown && listbox) {
+        scrollDown.addEventListener("click", () => { listbox.scrollTop += 34; syncScrollbar(); });
+      }
+
+      /* ---- Secondary Queue List Box + Scrollbar ---- */
+      const qList = document.getElementById("queue-listbox");
+      const qSlider = document.getElementById("q-slider");
+      const qUp = document.getElementById("q-up");
+      const qDown = document.getElementById("q-down");
+
+      function syncQueueBar() {
+        if (!qList || !qSlider) return;
+        const maxS = Math.max(1, qList.scrollHeight - qList.clientHeight);
+        const ratio = Math.min(1, qList.clientHeight / Math.max(1, qList.scrollHeight));
+        const h = Math.max(22, Math.round(ratio * 100));
+        const top = Math.round((qList.scrollTop / maxS) * (100 - h));
+        qSlider.style.height = `${h}%`;
+        qSlider.style.top = `${top}%`;
+      }
+
+      if (qList) {
+        qList.addEventListener("scroll", syncQueueBar);
+        qList.querySelectorAll('[role="option"]').forEach((opt) => {
+          opt.addEventListener("click", () => {
+            qList.querySelectorAll('[role="option"]').forEach((o) => o.setAttribute("aria-selected", "false"));
+            opt.setAttribute("aria-selected", "true");
+            statusLine.textContent = `QUEUE :: Inspecting ${opt.firstElementChild.textContent}`;
+          });
+        });
+        syncQueueBar();
+      }
+      if (qUp && qList) qUp.addEventListener("click", () => { qList.scrollTop -= 28; syncQueueBar(); });
+      if (qDown && qList) qDown.addEventListener("click", () => { qList.scrollTop += 28; syncQueueBar(); });
+
+      /* ---- Control Panel: Radio Icons + XUI Scale ---- */
+      const attenScale = document.getElementById("atten-scale");
+      const attenOut = document.getElementById("atten-out");
+      const panelReadout = document.getElementById("panel-readout");
+      let activeWave = "Sine (1 kHz)";
+
+      function updateGenerator() {
+        const db = Number(attenScale.value);
+        const vrms = Math.pow(10, db / 20).toFixed(3);
+        attenOut.textContent = `${db} dB`;
+        panelReadout.textContent = `Generator: ${activeWave} @ ${db} dB (${vrms} Vrms)`;
+      }
+
+      document.querySelectorAll("[data-wave]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-wave]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          activeWave = btn.dataset.wave;
+          updateGenerator();
+        });
+      });
+
+      if (attenScale) {
+        attenScale.addEventListener("input", updateGenerator);
+        updateGenerator();
+      }
+
+      /* ---- Form Validation (aria-invalid + aria-describedby) & Caution Dialog ---- */
+      const form = document.getElementById("booking-form");
+      const fInstrument = document.getElementById("f-instrument");
+      const fEmail = document.getElementById("f-email");
+      const fDate = document.getElementById("f-date");
+
+      function setFieldError(input, errId, isError) {
+        const err = document.getElementById(errId);
+        input.setAttribute("aria-invalid", isError ? "true" : "false");
+        if (err) err.hidden = !isError;
+      }
+
+      function validateForm() {
+        const badInst = fInstrument.value.trim().length < 2;
+        const badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim());
+        const badDate = !fDate.value;
+        setFieldError(fInstrument, "err-instrument", badInst);
+        setFieldError(fEmail, "err-email", badEmail);
+        setFieldError(fDate, "err-date", badDate);
+        return !(badInst || badEmail || badDate);
+      }
+
+      [fInstrument, fEmail, fDate].forEach((inp) => {
+        inp.addEventListener("input", () => {
+          if (inp.getAttribute("aria-invalid") === "true") validateForm();
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!validateForm()) {
+          const firstInvalid = form.querySelector('[aria-invalid="true"]');
+          if (firstInvalid) firstInvalid.focus();
+          statusLine.textContent = "VALIDATION :: Check required fields in Booking";
+          return;
+        }
+        const tierLabel = document.getElementById("f-tier").selectedOptions[0].textContent;
+        showMessage(
+          "Calibration request logged.",
+          `[MAYNARD.QUEUE]${fInstrument.value.trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_").slice(0, 18)}.REQ`,
+          `${tierLabel} scheduled for ${fDate.value}. Confirmation prepared for ${fEmail.value.trim()}.`
+        );
+        statusLine.textContent = "LOGGED :: Calibration intake accepted";
+      });
+
+      document.getElementById("btn-reset-req").addEventListener("click", () => {
+        if (typeof dlgCaution.showModal === "function") {
+          dlgCaution.showModal();
+        }
+      });
+
+      dlgCaution.addEventListener("close", () => {
+        if (dlgCaution.returnValue === "yes") {
+          form.reset();
+          setFieldError(fInstrument, "err-instrument", false);
+          setFieldError(fEmail, "err-email", false);
+          setFieldError(fDate, "err-date", false);
+          statusLine.textContent = "RESET :: Booking fields restored to defaults";
+        }
+      });
+
+      document.getElementById("btn-cancel-req").addEventListener("click", () => {
+        const win = document.getElementById("win-booking");
+        win.classList.add("xui-window--inactive");
+        focusWindow("main");
+        statusLine.textContent = "CANCELED :: Input focus returned to Lab_Console";
+      });
+    })();
+  </script>
+</body>
+</html>

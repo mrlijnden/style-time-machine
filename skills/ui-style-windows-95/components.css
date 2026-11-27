@@ -1,0 +1,670 @@
+/*
+ * Windows 95 components. Requires tokens.css.
+ * Every class is prefixed `w95-`. Native elements are styled where it is safe
+ * (buttons, inputs, selects) so semantic HTML keeps working.
+ */
+
+/* ------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------- */
+.w95 {
+  font-family: var(--w95-font-ui);
+  font-size: var(--w95-text-ui-web);
+  line-height: var(--w95-leading-ui);
+  color: var(--w95-window-text);
+}
+.w95 *, .w95 *::before, .w95 *::after { box-sizing: border-box; }
+
+.w95-desktop {
+  background: var(--w95-desktop);
+  color: var(--w95-desktop-text);
+}
+
+/* Links: plain underlined navy; focus gets the dotted rectangle. */
+.w95 a { color: var(--w95-link); text-underline-offset: 2px; }
+.w95 a:visited { color: var(--w95-link-visited); }
+.w95 a:focus-visible {
+  outline: var(--w95-focus-width) var(--w95-focus-style) var(--w95-focus-color);
+  outline-offset: 1px;
+}
+
+/* Selection uses the system highlight. */
+.w95 ::selection { background: var(--w95-select); color: var(--w95-select-text); }
+
+/* ------------------------------------------------------------------
+ * Window / panel  (window border style)
+ * ---------------------------------------------------------------- */
+.w95-window {
+  background: var(--w95-face);
+  color: var(--w95-window-text);
+  box-shadow: var(--w95-bevel-window);
+  padding: 3px;                       /* 2px bevel + 1px face gap, as on real frames */
+  border-radius: var(--w95-radius);
+}
+.w95-window-body { padding: var(--w95-space-margin); }
+
+/* Title bar: solid colour (no gradient in 95), bold 8pt-style text, icon at left. */
+.w95-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: var(--w95-titlebar-height);
+  padding: 1px 2px 1px 3px;
+  background: var(--w95-title);
+  color: var(--w95-title-text);
+  font-weight: var(--w95-weight-bold);
+  font-size: var(--w95-text-ui-web);
+  line-height: 1.2;
+}
+.w95-titlebar > h1, .w95-titlebar > h2, .w95-titlebar > h3,
+.w95-titlebar-text {
+  margin: 0;
+  font: inherit;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w95-titlebar.is-inactive,
+.w95-window.is-inactive .w95-titlebar {
+  background: var(--w95-title-inactive);
+  color: var(--w95-title-inactive-text);
+}
+.w95-titlebar-icon { width: 16px; height: 16px; flex: none; image-rendering: pixelated; }
+
+.w95-titlebar-controls { display: flex; flex: none; }
+.w95-titlebar-controls button {
+  width: 16px; height: 14px;
+  padding: 0; margin: 0;
+  border: 0;
+  background: var(--w95-face) center / 8px 7px no-repeat;
+  box-shadow: var(--w95-bevel-button);
+  color: var(--w95-window-text);
+  font: 700 9px/1 var(--w95-font-ui);
+  cursor: pointer;
+}
+.w95-titlebar-controls button + button { margin-left: 2px; }
+.w95-titlebar-controls button:active { box-shadow: var(--w95-bevel-button-pressed); }
+.w95-titlebar-controls button:focus-visible { outline: 1px dotted var(--w95-frame); outline-offset: -3px; }
+
+/* Menu bar sits directly under the title bar on face colour. */
+.w95-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 1px 0;
+  list-style: none;
+  background: var(--w95-face);
+}
+.w95-menubar a, .w95-menubar button {
+  display: block;
+  padding: 3px 7px;
+  border: 0;
+  background: none;
+  color: var(--w95-window-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.w95-menubar a:hover, .w95-menubar button:hover,
+.w95-menubar a[aria-current="page"],
+.w95-menubar button[aria-expanded="true"] {
+  background: var(--w95-select);
+  color: var(--w95-select-text);
+}
+.w95-menubar a:focus-visible, .w95-menubar button:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: -2px;
+}
+/* Access-key underline, e.g. <span class="w95-key">F</span>ile */
+.w95-key { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Drop-down / pop-up menu  (window border style) */
+.w95-menu {
+  min-width: 140px;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-window);
+}
+.w95-menu a, .w95-menu button {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: var(--w95-menu-item-pad);
+  border: 0;
+  background: none;
+  color: var(--w95-window-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.w95-menu a:hover, .w95-menu button:hover,
+.w95-menu a:focus-visible, .w95-menu button:focus-visible {
+  background: var(--w95-select);
+  color: var(--w95-select-text);
+  outline: none;
+}
+.w95-menu .is-default { font-weight: var(--w95-weight-bold); }
+.w95-menu [aria-disabled="true"], .w95-menu :disabled {
+  color: var(--w95-gray-text);
+  text-shadow: 1px 1px var(--w95-highlight);
+  background: none;
+  cursor: default;
+}
+.w95-menu-separator, .w95 hr.w95-separator {
+  height: 2px;
+  margin: 3px 0;
+  border: 0;
+  box-shadow: inset 0 1px var(--w95-shadow), inset 0 -1px var(--w95-highlight);
+}
+
+/* ------------------------------------------------------------------
+ * Command button  (button border style)
+ * ---------------------------------------------------------------- */
+.w95-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: var(--w95-button-width);
+  min-height: var(--w95-control-height);
+  padding: 3px 12px 4px;
+  border: 0;
+  border-radius: var(--w95-radius);
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-button);
+  color: var(--w95-window-text);
+  font: inherit;
+  font-size: var(--w95-text-ui-web);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: none;
+}
+.w95 a.w95-btn, .w95 a.w95-btn:visited { color: var(--w95-window-text); }
+
+/* Pressed: sunken button bevel + label moves 1px down and right. */
+.w95-btn:active:not(:disabled) {
+  box-shadow: var(--w95-bevel-button-pressed);
+  padding: 4px 11px 3px 13px;
+}
+/* Focus: dotted rectangle inside the button. */
+.w95-btn:focus-visible {
+  outline: var(--w95-focus-width) var(--w95-focus-style) var(--w95-focus-color);
+  outline-offset: var(--w95-focus-inset);
+}
+/* Default button: bold black outline. */
+.w95-btn--default { box-shadow: var(--w95-bevel-button-default); }
+.w95-btn--default:active:not(:disabled) { box-shadow: var(--w95-bevel-button-default-pressed); }
+
+/* Option-set (toggle on): sunken + checkerboard of face and highlight. */
+.w95-btn[aria-pressed="true"] {
+  box-shadow: var(--w95-bevel-button-pressed);
+  background: var(--w95-dither);
+  padding: 4px 11px 3px 13px;
+}
+/* Unavailable: engraved label (highlight copy offset under a shadow copy). */
+.w95-btn:disabled, .w95-btn[aria-disabled="true"] {
+  color: var(--w95-gray-text);
+  text-shadow: 1px 1px var(--w95-highlight);
+  cursor: default;
+}
+.w95-btn:disabled[aria-pressed="true"] { background: var(--w95-face); }
+
+/* Toolbar button: fixed 24 x 22 with a 16px glyph. */
+.w95-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--w95-space-control);
+  padding: 2px;
+  background: var(--w95-face);
+}
+.w95-toolbar-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 24px; height: 22px;
+  padding: 0;
+  border: 0;
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-button);
+  cursor: pointer;
+}
+.w95-toolbar-btn:active, .w95-toolbar-btn[aria-pressed="true"] { box-shadow: var(--w95-bevel-button-pressed); }
+.w95-toolbar-btn[aria-pressed="true"] { background: var(--w95-dither); }
+.w95-toolbar-btn:focus-visible { outline: 1px dotted var(--w95-frame); outline-offset: -4px; }
+.w95-toolbar-group { display: flex; gap: 0; } /* related exclusive buttons touch */
+
+/* ------------------------------------------------------------------
+ * Text fields, text areas, selects  (field border style)
+ * ---------------------------------------------------------------- */
+.w95-field,
+.w95 input[type="text"], .w95 input[type="email"], .w95 input[type="search"],
+.w95 input[type="url"], .w95 input[type="tel"], .w95 input[type="password"],
+.w95 input[type="number"], .w95 input[type="date"], .w95 input[type="time"],
+.w95 input[type="datetime-local"], .w95 textarea {
+  min-height: var(--w95-control-height);
+  padding: 3px 4px;
+  border: 0;
+  border-radius: var(--w95-radius);
+  background: var(--w95-window);
+  box-shadow: var(--w95-bevel-field);
+  color: var(--w95-window-text);
+  font: inherit;
+  font-size: var(--w95-text-ui-web);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.w95 input[type="date"]::-webkit-calendar-picker-indicator,
+.w95 input[type="time"]::-webkit-calendar-picker-indicator,
+.w95 input[type="datetime-local"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+.w95 textarea { display: block; resize: vertical; line-height: var(--w95-leading-ui); }
+.w95-field:focus, .w95 input:focus, .w95 textarea:focus { outline: none; }
+/* Text boxes show focus with the caret in Win95; on the web add a visible cue too. */
+.w95-field:focus-visible,
+.w95 input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+.w95 textarea:focus-visible {
+  outline: 1px dotted var(--w95-frame);
+  outline-offset: 2px;
+}
+/* Read-only / disabled fields: interior turns button face. */
+.w95-field[readonly], .w95-field:disabled,
+.w95 input:read-only:not([type="checkbox"]):not([type="radio"]), .w95 input:disabled,
+.w95 textarea[readonly], .w95 textarea:disabled {
+  background: var(--w95-face);
+}
+.w95 input:disabled, .w95 textarea:disabled { color: var(--w95-gray-text); }
+
+/* Drop-down list: field bevel + a raised arrow button on the right. */
+.w95-select, .w95 select {
+  min-height: var(--w95-control-height);
+  padding: 3px 24px 3px 4px;
+  border: 0;
+  border-radius: var(--w95-radius);
+  background-color: var(--w95-window);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E"),
+    linear-gradient(var(--w95-face), var(--w95-face));
+  background-repeat: no-repeat;
+  background-position: right 7px center, right 2px top 2px;
+  background-size: 7px 4px, 16px calc(100% - 4px);
+  box-shadow:
+    var(--w95-bevel-field);
+  color: var(--w95-window-text);
+  font: inherit;
+  font-size: var(--w95-text-ui-web);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+/* the arrow button's own raised edges */
+.w95-select-wrap { position: relative; display: inline-block; }
+.w95-select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 2px; right: 2px; bottom: 2px;
+  width: 16px;
+  box-shadow: var(--w95-bevel-button);
+  pointer-events: none;
+}
+.w95-select-wrap > select { width: 100%; }
+.w95-select:focus, .w95 select:focus { outline: none; }
+.w95-select:focus-visible, .w95 select:focus-visible {
+  outline: 1px dotted var(--w95-frame);
+  outline-offset: 2px;
+}
+
+/* Labels */
+.w95-label { display: block; margin-bottom: var(--w95-space-related); }
+
+/* ------------------------------------------------------------------
+ * Check box and option button
+ * ---------------------------------------------------------------- */
+.w95-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  cursor: pointer;
+}
+.w95-choice > span { padding: 0 1px; }
+.w95 input[type="checkbox"], .w95 input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: var(--w95-check-size);
+  height: var(--w95-check-size);
+  margin: 0;
+  background: var(--w95-window) center no-repeat;
+  cursor: pointer;
+}
+.w95 input[type="checkbox"] { box-shadow: var(--w95-bevel-field); border-radius: 0; }
+.w95 input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M6 0h1v3H6zM5 1h1v3H5zM4 2h1v3H4zM3 3h1v3H3zM2 4h1v3H2zM1 3h1v3H1zM0 2h1v3H0z'/%3E%3C/svg%3E");
+  background-size: 7px 7px;
+}
+.w95 input[type="checkbox"]:indeterminate {
+  background-image: var(--w95-dither);
+}
+.w95 input[type="radio"] {
+  border-radius: 50%;
+  border: 1px solid;
+  border-color: var(--w95-shadow) var(--w95-highlight) var(--w95-highlight) var(--w95-shadow);
+  box-shadow: inset 1px 1px var(--w95-frame), inset -1px -1px var(--w95-face);
+}
+.w95 input[type="radio"]:checked {
+  background-image: radial-gradient(circle, var(--w95-frame) 0 2px, transparent 2.5px);
+}
+/* Pressed: interior shows button face. */
+.w95 input[type="checkbox"]:active, .w95 input[type="radio"]:active { background-color: var(--w95-face); }
+.w95 input[type="checkbox"]:focus, .w95 input[type="radio"]:focus { outline: none; }
+/* Focus: dotted rectangle around the label, not the box. */
+.w95 input[type="checkbox"]:focus-visible + span,
+.w95 input[type="radio"]:focus-visible + span {
+  outline: 1px dotted var(--w95-frame);
+  outline-offset: 0;
+}
+/* Unavailable: label engraved, mark in shadow colour, box interior face. */
+.w95 input[type="checkbox"]:disabled, .w95 input[type="radio"]:disabled { background-color: var(--w95-face); opacity: .9; cursor: default; }
+.w95 input:disabled + span { color: var(--w95-gray-text); text-shadow: 1px 1px var(--w95-highlight); }
+
+/* ------------------------------------------------------------------
+ * Group box  (grouping border style) - use <fieldset> + <legend>
+ * ---------------------------------------------------------------- */
+.w95-group {
+  margin: 0;
+  padding: 10px var(--w95-space-margin) var(--w95-space-margin);
+  border: 0;
+  box-shadow: var(--w95-bevel-group);
+  min-inline-size: 0;
+}
+.w95-group > legend {
+  padding: 0 3px;
+  margin-left: -2px;
+  background: var(--w95-face);
+}
+.w95-group > .w95-kv { margin-top: 2px; }
+/* Run of check boxes / option buttons: 2px apart. A run or a group box keeps
+   16px (--w95-space-group) before the next field; dropped when it is the last child. */
+.w95-choices { display: grid; justify-items: start; gap: 2px; }
+.w95-group, .w95-choices { margin-bottom: var(--w95-space-group); }
+:is(.w95-group, .w95-choices):last-child { margin-bottom: 0; }
+
+/* Required marker + inline error (web additions; 95 used message boxes). */
+.w95-required { margin-left: 2px; font-weight: var(--w95-weight-bold); color: var(--w95-maroon); }
+.w95-error { display: flex; gap: 6px; align-items: center; margin: 4px 0 0; color: var(--w95-maroon); }
+.w95-error::before {
+  content: "!"; flex: none; display: grid; place-content: center; width: 15px; height: 15px;
+  background: var(--w95-tooltip); box-shadow: inset 0 0 0 1px var(--w95-frame);
+  color: var(--w95-window-text); font-weight: var(--w95-weight-bold); font-size: 11px; line-height: 1;
+}
+.w95-error[hidden] { display: none; }
+.w95 :is(input, textarea, select, .w95-field)[aria-invalid="true"]:not(:focus-visible) { outline: 1px solid var(--w95-maroon); outline-offset: 1px; }
+
+/* Hero / site header: body of the header window; h1 + lede + buttons left,
+   facts group box (hours) right; stacks below 720px. */
+.w95-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 16px 24px; align-items: start; }
+.w95-hero__title { margin: 0 0 6px; font-size: var(--w95-text-display); line-height: 1.15; font-weight: var(--w95-weight-bold); }
+.w95-hero__lede { margin: 0 0 14px; max-width: 52ch; font-size: var(--w95-text-body); line-height: var(--w95-leading-body); }
+@media (max-width: 720px) { .w95-hero { grid-template-columns: minmax(0, 1fr); } .w95-hero__title { font-size: 24px; } }
+
+/* Address block: plain content text; phone and email as readable links. */
+.w95-address { margin: 0; font-style: normal; font-size: var(--w95-text-body); line-height: var(--w95-leading-body); user-select: text; }
+
+/* Well: field border around a colour or pattern sample. */
+.w95-well { box-shadow: var(--w95-bevel-field); padding: 2px; background: var(--w95-window); }
+
+/* ------------------------------------------------------------------
+ * Tabs
+ * ---------------------------------------------------------------- */
+.w95-tabs { display: flex; flex-wrap: wrap; padding: 0 2px; margin: 0; list-style: none; position: relative; z-index: 1; }
+.w95-tab {
+  position: relative;
+  margin-top: 2px;
+  padding: 3px 10px 3px;
+  border: 0;
+  background: var(--w95-face);
+  color: var(--w95-window-text);
+  font: inherit;
+  cursor: pointer;
+  /* top + sides only, rounded-off top corners are 1px notches in 95 */
+  box-shadow:
+    inset 1px 1px var(--w95-highlight),
+    inset -1px 0 var(--w95-frame),
+    inset -2px 0 var(--w95-shadow);
+  border-radius: 3px 3px 0 0;
+}
+.w95-tab[aria-selected="true"] {
+  margin: 0 -2px -2px;
+  padding: 4px 12px 5px;
+  z-index: 2;
+}
+.w95-tab:focus-visible { outline: 1px dotted var(--w95-frame); outline-offset: -4px; }
+.w95-tabpanel {
+  padding: var(--w95-space-margin);
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-window);
+}
+
+/* ------------------------------------------------------------------
+ * List box / list view / table  (field border, white interior)
+ * ---------------------------------------------------------------- */
+.w95-list {
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: var(--w95-window);
+  box-shadow: var(--w95-bevel-field);
+  overflow: auto;
+}
+.w95-list > li { padding: 1px 4px; }
+.w95-list > li[aria-selected="true"] { background: var(--w95-select); color: var(--w95-select-text); }
+
+.w95-table-wrap { padding: 2px; background: var(--w95-window); box-shadow: var(--w95-bevel-field); overflow-x: auto; }
+.w95-table { width: 100%; border-collapse: collapse; background: var(--w95-window); }
+.w95-table th {
+  padding: 2px 6px;
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-button);
+  font-weight: var(--w95-weight-regular);
+  text-align: left;
+}
+.w95-table td { padding: 2px 6px; }
+.w95-table tr[aria-selected="true"] td { background: var(--w95-select); color: var(--w95-select-text); }
+
+/* ------------------------------------------------------------------
+ * Content patterns (web additions)
+ * ---------------------------------------------------------------- */
+/* Key-value rows: label with colon on the left, value in a shallow
+   status-field bevel (read-only information). Hours, specs, facts. */
+.w95-kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--w95-space-control); margin: 0; }
+.w95-kv > div { display: contents; }
+.w95-kv dt { padding: 3px 0; }
+.w95-kv dd { margin: 0; padding: 2px 6px; box-shadow: var(--w95-bevel-status); font-variant-numeric: tabular-nums; }
+
+/* Price list: name and price on one line at body size, description below,
+   etched separators (grouping style) between items. */
+.w95-pricelist { list-style: none; margin: 0; padding: 0; }
+.w95-pricelist > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--w95-space-group); padding: 8px 0; }
+.w95-pricelist > li + li { border-top: 1px solid var(--w95-shadow); box-shadow: inset 0 1px 0 var(--w95-highlight); }
+.w95-pricelist__name, .w95-pricelist__price { margin: 0; font-size: var(--w95-text-body); font-weight: var(--w95-weight-bold); line-height: 1.3; }
+.w95-pricelist__price { grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; font-weight: var(--w95-weight-regular); font-variant-numeric: tabular-nums; }
+.w95-pricelist__desc { grid-column: 1; margin: 0; line-height: var(--w95-leading-body); }
+
+/* Heading set straight on the desktop backdrop: only for a section that
+   groups several windows (e.g. a card grid). */
+.w95-desktop-heading { margin: 0 0 12px; color: var(--w95-desktop-text); font-size: var(--w95-text-heading); font-weight: var(--w95-weight-bold); }
+
+/* Skip link: a command button parked off-screen until focused. */
+.w95-skip { position: absolute; left: 8px; top: -40px; z-index: 10; }
+.w95-skip:focus { top: 8px; }
+
+/* ------------------------------------------------------------------
+ * Status bar  (status field border style)
+ * ---------------------------------------------------------------- */
+.w95-statusbar { display: flex; gap: 2px; padding-top: 2px; background: var(--w95-face); }
+.w95-statusbar > * {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 2px 4px;
+  box-shadow: var(--w95-bevel-status);
+  font-size: var(--w95-text-ui-web);
+}
+.w95-statusbar > .w95-status-fixed { flex: 0 0 auto; }
+
+/* ------------------------------------------------------------------
+ * Dialog / message box
+ * ---------------------------------------------------------------- */
+.w95-dialog {
+  max-width: min(100%, var(--w95-dialog-max-w));
+  padding: 3px;
+  border: 0;
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-window);
+  color: var(--w95-window-text);
+}
+.w95-dialog::backdrop { background: transparent; }
+.w95-message { display: flex; gap: 12px; align-items: flex-start; padding: var(--w95-space-margin); }
+.w95-message-icon { width: 32px; height: 32px; flex: none; }
+.w95-message > p { margin: 0; }
+.w95-dialog-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--w95-space-control);
+  padding: 0 var(--w95-space-margin) var(--w95-space-margin);
+}
+.w95-dialog-buttons--right { justify-content: flex-end; }
+
+/* Tooltip */
+.w95-tooltip {
+  display: inline-block;
+  padding: 1px 3px;
+  background: var(--w95-tooltip);
+  color: var(--w95-window-text);
+  border: 1px solid var(--w95-frame);
+  font-size: var(--w95-text-ui-web);
+}
+
+/* Progress indicator: field bevel filled with highlight-colour blocks. */
+.w95-progress {
+  height: 20px;
+  padding: 3px;
+  background: var(--w95-window);
+  box-shadow: var(--w95-bevel-status);
+}
+.w95-progress > span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--w95-select) 0 8px, transparent 8px 10px);
+}
+
+/* Icons: 16 / 32 / 48 px, pixel-crisp, light from upper left, no outer anti-aliasing. */
+.w95-icon { width: 32px; height: 32px; image-rendering: pixelated; }
+.w95-icon--sm { width: 16px; height: 16px; }
+.w95-icon--lg { width: 48px; height: 48px; }
+/* Icon label below a 32px icon; selected label uses highlight colour. */
+.w95-icon-label { padding: 0 2px; }
+.w95-icon-label[aria-selected="true"] { background: var(--w95-select); color: var(--w95-select-text); outline: 1px dotted var(--w95-tooltip); }
+
+/* Disabled / unavailable text anywhere */
+.w95-disabled { color: var(--w95-gray-text); text-shadow: 1px 1px var(--w95-highlight); }
+
+/* ------------------------------------------------------------------
+ * Scroll bars (WebKit/Blink + Firefox)
+ * ---------------------------------------------------------------- */
+.w95-scroll, .w95-scroll * { scrollbar-color: var(--w95-face) #dfdfdf; }
+@supports selector(::-webkit-scrollbar) {
+  .w95-scroll, .w95-scroll * { scrollbar-color: auto; }
+}
+.w95-scroll::-webkit-scrollbar, .w95-scroll *::-webkit-scrollbar { width: var(--w95-scrollbar); height: var(--w95-scrollbar); }
+.w95-scroll::-webkit-scrollbar-track, .w95-scroll *::-webkit-scrollbar-track { background: var(--w95-dither); }
+.w95-scroll::-webkit-scrollbar-thumb, .w95-scroll *::-webkit-scrollbar-thumb {
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-window);
+}
+.w95-scroll::-webkit-scrollbar-corner, .w95-scroll *::-webkit-scrollbar-corner { background: var(--w95-face); }
+.w95-scroll::-webkit-scrollbar-button:single-button, .w95-scroll *::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: var(--w95-scrollbar); height: var(--w95-scrollbar);
+  background: var(--w95-face) center / 7px 4px no-repeat;
+  box-shadow: var(--w95-bevel-window);
+}
+.w95-scroll::-webkit-scrollbar-button:single-button:vertical:decrement,
+.w95-scroll *::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h1v1H3zM2 1h3v1H2zM1 2h5v1H1zM0 3h7v1H0z'/%3E%3C/svg%3E");
+}
+.w95-scroll::-webkit-scrollbar-button:single-button:vertical:increment,
+.w95-scroll *::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E");
+}
+.w95-scroll::-webkit-scrollbar-button:single-button:active,
+.w95-scroll *::-webkit-scrollbar-button:single-button:active { box-shadow: var(--w95-bevel-status); }
+
+/* ------------------------------------------------------------------
+ * Slider (trackbar): sunken 4px groove, raised button-bevel thumb.
+ * Values observed from the 95 guidelines' slider figure [O].
+ * ---------------------------------------------------------------- */
+.w95-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.w95-slider::-webkit-slider-runnable-track { height: 4px; background: var(--w95-window); box-shadow: var(--w95-bevel-field); }
+.w95-slider::-moz-range-track { height: 4px; background: var(--w95-window); box-shadow: var(--w95-bevel-field); }
+.w95-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px; height: 21px;
+  margin-top: -9px;
+  border: 0; border-radius: 0;
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-window);
+}
+.w95-slider::-moz-range-thumb {
+  width: 11px; height: 21px;
+  border: 0; border-radius: 0;
+  background: var(--w95-face);
+  box-shadow: var(--w95-bevel-window);
+}
+.w95-slider:focus { outline: none; }
+.w95-slider:focus-visible { outline: 1px dotted var(--w95-frame); outline-offset: 1px; }
+.w95-slider:disabled { cursor: default; }
+.w95-slider:disabled::-webkit-slider-thumb { background: var(--w95-dither); }
+
+/* Mixed check box without script: aria-checked="mixed" draws the dithered interior */
+.w95 input[type="checkbox"][aria-checked="mixed"] { background-image: var(--w95-dither); }
+
+/* Cascade arrow at the right of a menu item that opens a submenu */
+.w95-menu-cascade { flex: none; font-size: 9px; line-height: inherit; }
+
+/* A <dialog open> not shown with showModal() stays in flow (static docs/specimens) */
+.w95-dialog[open]:not(:modal) { position: static; margin: 0; }
+
+/* ------------------------------------------------------------------
+ * Accessibility helpers
+ * ---------------------------------------------------------------- */
+.w95-visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (forced-colors: active) {
+  .w95-window, .w95-btn, .w95-field, .w95-dialog, .w95-menu, .w95-group,
+  .w95 input, .w95 select, .w95 textarea { border: 1px solid CanvasText; }
+  .w95-titlebar { forced-color-adjust: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w95 * { animation: none !important; transition: none !important; }
+}

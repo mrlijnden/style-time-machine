@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bramble &amp; Finch Acoustics — NeXTSTEP 3.0 Workspace Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page-layout utilities only (unprefixed classes are layout-only, never styled chrome) */
+    .section-block { margin-top: 16px; }
+    .section-heading {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .panel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #555555;
+    }
+    .panel-toolbar__note {
+      margin: 0;
+      font-size: 12px;
+      color: #222222;
+    }
+    .preview-heading {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .preview-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #555555;
+      line-height: 1.4;
+    }
+    @media (max-width: 640px) {
+      .grid-two { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body class="next">
+  <a class="next-skip" href="#main-window">Skip to main window</a>
+
+  <div class="next-workspace">
+    <!-- Mobile bar (shown below 860px in place of persistent vertical floating menu) -->
+    <div class="next-mobile-bar">
+      <span class="next-mobile-bar__brand">Acoustics</span>
+      <button type="button" class="next-mobile-bar__toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-menu-rail">
+        Menu ▾
+      </button>
+    </div>
+
+    <!-- ================================================================
+         Floating Vertical Main Menu & Attached Submenus (top-left)
+         ================================================================ -->
+    <nav class="next-menu-rail" id="main-menu-rail" aria-label="Application menu">
+      <div class="next-menu">
+        <div class="next-menu__title">
+          <span>Acoustics</span>
+        </div>
+        <ul class="next-menu__list">
+          <li>
+            <button type="button" class="next-menu__item" data-submenu="sub-info" aria-expanded="false" aria-controls="sub-info">
+              <span>Info</span>
+              <span class="next-menu__arrow" aria-hidden="true"></span>
+            </button>
+            <div class="next-menu next-menu--submenu" id="sub-info" hidden>
+              <div class="next-menu__title">
+                <span>Info</span>
+                <button type="button" class="next-menu__close" data-close-submenu="sub-info" aria-label="Close Info submenu">×</button>
+              </div>
+              <ul class="next-menu__list">
+                <li><button type="button" class="next-menu__item" data-open-alert="info"><span>Info Panel...</span></button></li>
+                <li><a class="next-menu__item" href="#studio-hours"><span>Lab Hours</span></a></li>
+                <li><button type="button" class="next-menu__item" id="menu-theme-btn"><span>Color Tint</span></button></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="next-menu__item" data-submenu="sub-halls" aria-expanded="false" aria-controls="sub-halls">
+              <span>Halls</span>
+              <span class="next-menu__arrow" aria-hidden="true"></span>
+            </button>
+            <div class="next-menu next-menu--submenu" id="sub-halls" hidden>
+              <div class="next-menu__title">
+                <span>Halls</span>
+                <button type="button" class="next-menu__close" data-close-submenu="sub-halls" aria-label="Close Halls submenu">×</button>
+              </div>
+              <ul class="next-menu__list">
+                <li><a class="next-menu__item" href="#hall-browser"><span>Hall Browser</span></a></li>
+                <li><a class="next-menu__item" href="#services-tabs" data-select-tab="tab-fees"><span>Fee Schedule</span></a></li>
+                <li><a class="next-menu__item" href="#services-tabs" data-select-tab="tab-specs"><span>Lab Specs</span></a></li>
+                <li><a class="next-menu__item" href="#studio-contact"><span>Studio Contact</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <a class="next-menu__item" href="#consultation-panel">
+              <span>Inquiry...</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="next-menu__item" data-open-alert="print">
+              <span>Print...</span>
+              <span class="next-menu__key">p</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="next-menu__item" data-submenu="sub-services" aria-expanded="false" aria-controls="sub-services">
+              <span>Services</span>
+              <span class="next-menu__arrow" aria-hidden="true"></span>
+            </button>
+            <div class="next-menu next-menu--submenu" id="sub-services" hidden>
+              <div class="next-menu__title">
+                <span>Services</span>
+                <button type="button" class="next-menu__close" data-close-submenu="sub-services" aria-label="Close Services submenu">×</button>
+              </div>
+              <ul class="next-menu__list">
+                <li><a class="next-menu__item" href="#consultation-panel"><span>Acoustic Audit</span></a></li>
+                <li><button type="button" class="next-menu__item" disabled aria-disabled="true"><span>Fax Report</span></button></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <button type="button" class="next-menu__item" id="hide-panel-btn">
+              <span>Hide Panel</span>
+              <span class="next-menu__key">h</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="next-menu__item" data-open-alert="quit">
+              <span>Quit</span>
+              <span class="next-menu__key">q</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ================================================================
+         Center Stage: Key Standard Window + Consultation Panel + Footer
+         ================================================================ -->
+    <main class="next-stage">
+      <!-- KEY STANDARD WINDOW -->
+      <section class="next-window" id="main-window" data-window-role="main" aria-labelledby="site-heading">
+        <header class="next-window__bar">
+          <button type="button" class="next-window__btn next-window__btn--mini" id="mini-main-btn" aria-label="Miniaturize window" title="Miniaturize">
+            <svg viewBox="0 0 10 10" aria-hidden="true">
+              <rect x="1" y="1" width="8" height="8" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+              <rect x="1" y="1" width="8" height="3" fill="#000000"/>
+            </svg>
+          </button>
+          <span class="next-window__title">Bramble &amp; Finch — Palo Alto</span>
+          <button type="button" class="next-window__btn next-window__btn--close" data-open-alert="quit" aria-label="Close window" title="Close">
+            <svg viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M2 2 L8 8 M8 2 L2 8" stroke="#000000" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </header>
+
+        <!-- Left-side Scroller + Document Content Area -->
+        <div class="next-scrollpane">
+          <div class="next-scroller" aria-label="Window scroll bar">
+            <div class="next-scroller__bar">
+              <div class="next-scroller__knob" id="main-scroll-knob"></div>
+            </div>
+            <div class="next-scroller__arrows">
+              <button type="button" class="next-scroller__btn" id="scroll-up-btn" aria-label="Scroll up">▲</button>
+              <button type="button" class="next-scroller__btn" id="scroll-down-btn" aria-label="Scroll down">▼</button>
+            </div>
+          </div>
+
+          <div class="next-scrollpane__content">
+            <!-- (c) Hero / Site Header with Side Facts + (a) Key-Value Rows -->
+            <div class="next-hero">
+              <div>
+                <p class="next-hero__kicker">Architectural Acoustics &amp; 1:10 Scale Modeling</p>
+                <h1 class="next-hero__title" id="site-heading">Bramble &amp; Finch Acoustics</h1>
+                <p class="next-hero__lead">
+                  Independent concert-hall acoustic consultants in Palo Alto, California. We combine ultrasonic 1:10 physical scale models with 3D ray-tracing simulations to shape clarity, warmth, and envelopment before steel is fabricated.
+                </p>
+              </div>
+              <aside class="next-hero__facts" id="studio-hours" aria-label="Laboratory hours and facts">
+                <h2 class="next-hero__facts-title">Laboratory Facts</h2>
+                <dl class="next-kv">
+                  <div><dt>Mon – Fri</dt><dd>08:30 – 18:00</dd></div>
+                  <div><dt>Anechoic Floor</dt><dd>-8.2 dBA NC</dd></div>
+                  <div><dt>Model Scale</dt><dd>1:10 / 1:20</dd></div>
+                  <div><dt>CA License</dt><dd>PE-AC 41908</dd></div>
+                </dl>
+              </aside>
+            </div>
+
+            <!-- Interactive NeXT Column Browser -->
+            <section class="section-block" id="hall-browser" aria-labelledby="browser-heading">
+              <h2 class="section-heading" id="browser-heading">Commission Browser</h2>
+              <div class="next-browser">
+                <div class="next-browser__cols">
+                  <!-- Column 1: Typologies -->
+                  <div class="next-browser__col">
+                    <div class="next-browser__hdr">Typology</div>
+                    <div class="next-browser__pane">
+                      <div class="next-browser__track" aria-hidden="true"><span class="next-browser__track-knob"></span></div>
+                      <ul class="next-browser__list" id="browser-col-1" role="listbox" aria-label="Hall typologies">
+                        <li><button type="button" class="next-browser__item" role="option" aria-selected="true" data-cat="symphony"><span>Symphony Halls</span><span class="next-browser__branch" aria-hidden="true"></span></button></li>
+                        <li><button type="button" class="next-browser__item" role="option" aria-selected="false" data-cat="chamber"><span>Chamber Recital</span><span class="next-browser__branch" aria-hidden="true"></span></button></li>
+                        <li><button type="button" class="next-browser__item" role="option" aria-selected="false" data-cat="opera"><span>Opera Houses</span><span class="next-browser__branch" aria-hidden="true"></span></button></li>
+                        <li><button type="button" class="next-browser__item" role="option" aria-selected="false" data-cat="broadcast"><span>Broadcast Studios</span><span class="next-browser__branch" aria-hidden="true"></span></button></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Column 2: Commissions -->
+                  <div class="next-browser__col">
+                    <div class="next-browser__hdr">Commission</div>
+                    <div class="next-browser__pane">
+                      <div class="next-browser__track" aria-hidden="true"><span class="next-browser__track-knob"></span></div>
+                      <ul class="next-browser__list" id="browser-col-2" role="listbox" aria-label="Selected commissions"></ul>
+                    </div>
+                  </div>
+
+                  <!-- Column 3: Acoustic Inspector Readout -->
+                  <div class="next-browser__col">
+                    <div class="next-browser__hdr">Acoustic Profile</div>
+                    <div class="next-browser__preview" id="browser-preview" aria-live="polite">
+                      <h3 class="preview-heading" id="pv-name">Alder Symphony Hall</h3>
+                      <dl class="next-kv">
+                        <div><dt>Seats</dt><dd id="pv-seats">2,140</dd></div>
+                        <div><dt>Volume</dt><dd id="pv-vol">22,800 m³</dd></div>
+                        <div><dt>RT60 (500 Hz)</dt><dd id="pv-rt60">2.08 s</dd></div>
+                        <div><dt>Clarity C80</dt><dd id="pv-c80">-0.4 dB</dd></div>
+                      </dl>
+                      <p class="preview-note" id="pv-note">Shoebox limestone hall with adjustable motorized canopy and spruce wall diffusers.</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Bottom horizontal browser scroller -->
+                <div class="next-browser__hscroll" aria-hidden="true">
+                  <button type="button" class="next-browser__hbtn" tabindex="-1">◀</button>
+                  <button type="button" class="next-browser__hbtn" tabindex="-1">▶</button>
+                  <div class="next-browser__hbar"><span class="next-browser__hknob"></span></div>
+                </div>
+              </div>
+              <div class="next-buttons">
+                <button type="button" class="next-btn" data-open-alert="print">Print Profile...</button>
+                <a class="next-btn next-btn--default" href="#consultation-panel" id="main-default-btn">
+                  <span>Request Study</span>
+                  <svg class="next-btn__return" viewBox="0 0 16 12" aria-hidden="true">
+                    <path d="M13 1 V7 H5 M7.5 4.2 L4 7 L7.5 9.8" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+                  </svg>
+                </a>
+              </div>
+            </section>
+
+            <!-- Multiform Graphical Radio Tabs: Fee Schedule, Specs, Calibration -->
+            <section class="section-block" id="services-tabs" aria-label="Practice details">
+              <div class="next-tabs" role="tablist" aria-label="Practice sections">
+                <button type="button" class="next-tab" role="tab" id="tab-fees" aria-selected="true" aria-controls="panel-fees">Fee Schedule</button>
+                <button type="button" class="next-tab" role="tab" id="tab-specs" aria-selected="false" aria-controls="panel-specs">Lab Specs</button>
+                <button type="button" class="next-tab" role="tab" id="tab-standards" aria-selected="false" aria-controls="panel-standards">Calibration</button>
+              </div>
+
+              <!-- (b) Price List (body-size 14px prices) -->
+              <div class="next-tabpanel" id="panel-fees" role="tabpanel" aria-labelledby="tab-fees">
+                <ul class="next-pricelist">
+                  <li class="next-pricelist__row">
+                    <div class="next-pricelist__head">
+                      <h3 class="next-pricelist__name">1:10 Ultrasonic Scale Model Study</h3>
+                      <span class="next-pricelist__price">$18,500</span>
+                    </div>
+                    <p class="next-pricelist__desc">Physical birch-and-acrylic hall section tested with 100 kHz spark impulse sources across 24 receiver seats.</p>
+                  </li>
+                  <li class="next-pricelist__row">
+                    <div class="next-pricelist__head">
+                      <h3 class="next-pricelist__name">Reverberation &amp; Early-Reflection Audit</h3>
+                      <span class="next-pricelist__price">$6,400</span>
+                    </div>
+                    <p class="next-pricelist__desc">On-site dodecahedron sweep measurements, octave-band RT60 curves, and flutter-echo remediation report.</p>
+                  </li>
+                  <li class="next-pricelist__row">
+                    <div class="next-pricelist__head">
+                      <h3 class="next-pricelist__name">Ray-Tracing CAD Acoustic Model</h3>
+                      <span class="next-pricelist__price">$9,200</span>
+                    </div>
+                    <p class="next-pricelist__desc">Full 3D geometric reflection simulation with binaural auralization tapes for architectural review boards.</p>
+                  </li>
+                  <li class="next-pricelist__row">
+                    <div class="next-pricelist__head">
+                      <h3 class="next-pricelist__name">Anechoic Chamber Certification</h3>
+                      <span class="next-pricelist__price">$4,800</span>
+                    </div>
+                    <p class="next-pricelist__desc">ISO 3745 inverse-square-law traverse verification and background NC-curve noise certification.</p>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Data Table -->
+              <div class="next-tabpanel" id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden>
+                <div class="next-table-wrap">
+                  <table class="next-table">
+                    <thead>
+                      <tr>
+                        <th>Facility</th>
+                        <th>Dimensions</th>
+                        <th>Noise Floor</th>
+                        <th>Calibration Standard</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Full Anechoic Wedge Room</td>
+                        <td>9.4 × 7.2 × 6.1 m</td>
+                        <td>-8.2 dBA</td>
+                        <td>ISO 3745 / ANSI S12.55</td>
+                      </tr>
+                      <tr>
+                        <td>Reverberation Chamber</td>
+                        <td>8.0 × 6.5 × 5.2 m</td>
+                        <td>11.0 dBA</td>
+                        <td>ASTM C423 Absorption</td>
+                      </tr>
+                      <tr>
+                        <td>1:10 Model Tank</td>
+                        <td>3.6 × 2.4 × 2.0 m</td>
+                        <td>N₂ Dried (&lt;2% RH)</td>
+                        <td>80 kHz Spark Reference</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Calibration Tab -->
+              <div class="next-tabpanel" id="panel-standards" role="tabpanel" aria-labelledby="tab-standards" hidden>
+                <dl class="next-kv">
+                  <div><dt>Reference Microphones</dt><dd>1/8" Pressure-Field Condenser (Matched Pair)</dd></div>
+                  <div><dt>Impulse Source</dt><dd>100 kHz Nitrogen-Purged Spark Gap</dd></div>
+                  <div><dt>Traceability</dt><dd>NIST Acoustic Calibration Cert #93-0411</dd></div>
+                </dl>
+              </div>
+            </section>
+
+            <!-- (d) Semantic <address> with full selectable tel: and mailto: (always visible) -->
+            <section class="section-block" id="studio-contact" aria-labelledby="contact-heading">
+              <h2 class="section-heading" id="contact-heading">Studio &amp; Laboratory Contact</h2>
+              <address class="next-address">
+                <span class="next-address__line"><strong>Bramble &amp; Finch Acoustics, LLP</strong> — 412 Bryant Street, Suite 2B, Palo Alto, CA 94301</span>
+                <span class="next-address__line">Telephone: <a class="next-address__link" href="tel:+16505550148">+1 (650) 555-0148</a> · Electronic Mail: <a class="next-address__link" href="mailto:acoustics@bramblefinch.example">acoustics@bramblefinch.example</a></span>
+              </address>
+            </section>
+          </div>
+        </div>
+
+        <!-- Iconic 8px notched standard-window resize bar -->
+        <div class="next-window__resize" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ORDINARY PANEL: Consultation Request (click to transfer key-window focus!)
+           Demonstrates (e) Required fields + legend + validation & (f) Option groups
+           ================================================================ -->
+      <section class="next-window next-window--inactive" id="consultation-panel" data-window-role="panel" aria-labelledby="consult-title">
+        <header class="next-window__bar">
+          <span></span>
+          <h2 class="next-window__title" id="consult-title">Consultation Request</h2>
+          <button type="button" class="next-window__btn next-window__btn--close" id="close-panel-btn" aria-label="Hide Consultation Request panel" title="Close">
+            <svg viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M2 2 L8 8 M8 2 L2 8" stroke="#000000" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </header>
+
+        <div class="next-window__body next-window__body--chrome">
+          <div class="panel-toolbar">
+            <p class="panel-toolbar__note">Click anywhere in this panel to make it the key window (black title bar + Return glyph).</p>
+            <div style="width: 170px;">
+              <label for="quick-action" class="next-skip">Quick Action</label>
+              <select id="quick-action" class="next-pulldown" aria-label="Panel quick action">
+                <option value="">Action</option>
+                <option value="sample">Fill Sample Hall</option>
+                <option value="validate">Test Validation Error</option>
+                <option value="reset">Clear Form</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="next-legend">Fields marked <span class="next-req" aria-hidden="true">*</span> are required before submitting a laboratory brief.</p>
+
+          <form id="consult-form" novalidate>
+            <div class="next-field-row">
+              <label class="next-label" for="client-name">Architect / Firm:<span class="next-req" aria-hidden="true">*</span></label>
+              <div>
+                <input class="next-field" id="client-name" name="clientName" type="text" required placeholder="e.g., Calder &amp; Associates" aria-describedby="err-name">
+                <p class="next-error" id="err-name" role="alert" hidden>Enter the architect or organization name.</p>
+              </div>
+            </div>
+
+            <div class="next-field-row">
+              <label class="next-label" for="client-email">Email Address:<span class="next-req" aria-hidden="true">*</span></label>
+              <div>
+                <input class="next-field" id="client-email" name="clientEmail" type="email" required placeholder="studio@example.org" aria-describedby="err-email">
+                <p class="next-error" id="err-email" role="alert" hidden>Enter a valid email address (for example, name@firm.org).</p>
+              </div>
+            </div>
+
+            <div class="next-field-row">
+              <label class="next-label" for="site-date">Target Review Date:</label>
+              <div>
+                <input class="next-field" id="site-date" name="siteDate" type="date" value="1993-10-18">
+              </div>
+            </div>
+
+            <div class="grid-two">
+              <!-- (f) Option group 1: Grooved Radio Box -->
+              <fieldset class="next-box">
+                <legend class="next-box__title">Room Typology</legend>
+                <div class="next-options">
+                  <label class="next-option"><input class="next-radio" type="radio" name="roomType" value="symphony" checked><span>Symphony Hall</span></label>
+                  <label class="next-option"><input class="next-radio" type="radio" name="roomType" value="recital"><span>Chamber Recital</span></label>
+                  <label class="next-option"><input class="next-radio" type="radio" name="roomType" value="studio"><span>Recording / Broadcast</span></label>
+                </div>
+              </fieldset>
+
+              <!-- (f) Option group 2: Grooved Switch (Checkbox) Box -->
+              <fieldset class="next-box">
+                <legend class="next-box__title">Deliverables</legend>
+                <div class="next-options">
+                  <label class="next-option"><input class="next-switch" type="checkbox" name="deliv" value="scale" checked><span>1:10 Scale Model</span></label>
+                  <label class="next-option"><input class="next-switch" type="checkbox" name="deliv" value="raytrace" checked><span>3D Ray-Tracing</span></label>
+                  <label class="next-option"><input class="next-switch" type="checkbox" name="deliv" value="aural"><span>Binaural Auralization</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Pop-up List in Grooved Box (per NeXTSTEP p. 78) + Slider -->
+            <div class="grid-two">
+              <fieldset class="next-box">
+                <legend class="next-box__title">Primary Metric</legend>
+                <label class="next-skip" for="metric-select">Primary Metric</label>
+                <select id="metric-select" class="next-popup">
+                  <option value="rt60">RT60 Reverberation</option>
+                  <option value="c80">Clarity Index (C80)</option>
+                  <option value="lf">Lateral Energy Fraction</option>
+                  <option value="sti">Speech Transmission (STI)</option>
+                </select>
+              </fieldset>
+
+              <fieldset class="next-box">
+                <legend class="next-box__title">Target RT60 (500 Hz)</legend>
+                <div class="next-slider-wrap">
+                  <label class="next-skip" for="rt60-slider">Target RT60 in seconds</label>
+                  <input class="next-slider" id="rt60-slider" type="range" min="0.8" max="2.6" step="0.1" value="1.9">
+                  <output class="next-slider__val" id="rt60-out" for="rt60-slider">1.9 s</output>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="next-field-row">
+              <label class="next-label" for="project-notes">Acoustic Brief:</label>
+              <div>
+                <textarea class="next-field" id="project-notes" name="notes" placeholder="Seating count, primary repertoire, envelope materials..."></textarea>
+              </div>
+            </div>
+
+            <div class="next-buttons">
+              <button type="button" class="next-btn" id="revert-btn">Revert</button>
+              <button type="submit" class="next-btn next-btn--default" id="submit-btn">
+                <span>Send Request</span>
+                <svg class="next-btn__return" viewBox="0 0 16 12" aria-hidden="true">
+                  <path d="M13 1 V7 H5 M7.5 4.2 L4 7 L7.5 9.8" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
+              </button>
+            </div>
+
+            <p class="next-status" id="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Workspace Footer Strip -->
+      <footer class="next-footer">
+        <span>Bramble &amp; Finch Acoustics · 412 Bryant St, Palo Alto, CA · <a href="tel:+16505550148">+1 (650) 555-0148</a></span>
+        <span>Inspired by NeXTSTEP 3.0 (1992–1993) · Not affiliated with NeXT or Apple</span>
+      </footer>
+    </main>
+
+    <!-- ================================================================
+         Right-Edge Application Dock & Miniwindow (64×64 beveled tiles)
+         ================================================================ -->
+    <aside class="next-dock" aria-label="Application dock">
+      <a class="next-tile is-running" href="#main-window" title="Bramble &amp; Finch Workspace (running)">
+        <svg class="next-tile__icon" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="4" y="4" width="28" height="28" fill="#555555" stroke="#000000" stroke-width="1.5"/>
+          <polygon points="18,8 28,14 28,25 18,30 8,25 8,14" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <polyline points="8,14 18,19 28,14" fill="none" stroke="#000000" stroke-width="1.2"/>
+          <line x1="18" y1="19" x2="18" y2="30" stroke="#000000" stroke-width="1.2"/>
+        </svg>
+        <span class="next-tile__label">Workspace</span>
+        <span class="next-tile__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      </a>
+
+      <a class="next-tile is-running" href="#hall-browser" title="Hall Browser (running)">
+        <svg class="next-tile__icon" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="4" y="5" width="28" height="26" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+          <rect x="4" y="5" width="28" height="6" fill="#000000"/>
+          <line x1="13" y1="11" x2="13" y2="31" stroke="#000000" stroke-width="1.2"/>
+          <line x1="23" y1="11" x2="23" y2="31" stroke="#000000" stroke-width="1.2"/>
+          <rect x="6" y="14" width="5" height="3" fill="#555555"/>
+          <rect x="15" y="19" width="6" height="3" fill="#555555"/>
+        </svg>
+        <span class="next-tile__label">Browser</span>
+        <span class="next-tile__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      </a>
+
+      <a class="next-tile is-running" href="#consultation-panel" id="dock-consult" title="Consultation Request (running)">
+        <svg class="next-tile__icon" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="6" y="4" width="24" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+          <line x1="10" y1="11" x2="26" y2="11" stroke="#000000" stroke-width="1.4"/>
+          <line x1="10" y1="16" x2="24" y2="16" stroke="#555555" stroke-width="1.4"/>
+          <line x1="10" y1="21" x2="26" y2="21" stroke="#555555" stroke-width="1.4"/>
+          <path d="M10 26 Q14 23 18 26 T26 26" fill="none" stroke="#000000" stroke-width="1.5"/>
+        </svg>
+        <span class="next-tile__label">Inquiry</span>
+        <span class="next-tile__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      </a>
+
+      <!-- Not running docked tile: displays three lower-left dots per NeXTSTEP p. 6 -->
+      <button type="button" class="next-tile" id="dock-impulse" title="Impulse Analyzer (not running — click to launch)">
+        <svg class="next-tile__icon" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="4" y="6" width="28" height="24" fill="#000000"/>
+          <polyline points="6,19 11,19 14,10 17,27 21,14 24,22 27,19 30,19" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+        </svg>
+        <span class="next-tile__label">Impulse</span>
+        <span class="next-tile__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <button type="button" class="next-tile is-running" id="dock-theme" title="Toggle 1993 Color Workstation Tint">
+        <svg class="next-tile__icon" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="5" y="5" width="13" height="13" fill="#000000" stroke="#000000"/>
+          <rect x="18" y="5" width="13" height="13" fill="#555555" stroke="#000000"/>
+          <rect x="5" y="18" width="13" height="13" fill="#aaaaaa" stroke="#000000"/>
+          <rect x="18" y="18" width="13" height="13" fill="#ffffff" stroke="#000000"/>
+        </svg>
+        <span class="next-tile__label">Grayscale</span>
+        <span class="next-tile__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <!-- Miniaturized window tile -->
+      <button type="button" class="next-miniwindow" data-open-alert="info" title="Restore RT60_Log.rtf miniwindow">
+        <span class="next-miniwindow__bar">RT60_Log.rtf</span>
+        <span class="next-miniwindow__body">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="5" y="2" width="22" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+            <line x1="9" y1="8" x2="23" y2="8" stroke="#000000" stroke-width="1.2"/>
+            <line x1="9" y1="13" x2="21" y2="13" stroke="#555555" stroke-width="1.2"/>
+            <line x1="9" y1="18" x2="23" y2="18" stroke="#555555" stroke-width="1.2"/>
+            <line x1="9" y1="23" x2="17" y2="23" stroke="#000000" stroke-width="1.2"/>
+          </svg>
+        </span>
+      </button>
+    </aside>
+  </div>
+
+  <!-- ================================================================
+       Attention Panel (<dialog>): Empty black title bar + 48px icon + groove
+       ================================================================ -->
+  <dialog class="next-alert" id="alert-dialog" aria-labelledby="alert-title" aria-describedby="alert-msg">
+    <div class="next-alert__bar" aria-hidden="true"></div>
+    <div class="next-alert__head">
+      <div class="next-alert__icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 36 36">
+          <rect x="3" y="4" width="30" height="22" fill="#000000"/>
+          <rect x="6" y="7" width="24" height="16" fill="#aaaaaa"/>
+          <rect x="9" y="10" width="12" height="10" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <rect x="13" y="27" width="10" height="3" fill="#000000"/>
+          <rect x="8" y="30" width="20" height="2.5" fill="#000000"/>
+        </svg>
+      </div>
+      <h2 class="next-alert__title" id="alert-title">Quit</h2>
+    </div>
+    <div class="next-alert__body">
+      <p class="next-alert__msg" id="alert-msg">You have an unsaved consultation brief. Do you want to review it before leaving?</p>
+      <form method="dialog" class="next-buttons">
+        <button class="next-btn" value="cancel" id="alert-cancel-btn">Cancel</button>
+        <button class="next-btn next-btn--default" value="confirm" id="alert-confirm-btn">
+          <span id="alert-confirm-label">Review Brief</span>
+          <svg class="next-btn__return" viewBox="0 0 16 12" aria-hidden="true">
+            <path d="M13 1 V7 H5 M7.5 4.2 L4 7 L7.5 9.8" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. NeXTSTEP Key Window vs Main Window title bar switching (p. 35 & p. 77) */
+      var mainWin = document.getElementById("main-window");
+      var consultPanel = document.getElementById("consultation-panel");
+      function setKeyWindow(target) {
+        if (target === consultPanel) {
+          consultPanel.classList.remove("next-window--inactive", "next-window--main");
+          mainWin.classList.remove("next-window--inactive");
+          mainWin.classList.add("next-window--main");
+        } else {
+          mainWin.classList.remove("next-window--main", "next-window--inactive");
+          consultPanel.classList.remove("next-window--main");
+          consultPanel.classList.add("next-window--inactive");
+        }
+      }
+      mainWin.addEventListener("pointerdown", function () { setKeyWindow(mainWin); });
+      consultPanel.addEventListener("pointerdown", function () { setKeyWindow(consultPanel); });
+      consultPanel.addEventListener("focusin", function () { setKeyWindow(consultPanel); });
+
+      /* 2. Floating Vertical Main Menu & Attached Submenus */
+      var submenuButtons = document.querySelectorAll("[data-submenu]");
+      function closeAllSubmenus() {
+        submenuButtons.forEach(function (btn) {
+          btn.setAttribute("aria-expanded", "false");
+          btn.classList.remove("is-active");
+          var sub = document.getElementById(btn.getAttribute("data-submenu"));
+          if (sub) sub.hidden = true;
+        });
+      }
+      submenuButtons.forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var subId = btn.getAttribute("data-submenu");
+          var sub = document.getElementById(subId);
+          var willOpen = sub.hidden;
+          closeAllSubmenus();
+          if (willOpen) {
+            sub.hidden = false;
+            btn.setAttribute("aria-expanded", "true");
+            btn.classList.add("is-active");
+          }
+        });
+      });
+      document.querySelectorAll("[data-close-submenu]").forEach(function (btn) {
+        btn.addEventListener("click", function () { closeAllSubmenus(); });
+      });
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".next-menu-rail")) closeAllSubmenus();
+      });
+
+      /* Mobile menu toggle */
+      var mobileBtn = document.getElementById("mobile-menu-btn");
+      var menuRail = document.getElementById("main-menu-rail");
+      mobileBtn.addEventListener("click", function () {
+        var open = menuRail.classList.toggle("is-open");
+        mobileBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      /* 3. NeXT Column Browser data & interactive navigation */
+      var HALLS = {
+        symphony: [
+          { name: "Alder Symphony Hall", seats: "2,140", vol: "22,800 m³", rt60: "2.08 s", c80: "-0.4 dB", note: "Shoebox limestone hall with adjustable motorized canopy and spruce wall diffusers." },
+          { name: "Pacific Civic Auditorium", seats: "1,860", vol: "19,400 m³", rt60: "1.95 s", c80: "+0.2 dB", note: "Vineyard-terrace plan tuned for early lateral reflections across all balcony tiers." },
+          { name: "Northgate Orchestra Hall", seats: "2,400", vol: "25,100 m³", rt60: "2.18 s", c80: "-0.8 dB", note: "Coupled reverberation chambers behind upper choir lofts extend warm bass decay." }
+        ],
+        chamber: [
+          { name: "Linden Recital Room", seats: "420", vol: "4,150 m³", rt60: "1.52 s", c80: "+1.6 dB", note: "Quarter-sawn white oak paneling with quadratic-residue rear wall diffusion." },
+          { name: "Creekside Quartet Hall", seats: "290", vol: "2,880 m³", rt60: "1.40 s", c80: "+2.1 dB", note: "Intimate timber room with subterranean spring isolation below 14 Hz." }
+        ],
+        opera: [
+          { name: "Bayfront Lyric Theater", seats: "1,650", vol: "14,200 m³", rt60: "1.58 s", c80: "+1.1 dB", note: "Horseshoe plaster boxes calibrated for unamplified vocal projection over 85-piece pit." },
+          { name: "Mariner Opera House", seats: "1,480", vol: "12,900 m³", rt60: "1.50 s", c80: "+1.4 dB", note: "Stepped orchestra pit rail balances brass power against proscenium clarity." }
+        ],
+        broadcast: [
+          { name: "KPAL Studio One", seats: "120", vol: "1,940 m³", rt60: "0.95 s", c80: "+4.2 dB", note: "Floating box-in-box concrete floor achieving NC-10 background silence." },
+          { name: "Foothill Scoring Stage", seats: "90 players", vol: "6,400 m³", rt60: "1.32 s", c80: "+2.4 dB", note: "Motorized wool banners shift mid-band RT60 between 0.9 s and 1.4 s in 40 seconds." }
+        ]
+      };
+      var col1 = document.getElementById("browser-col-1");
+      var col2 = document.getElementById("browser-col-2");
+      function renderPreview(item) {
+        document.getElementById("pv-name").textContent = item.name;
+        document.getElementById("pv-seats").textContent = item.seats;
+        document.getElementById("pv-vol").textContent = item.vol;
+        document.getElementById("pv-rt60").textContent = item.rt60;
+        document.getElementById("pv-c80").textContent = item.c80;
+        document.getElementById("pv-note").textContent = item.note;
+      }
+      function renderCol2(cat) {
+        var list = HALLS[cat] || [];
+        col2.innerHTML = "";
+        list.forEach(function (item, idx) {
+          var li = document.createElement("li");
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "next-browser__item";
+          b.setAttribute("role", "option");
+          b.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+          b.textContent = item.name;
+          b.addEventListener("click", function () {
+            col2.querySelectorAll(".next-browser__item").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
+            b.setAttribute("aria-selected", "true");
+            renderPreview(item);
+          });
+          li.appendChild(b);
+          col2.appendChild(li);
+        });
+        if (list[0]) renderPreview(list[0]);
+      }
+      col1.querySelectorAll(".next-browser__item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          col1.querySelectorAll(".next-browser__item").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
+          btn.setAttribute("aria-selected", "true");
+          renderCol2(btn.getAttribute("data-cat"));
+        });
+      });
+      renderCol2("symphony");
+
+      /* 4. Multiform Tabs */
+      var tabs = document.querySelectorAll('[role="tab"]');
+      function selectTab(tabId) {
+        tabs.forEach(function (t) {
+          var active = t.id === tabId;
+          t.setAttribute("aria-selected", String(active));
+          var panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !active;
+        });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () { selectTab(t.id); });
+      });
+      document.querySelectorAll("[data-select-tab]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          selectTab(link.getAttribute("data-select-tab"));
+          closeAllSubmenus();
+        });
+      });
+
+      /* 5. Left-Side Scroller Interactive Knob */
+      var knob = document.getElementById("main-scroll-knob");
+      var knobStep = 0;
+      function updateKnob(delta) {
+        knobStep = Math.max(0, Math.min(3, knobStep + delta));
+        knob.style.transform = "translateY(" + (knobStep * 36) + "%)";
+        window.scrollBy({ top: delta * 120, behavior: "smooth" });
+      }
+      document.getElementById("scroll-up-btn").addEventListener("click", function () { updateKnob(-1); });
+      document.getElementById("scroll-down-btn").addEventListener("click", function () { updateKnob(1); });
+
+      /* 6. Slider & Consultation Form Validation */
+      var slider = document.getElementById("rt60-slider");
+      var sliderOut = document.getElementById("rt60-out");
+      slider.addEventListener("input", function () {
+        sliderOut.textContent = Number(slider.value).toFixed(1) + " s";
+      });
+
+      var form = document.getElementById("consult-form");
+      var nameInput = document.getElementById("client-name");
+      var emailInput = document.getElementById("client-email");
+      var errName = document.getElementById("err-name");
+      var errEmail = document.getElementById("err-email");
+      var statusEl = document.getElementById("form-status");
+
+      function validateForm() {
+        var valid = true;
+        var nameOk = nameInput.value.trim().length > 0;
+        nameInput.setAttribute("aria-invalid", String(!nameOk));
+        errName.hidden = nameOk;
+        if (!nameOk) valid = false;
+
+        var emailVal = emailInput.value.trim();
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+        emailInput.setAttribute("aria-invalid", String(!emailOk));
+        errEmail.hidden = emailOk;
+        if (!emailOk) valid = false;
+        return valid;
+      }
+      [nameInput, emailInput].forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          if (inp.getAttribute("aria-invalid") === "true") validateForm();
+        });
+      });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        setKeyWindow(consultPanel);
+        if (!validateForm()) {
+          statusEl.hidden = true;
+          (nameInput.getAttribute("aria-invalid") === "true" ? nameInput : emailInput).focus();
+          return;
+        }
+        statusEl.textContent = "Consultation brief logged for " + nameInput.value.trim() + " (Target RT60 " + Number(slider.value).toFixed(1) + " s).";
+        statusEl.hidden = false;
+      });
+      document.getElementById("revert-btn").addEventListener("click", function () {
+        form.reset();
+        sliderOut.textContent = "1.9 s";
+        nameInput.removeAttribute("aria-invalid");
+        emailInput.removeAttribute("aria-invalid");
+        errName.hidden = true;
+        errEmail.hidden = true;
+        statusEl.hidden = true;
+      });
+
+      /* Quick Action Pull-Down List */
+      var quickAction = document.getElementById("quick-action");
+      quickAction.addEventListener("change", function () {
+        var v = quickAction.value;
+        setKeyWindow(consultPanel);
+        if (v === "sample") {
+          nameInput.value = "Mercer Civic Architects";
+          emailInput.value = "acoustics@mercercivic.example";
+          document.getElementById("project-notes").value = "1,400-seat civic recital hall; timber shell; seeking 1:10 model verification.";
+          validateForm();
+        } else if (v === "validate") {
+          nameInput.value = "";
+          emailInput.value = "not-an-email";
+          validateForm();
+        } else if (v === "reset") {
+          document.getElementById("revert-btn").click();
+        }
+        quickAction.value = "";
+      });
+
+      /* Hide / Show Panel */
+      var hidePanelBtn = document.getElementById("hide-panel-btn");
+      function toggleConsultPanel() {
+        var hidden = !consultPanel.hidden;
+        consultPanel.hidden = hidden;
+        hidePanelBtn.querySelector("span").textContent = hidden ? "Show Panel" : "Hide Panel";
+        if (!hidden) setKeyWindow(consultPanel);
+        else setKeyWindow(mainWin);
+      }
+      hidePanelBtn.addEventListener("click", toggleConsultPanel);
+      document.getElementById("close-panel-btn").addEventListener("click", toggleConsultPanel);
+      document.getElementById("dock-consult").addEventListener("click", function () {
+        if (consultPanel.hidden) toggleConsultPanel();
+        setKeyWindow(consultPanel);
+      });
+      document.getElementById("main-default-btn").addEventListener("click", function () {
+        if (consultPanel.hidden) toggleConsultPanel();
+        setKeyWindow(consultPanel);
+      });
+
+      /* Dock Launch & Theme Toggle */
+      var dockImpulse = document.getElementById("dock-impulse");
+      dockImpulse.addEventListener("click", function () {
+        dockImpulse.classList.add("is-launching");
+        setTimeout(function () {
+          dockImpulse.classList.remove("is-launching");
+          dockImpulse.classList.add("is-running");
+        }, 380);
+      });
+
+      function toggleTheme() {
+        var html = document.documentElement;
+        var isColor = html.getAttribute("data-theme") === "color";
+        if (isColor) {
+          html.removeAttribute("data-theme");
+          document.getElementById("menu-theme-btn").querySelector("span").textContent = "Color Tint";
+        } else {
+          html.setAttribute("data-theme", "color");
+          document.getElementById("menu-theme-btn").querySelector("span").textContent = "Monochrome";
+        }
+      }
+      document.getElementById("dock-theme").addEventListener("click", toggleTheme);
+      document.getElementById("menu-theme-btn").addEventListener("click", function () { toggleTheme(); closeAllSubmenus(); });
+
+      /* 7. Attention Panel (<dialog>) */
+      var alertDialog = document.getElementById("alert-dialog");
+      var alertTitle = document.getElementById("alert-title");
+      var alertMsg = document.getElementById("alert-msg");
+      var alertCancel = document.getElementById("alert-cancel-btn");
+      var alertConfirmLabel = document.getElementById("alert-confirm-label");
+      var ALERTS = {
+        quit: {
+          title: "Quit",
+          msg: "You have an unsaved consultation brief. Do you want to review it before leaving Acoustics?",
+          cancel: "Cancel",
+          confirm: "Review Brief"
+        },
+        print: {
+          title: "Print",
+          msg: "Send the current Hall Browser profile and Fee Schedule to the PostScript printer in Palo Alto Lab 2?",
+          cancel: "Cancel",
+          confirm: "Print"
+        },
+        info: {
+          title: "Bramble & Finch Acoustics",
+          msg: "Release 3.0 Workspace Demo — Architectural Acoustics & 1:10 Scale Modeling Laboratory, Palo Alto, California. Built with NeXTSTEP 3.0 4-shade MegaPixel design tokens.",
+          cancel: null,
+          confirm: "OK"
+        }
+      };
+      document.querySelectorAll("[data-open-alert]").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          closeAllSubmenus();
+          var cfg = ALERTS[trigger.getAttribute("data-open-alert")] || ALERTS.info;
+          alertTitle.textContent = cfg.title;
+          alertMsg.textContent = cfg.msg;
+          alertConfirmLabel.textContent = cfg.confirm;
+          if (cfg.cancel) {
+            alertCancel.hidden = false;
+            alertCancel.textContent = cfg.cancel;
+          } else {
+            alertCancel.hidden = true;
+          }
+          if (typeof alertDialog.showModal === "function") alertDialog.showModal();
+          else alertDialog.setAttribute("open", "");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

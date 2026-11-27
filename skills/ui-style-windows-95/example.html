@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jane Doe — Illustrator</title>
+  <meta name="description" content="Portfolio of Jane Doe, editorial and picture-book illustrator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page layout only. All visual styling comes from tokens.css + components.css.
+       Unprefixed classes (page, stack, site-header, hero-actions, about, prose, tab-list,
+       cards, card, contact-grid, form-rows, two-col, form-note, button-stack,
+       site-footer) are this page's own grid/spacing, NOT part of the skill's API.
+       Every w95-* class is listed in SKILL.md. */
+    body { margin: 0; min-height: 100vh; }
+    .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--w95-space-section); }
+    .page { max-width: 980px; margin: 0 auto; padding: 24px 16px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--w95-space-section); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--w95-space-control); }
+
+    .about { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--w95-space-group); align-items: start; }
+    .prose p { margin: 0 0 12px; font-size: var(--w95-text-body); line-height: var(--w95-leading-body); max-width: 60ch; }
+    .prose p:last-child { margin-bottom: 0; }
+    .tab-list { margin: 0; padding-left: 18px; line-height: 1.6; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--w95-space-group); }
+    .card { display: flex; flex-direction: column; }
+    .card .w95-window-body { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card p { margin: 0; line-height: var(--w95-leading-body); }
+    .card .w95-well svg { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    .card .w95-btn { align-self: flex-start; margin-top: auto; }
+
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--w95-space-group); }
+    .form-rows { display: grid; gap: 10px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px var(--w95-space-group); }
+    .form-rows input[type="text"], .form-rows input[type="email"], .form-rows input[type="date"], .form-rows textarea, .form-rows .w95-select-wrap { width: 100%; }
+    .form-note { margin: 0; font-weight: 700; }
+    .button-stack { display: flex; flex-direction: column; gap: var(--w95-space-control); }
+
+    .site-footer .w95-statusbar { padding: 2px; }
+
+    @media (max-width: 720px) {
+      .about, .contact-grid, .two-col { grid-template-columns: 1fr; }
+      .button-stack { flex-direction: row; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body class="w95 w95-desktop w95-scroll">
+  <a class="w95-skip w95-btn" href="#main">Skip to Content</a>
+
+  <div class="page">
+    <!-- Header: a primary window. Title bar = site name, menu bar = navigation. -->
+    <header class="site-header w95-window">
+      <div class="w95-titlebar">
+        <svg class="w95-titlebar-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="2" y="2" width="11" height="12" fill="#fff"/><rect x="2" y="2" width="11" height="1" fill="#808080"/>
+          <rect x="4" y="5" width="6" height="1" fill="#000080"/><rect x="4" y="7" width="7" height="1" fill="#000080"/>
+          <rect x="4" y="9" width="5" height="1" fill="#000080"/><rect x="10" y="9" width="4" height="4" fill="#ffff00"/>
+          <rect x="13" y="2" width="1" height="12" fill="#000"/><rect x="2" y="14" width="12" height="1" fill="#000"/>
+        </svg>
+        <span class="w95-titlebar-text">Jane Doe — Illustrator</span>
+      </div>
+      <nav aria-label="Main">
+        <ul class="w95-menubar">
+          <li><a href="#about"><span class="w95-key">A</span>bout</a></li>
+          <li><a href="#work"><span class="w95-key">W</span>ork</a></li>
+          <li><a href="#rates"><span class="w95-key">R</span>ates</a></li>
+          <li><a href="#contact"><span class="w95-key">C</span>ontact</a></li>
+        </ul>
+      </nav>
+      <div class="w95-window-body w95-hero">
+        <div>
+          <h1 class="w95-hero__title">Pictures for books, magazines and posters.</h1>
+          <p class="w95-hero__lede">I draw warm, carefully observed illustrations for editorial clients and children's publishers. Based in Rotterdam, working everywhere.</p>
+          <div class="hero-actions">
+            <a class="w95-btn w95-btn--default" href="#work">View Work</a>
+            <a class="w95-btn" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <fieldset class="w95-group">
+          <legend>Studio hours</legend>
+          <dl class="w95-kv">
+            <div><dt>Mon–Thu:</dt><dd>9:00–17:00</dd></div>
+            <div><dt>Friday:</dt><dd>9:00–13:00</dd></div>
+            <div><dt>Weekend:</dt><dd>Closed</dd></div>
+          </dl>
+        </fieldset>
+      </div>
+    </header>
+
+    <main id="main" class="stack">
+      <!-- About -->
+      <section id="about" aria-labelledby="about-title">
+        <div class="about">
+          <article class="w95-window">
+            <div class="w95-titlebar"><h2 id="about-title">About Jane</h2></div>
+            <div class="w95-window-body prose">
+              <p>I studied printmaking before moving to digital tools, and I still start every job with pencil thumbnails. My work leans on simple shapes, flat colour and a lot of small details for readers to find.</p>
+              <p>Clients include newspapers, museums and three picture-book publishers. I like projects where the drawing has to explain something: a process, a place, a piece of history.</p>
+            </div>
+          </article>
+
+          <div class="w95-window">
+            <div class="w95-titlebar"><h3>Details</h3></div>
+            <div class="w95-window-body">
+              <div class="w95-tabs" role="tablist" aria-label="Details">
+                <button class="w95-tab" role="tab" id="tab-facts" aria-selected="true" aria-controls="panel-facts">Facts</button>
+                <button class="w95-tab" role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools" tabindex="-1">Tools</button>
+                <button class="w95-tab" role="tab" id="tab-awards" aria-selected="false" aria-controls="panel-awards" tabindex="-1">Awards</button>
+              </div>
+              <div class="w95-tabpanel" role="tabpanel" id="panel-facts" aria-labelledby="tab-facts">
+                <dl class="w95-kv">
+                  <div><dt>Location:</dt><dd>Rotterdam, NL</dd></div>
+                  <div><dt>Experience:</dt><dd>11 years</dd></div>
+                  <div><dt>Available:</dt><dd>From March</dd></div>
+                </dl>
+              </div>
+              <div class="w95-tabpanel" role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+                <ul class="tab-list"><li>Pencil and ink</li><li>Gouache</li><li>Procreate and Affinity</li></ul>
+              </div>
+              <div class="w95-tabpanel" role="tabpanel" id="panel-awards" aria-labelledby="tab-awards" hidden>
+                <ul class="tab-list"><li>Picture Book Prize, shortlist</li><li>Editorial Illustration Annual</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title" class="w95-desktop-heading">Selected Work</h2>
+        <div class="cards">
+          <article class="card w95-window">
+            <div class="w95-titlebar"><h3>Night Market</h3></div>
+            <div class="w95-window-body">
+              <div class="w95-well">
+                <svg viewBox="0 0 64 40" role="img" aria-label="Illustration thumbnail: market stalls under a yellow moon" shape-rendering="crispEdges">
+                  <rect width="64" height="40" fill="#000080"/><rect x="46" y="5" width="8" height="8" fill="#ffff00"/>
+                  <rect x="0" y="26" width="64" height="14" fill="#800000"/>
+                  <rect x="4" y="18" width="14" height="10" fill="#c0c0c0"/><rect x="4" y="16" width="14" height="3" fill="#ff0000"/>
+                  <rect x="24" y="20" width="16" height="8" fill="#c0c0c0"/><rect x="24" y="18" width="16" height="3" fill="#ffff00"/>
+                  <rect x="46" y="19" width="14" height="9" fill="#c0c0c0"/><rect x="46" y="17" width="14" height="3" fill="#008080"/>
+                </svg>
+              </div>
+              <p>A 12-page picture book about a market that only opens after dark.</p>
+              <p>Picture book · 2025</p>
+              <a class="w95-btn" href="#contact">Ask About This</a>
+            </div>
+          </article>
+
+          <article class="card w95-window">
+            <div class="w95-titlebar"><h3>Field Guide to Moths</h3></div>
+            <div class="w95-window-body">
+              <div class="w95-well">
+                <svg viewBox="0 0 64 40" role="img" aria-label="Illustration thumbnail: a moth on green leaves" shape-rendering="crispEdges">
+                  <rect width="64" height="40" fill="#008000"/><rect x="0" y="30" width="64" height="10" fill="#808000"/>
+                  <rect x="20" y="12" width="10" height="14" fill="#c0c0c0"/><rect x="34" y="12" width="10" height="14" fill="#c0c0c0"/>
+                  <rect x="22" y="15" width="4" height="4" fill="#800000"/><rect x="38" y="15" width="4" height="4" fill="#800000"/>
+                  <rect x="30" y="10" width="4" height="18" fill="#000"/><rect x="29" y="7" width="1" height="4" fill="#000"/><rect x="34" y="7" width="1" height="4" fill="#000"/>
+                </svg>
+              </div>
+              <p>Forty species plates and cover art for a pocket field guide.</p>
+              <p>Non-fiction · 2024</p>
+              <a class="w95-btn" href="#contact">Ask About This</a>
+            </div>
+          </article>
+
+          <article class="card w95-window">
+            <div class="w95-titlebar"><h3>Harbour Posters</h3></div>
+            <div class="w95-window-body">
+              <div class="w95-well">
+                <svg viewBox="0 0 64 40" role="img" aria-label="Illustration thumbnail: a ship on teal waves" shape-rendering="crispEdges">
+                  <rect width="64" height="40" fill="#ffffff"/><rect x="0" y="24" width="64" height="16" fill="#008080"/>
+                  <rect x="0" y="28" width="64" height="2" fill="#ffffff"/><rect x="0" y="34" width="64" height="2" fill="#ffffff"/>
+                  <rect x="16" y="18" width="30" height="7" fill="#000"/><rect x="22" y="12" width="14" height="6" fill="#ff0000"/>
+                  <rect x="27" y="6" width="3" height="6" fill="#000"/><rect x="48" y="4" width="10" height="10" fill="#ffff00"/>
+                </svg>
+              </div>
+              <p>A series of six posters for a city harbour festival.</p>
+              <p>Posters · 2023</p>
+              <a class="w95-btn" href="#contact">Ask About This</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Rates: the title bar holds the section's real heading -->
+      <section id="rates" aria-labelledby="rates-title">
+        <div class="w95-window">
+          <div class="w95-titlebar"><h2 id="rates-title">Rates</h2></div>
+          <div class="w95-window-body">
+            <ul class="w95-pricelist">
+              <li><h3 class="w95-pricelist__name">Spot illustration</h3><span class="w95-pricelist__price">from €250</span><p class="w95-pricelist__desc">One small drawing for an article or a product page.</p></li>
+              <li><h3 class="w95-pricelist__name">Editorial spread</h3><span class="w95-pricelist__price">from €900</span><p class="w95-pricelist__desc">A full-page or double-page piece with two rounds of sketches.</p></li>
+              <li><h3 class="w95-pricelist__name">Picture book</h3><span class="w95-pricelist__price">on request</span><p class="w95-pricelist__desc">32 pages including the cover, quoted per project.</p></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="w95-window">
+          <div class="w95-titlebar"><h2 id="contact-title">New Project Enquiry</h2></div>
+          <form class="w95-window-body contact-grid" id="contact-form" novalidate>
+            <div class="form-rows">
+              <p class="form-note"><span class="w95-required" aria-hidden="true">*</span> Required</p>
+              <div class="two-col">
+                <div>
+                  <label class="w95-label" for="name">Name:<span class="w95-required" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+                <div>
+                  <label class="w95-label" for="email">Email address:<span class="w95-required" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-err">
+                  <p class="w95-error" id="email-err" hidden>Type an address like name@example.com.</p>
+                </div>
+              </div>
+              <div class="two-col">
+                <div>
+                  <label class="w95-label" for="type">Project type:</label>
+                  <span class="w95-select-wrap">
+                    <select id="type" name="type">
+                      <option>Picture book</option>
+                      <option>Editorial illustration</option>
+                      <option>Poster or print</option>
+                      <option>Something else</option>
+                    </select>
+                  </span>
+                </div>
+                <div>
+                  <label class="w95-label" for="deadline">Deadline:</label>
+                  <input type="date" id="deadline" name="deadline">
+                </div>
+              </div>
+              <fieldset class="w95-group">
+                <legend>Budget</legend>
+                <div class="w95-choices">
+                  <label class="w95-choice"><input type="radio" name="budget" value="small"><span>Under €1,000</span></label>
+                  <label class="w95-choice"><input type="radio" name="budget" value="medium" checked><span>€1,000 to €5,000</span></label>
+                  <label class="w95-choice"><input type="radio" name="budget" value="large"><span>Over €5,000</span></label>
+                </div>
+              </fieldset>
+              <div>
+                <label class="w95-label" for="message">Message:<span class="w95-required" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+              </div>
+              <label class="w95-choice"><input type="checkbox" name="updates"><span>Send me occasional news about new work</span></label>
+            </div>
+            <div class="button-stack">
+              <button class="w95-btn w95-btn--default" type="submit">Send</button>
+              <button class="w95-btn" type="reset">Clear</button>
+            </div>
+          </form>
+          <div class="w95-statusbar" role="status" id="form-status">
+            <p>Replies within two working days.</p>
+            <p class="w95-status-fixed">hello@example.com</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full postal address: its own window above the status-bar footer. -->
+    <section class="w95-window" aria-labelledby="address-title">
+      <div class="w95-titlebar"><h2 id="address-title">Address</h2></div>
+      <div class="w95-window-body">
+        <address class="w95-address">Jane Doe Illustration<br>Witte de Withstraat 1<br>3012 BL Rotterdam<br>Phone: <a href="tel:+31101234567">+31 10 123 4567</a><br>Email: <a href="mailto:hello@example.com">hello@example.com</a></address>
+      </div>
+    </section>
+
+    <footer class="site-footer w95-window">
+      <div class="w95-statusbar">
+        <p>© 2026 Jane Doe. Illustrations shown are placeholders.</p>
+        <p class="w95-status-fixed"><a href="#main">Back to Top</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Message box: title names the object, icon conveys the type, one OK button. -->
+  <dialog class="w95-dialog" id="sent-dialog" aria-labelledby="sent-title" aria-describedby="sent-text">
+    <div class="w95-titlebar"><h2 id="sent-title">Jane Doe</h2></div>
+    <div class="w95-message">
+      <svg class="w95-message-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+        <rect x="6" y="4" width="20" height="20" fill="#fff"/><rect x="4" y="6" width="24" height="16" fill="#fff"/>
+        <rect x="26" y="6" width="2" height="16" fill="#000"/><rect x="6" y="24" width="20" height="2" fill="#000"/>
+        <rect x="15" y="8" width="3" height="3" fill="#000080"/><rect x="15" y="13" width="3" height="8" fill="#000080"/>
+      </svg>
+      <p id="sent-text">Thanks, your message was sent. Jane will reply to the address you entered within two working days.</p>
+    </div>
+    <form method="dialog" class="w95-dialog-buttons">
+      <button class="w95-btn w95-btn--default" autofocus>OK</button>
+    </form>
+  </dialog>
+
+  <script>
+    // Tabs: arrow keys move between tabs, as in the guide.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      tab.focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      });
+    });
+
+    // Inline error: check the email field when the user leaves it.
+    const email = document.getElementById('email'), emailErr = document.getElementById('email-err');
+    email.addEventListener('blur', () => {
+      const bad = email.value !== '' && !email.checkValidity();
+      email.setAttribute('aria-invalid', String(bad)); emailErr.hidden = !bad;
+    });
+
+    // Form: specific, blame-free messages in the status bar; message box on success.
+    const form = document.getElementById('contact-form');
+    const status = document.querySelector('#form-status p');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const missing = [...form.querySelectorAll('[required]')].find(f => !f.value.trim());
+      if (missing) {
+        const label = form.querySelector(`label[for="${missing.id}"]`).textContent.replace(/[:*]/g, '').trim();
+        status.textContent = `${label} is empty. Type it in, then choose Send.`;
+        missing.focus();
+        return;
+      }
+      status.textContent = 'Replies within two working days.';
+      document.getElementById('sent-dialog').showModal();
+      form.reset();
+    });
+  </script>
+</body>
+</html>

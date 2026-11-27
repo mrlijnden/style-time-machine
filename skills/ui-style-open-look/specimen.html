@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPEN LOOK — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Sheet on the window surface; stages sit on the halftone workspace (tokens only).
+     isolation gives halftone shadows (z-index:-1) a stacking context above the stage ground. */
+  .spec-sheet { background: var(--ol-surface); color: var(--ol-ink); }
+  .spec-head h1 { margin: 0 0 4px; font-size: var(--ol-text-hero); }
+  .spec-head p { margin: 0; font-size: var(--ol-text-s); }
+  .spec-stage {
+    isolation: isolate;
+    border: 1px solid var(--ol-border);
+    background-color: var(--ol-stipple-b);
+    background-image:
+      linear-gradient(45deg, var(--ol-stipple-a) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--ol-stipple-a) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--ol-stipple-a) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--ol-stipple-a) 75%);
+    background-size: 4px 4px;
+    background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  }
+  html.spec-only .spec-stage { border: 0; }
+  .spec-stage .spec-na { background: var(--ol-surface); border: 1px solid var(--ol-border); padding: 6px 10px; }
+  .spec-w { width: min(100%, 440px); flex: 0 1 440px; }
+  .spec-wide { width: 100%; flex: 1 1 100%; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .spec-stack { display: grid; gap: 14px; }
+  .spec-col { display: flex; flex-direction: column; gap: 0; align-items: flex-start; }
+  .spec-menu-offset { margin-left: 14px; }
+  .spec-scroll { max-height: 150px; overflow: hidden; }
+  .spec-pad { padding: 12px; font-family: var(--ol-mono); font-size: var(--ol-text-s); }
+  .spec-pad p { margin: 0 0 8px; }
+</style>
+</head>
+<body class="ol">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ol-pushpin" viewBox="0 0 32 18">
+    <circle cx="5" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <g class="ol-pin__body">
+      <line x1="9" y1="8" x2="18" y2="8" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="18" y="4" width="3" height="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="21" y="5.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="26" y="3.5" width="3" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </g>
+  </symbol>
+</svg>
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>OPEN LOOK</h1>
+    <p>Sun Microsystems / AT&amp;T, 1989–1990. Pill buttons with double-ring defaults, pushpins, L-shaped window corners, cable-and-elevator scrollbars.</p>
+  </header>
+
+  <!-- 1. Window -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <section class="ol-window spec-w" aria-labelledby="w1">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <header class="ol-window__hdr">
+          <button class="ol-window__wmenu" type="button" aria-label="Window menu">▾</button>
+          <h3 class="ol-window__title" id="w1">Text Editor — notes.txt</h3>
+          <span></span>
+        </header>
+        <div class="ol-window__body">Base window: L-shaped resize corners, window menu button, centered bold title.</div>
+      </section>
+      <aside class="ol-popup ol-halftone-shadow spec-w" aria-labelledby="w2">
+        <header class="ol-popup__hdr">
+          <button class="ol-pin" type="button" aria-pressed="true" aria-label="Pushpin (pinned)"><svg aria-hidden="true"><use href="#ol-pushpin"/></svg></button>
+          <h3 class="ol-popup__title" id="w2">Text: Properties</h3>
+        </header>
+        <div class="ol-popup__body">Pop-up window: black header, pushpin pushed in so it stays open, halftone shadow.</div>
+      </aside>
+    </div>
+    <p class="spec-note">.ol-window, __corners, __hdr, __wmenu, __title, __body · .ol-popup, __hdr, __title, __body, .ol-pin[aria-pressed], .ol-halftone-shadow · no separate inactive window drawing</p>
+  </section>
+
+  <!-- 2. Buttons -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <section class="ol-window" aria-label="Buttons">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <div class="ol-window__body spec-stack">
+          <div class="spec-row">
+            <button class="ol-btn ol-btn--default" type="button">Apply</button>
+            <button class="ol-btn" type="button">Reset</button>
+            <button class="ol-btn" type="button" disabled>Undo</button>
+            <button class="ol-btn is-pressed" type="button">Pressed</button>
+          </div>
+          <div class="spec-row">
+            <button class="ol-btn ol-btn--menu" type="button">Edit <span class="ol-btn__mark" aria-hidden="true">▾</span></button>
+            <button class="ol-btn" type="button">Properties…</button>
+            <span class="ol-abbrev"><select class="ol-abbrev__select" aria-label="Font"><option>Roman</option><option>Italic</option></select></span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.ol-btn (pill), --default (double ring), --menu + .ol-btn__mark, .is-pressed / :active, :disabled · .ol-abbrev (abbreviated menu button) · row .ol-buttons (centred; --start)</p>
+  </section>
+
+  <!-- 3. Fields -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <aside class="ol-popup spec-w" aria-labelledby="fp">
+        <header class="ol-popup__hdr"><button class="ol-pin" type="button" aria-pressed="false" aria-label="Pushpin"><svg aria-hidden="true"><use href="#ol-pushpin"/></svg></button><h3 class="ol-popup__title" id="fp">Project: Properties</h3></header>
+        <div class="ol-popup__body">
+          <p class="ol-req-legend"><span class="ol-req">*</span> Required field</p>
+          <div class="ol-field-row"><label class="ol-label" for="f1">Client:</label><input class="ol-field" id="f1" type="text"></div>
+          <div class="ol-field-row"><label class="ol-label" for="f2">File Name:</label><input class="ol-field" id="f2" type="text" value="Document1"></div>
+          <div class="ol-field-row">
+            <label class="ol-label" for="f3">Email:<span class="ol-req">*</span></label>
+            <div><input class="ol-field" id="f3" type="email" value="jane@" required aria-invalid="true" aria-describedby="f3-e"><p class="ol-error" id="f3-e">Provide an address such as name@example.com.</p></div>
+          </div>
+          <div class="ol-field-row"><label class="ol-label" for="f4">Job No.:</label><input class="ol-field" id="f4" type="text" value="Assigned on apply" disabled></div>
+          <div class="ol-field-row"><label class="ol-label" for="f5">Deadline:</label><input class="ol-field" id="f5" type="date" value="1990-04-02"></div>
+          <div class="ol-field-row"><label class="ol-label" for="f6">Notes:</label><textarea class="ol-field" id="f6" rows="2">Two-colour plates.</textarea></div>
+        </div>
+      </aside>
+    </div>
+    <p class="spec-note">.ol-field-row, .ol-label (bold, right-aligned), .ol-field (underline only; textarea boxed), .ol-req, .ol-req-legend, .ol-error, [aria-invalid], :disabled</p>
+  </section>
+
+  <!-- 4. Checkboxes -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <section class="ol-window spec-w" aria-label="Check boxes">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <div class="ol-window__body spec-stack">
+          <div>
+            <label class="ol-option"><input class="ol-check" type="checkbox"> Wrap lines</label>
+            <label class="ol-option"><input class="ol-check" type="checkbox" checked> Show ruler</label>
+            <label class="ol-option"><input class="ol-check" type="checkbox" disabled> Track edits</label>
+          </div>
+          <div class="ol-field-row">
+            <span class="ol-label">Style:</span>
+            <div class="ol-nonexclusive">
+              <label class="ol-nonexclusive__opt"><input type="checkbox" checked><span>Bold</span></label>
+              <label class="ol-nonexclusive__opt"><input type="checkbox"><span>Italic</span></label>
+              <label class="ol-nonexclusive__opt"><input type="checkbox" disabled><span>Outline</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.ol-option + .ol-check (check box) · .ol-nonexclusive, __opt (non-exclusive setting; checked = 2px border) · no mixed state</p>
+  </section>
+
+  <!-- 5. Radios -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <section class="ol-window spec-w" aria-label="Exclusive settings">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <div class="ol-window__body">
+          <div class="ol-field-row">
+            <span class="ol-label" id="sz">Size:</span>
+            <div class="ol-exclusive" role="group" aria-labelledby="sz">
+              <button class="ol-exclusive__opt" type="button" aria-pressed="false">8</button>
+              <button class="ol-exclusive__opt" type="button" aria-pressed="false">10</button>
+              <button class="ol-exclusive__opt" type="button" aria-pressed="true">12</button>
+              <button class="ol-exclusive__opt" type="button" aria-pressed="false">14</button>
+              <button class="ol-exclusive__opt" type="button" aria-pressed="false" disabled>24</button>
+            </div>
+          </div>
+          <div class="ol-field-row"><label class="ol-label" for="r1">Leading:</label><input class="ol-field" id="r1" type="text" value="14 pt"></div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">OPEN LOOK has no round radio buttons: one-of-many choices are exclusive settings · .ol-exclusive, __opt[aria-pressed="true"], :disabled · next row follows at the 12px field-row gap</p>
+  </section>
+
+  <!-- 6. Select -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <section class="ol-window" aria-label="Abbreviated menu button">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <div class="ol-window__body">
+          <div class="ol-field-row"><label class="ol-label" for="s1">Font:</label><span class="ol-abbrev"><select class="ol-abbrev__select" id="s1"><option>Roman</option><option>Sans</option><option>Typewriter</option></select></span></div>
+        </div>
+      </section>
+      <dialog class="ol-menu ol-menu--static" open aria-label="Font (open)">
+        <ul class="ol-menu__list">
+          <li><button class="ol-menu__item is-default" type="button">Roman</button></li>
+          <li><button class="ol-menu__item" type="button">Sans</button></li>
+          <li><button class="ol-menu__item" type="button">Typewriter</button></li>
+        </ul>
+      </dialog>
+    </div>
+    <p class="spec-note">.ol-abbrev, __select · open: its menu, .ol-menu.ol-menu--static, current choice = .is-default ring</p>
+  </section>
+
+  <!-- 7. Menu -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-wide">
+        <section class="ol-window spec-wide" aria-label="Control area">
+          <span class="ol-window__corners" aria-hidden="true"></span>
+          <div class="ol-window__controls" role="toolbar" aria-label="Commands">
+            <button class="ol-btn ol-btn--menu" type="button" aria-expanded="true">File <span class="ol-btn__mark" aria-hidden="true">▾</span></button>
+            <button class="ol-btn ol-btn--menu" type="button">View <span class="ol-btn__mark" aria-hidden="true">▾</span></button>
+            <button class="ol-btn ol-btn--menu" type="button">Edit <span class="ol-btn__mark" aria-hidden="true">▾</span></button>
+          </div>
+        </section>
+        <dialog class="ol-menu ol-menu--static spec-menu-offset" open aria-label="File menu">
+          <header class="ol-menu__hdr"><button class="ol-pin" type="button" aria-pressed="false" aria-label="Pin menu"><svg aria-hidden="true"><use href="#ol-pushpin"/></svg></button><span>File</span></header>
+          <ul class="ol-menu__list">
+            <li><button class="ol-menu__item is-default" type="button">Open… <span class="ol-menu__key">Meta+O</span></button></li>
+            <li><button class="ol-menu__item" type="button" disabled>Save <span class="ol-menu__key">Meta+S</span></button></li>
+            <li><button class="ol-menu__item" type="button">Save As…</button></li>
+            <li class="ol-menu__sep" role="separator"></li>
+            <li><button class="ol-menu__item" type="button">Include <span aria-hidden="true">▷</span></button></li>
+            <li><button class="ol-menu__item" type="button">Quit</button></li>
+          </ul>
+        </dialog>
+      </div>
+    </div>
+    <p class="spec-note">No menu bar: menus drop from pill menu buttons in each window's control area · .ol-menu (--static), __hdr + .ol-pin, __list, __item (.is-default ring), __key, __sep, ▷ submenu, :disabled</p>
+  </section>
+
+  <!-- 8. Tabs -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-wide">No tabs in OPEN LOOK: property windows switch category with an exclusive setting (or an abbreviated menu button) above the panel.</p>
+      <aside class="ol-popup spec-w" aria-labelledby="tp">
+        <header class="ol-popup__hdr"><button class="ol-pin" type="button" aria-pressed="true" aria-label="Pushpin"><svg aria-hidden="true"><use href="#ol-pushpin"/></svg></button><h3 class="ol-popup__title" id="tp">Text: Properties</h3></header>
+        <div class="ol-popup__body">
+          <div class="ol-field-row">
+            <span class="ol-label" id="cat">Category:</span>
+            <div class="ol-exclusive" role="group" aria-labelledby="cat">
+              <button class="ol-exclusive__opt" type="button" aria-pressed="true">Character</button>
+              <button class="ol-exclusive__opt" type="button" aria-pressed="false">Paragraph</button>
+              <button class="ol-exclusive__opt" type="button" aria-pressed="false">Page</button>
+            </div>
+          </div>
+          <dl class="ol-kv"><div><dt>Font:</dt><dd>Roman 12</dd></div><div><dt>Tracking:</dt><dd>0</dd></div></dl>
+        </div>
+      </aside>
+    </div>
+    <p class="spec-note">.ol-exclusive used as a category switch inside .ol-popup</p>
+  </section>
+
+  <!-- 9. List -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <section class="ol-window spec-w" aria-label="Scrolling list">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <div class="ol-window__body">
+          <div class="ol-scrollpane">
+            <div class="ol-pane">
+              <div class="ol-list__hdr">◆ Utrecht Studio</div>
+              <ul class="ol-list">
+                <li><button class="ol-list__item" type="button"><span>• Spot Illustration</span><span>€350</span></button></li>
+                <li><button class="ol-list__item" type="button" aria-selected="true"><span>• Explainer Diagram</span><span>€900</span></button></li>
+                <li><button class="ol-list__item" type="button"><span>• Book Cover</span><span>€1,600</span></button></li>
+                <li><button class="ol-list__item" type="button"><span>• Exhibition Map</span><span>On request</span></button></li>
+                <li><button class="ol-list__item" type="button"><span>• Poster Series</span><span>€2,400</span></button></li>
+              </ul>
+            </div>
+            <div class="ol-scrollbar" aria-hidden="true">
+              <span class="ol-scrollbar__anchor"></span>
+              <span class="ol-scrollbar__cable"><span class="ol-scrollbar__elevator"><span>▲</span><span></span><span>▼</span></span></span>
+              <span class="ol-scrollbar__anchor"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.ol-scrollpane, .ol-pane, .ol-list, __hdr (◆ parent), __item[aria-selected="true"]</p>
+  </section>
+
+  <!-- 10. Scrollbar -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <section class="ol-window spec-w" aria-label="Text pane">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <div class="ol-window__body">
+          <div class="ol-scrollpane">
+            <div class="ol-pane spec-scroll">
+              <div class="spec-pad">
+                <p>The cable shows the whole document; the dark part of the cable is the visible proportion.</p>
+                <p>The elevator carries up and down arrows around a drag area.</p>
+                <p>Anchors at either end jump to the top or bottom.</p>
+              </div>
+            </div>
+            <div class="ol-scrollbar" aria-hidden="true">
+              <span class="ol-scrollbar__anchor"></span>
+              <span class="ol-scrollbar__cable"><span class="ol-scrollbar__elevator"><span>▲</span><span></span><span>▼</span></span></span>
+              <span class="ol-scrollbar__anchor"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.ol-scrollbar, __anchor, __cable (proportion indicator), __elevator (▲ · drag · ▼)</p>
+  </section>
+
+  <!-- 11. Range -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <aside class="ol-popup spec-w" aria-labelledby="rp">
+        <header class="ol-popup__hdr"><button class="ol-pin" type="button" aria-pressed="true" aria-label="Pushpin"><svg aria-hidden="true"><use href="#ol-pushpin"/></svg></button><h3 class="ol-popup__title" id="rp">Audio: Properties</h3></header>
+        <div class="ol-popup__body">
+          <div class="ol-field-row"><label class="ol-label" for="g1">Volume:</label><input class="ol-slider" id="g1" type="range" min="0" max="100" value="40" style="--ol-value: 40%;"></div>
+          <div class="ol-field-row"><label class="ol-label" for="g2">Balance:</label><input class="ol-slider" id="g2" type="range" min="0" max="100" value="50" style="--ol-value: 50%;" disabled></div>
+          <div class="ol-field-row">
+            <span class="ol-label">Disk Use:</span>
+            <div class="ol-gauge" role="meter" aria-label="Disk use" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+              <div class="ol-gauge__bar"><div class="ol-gauge__fill" style="width: 62%;"></div></div>
+              <div class="ol-gauge__ends"><span>0</span><span>100</span></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="spec-note">.ol-slider (style="--ol-value") · .ol-gauge, __bar, __fill, __ends</p>
+  </section>
+
+  <!-- 12. Dialog -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <dialog class="ol-notice ol-notice--static" open aria-labelledby="nm">
+        <div class="ol-notice__inner">
+          <p class="ol-notice__msg" id="nm">You have unsaved edits in notes.txt. Do you want to save them before quitting?</p>
+          <div class="ol-buttons">
+            <button class="ol-btn ol-btn--default" type="button">Save</button>
+            <button class="ol-btn" type="button">Discard</button>
+            <button class="ol-btn" type="button">Cancel</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.ol-notice (--static + [open] here), __inner (double border), __msg · .ol-buttons centred, default first · notices carry no icon</p>
+  </section>
+
+  <!-- 13. Toolbar -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <section class="ol-window spec-wide" aria-labelledby="tb">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <header class="ol-window__hdr"><button class="ol-window__wmenu" type="button" aria-label="Window menu">▾</button><h3 class="ol-window__title" id="tb">File Manager</h3><span></span></header>
+        <div class="ol-window__controls" role="toolbar" aria-label="Window commands">
+          <button class="ol-btn ol-btn--menu" type="button">File <span class="ol-btn__mark" aria-hidden="true">▾</span></button>
+          <button class="ol-btn ol-btn--menu" type="button">View <span class="ol-btn__mark" aria-hidden="true">▾</span></button>
+          <button class="ol-btn ol-btn--menu" type="button">Edit <span class="ol-btn__mark" aria-hidden="true">▾</span></button>
+          <button class="ol-btn ol-btn--default" type="button">Props…</button>
+          <span class="ol-abbrev"><select class="ol-abbrev__select" aria-label="Path"><option>/home/jane</option></select></span>
+        </div>
+        <div class="ol-window__body">The control area under the header is OPEN LOOK's command bar.</div>
+      </section>
+    </div>
+    <p class="spec-note">.ol-window__controls (control area) holding .ol-btn--menu, .ol-btn, .ol-abbrev</p>
+  </section>
+
+  <!-- 14. Icons -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="ol-icons">
+        <button class="ol-icon" type="button" aria-selected="true"><svg class="ol-icon__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="26" height="18"/><polyline points="3,7 16,17 29,7"/></svg><span class="ol-icon__label">Mail</span></button>
+        <button class="ol-icon" type="button"><svg class="ol-icon__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h9l3 3h14v15H3z"/></svg><span class="ol-icon__label">Files</span></button>
+        <button class="ol-icon" type="button"><svg class="ol-icon__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="26" height="20"/><polyline points="7,10 11,14 7,18"/><line x1="13" y1="18" x2="19" y2="18"/><line x1="10" y1="28" x2="22" y2="28"/></svg><span class="ol-icon__label">Shell</span></button>
+        <button class="ol-icon" type="button"><svg class="ol-icon__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 3h13l6 6v20H7z"/><polyline points="20,3 20,9 26,9"/><line x1="11" y1="15" x2="22" y2="15"/><line x1="11" y1="20" x2="22" y2="20"/></svg><span class="ol-icon__label">Text</span></button>
+        <button class="ol-icon" type="button"><svg class="ol-icon__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="12"/><polyline points="16,8 16,16 22,19"/></svg><span class="ol-icon__label">Clock</span></button>
+        <button class="ol-icon" type="button"><svg class="ol-icon__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="24" height="22"/><line x1="4" y1="12" x2="28" y2="12"/><line x1="10" y1="3" x2="10" y2="9"/><line x1="22" y1="3" x2="22" y2="9"/></svg><span class="ol-icon__label">Calendar</span></button>
+      </div>
+    </div>
+    <p class="spec-note">.ol-icons, .ol-icon[aria-selected="true"], __glyph (1-bit SVG), __label (inside the frame)</p>
+  </section>
+
+  <!-- 15. Patterns -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <section class="ol-window spec-w" aria-labelledby="p1">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <header class="ol-window__hdr"><span></span><h3 class="ol-window__title" id="p1">Studio: Hours</h3><span></span></header>
+        <div class="ol-window__body">
+          <dl class="ol-kv">
+            <div><dt>Studio Hours:</dt><dd>Mon–Thu 09:00–17:00</dd></div>
+            <div><dt>Turnaround:</dt><dd>2–3 Weeks</dd></div>
+            <div><dt>Friday:</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="ol-window spec-w" aria-labelledby="p2">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <header class="ol-window__hdr"><span></span><h3 class="ol-window__title" id="p2">Studio: Rates</h3><span></span></header>
+        <div class="ol-window__body">
+          <ul class="ol-pricelist">
+            <li><div class="ol-pricelist__head"><h4 class="ol-pricelist__name">Spot Illustration</h4><span class="ol-pricelist__price">€350</span></div><p class="ol-pricelist__desc">One black-and-white drawing for print or web.</p></li>
+            <li><div class="ol-pricelist__head"><h4 class="ol-pricelist__name">Explainer Diagram</h4><span class="ol-pricelist__price">€900</span></div><p class="ol-pricelist__desc">Full-page schematic with two revision rounds.</p></li>
+            <li><div class="ol-pricelist__head"><h4 class="ol-pricelist__name">Book Cover</h4><span class="ol-pricelist__price">€1,600</span></div><p class="ol-pricelist__desc">Cover and spine lettering, print-ready plates.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="ol-window spec-w" aria-labelledby="p3">
+        <span class="ol-window__corners" aria-hidden="true"></span>
+        <header class="ol-window__hdr"><span></span><h3 class="ol-window__title" id="p3">Studio: Contact</h3><span></span></header>
+        <div class="ol-window__body">
+          <address class="ol-address">Jane Doe Studio<br>Oudegracht 1, 3511 AA Utrecht<br><a href="tel:+31301234567">+31 30 123 4567</a><br><a href="mailto:hello@janedoe.example">hello@janedoe.example</a></address>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.ol-kv (div &gt; dt + dd), .ol-pricelist, __head, __name, __price (pill tag, body size), __desc, .ol-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

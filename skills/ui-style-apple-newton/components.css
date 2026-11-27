@@ -1,0 +1,1536 @@
+/* ==========================================================================
+   Apple Newton 2.0 (1996) — Component Stylesheet
+   Built strictly on tokens.css (--newton-*). Zero vh/dvh/svh units.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Page Canvas & Handheld Shell ---------- */
+body.newton {
+  margin: 0;
+  padding: 20px 12px 28px;
+  background: var(--newton-mat);
+  color: var(--newton-ink);
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-m);
+  line-height: var(--newton-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.newton a:not([class]) {
+  color: var(--newton-ink);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+body.newton a:not([class]):hover,
+body.newton a:not([class]):focus-visible {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+  text-decoration: none;
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 1px;
+}
+
+.newton-shell {
+  width: 100%;
+  max-width: var(--newton-screen-w);
+  margin: 0 auto;
+  background: var(--newton-bg);
+  border: var(--newton-border-std) solid var(--newton-ink);
+  border-radius: var(--newton-radius-btn);
+  overflow: visible;
+  position: relative;
+}
+
+.newton-screen {
+  background: var(--newton-bg);
+  color: var(--newton-ink);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.newton-main {
+  padding: var(--newton-pad-y) var(--newton-pad-x) 14px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--newton-gap-section);
+}
+
+/* ---------- Top Black Folder Tab Bar (Fig. 2-9, p. 2-10; 1.png, 2.png) ---------- */
+.newton-topbar {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 0 10px;
+  min-height: 30px;
+  position: relative;
+}
+
+.newton-topbar__clock {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding-bottom: 5px;
+  white-space: nowrap;
+}
+
+.newton-folder-tab {
+  appearance: none;
+  background: var(--newton-bg);
+  color: var(--newton-ink);
+  border: none;
+  border-radius: var(--newton-radius-tab) var(--newton-radius-tab) 0 0;
+  padding: 4px 12px 4px 10px;
+  margin-bottom: -1px;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.newton-folder-tab::before {
+  content: "◆";
+  font-size: 10px;
+  line-height: 1;
+}
+
+.newton-folder-tab[aria-expanded="true"],
+.newton-folder-tab:active {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+  box-shadow: inset 0 0 0 1px var(--newton-bg);
+}
+
+.newton-folder-tab:focus-visible {
+  outline: 2px solid var(--newton-bg);
+  outline-offset: -3px;
+}
+
+/* ---------- Index Tabs (Names style, 4.png, Fig. 2-9) ---------- */
+.newton-tabs {
+  display: flex;
+  align-items: stretch;
+  border-bottom: var(--newton-border-std) solid var(--newton-ink);
+  padding: 6px var(--newton-pad-x) 0;
+  gap: 2px;
+  background: var(--newton-bg);
+  overflow-x: auto;
+}
+
+.newton-tab {
+  appearance: none;
+  background: var(--newton-bg);
+  color: var(--newton-ink);
+  border: var(--newton-border-std) solid var(--newton-ink);
+  border-bottom: none;
+  border-radius: var(--newton-radius-tab) var(--newton-radius-tab) 0 0;
+  padding: 4px 10px 3px;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.newton-tab[aria-selected="true"],
+.newton-tab[aria-current="page"],
+.newton-tab:active {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+}
+
+.newton-tab:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Underlined View Title (Fig. 2-3, p. 2-4–2-5; 1.png) ---------- */
+.newton-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto 10px;
+  padding: 0 8px 4px;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-m);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  border-bottom: 1px solid var(--newton-ink);
+  box-shadow: 0 2px 0 var(--newton-bg), 0 5px 0 var(--newton-ink);
+}
+
+.newton-title-wrap {
+  text-align: center;
+}
+
+.newton-title__icon {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ---------- Hero / Site Header + Side Facts Pattern (c) ---------- */
+.newton-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: var(--newton-border-std) solid var(--newton-ink);
+}
+
+.newton-hero__main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.newton-hero__heading {
+  margin: 0;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-hero);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.newton-hero__sub {
+  margin: 0;
+  font-family: var(--newton-font-casual);
+  font-size: var(--newton-text-l);
+  line-height: 1.3;
+}
+
+.newton-hero__facts {
+  border: var(--newton-border-thin) solid var(--newton-ink);
+  border-radius: var(--newton-radius-btn);
+  padding: 7px 10px;
+  background: var(--newton-bg);
+}
+
+/* ---------- Notepad Separator Bar (Fig. 2-11, p. 2-12; 1.png, 2.png) ---------- */
+.newton-sep {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+.newton-sep__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.newton-sep__icon {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: var(--newton-border-std) solid var(--newton-ink);
+  border-radius: 3px;
+  background: var(--newton-bg);
+  color: var(--newton-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.newton-sep__icon:active {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+}
+
+.newton-sep__icon:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+.newton-sep__title {
+  margin: 0;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-m);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.newton-sep__rule {
+  flex: 1 1 16px;
+  height: 3px;
+  background: var(--newton-ink);
+  min-width: 12px;
+}
+
+.newton-sep__folder {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.newton-sep__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ---------- Dotted Notepad Prose & Ruled Writing Surface (2.png, p. 6-12) ---------- */
+.newton-note {
+  font-family: var(--newton-font-casual);
+  font-size: var(--newton-text-l);
+  line-height: var(--newton-line-casual);
+  padding: 0 2px;
+  background-image: var(--newton-pattern-dotline);
+  background-size: 5px var(--newton-line-casual);
+  background-position: 0 calc(var(--newton-line-casual) - 3px);
+}
+
+.newton-note p {
+  margin: 0;
+}
+
+.newton-sketch {
+  margin: 8px 0 4px;
+  border: var(--newton-border-thin) solid var(--newton-ink);
+  border-radius: 3px;
+  padding: 8px;
+  background: var(--newton-bg);
+}
+
+.newton-sketch__cap {
+  margin: 4px 0 0;
+  font-family: var(--newton-font-mono);
+  font-size: var(--newton-text-xs);
+  color: var(--newton-ink-muted);
+}
+
+/* ---------- Container Views: Matte Slip, Plain Panel, Routing Slip, Alert ---------- */
+/* 1. Matte-bordered Movable Slip (Fig. 2-4, 2-14, p. 2-6, 2-15) */
+.newton-slip {
+  position: relative;
+  border: var(--newton-border-thin) solid var(--newton-ink);
+  border-radius: var(--newton-radius-btn);
+  padding: var(--newton-border-matte);
+  background-color: var(--newton-bg);
+  background-image: var(--newton-pattern-matte);
+  background-size: 4px 4px;
+}
+
+.newton-slip__inner {
+  background: var(--newton-bg);
+  border: var(--newton-border-thin) solid var(--newton-ink);
+  border-radius: 2px;
+  padding: 10px 10px 8px;
+}
+
+/* Signature white semicircular drag handle notch at top center (Fig. 2-14) */
+.newton-slip__handle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 7px;
+  background: var(--newton-bg);
+  border: var(--newton-border-thin) solid var(--newton-ink);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  pointer-events: none;
+}
+
+.newton-slip__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--newton-gap-btn);
+  margin-top: 10px;
+}
+
+.newton-slip__footer--split {
+  justify-content: space-between;
+}
+
+/* 2. Plain-bordered Stationary Panel (Fig. 2-7, p. 2-8) */
+.newton-panel {
+  background: var(--newton-bg);
+  border: var(--newton-border-std) solid var(--newton-ink);
+  border-radius: var(--newton-radius-btn);
+  padding: 10px;
+}
+
+/* 3. Striped Airmail Routing Slip (Fig. 2-5, p. 2-7; Fig. 7-8, p. 7-13) */
+.newton-routing {
+  background: var(--newton-bg);
+}
+
+.newton-routing__env {
+  border: var(--newton-border-thin) solid var(--newton-ink);
+  padding: 7px;
+  background-image: var(--newton-pattern-airmail);
+  position: relative;
+}
+
+.newton-routing__env-inner {
+  background: var(--newton-bg);
+  border: var(--newton-border-thin) solid var(--newton-ink);
+  padding: 8px 10px;
+}
+
+.newton-routing__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.newton-routing__sender {
+  font-size: var(--newton-text-xs);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Postage stamp transport badge (p. 7-12, Fig. 7-8) */
+.newton-routing__stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+}
+
+.newton-routing__stamp-box {
+  width: 30px;
+  height: 26px;
+  border: 2px dotted var(--newton-ink);
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--newton-bg);
+}
+
+.newton-routing__recipient {
+  margin: 10px 0 4px;
+  text-align: center;
+}
+
+.newton-routing__recipient-val {
+  font-family: var(--newton-font-casual);
+  font-size: var(--newton-text-l);
+  font-weight: 700;
+}
+
+/* Only permitted shadow in Newton 2.0 HIG: separates envelope from lower panel (p. 2-8) */
+.newton-routing__seam {
+  height: 5px;
+  margin: 0 3px;
+  background-image: var(--newton-pattern-matte);
+  background-size: 4px 4px;
+  border-left: var(--newton-border-std) solid var(--newton-ink);
+  border-right: var(--newton-border-std) solid var(--newton-ink);
+}
+
+.newton-routing__panel {
+  margin: 0 3px;
+  background: var(--newton-bg);
+  border: var(--newton-border-std) solid var(--newton-ink);
+  border-top: none;
+  border-radius: 0 0 var(--newton-radius-btn) var(--newton-radius-btn);
+  padding: 10px;
+}
+
+/* 4. Wavy-bordered Alert Box (Fig. 2-6, p. 2-7; Fig. 2-16, 2-18) */
+.newton-alert {
+  background: var(--newton-bg);
+  border: 7px solid var(--newton-ink);
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M8 4 Q12 1 16 4 T24 4 T32 4 T40 4 Q44 4 44 8 Q47 12 44 16 T44 24 T44 32 T44 40 Q44 44 40 44 Q36 47 32 44 T24 44 T16 44 T8 44 Q4 44 4 40 Q1 36 4 32 T4 24 T4 16 T4 8 Q4 4 8 4 Z' fill='none' stroke='%23000000' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-image-slice: 14;
+  border-image-repeat: round;
+  padding: 10px 12px;
+}
+
+[data-theme="lcd"] .newton-alert {
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M8 4 Q12 1 16 4 T24 4 T32 4 T40 4 Q44 4 44 8 Q47 12 44 16 T44 24 T44 32 T44 40 Q44 44 40 44 Q36 47 32 44 T24 44 T16 44 T8 44 Q4 44 4 40 Q1 36 4 32 T4 24 T4 16 T4 8 Q4 4 8 4 Z' fill='none' stroke='%23111711' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.newton-alert__hdr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: var(--newton-text-s);
+  margin-bottom: 6px;
+}
+
+.newton-alert__info {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--newton-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: normal;
+  flex-shrink: 0;
+}
+
+.newton-alert__body {
+  margin: 0 0 10px;
+  font-size: var(--newton-text-s);
+  font-weight: 600;
+}
+
+.newton-alert__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--newton-gap-btn);
+}
+
+/* Native <dialog> wrapper for floating Newton slips & alerts */
+dialog.newton-dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: min(360px, calc(100% - 24px));
+  max-width: 360px;
+  color: var(--newton-ink);
+  overflow: visible;
+}
+
+dialog.newton-dialog::backdrop {
+  background-color: transparent;
+  background-image: radial-gradient(var(--newton-ink) 0.75px, transparent 0.75px);
+  background-size: 4px 4px;
+  opacity: 0.28;
+}
+
+/* ---------- Buttons & Close Boxes (Ch. 3, pp. 3-2–3-16) ---------- */
+.newton-btnrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--newton-gap-btn);
+}
+
+.newton-btnrow--start {
+  justify-content: flex-start;
+}
+
+.newton-btn {
+  appearance: none;
+  background: var(--newton-bg);
+  color: var(--newton-ink);
+  border: var(--newton-border-std) solid var(--newton-ink);
+  border-radius: var(--newton-radius-btn);
+  min-height: var(--newton-btn-h);
+  padding: 3px 9px;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.newton-btn--picker::before {
+  content: "◆";
+  font-size: 9px;
+  line-height: 1;
+}
+
+.newton-btn--icon {
+  min-width: var(--newton-btn-h);
+  padding: 3px 6px;
+}
+
+/* Default/primary take-action emphasis: crisp double outline (still 1-bit) */
+.newton-btn--primary {
+  box-shadow: inset 0 0 0 1px var(--newton-ink);
+}
+
+.newton-btn:hover {
+  background: var(--newton-bg);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+.newton-btn:active,
+.newton-btn[aria-expanded="true"],
+.newton-btn[aria-pressed="true"] {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+  text-decoration: none;
+}
+
+.newton-btn:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+.newton-btn:disabled {
+  color: var(--newton-rule-light);
+  border-color: var(--newton-rule-light);
+  border-style: dotted;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Regular Close Box (no adjacent buttons, p. 3-15) & Large Close Box (p. 3-15) */
+.newton-close {
+  appearance: none;
+  width: var(--newton-close-sm);
+  height: var(--newton-close-sm);
+  padding: 0;
+  background: var(--newton-bg);
+  color: var(--newton-ink);
+  border: var(--newton-border-std) solid var(--newton-ink);
+  border-radius: 3px;
+  font-family: var(--newton-font-system);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.newton-close--lg {
+  width: var(--newton-close-lg);
+  height: var(--newton-close-lg);
+  border-radius: var(--newton-radius-btn);
+  font-size: 16px;
+}
+
+.newton-close:active {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+}
+
+.newton-close:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Pickers & Diamond Picker Labels (Ch. 4, pp. 4-2–4-9) ---------- */
+.newton-picker-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.newton-plabel {
+  appearance: none;
+  background: transparent;
+  color: var(--newton-ink);
+  border: none;
+  border-radius: 3px;
+  padding: 2px 6px 2px 4px;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.newton-plabel::before {
+  content: "◆";
+  font-size: 9px;
+  line-height: 1;
+}
+
+.newton-plabel[aria-expanded="true"],
+.newton-plabel:active {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+}
+
+.newton-plabel:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 1px;
+}
+
+.newton-picker {
+  position: absolute;
+  z-index: 40;
+  min-width: 156px;
+  background: var(--newton-bg);
+  border: var(--newton-border-std) solid var(--newton-ink);
+  border-radius: var(--newton-radius-btn);
+  padding: 3px 0;
+  list-style: none;
+  margin: 0;
+}
+
+.newton-picker[hidden] {
+  display: none;
+}
+
+.newton-picker--down {
+  top: calc(100% + 2px);
+  right: 0;
+}
+
+.newton-picker--down-left {
+  top: calc(100% + 2px);
+  left: 0;
+}
+
+.newton-picker--up {
+  bottom: calc(100% + 4px);
+  left: 0;
+}
+
+.newton-picker--up-right {
+  bottom: calc(100% + 4px);
+  right: 0;
+}
+
+.newton-picker__item {
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  color: var(--newton-ink);
+  border: none;
+  padding: 5px 10px 5px 8px;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.newton-picker__item:hover,
+.newton-picker__item:focus-visible,
+.newton-picker__item:active {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+  outline: none;
+}
+
+.newton-picker__check {
+  width: 12px;
+  display: inline-block;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* General picker grouping: dotted line (p. 4-7) */
+.newton-picker__sep {
+  border: none;
+  border-top: 1px dotted var(--newton-ink);
+  margin: 3px 6px;
+}
+
+/* Solid line reserved for storage locations (p. 4-7) */
+.newton-picker__sep--solid {
+  border-top-style: solid;
+}
+
+/* ---------- Dotted-Baseline Form Fields, Validation & Option Groups ---------- */
+.newton-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.newton-legend {
+  margin: 0;
+  font-size: var(--newton-text-xs);
+  color: var(--newton-ink-muted);
+}
+
+.newton-required {
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.newton-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.newton-field--inline {
+  display: grid;
+  grid-template-columns: minmax(96px, 118px) 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 3px;
+}
+
+.newton-field__label {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--newton-ink);
+}
+
+.newton-input,
+.newton-select,
+.newton-textarea,
+input[type="date"].newton-input,
+input[type="time"].newton-input,
+input[type="datetime-local"].newton-input {
+  width: 100%;
+  background: transparent;
+  color: var(--newton-ink);
+  border: none;
+  border-bottom: 1.5px dotted var(--newton-ink);
+  border-radius: 0;
+  padding: 3px 2px 2px;
+  font-family: var(--newton-font-casual);
+  font-size: var(--newton-text-l);
+  line-height: 1.35;
+  min-height: 30px;
+}
+
+.newton-select {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.newton-textarea {
+  line-height: var(--newton-line-casual);
+  min-height: calc(var(--newton-line-casual) * 3);
+  resize: vertical;
+  border-bottom: none;
+  background-image: var(--newton-pattern-dotline);
+  background-size: 5px var(--newton-line-casual);
+  background-position: 0 calc(var(--newton-line-casual) - 3px);
+  padding: 0 2px;
+}
+
+.newton-input:focus-visible,
+.newton-select:focus-visible,
+.newton-textarea:focus-visible {
+  outline: none;
+  border-bottom: 2px solid var(--newton-ink);
+  box-shadow: 0 2px 0 -1px var(--newton-ink);
+}
+
+.newton-textarea:focus-visible {
+  outline: 1.5px solid var(--newton-ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.newton-input[aria-invalid="true"],
+.newton-select[aria-invalid="true"],
+.newton-textarea[aria-invalid="true"] {
+  border-bottom: 2px solid var(--newton-ink);
+  background-color: var(--newton-error-bg);
+}
+
+.newton-input:disabled,
+.newton-select:disabled,
+.newton-textarea:disabled {
+  color: var(--newton-rule-light);
+  border-bottom-color: var(--newton-rule-light);
+  cursor: not-allowed;
+}
+
+/* Inline validation error in 1-bit Newton idiom (e) */
+.newton-field__error {
+  grid-column: 1 / -1;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-xs);
+  font-weight: 700;
+  color: var(--newton-error-ink);
+  border-left: 3px solid var(--newton-ink);
+  padding: 2px 0 2px 7px;
+  margin-top: 2px;
+}
+
+.newton-field__error[hidden] {
+  display: none;
+}
+
+/* ---------- Dotted Checkboxes & Dotted-to-Solid Radio Buttons (pp. 3-16–3-19) ---------- */
+.newton-option-group {
+  border: none;
+  margin: 0 0 var(--newton-gap-option-group);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.newton-option-group:last-child {
+  margin-bottom: 0;
+}
+
+.newton-option-group__legend {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 5px;
+}
+
+.newton-option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.newton-check,
+.newton-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  min-height: 24px;
+}
+
+/* Dotted box checkbox (p. 3-18, Fig. 3-18) */
+.newton-check__input {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1.5px dotted var(--newton-ink);
+  background: var(--newton-bg);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.newton-check__input:checked::after {
+  content: "✓";
+  position: absolute;
+  top: -5px;
+  left: 1px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--newton-ink);
+}
+
+.newton-check__input:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+/* Dotted circle → solid black circle radio button (p. 3-17, 4.png) */
+.newton-radio__input {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1.5px dotted var(--newton-ink);
+  border-radius: 50%;
+  background: var(--newton-bg);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.newton-radio__input:checked {
+  background: var(--newton-ink);
+  border-style: solid;
+}
+
+.newton-radio__input:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Diamond-Knob Slider (Fig. 3-20, p. 3-20; 5.png) ---------- */
+.newton-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.newton-slider {
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  margin: 2px 0;
+}
+
+.newton-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--newton-ink) 0%,
+    var(--newton-ink) var(--newton-slider-pct, 40%),
+    transparent var(--newton-slider-pct, 40%),
+    transparent 100%
+  ),
+  repeating-linear-gradient(
+    to right,
+    var(--newton-ink) 0 2px,
+    transparent 2px 5px
+  );
+  background-size: 100% 6px, 100% 2px;
+  background-position: left center, left center;
+  background-repeat: no-repeat;
+}
+
+.newton-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -3.5px;
+  background: var(--newton-bg);
+  border: 2px solid var(--newton-ink);
+  transform: rotate(45deg);
+}
+
+.newton-slider::-moz-range-track {
+  height: 4px;
+  border-top: 2px dotted var(--newton-ink);
+  background: transparent;
+}
+
+.newton-slider::-moz-range-progress {
+  height: 6px;
+  background: var(--newton-ink);
+}
+
+.newton-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--newton-bg);
+  border: 2px solid var(--newton-ink);
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.newton-slider:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+.newton-slider__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--newton-text-xs);
+  font-weight: 700;
+}
+
+/* ---------- Barber-Pole Progress Bar (7.png, p. 2-22) ---------- */
+.newton-progress {
+  width: 100%;
+  height: 14px;
+  border: 1.5px dotted var(--newton-ink);
+  background-image: var(--newton-pattern-progress);
+  background-size: 13px 13px;
+}
+
+/* ---------- Content Pattern (a): Key-Value Rows ---------- */
+.newton-kv {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.newton-kv__row {
+  display: grid;
+  grid-template-columns: minmax(96px, 118px) 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--newton-rule-light);
+}
+
+.newton-kv__row:last-child {
+  border-bottom: none;
+}
+
+.newton-kv__key {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  margin: 0;
+}
+
+.newton-kv__val {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  margin: 0;
+}
+
+/* ---------- Content Pattern (b): Price List (Body-Size Prices) ---------- */
+.newton-prices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.newton-prices__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--newton-ink);
+}
+
+.newton-prices__row:last-child {
+  border-bottom: none;
+}
+
+.newton-prices__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.newton-prices__name {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-m);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.newton-prices__desc {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  color: var(--newton-ink-muted);
+  line-height: 1.35;
+}
+
+/* Price MUST stay at body size, never caption size */
+.newton-prices__amount {
+  font-family: var(--newton-font-mono);
+  font-size: var(--newton-text-m);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- Overview List View (Fig. 2-37, p. 2-45) & Tables ---------- */
+.newton-overview {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--newton-ink);
+  border-bottom: 1px solid var(--newton-ink);
+}
+
+.newton-overview__row {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  border-bottom: 1px dotted var(--newton-rule-light);
+}
+
+.newton-overview__row:last-child {
+  border-bottom: none;
+}
+
+.newton-overview__checkcol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--newton-rule-light);
+  padding: 6px 0;
+}
+
+.newton-overview__item {
+  appearance: none;
+  background: transparent;
+  color: var(--newton-ink);
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.newton-overview__item:hover,
+.newton-overview__item:focus-visible,
+.newton-overview__item[aria-current="true"] {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+  outline: none;
+}
+
+.newton-overview__title {
+  font-family: var(--newton-font-system);
+  font-size: var(--newton-text-s);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.newton-overview__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--newton-text-xs);
+  opacity: 0.85;
+}
+
+.newton-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--newton-text-s);
+}
+
+.newton-table th,
+.newton-table td {
+  text-align: left;
+  padding: 5px 6px;
+  border-bottom: 1px dotted var(--newton-ink);
+}
+
+.newton-table th {
+  font-weight: 700;
+  border-bottom: var(--newton-border-std) solid var(--newton-ink);
+}
+
+/* ---------- Scrollable Region Styling ---------- */
+.newton-scroll {
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--newton-ink) var(--newton-bg);
+}
+
+.newton-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.newton-scroll::-webkit-scrollbar-track {
+  background: var(--newton-bg);
+  border-left: 1px dotted var(--newton-ink);
+}
+
+.newton-scroll::-webkit-scrollbar-thumb {
+  background: var(--newton-ink);
+  border: 2px solid var(--newton-bg);
+}
+
+/* ---------- Content Pattern (d): Address / Contact Block & Footer ---------- */
+.newton-address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--newton-text-s);
+}
+
+.newton-address__name {
+  font-weight: 700;
+  font-size: var(--newton-text-m);
+}
+
+.newton-address__link {
+  color: var(--newton-ink);
+  font-family: var(--newton-font-mono);
+  font-size: var(--newton-text-s);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  align-self: flex-start;
+}
+
+.newton-address__link:hover,
+.newton-address__link:focus-visible {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+  text-decoration: none;
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 1px;
+}
+
+.newton-footer {
+  border-top: 1px dotted var(--newton-ink);
+  padding-top: 8px;
+  font-size: var(--newton-text-xs);
+  color: var(--newton-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* ---------- Bottom Newton Status Bar (Fig. 2-10, p. 2-11; 2.png, 4.png, 5.png) ---------- */
+.newton-statusbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: var(--newton-bg);
+  padding: 6px var(--newton-gap-edge) 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--newton-gap-btn);
+}
+
+/* Iconic 2px horizontal line running behind the status bar buttons (p. 2-11) */
+.newton-statusbar::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: var(--newton-border-std);
+  background: var(--newton-ink);
+  z-index: 0;
+}
+
+.newton-statusbar__group {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--newton-gap-btn);
+}
+
+/* ---------- Hardware Silkscreen Navigation Bar (Fig. 2-38, p. 2-46) ---------- */
+.newton-hwbar {
+  background: var(--newton-bg);
+  border-top: 1px solid var(--newton-ink);
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 0 0 3px 3px;
+}
+
+.newton-hwbar__btn {
+  appearance: none;
+  background: var(--newton-bg);
+  color: var(--newton-ink);
+  border: 1.5px solid var(--newton-ink);
+  border-radius: 4px;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 8px;
+  font-family: var(--newton-font-system);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.newton-hwbar__btn:active {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+}
+
+.newton-hwbar__btn:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+/* Round black Overview button between Universal Scroll Arrows (p. 2-46) */
+.newton-hwbar__overview {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: var(--newton-border-std) solid var(--newton-ink);
+  background: var(--newton-ink);
+  color: var(--newton-bg);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.newton-hwbar__overview[aria-pressed="true"] {
+  background: var(--newton-bg);
+  color: var(--newton-ink);
+  box-shadow: inset 0 0 0 3px var(--newton-ink);
+}
+
+.newton-hwbar__overview:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 2px;
+}
+
+.newton-hwbar__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--newton-ink-muted);
+}
+
+/* ---------- Utility: Screen-Reader Only ---------- */
+.newton-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Unavailable controls: dotted grey, still visible [A] ---------- */
+.newton-check__input:disabled,
+.newton-radio__input:disabled {
+  border-color: var(--newton-rule-light);
+  cursor: not-allowed;
+}
+.newton-radio__input:disabled:checked { background: var(--newton-rule-light); }
+.newton-check__input:disabled:checked::after { color: var(--newton-rule-light); }
+.newton-check:has(:disabled),
+.newton-radio:has(:disabled) {
+  color: var(--newton-rule-light);
+  cursor: not-allowed;
+}
+.newton-picker__item:disabled {
+  color: var(--newton-rule-light);
+  cursor: default;
+}
+.newton-picker__item:disabled:hover {
+  background: transparent;
+  color: var(--newton-rule-light);
+}
+
+/* ---------- Extras Drawer icon grid (Newton 2.0 Extras; 1-bit icon over label) [O] ---------- */
+.newton-extras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 10px 6px;
+}
+.newton-extras__item {
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 2px;
+  color: var(--newton-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  font-family: var(--newton-font-system);
+}
+.newton-extras__icon {
+  width: 32px;
+  height: 32px;
+  display: block;
+  shape-rendering: crispEdges;
+}
+.newton-extras__label {
+  padding: 0 3px;
+  font-size: var(--newton-text-xs);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+.newton-extras__item[aria-selected="true"] .newton-extras__label {
+  background: var(--newton-invert-bg);
+  color: var(--newton-invert-ink);
+}
+.newton-extras__item:focus-visible {
+  outline: 2px solid var(--newton-focus);
+  outline-offset: 1px;
+}
+
+/* ---------- Responsive (Handheld full-bleed on phones, centered on desktop) ---------- */
+@media (min-width: 720px) {
+  .newton-hero--split {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 480px) {
+  body.newton {
+    padding: 0;
+    background: var(--newton-bg);
+  }
+
+  .newton-shell {
+    max-width: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  .newton-field--inline {
+    grid-template-columns: 1fr;
+  }
+
+  .newton-kv__row {
+    grid-template-columns: 104px 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

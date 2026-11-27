@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Sailmakers, Turku (Nokia 9110 Communicator style demo)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page-only layout helpers (unprefixed). All widgets come from components.css. */
+  .page { padding: 28px 16px 24px; }
+  .intro { max-width: 760px; margin: 0 auto 16px; font-size: 16px; line-height: 20px; color: #222; }
+  .intro strong { font-weight: 700; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .mt { margin-top: 8px; }
+  .dayhead { font-weight: 700; border-bottom: 1px solid #000; margin: 0 0 2px; font-size: 18px; }
+  .callnum { font-weight: 700; font-size: 20px; margin: 4px 0; }
+  .muted { font-weight: 300; color: #555; }
+  @media (max-width: 820px) { .page { padding: 0; } .intro { padding: 10px 12px 0; } .two { grid-template-columns: 1fr; } .nk-footer { margin: 12px 12px 90px; } }
+</style>
+</head>
+<body class="nk">
+<a class="nk-skip" href="#app">Skip to screen</a>
+
+<!-- Inline bitmap-style icons: grey fills, black outlines, offset grey shadow. Original drawings. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-desk" viewBox="0 0 64 50"><path d="M14 44h40l-4 4H18z" fill="#808080"/><path d="M33 4v34" stroke="#000" stroke-width="2"/><path d="M31 6 10 38h21z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M35 10l17 28H35z" fill="#b2b2b2" stroke="#000" stroke-width="2"/><path d="M16 30h15M20 23h11" stroke="#555"/><path d="M8 40h48l-6 6H14z" fill="#555" stroke="#000" stroke-width="2"/><path d="M4 48h56" stroke="#808080" stroke-width="2"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 64 50"><ellipse cx="34" cy="44" rx="24" ry="4" fill="#808080"/><path d="M12 22c0-10 40-10 40 0v4H42v-5H22v5H12z" fill="#b2b2b2" stroke="#000" stroke-width="2"/><path d="M18 28h28l6 14H12z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="32" cy="35" r="5" fill="#b2b2b2" stroke="#000" stroke-width="2"/></symbol>
+    <symbol id="i-contacts" viewBox="0 0 64 50"><path d="M8 18l22 6v22L8 40z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M30 24l22-6v22l-22 6z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M12 25l14 4M12 30l14 4M12 35l14 4M34 29l14-4M34 34l14-4" stroke="#555"/><rect x="32" y="4" width="26" height="18" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="39" cy="11" r="3" fill="#808080"/><path d="M35 19c0-4 8-4 8 0M46 9h9M46 13h9M46 17h6" stroke="#000"/><path d="M60 6v18H34" stroke="#808080" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 64 50"><rect x="18" y="6" width="32" height="40" fill="#808080"/><rect x="14" y="3" width="32" height="40" fill="#fff" stroke="#000" stroke-width="2"/><path d="M19 12h22M19 18h22M19 24h22M19 30h14" stroke="#555"/><path d="M38 40 54 18l4 3-16 22-5 2z" fill="#b2b2b2" stroke="#000" stroke-width="2"/></symbol>
+    <symbol id="i-sms" viewBox="0 0 64 50"><path d="M12 14h44v30H12z" fill="#808080"/><path d="M6 8h46v32H6z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M6 8l23 18L52 8" fill="none" stroke="#000" stroke-width="2"/><rect x="40" y="12" width="8" height="9" fill="#b2b2b2" stroke="#000"/><path d="M10 34h14M10 30h10" stroke="#555"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 64 50"><path d="M12 12h44v34H12z" fill="#808080"/><path d="M6 8h46v34H6z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M6 8h46v8H6z" fill="#555"/><path d="M12 4v8M20 4v8M28 4v8M36 4v8M44 4v8" stroke="#000" stroke-width="2"/><path d="M10 22h38M10 28h38M10 34h38M17 18v22M25 18v22M33 18v22M41 18v22" stroke="#808080"/><rect x="33" y="28" width="8" height="6" fill="#000"/></symbol>
+    <symbol id="i-sys" viewBox="0 0 64 50"><circle cx="36" cy="28" r="15" fill="#808080"/><path d="M30 8h8l1 5 5 2 4-3 6 6-3 4 2 5 5 1v8l-5 1-2 5 3 4-6 6-4-3-5 2-1 5h-8l-1-5-5-2-4 3-6-6 3-4-2-5-5-1v-8l5-1 2-5-3-4 6-6 4 3 5-2z" transform="translate(-2 -6) scale(.92)" fill="#b2b2b2" stroke="#000" stroke-width="2"/><circle cx="31.5" cy="21" r="6" fill="#fff" stroke="#000" stroke-width="2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 25 18"><path d="M3 4h7l2 2h10v10H3z" fill="#b2b2b2" stroke="#000"/><path d="M3 8h19" stroke="#fff"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 25 18"><path d="M7 1h9l4 4v12H7z" fill="#fff" stroke="#000"/><path d="M9 7h8M9 10h8M9 13h6" stroke="#555"/></symbol>
+    <symbol id="i-outbox" viewBox="0 0 25 18"><path d="M4 10v6h17v-6" fill="none" stroke="#000" stroke-width="1.5"/><path d="M12.5 13V2M8 6l4.5-4.5L17 6" fill="none" stroke="#000" stroke-width="1.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 32 20"><rect x="2" y="1" width="16" height="18" fill="#b2b2b2" stroke="#000"/><path d="M10 4v9" stroke="#000" stroke-width="3"/><rect x="8.5" y="15" width="3" height="2.5" fill="#000"/></symbol>
+    <symbol id="i-confirm" viewBox="0 0 32 20"><rect x="2" y="1" width="16" height="18" fill="#b2b2b2" stroke="#000"/><path d="M6.5 6.5a3.5 3.5 0 1 1 5 3c-1.5.8-1.5 1.5-1.5 3.5" fill="none" stroke="#000" stroke-width="2.2"/><rect x="8.5" y="15" width="3" height="2.5" fill="#000"/></symbol>
+    <symbol id="i-search" viewBox="0 0 31 23"><circle cx="11" cy="9" r="7" fill="#fff" stroke="#000" stroke-width="2"/><path d="M9 5a4 4 0 0 0-3 3" stroke="#b2b2b2" stroke-width="2" fill="none"/><path d="M16 13l11 7" stroke="#000" stroke-width="4"/><path d="M16 13l11 7" stroke="#b2b2b2" stroke-width="1.5"/></symbol>
+    <symbol id="i-field" viewBox="0 0 30 16"><path d="M4 3l4 5 4-5M8 8v7" fill="none" stroke="#000" stroke-width="1.5"/><path d="M19 15h7V1h-3z" fill="#000"/></symbol>
+    <symbol id="i-batt" viewBox="0 0 30 16"><rect x="5" y="3.5" width="6" height="11" fill="#fff" stroke="#000"/><rect x="6.5" y="1.5" width="3" height="2" fill="#000"/><path d="M19 15h7V1h-3z" fill="#000"/></symbol>
+    <symbol id="i-gear-sm" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 2"/><circle cx="9" cy="9" r="2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <p class="intro"><strong>Saltmarsh Sailmakers</strong> runs on the communicator. Use the keys beside the screen: the four keys on the right fire the commands written next to them, <strong>Menu</strong> opens the menu, <strong>Zoom</strong> enlarges the view, and the application keys below switch between Desk, Telephone, Contacts, Notes, SMS, Calendar and System.</p>
+
+  <div class="nk-device">
+    <!-- Left of the display: Menu and Zoom keys (physical) -->
+    <div class="nk-device__keys nk-device__keys--left">
+      <div><button class="nk-key nk-key--round" type="button" data-hw="menu" aria-label="Menu key" title="Menu (M)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h12M3 9h12M3 14h12" stroke="#111" stroke-width="2"/></svg></button><div class="nk-device__label">Menu</div></div>
+      <div><button class="nk-key nk-key--round" type="button" data-hw="zoom" aria-label="Zoom key" title="Zoom (Z)"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="#111" stroke-width="2"/><path d="M9 6v6M6 9h6" stroke="#111" stroke-width="2"/></svg></button><div class="nk-device__label">Zoom</div></div>
+    </div>
+
+    <div class="nk-device__bezel">
+      <div class="nk-screen" id="screen">
+        <!-- Pane 1: Indicator area -->
+        <div class="nk-indicator" aria-label="Indicators">
+          <div class="nk-indicator__app">
+            <svg class="nk-indicator__icon nk-icon" aria-hidden="true"><use id="appIcon" href="#i-desk"/></svg>
+            <span class="nk-indicator__name" id="appName">Desk</span>
+          </div>
+          <button class="nk-key nk-indicator__menu" type="button" data-hw="menu" aria-label="Open menu">Menu</button>
+          <div class="nk-indicator__slots">
+            <span class="nk-indicator__slot nk-indicator__slot--profile" id="profileSlot">General</span>
+            <span class="nk-indicator__slot" id="clock" aria-label="Time">12:00</span>
+            <span class="nk-indicator__slot nk-indicator__slot--half" aria-label="Field strength"><svg aria-hidden="true"><use href="#i-field"/></svg></span>
+            <span class="nk-indicator__slot nk-indicator__slot--half" aria-label="Battery"><svg aria-hidden="true"><use href="#i-batt"/></svg></span>
+          </div>
+        </div>
+
+        <!-- Pane 2: Application area -->
+        <main class="nk-app" id="app" tabindex="-1">
+          <div class="nk-frame">
+
+            <!-- DESK: hero. Title line = the one visible h1 -->
+            <section class="nk-view" data-view="desk" aria-labelledby="t-desk">
+              <h1 class="nk-title" id="t-desk">Saltmarsh Sailmakers</h1>
+              <div class="nk-hero">
+                <div class="nk-pane nk-pane--active">
+                  <div class="nk-scroll">
+                    <p class="nk-hero__big">Torn sails mended on the Aura river.</p>
+                    <p class="nk-hero__lede">A small loft in Turku. We patch, restitch and recut cruising and racing sails, and store them dry over winter.</p>
+                    <ul class="nk-list" role="listbox" aria-label="Desk" id="deskList">
+                      <li class="nk-list__item" role="option" tabindex="0" aria-selected="true" data-go="notes"><svg class="nk-list__icon" aria-hidden="true"><use href="#i-folder"/></svg><span>Price list</span></li>
+                      <li class="nk-list__item" role="option" tabindex="-1" data-go="sms"><svg class="nk-list__icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Write repair request</span></li>
+                      <li class="nk-list__item" role="option" tabindex="-1" data-go="calendar"><svg class="nk-list__icon" aria-hidden="true"><use href="#i-folder"/></svg><span>Loft calendar</span></li>
+                      <li class="nk-list__item" role="option" tabindex="-1" data-go="contacts"><svg class="nk-list__icon" aria-hidden="true"><use href="#i-folder"/></svg><span>Find the loft</span></li>
+                      <li class="nk-list__item" role="option" tabindex="-1" data-go="tel"><svg class="nk-list__icon" aria-hidden="true"><use href="#i-outbox"/></svg><span>Call a sailmaker</span></li>
+                    </ul>
+                  </div>
+                </div>
+                <aside class="nk-pane nk-hero__facts" aria-labelledby="t-hours">
+                  <h2 class="nk-pane__title" id="t-hours">Opening hours</h2>
+                  <div class="nk-scroll">
+                    <dl class="nk-settings">
+                      <dt>Mon–Fri</dt><dd>08:00–17:00</dd>
+                      <dt>Saturday</dt><dd>10:00–14:00</dd>
+                      <dt>Sunday</dt><dd class="is-dim">Closed</dd>
+                      <dt>Today</dt><dd id="todayState">Open</dd>
+                      <dt>Turnaround</dt><dd>5 work days</dd>
+                    </dl>
+                  </div>
+                </aside>
+              </div>
+            </section>
+
+            <!-- TELEPHONE: name list with search box + detail pane -->
+            <section class="nk-view" data-view="tel" aria-labelledby="t-tel" hidden>
+              <h1 class="nk-title" id="t-tel">Telephone directory</h1>
+              <div class="nk-split">
+                <div class="nk-pane nk-pane--active">
+                  <div class="nk-scroll">
+                    <ul class="nk-list" role="listbox" aria-label="Sailmakers" id="telList">
+                      <li class="nk-list__item" role="option" tabindex="0" aria-selected="true" data-name="Aino Laaksonen" data-role="Sail repairs, racing sails" data-tel="+358 2 4471 0091"><span>Aino Laaksonen</span></li>
+                      <li class="nk-list__item" role="option" tabindex="-1" data-name="Juho Virtanen" data-role="Winter storage, washing" data-tel="+358 2 4471 0094"><span>Juho Virtanen</span></li>
+                      <li class="nk-list__item" role="option" tabindex="-1" data-name="Liisa Heikkilä" data-role="Canvas, covers, dodgers" data-tel="+358 2 4471 0093"><span>Liisa Heikkilä</span></li>
+                      <li class="nk-list__item" role="option" tabindex="-1" data-name="Mikko Saarinen" data-role="Recuts, UV strips" data-tel="+358 2 4471 0092"><span>Mikko Saarinen</span></li>
+                      <li class="nk-list__item" role="option" tabindex="-1" data-name="Loft office" data-role="Bookings and invoices" data-tel="+358 2 4471 0090"><span>Loft office</span></li>
+                    </ul>
+                    <p class="nk-list__empty" id="telEmpty" hidden>No matches</p>
+                  </div>
+                  <div class="nk-inputbox mt">
+                    <label class="nk-sr" for="telSearch">Search names</label>
+                    <input class="nk-input" id="telSearch" type="search" autocomplete="off">
+                    <span class="nk-inputbox__icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
+                  </div>
+                </div>
+                <div class="nk-pane" aria-live="polite">
+                  <p class="nk-pane__title" id="telName">Aino Laaksonen</p>
+                  <p class="muted" id="telRole" style="margin:0">Sail repairs, racing sails</p>
+                  <p class="callnum"><a id="telLink" href="tel:+358244710091">+358 2 4471 0091</a></p>
+                  <p style="margin:0" class="muted">Calls answered 08–17 on weekdays.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- CONTACTS: contact card with dotted leaders = address block -->
+            <section class="nk-view" data-view="contacts" aria-labelledby="t-contacts" hidden>
+              <h1 class="nk-title" id="t-contacts">Contact card</h1>
+              <div class="nk-scroll">
+                <address class="nk-card">
+                  <span class="nk-card__key">Name:</span><span class="nk-card__val"><b>Saltmarsh Sailmakers</b></span>
+                  <span class="nk-card__key">Address:</span><span class="nk-card__val">Linnankatu 41, boathouse 3</span>
+                  <span class="nk-card__key"></span><span class="nk-card__val">20100 Turku, Finland</span>
+                  <span class="nk-card__key is-selected">Tel(Work):</span><span class="nk-card__val"><a href="tel:+358244710090">+358 2 4471 0090</a></span>
+                  <span class="nk-card__key">Tel(GSM):</span><span class="nk-card__val"><a href="tel:+358401234567">+358 40 123 4567</a></span>
+                  <span class="nk-card__key">Fax:</span><span class="nk-card__val">+358 2 4471 0099</span>
+                  <span class="nk-card__key">Mail:</span><span class="nk-card__val"><a href="mailto:loft@saltmarsh-sailmakers.example">loft@saltmarsh-sailmakers.example</a></span>
+                  <span class="nk-card__key">Getting here:</span><span class="nk-card__val">Riverside, 600 m downstream of the cathedral. Dinghy pontoon at the door.</span>
+                </address>
+              </div>
+            </section>
+
+            <!-- NOTES: price list document -->
+            <section class="nk-view" data-view="notes" aria-labelledby="t-notes" hidden>
+              <h1 class="nk-title" id="t-notes"><span class="nk-title__path">Own texts\</span>Price list 2026</h1>
+              <div class="nk-scroll">
+                <ul class="nk-prices">
+                  <li class="nk-prices__row"><span class="nk-prices__item">Patch, small tear</span><span class="nk-prices__desc">Up to 10 cm, sticky-back or sewn</span><span class="nk-prices__price">€ 35</span></li>
+                  <li class="nk-prices__row"><span class="nk-prices__item">Restitch seam</span><span class="nk-prices__desc">Per metre, triple-zigzag, UV thread</span><span class="nk-prices__price">€ 18 / m</span></li>
+                  <li class="nk-prices__row"><span class="nk-prices__item">New UV strip</span><span class="nk-prices__desc">Headsail leech and foot, Sunbrella</span><span class="nk-prices__price">€ 22 / m</span></li>
+                  <li class="nk-prices__row"><span class="nk-prices__item">Batten pocket</span><span class="nk-prices__desc">Rebuild with new end cap</span><span class="nk-prices__price">€ 45</span></li>
+                  <li class="nk-prices__row"><span class="nk-prices__item">Wash and check</span><span class="nk-prices__desc">Fresh-water rinse, dry, written report</span><span class="nk-prices__price">€ 60</span></li>
+                  <li class="nk-prices__row"><span class="nk-prices__item">Winter storage</span><span class="nk-prices__desc">October to May, dry loft, per sail</span><span class="nk-prices__price">€ 40</span></li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- SMS: repair request form -->
+            <section class="nk-view" data-view="sms" aria-labelledby="t-sms" hidden>
+              <h1 class="nk-title" id="t-sms">Repair request</h1>
+              <div class="nk-scroll">
+                <form id="reqForm" novalidate>
+                  <p class="nk-legend-line">Fields marked <span aria-hidden="true">*</span><span class="nk-sr">with an asterisk</span> are required.</p>
+                  <div class="two">
+                    <div class="nk-field">
+                      <label class="nk-label" for="f-name">Name<span class="nk-req" aria-hidden="true">*</span></label>
+                      <div class="nk-inputbox"><input class="nk-input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"></div>
+                      <p class="nk-error" id="e-name" hidden><span><b>Note:</b> enter your name.</span></p>
+                    </div>
+                    <div class="nk-field">
+                      <label class="nk-label" for="f-tel">Phone<span class="nk-req" aria-hidden="true">*</span></label>
+                      <div class="nk-inputbox"><input class="nk-input" id="f-tel" name="tel" type="tel" autocomplete="tel" required aria-describedby="e-tel"></div>
+                      <p class="nk-error" id="e-tel" hidden><span><b>Note:</b> enter a phone number we can call.</span></p>
+                    </div>
+                    <div class="nk-field">
+                      <label class="nk-label" for="f-mail">Mail</label>
+                      <div class="nk-inputbox"><input class="nk-input" id="f-mail" name="mail" type="email" autocomplete="email" aria-describedby="e-mail"></div>
+                      <p class="nk-error" id="e-mail" hidden><span><b>Note:</b> that address is not complete.</span></p>
+                    </div>
+                    <div class="nk-field">
+                      <label class="nk-label" for="f-date">Drop-off date</label>
+                      <div class="nk-inputbox"><input class="nk-input" id="f-date" name="date" type="date"></div>
+                    </div>
+                  </div>
+                  <div class="nk-field">
+                    <label class="nk-label" for="f-sail" id="l-sail">Sail type</label>
+                    <span class="nk-selectwrap"><select class="nk-select" id="f-sail" name="sail">
+                      <option>Mainsail</option><option>Genoa</option><option>Jib</option><option>Spinnaker</option><option>Gennaker</option><option>Cover or dodger</option>
+                    </select></span>
+                  </div>
+                  <fieldset class="nk-group">
+                    <legend>Also check</legend>
+                    <label class="nk-check"><input type="checkbox" name="chk" value="stitching" checked><span>All stitching</span></label>
+                    <label class="nk-check"><input type="checkbox" name="chk" value="uv"><span>UV strip</span></label>
+                    <label class="nk-check"><input type="checkbox" name="chk" value="hanks"><span>Hanks and slides</span></label>
+                  </fieldset>
+                  <fieldset class="nk-group">
+                    <legend>Return</legend>
+                    <label class="nk-radio"><input type="radio" name="ret" value="pickup" checked><span>I collect it at the loft</span></label>
+                    <label class="nk-radio"><input type="radio" name="ret" value="marina"><span>Deliver to a Turku marina (+ € 25)</span></label>
+                  </fieldset>
+                  <div class="nk-field">
+                    <label class="nk-label" for="f-damage">Damage<span class="nk-req" aria-hidden="true">*</span></label>
+                    <textarea class="nk-textarea" id="f-damage" name="damage" rows="3" required aria-describedby="e-damage"></textarea>
+                    <p class="nk-error" id="e-damage" hidden><span><b>Note:</b> describe the damage in a few words.</span></p>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- CALENDAR: month view + day pane; Month/To-do list act as tabs -->
+            <section class="nk-view" data-view="calendar" aria-labelledby="t-cal" hidden>
+              <h1 class="nk-title" id="t-cal">Loft calendar</h1>
+              <div class="nk-split" id="calMonth">
+                <div class="nk-pane nk-pane--active">
+                  <p class="nk-pane__title" style="border:0">November 2026</p>
+                  <div class="nk-scroll">
+                    <table class="nk-month" aria-label="November 2026">
+                      <thead><tr><th class="nk-month__wk" scope="col">Wk</th><th scope="col" abbr="Monday">M</th><th scope="col" abbr="Tuesday">T</th><th scope="col" abbr="Wednesday">W</th><th scope="col" abbr="Thursday">T</th><th scope="col" abbr="Friday">F</th><th scope="col" abbr="Saturday">S</th><th scope="col" abbr="Sunday">S</th></tr></thead>
+                      <tbody id="calBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="nk-pane" aria-live="polite">
+                  <p class="dayhead" id="dayHead">Friday 27.11.2026</p>
+                  <div class="nk-scroll"><ul class="nk-list nk-list--plain" id="dayList"></ul></div>
+                </div>
+              </div>
+              <div class="nk-split" id="calTodo" hidden>
+                <div class="nk-pane nk-pane--active" style="grid-column:1/-1">
+                  <table class="nk-table">
+                    <thead><tr><th scope="col">Task</th><th scope="col">Due</th><th scope="col">Who</th></tr></thead>
+                    <tbody>
+                      <tr class="is-selected"><td>Collect winter sails, Ruissalo</td><td>28.11</td><td>Juho</td></tr>
+                      <tr><td>Order Dacron 7.6 oz roll</td><td>30.11</td><td>Aino</td></tr>
+                      <tr><td>Restitch genoa "Kaija"</td><td>02.12</td><td>Mikko</td></tr>
+                      <tr><td>Dodger pattern, Nauvo</td><td>04.12</td><td>Liisa</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- SYSTEM: settings view -->
+            <section class="nk-view" data-view="system" aria-labelledby="t-sys" hidden>
+              <h1 class="nk-title" id="t-sys">Settings</h1>
+              <div class="nk-scroll">
+                <div class="nk-settings">
+                  <label class="nk-settings__key" for="s-profile">Profile in use</label>
+                  <span class="nk-selectwrap"><select class="nk-select" id="s-profile"><option>General</option><option>Silent</option><option selected>Meeting</option><option>Outdoor</option><option>Pager</option></select></span>
+                </div>
+                <fieldset class="nk-group mt">
+                  <legend>Zoom</legend>
+                  <label class="nk-radio"><input type="radio" name="zoom" value="0" checked><span>Normal (100%)</span></label>
+                  <label class="nk-radio"><input type="radio" name="zoom" value="1"><span>Magnified (120%)</span></label>
+                  <label class="nk-radio"><input type="radio" name="zoom" value="2"><span>Huge (150%)</span></label>
+                </fieldset>
+                <fieldset class="nk-group">
+                  <legend>Display</legend>
+                  <label class="nk-check"><input type="checkbox" id="s-clock" checked><span>Show clock in indicator</span></label>
+                  <label class="nk-check"><input type="checkbox" disabled><span>Backlight always on</span></label>
+                </fieldset>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Overlays inside the screen -->
+          <div class="nk-scrim" id="scrim" hidden></div>
+          <div class="nk-menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
+            <p class="nk-menu__title" id="menuTitle">Menu</p>
+            <div class="nk-scroll" role="listbox" aria-labelledby="menuTitle" id="menuList"></div>
+          </div>
+          <div class="nk-bubble" id="bubble" role="dialog" aria-modal="true" aria-labelledby="bubbleTitle" hidden>
+            <p class="nk-bubble__title" id="bubbleTitle">Sail type</p>
+            <ul class="nk-list" role="listbox" aria-labelledby="bubbleTitle" id="bubbleList"></ul>
+          </div>
+        </main>
+
+        <!-- Notes (dialogs) cover part of the app area; their commands take over the CBA -->
+        <div class="nk-note" id="note" role="alertdialog" aria-modal="true" aria-labelledby="noteTitle" aria-describedby="noteText" tabindex="-1" hidden>
+          <svg class="nk-note__icon nk-icon" aria-hidden="true"><use id="noteIcon" href="#i-info"/></svg>
+          <div class="nk-note__body">
+            <p class="nk-note__title" id="noteTitle">Note:</p>
+            <p class="nk-note__text" id="noteText"></p>
+            <div class="nk-note__progress" id="noteProgress" hidden></div>
+          </div>
+        </div>
+
+        <!-- Pane 3: Command Button Area -->
+        <nav class="nk-cba" aria-label="Commands" id="cba">
+          <button class="nk-cba__cmd" type="button" data-cmd="0"></button>
+          <button class="nk-cba__cmd" type="button" data-cmd="1"></button>
+          <button class="nk-cba__cmd" type="button" data-cmd="2"></button>
+          <button class="nk-cba__cmd" type="button" data-cmd="3"></button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Right of the display: the four command keys (mirror the CBA labels) -->
+    <div class="nk-device__keys nk-device__keys--right" aria-hidden="true">
+      <button class="nk-key nk-key--cmd" type="button" tabindex="-1" data-hw="0"></button>
+      <button class="nk-key nk-key--cmd" type="button" tabindex="-1" data-hw="1"></button>
+      <button class="nk-key nk-key--cmd" type="button" tabindex="-1" data-hw="2"></button>
+      <button class="nk-key nk-key--cmd" type="button" tabindex="-1" data-hw="3"></button>
+    </div>
+
+    <!-- Application keys = primary navigation -->
+    <nav class="nk-device__apps" aria-label="Applications">
+      <ul class="nk-appkeys">
+        <li><button class="nk-key" type="button" data-app="desk" aria-current="page">Desk</button></li>
+        <li><button class="nk-key" type="button" data-app="tel">Telephone</button></li>
+        <li><button class="nk-key" type="button" data-app="contacts">Contacts</button></li>
+        <li><button class="nk-key" type="button" data-app="notes">Notes</button></li>
+        <li><button class="nk-key" type="button" data-app="sms">SMS</button></li>
+        <li><button class="nk-key" type="button" data-app="calendar">Calendar</button></li>
+        <li><button class="nk-key" type="button" data-app="system">System</button></li>
+      </ul>
+    </nav>
+  </div>
+
+  <footer class="nk-footer">
+    <p>Saltmarsh Sailmakers Oy · Linnankatu 41, Turku · <a href="tel:+358244710090">+358 2 4471 0090</a></p>
+    <p>Fictional business. Interface inspired by the 1999 Nokia 9110 Communicator guide.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const app = $('#app'), cbaBtns = $$('.nk-cba__cmd'), hwKeys = $$('[data-hw]');
+  const note = $('#note'), menu = $('#menu'), bubble = $('#bubble'), scrim = $('#scrim');
+  const meta = {
+    desk:     { name: 'Desk', icon: '#i-desk' },
+    tel:      { name: 'Telephone', icon: '#i-tel' },
+    contacts: { name: 'Contacts', icon: '#i-contacts' },
+    notes:    { name: 'Notes', icon: '#i-notes' },
+    sms:      { name: 'SMS', icon: '#i-sms' },
+    calendar: { name: 'Calendar', icon: '#i-cal' },
+    system:   { name: 'System', icon: '#i-sys' }
+  };
+  let current = 'desk', overlay = null, zoom = 0, lastFocus = null, flashTimer = null;
+
+  /* ---------- Commands per view (Button 1 action, 2 options/new, 3 delete/clear, 4 close/back) ---------- */
+  const cmds = {
+    desk: [['Open', () => openSelected('#deskList')], ['Write request', () => go('sms')], null, ['Settings', () => go('system')]],
+    tel: [['Call', () => { location.href = $('#telLink').href; }], ['Contact card', () => go('contacts')], ['Clear', () => { const s = $('#telSearch'); s.value = ''; filterTel(); s.focus(); }], ['Close', () => go('desk')]],
+    contacts: [['Call', () => { location.href = 'tel:+358244710090'; }], ['Write request', () => go('sms')], null, ['Close', () => go('desk')]],
+    notes: [['Send', () => go('sms')], ['Zoom in', () => setZoom(Math.min(2, zoom + 1))], ['Zoom out', () => setZoom(Math.max(0, zoom - 1))], ['Close', () => go('desk')]],
+    sms: [['Send', send], ['Sail type', openBubble, true], ['Clear', confirmClear], ['Close', () => go('desk')]],
+    calendar: [['Book', () => go('sms')], ['Month', () => calTab('month')], ['To-do list', () => calTab('todo')], ['Close', () => go('desk')]],
+    system: [['OK', () => { flash('Settings saved.'); }], null, null, ['Cancel', () => go('desk')]]
+  };
+  const menus = {
+    desk: [['Open', 'Enter', () => openSelected('#deskList')], ['Price list', '', () => go('notes')], ['Loft calendar', '', () => go('calendar')], ['Zoom', 'Z', () => setZoom((zoom + 1) % 3)], ['Settings', '', () => go('system')]],
+    tel: [['Call', 'Enter', () => cmds.tel[0][1]()], ['Contact card', '', () => go('contacts')], ['Settings', '', () => go('system')]],
+    contacts: [['Write request', '', () => go('sms')], ['Copy address', 'Ctrl+C', copyAddr], ['Settings', '', () => go('system')]],
+    notes: [['Send', '', () => go('sms')], ['Print', 'Ctrl+P', () => window.print()], ['Settings', '', () => go('system')]],
+    sms: [['Send', '', send], ['Sail type', '', openBubble], ['Insert date', 'Ctrl+D', insertDate], ['Clear', '', confirmClear]],
+    calendar: [['Month', '', () => calTab('month')], ['To-do list', '', () => calTab('todo')], ['Book a slot', '', () => go('sms')], ['Settings', '', () => go('system')]],
+    system: null /* -> "No menu available." flashing note */
+  };
+
+  function paintCba(list) {
+    cbaBtns.forEach((b, i) => {
+      const c = list[i];
+      b.textContent = c ? c[0] : '';
+      b.classList.toggle('nk-cba__more', !!(c && c[2]));
+      b.disabled = !c;
+      b.onclick = c ? c[1] : null;
+    });
+  }
+
+  /* ---------- Application switching ---------- */
+  function go(view) {
+    closeOverlay(true);
+    current = view;
+    $$('.nk-view').forEach(v => v.hidden = v.dataset.view !== view);
+    $$('[data-app]').forEach(k => { if (k.dataset.app === view) k.setAttribute('aria-current', 'page'); else k.removeAttribute('aria-current'); });
+    $('#appName').textContent = meta[view].name;
+    $('#appIcon').setAttribute('href', meta[view].icon);
+    paintCba(cmds[view]);
+    const first = $(`.nk-view[data-view="${view}"] [tabindex="0"], .nk-view[data-view="${view}"] input, .nk-view[data-view="${view}"] button`);
+    if (first && window.matchMedia('(min-width: 821px)').matches) first.focus({ preventScroll: true });
+  }
+  $$('[data-app]').forEach(k => k.addEventListener('click', () => go(k.dataset.app)));
+
+  /* ---------- Hardware keys ---------- */
+  hwKeys.forEach(k => k.addEventListener('click', () => {
+    const h = k.dataset.hw;
+    if (h === 'menu') return toggleMenu();
+    if (h === 'zoom') return setZoom((zoom + 1) % 3);
+    const b = cbaBtns[+h]; if (!b.disabled) { b.classList.add('is-down'); setTimeout(() => b.classList.remove('is-down'), 140); b.click(); }
+  }));
+
+  function setZoom(z) {
+    zoom = z; app.dataset.zoom = z;
+    const r = $(`input[name="zoom"][value="${z}"]`); if (r) r.checked = true;
+    flash(['Zoom: normal', 'Zoom: magnified', 'Zoom: huge'][z], 1000);
+  }
+  $$('input[name="zoom"]').forEach(r => r.addEventListener('change', () => { zoom = +r.value; app.dataset.zoom = zoom; }));
+  $('#s-profile').addEventListener('change', e => $('#profileSlot').textContent = e.target.value);
+  $('#s-clock').addEventListener('change', e => $('#clock').style.visibility = e.target.checked ? '' : 'hidden');
+
+  /* ---------- Lists: arrow keys move the selection bar, Enter opens ---------- */
+  function wireList(list, onSelect, onOpen) {
+    list.addEventListener('click', e => { const it = e.target.closest('[role="option"]'); if (!it) return; select(list, it); onSelect && onSelect(it); if (e.detail === 2 && onOpen) onOpen(it); });
+    list.addEventListener('keydown', e => {
+      const items = $$('[role="option"]:not([hidden])', list); let i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); i = Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1))); select(list, items[i]); items[i].focus(); onSelect && onSelect(items[i]); }
+      if (e.key === 'Enter' && onOpen) { e.preventDefault(); onOpen(document.activeElement); }
+    });
+  }
+  function select(list, it) { $$('[role="option"]', list).forEach(o => { o.setAttribute('aria-selected', o === it); o.tabIndex = o === it ? 0 : -1; }); it.scrollIntoView({ block: 'nearest' }); }
+  function openSelected(sel) { const it = $(sel + ' [aria-selected="true"]'); if (it && it.dataset.go) go(it.dataset.go); }
+  wireList($('#deskList'), null, it => go(it.dataset.go));
+
+  const telList = $('#telList');
+  function showTel(it) { $('#telName').textContent = it.dataset.name; $('#telRole').textContent = it.dataset.role; const l = $('#telLink'); l.textContent = it.dataset.tel; l.href = 'tel:' + it.dataset.tel.replace(/\s/g, ''); }
+  wireList(telList, showTel, () => cmds.tel[0][1]());
+  function filterTel() {
+    const q = $('#telSearch').value.trim().toLowerCase(); let firstVis = null;
+    $$('[role="option"]', telList).forEach(o => { const vis = o.dataset.name.toLowerCase().includes(q); o.hidden = !vis; if (vis && !firstVis) firstVis = o; });
+    $('#telEmpty').hidden = !!firstVis;
+    if (firstVis) { select(telList, firstVis); showTel(firstVis); }
+  }
+  $('#telSearch').addEventListener('input', filterTel);
+
+  /* ---------- Calendar ---------- */
+  const events = { 23: ['09:00 Measure dodger, Airisto'], 25: ['10:00 Recut main "Selma"', '14:00 Dacron delivery'], 27: ['08:00 Collect sails, Ruissalo', '13:00 Racing jib patch', '16:00 Close early: sauna'], 28: ['10:00 Open Saturday, drop-offs'], 30: ['09:00 Winter storage check'] };
+  const tb = $('#calBody'); const weeks = [[44, [null, null, null, null, null, null, 1]], [45, [2,3,4,5,6,7,8]], [46, [9,10,11,12,13,14,15]], [47, [16,17,18,19,20,21,22]], [48, [23,24,25,26,27,28,29]], [49, [30, null, null, null, null, null, null]]];
+  const dn = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  weeks.forEach(([wk, days]) => {
+    const tr = document.createElement('tr'); tr.innerHTML = `<th class="nk-month__wk" scope="row">${wk}</th>`;
+    days.forEach((d, i) => { const td = document.createElement('td'); if (d) { td.innerHTML = `<button type="button" aria-pressed="${d === 27}" data-d="${d}" data-dn="${dn[i]}">${d}</button>`; if (events[d]) td.classList.add('has-event'); } tr.appendChild(td); });
+    tb.appendChild(tr);
+  });
+  function showDay(b) {
+    $$('button[data-d]', tb).forEach(x => x.setAttribute('aria-pressed', x === b));
+    const d = +b.dataset.d; $('#dayHead').textContent = `${b.dataset.dn} ${String(d).padStart(2, '0')}.11.2026`;
+    $('#dayList').innerHTML = (events[d] || ['No events']).map(t => `<li class="nk-list__item">${t}</li>`).join('');
+  }
+  tb.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b) showDay(b); });
+  showDay($('button[data-d="27"]', tb));
+  function calTab(t) { $('#calMonth').hidden = t !== 'month'; $('#calTodo').hidden = t !== 'todo'; }
+
+  /* ---------- Overlays: menu, bubble, notes ---------- */
+  function openOverlay(el, list) {
+    lastFocus = document.activeElement; overlay = el; el.hidden = false; scrim.hidden = false; paintCba(list);
+  }
+  function closeOverlay(silent) {
+    if (!overlay) return; overlay.hidden = true; scrim.hidden = true; overlay = null; $('#noteProgress').hidden = true;
+    clearTimeout(flashTimer); paintCba(cmds[current]);
+    if (!silent && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+  scrim.addEventListener('click', () => closeOverlay());
+
+  function toggleMenu() {
+    if (overlay === menu) return closeOverlay();
+    closeOverlay(true);
+    const items = menus[current];
+    if (!items) return flash('No menu available.', 1000);
+    const ml = $('#menuList'); ml.innerHTML = '';
+    items.forEach(([label, key, fn], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'nk-menu__item'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', i === 0);
+      b.innerHTML = `<span>${label}</span><span class="nk-menu__key">${key}</span>`;
+      b.onclick = () => { closeOverlay(true); fn(); }; ml.appendChild(b);
+    });
+    openOverlay(menu, [['Select', () => { const s = $('.nk-menu__item[aria-selected="true"]', ml); s && s.click(); }], null, null, ['Cancel', () => closeOverlay()]]);
+    ml.firstChild.focus();
+  }
+  $('#menuList').addEventListener('keydown', e => {
+    const items = $$('.nk-menu__item', menu); let i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); i = (i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length; items.forEach((x, j) => x.setAttribute('aria-selected', j === i)); items[i].focus(); }
+  });
+
+  function openBubble() {
+    const sel = $('#f-sail'), bl = $('#bubbleList'); bl.innerHTML = '';
+    [...sel.options].forEach((o, i) => { const li = document.createElement('li'); li.className = 'nk-list__item'; li.setAttribute('role', 'option'); li.tabIndex = i === sel.selectedIndex ? 0 : -1; li.setAttribute('aria-selected', i === sel.selectedIndex); li.textContent = o.text; li.dataset.i = i; bl.appendChild(li); });
+    const r = $('#l-sail').getBoundingClientRect(), a = app.getBoundingClientRect();
+    bubble.style.setProperty('--nk-bubble-y', Math.max(10, Math.min(a.height - 40, r.top - a.top - 4)) + 'px');
+    openOverlay(bubble, [['OK', pickBubble], null, null, ['Cancel', () => closeOverlay()]]);
+    $('[aria-selected="true"]', bl).focus();
+  }
+  function pickBubble() { const it = $('#bubbleList [aria-selected="true"]'); if (it) $('#f-sail').selectedIndex = +it.dataset.i; closeOverlay(); }
+  wireList($('#bubbleList'), null, pickBubble);
+
+  function showNote({ title = 'Note:', text, icon = '#i-info', cmds: c, progress = false, kind = '' }) {
+    closeOverlay(true);
+    note.className = 'nk-note' + (kind ? ' nk-note--' + kind : '');
+    $('#noteTitle').textContent = title; $('#noteTitle').hidden = !title;
+    $('#noteText').textContent = text; $('#noteIcon').setAttribute('href', icon);
+    note.querySelector('.nk-note__icon').style.display = icon ? '' : 'none';
+    $('#noteProgress').hidden = !progress;
+    openOverlay(note, c); note.focus();
+  }
+  function flash(text, ms = 3000) {
+    showNote({ title: '', text, icon: '', kind: 'flash', cmds: [null, null, null, null] });
+    const lockUntil = Date.now() + 300; // 0.3 s input lock, then any action removes it
+    const dismiss = e => { if (Date.now() < lockUntil) return; document.removeEventListener('keydown', dismiss, true); closeOverlay(); };
+    document.addEventListener('keydown', dismiss, true);
+    flashTimer = setTimeout(() => { document.removeEventListener('keydown', dismiss, true); closeOverlay(); }, ms);
+  }
+
+  /* ---------- Form ---------- */
+  const form = $('#reqForm');
+  function setErr(id, bad) { const f = $('#f-' + id), e = $('#e-' + id); f.setAttribute('aria-invalid', bad); e.hidden = !bad; }
+  ['name', 'tel', 'mail', 'damage'].forEach(id => $('#f-' + id).addEventListener('input', () => { if ($('#f-' + id).getAttribute('aria-invalid') === 'true') validate(); }));
+  function validate() {
+    const bad = [];
+    const n = !$('#f-name').value.trim(); setErr('name', n); if (n) bad.push('Name');
+    const t = !/\d{5,}/.test($('#f-tel').value.replace(/\D/g, '')); setErr('tel', t); if (t) bad.push('Phone');
+    const mv = $('#f-mail').value.trim(); const m = !!mv && !/^\S+@\S+\.\S+$/.test(mv); setErr('mail', m); if (m) bad.push('Mail');
+    const d = !$('#f-damage').value.trim(); setErr('damage', d); if (d) bad.push('Damage');
+    return bad;
+  }
+  function send() {
+    const bad = validate();
+    if (bad.length) {
+      showNote({ text: `${bad.length === 1 ? 'One field needs' : bad.length + ' fields need'} attention: ${bad.join(', ')}.`, cmds: [null, null, null, ['OK', () => { closeOverlay(true); $('[aria-invalid="true"]').focus(); }]] });
+      return;
+    }
+    showNote({ title: '', text: 'Sending repair request…', icon: '', progress: true, kind: 'cancel', cmds: [null, null, null, ['Cancel', () => { closeOverlay(); flash('Sending cancelled.', 1000); }]] });
+    flashTimer = setTimeout(() => { form.reset(); flash('Request sent. The loft will call you back today.'); }, 1800);
+  }
+  function confirmClear() {
+    showNote({ title: 'Confirm:', icon: '#i-confirm', text: 'Clear this repair request? Typed text cannot be restored.', cmds: [['Clear', () => { form.reset(); ['name', 'tel', 'mail', 'damage'].forEach(id => setErr(id, false)); closeOverlay(); flash('Request cleared.', 1000); }], null, null, ['Cancel', () => closeOverlay()]] });
+  }
+  function insertDate() { const t = $('#f-damage'); const d = new Date(); t.value += (t.value ? ' ' : '') + d.toLocaleDateString('fi-FI'); t.focus(); }
+  function copyAddr() { const s = 'Saltmarsh Sailmakers, Linnankatu 41, 20100 Turku'; try { navigator.clipboard.writeText(s); } catch (e) {} flash('Address copied.', 1000); }
+
+  /* ---------- Global keys: Esc cancels, M menu, Z zoom ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay) { e.preventDefault(); const c = cbaBtns[3]; if (!c.disabled) c.click(); else closeOverlay(); return; }
+    if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
+    if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleMenu(); }
+    if ((e.key === 'z' || e.key === 'Z') && !overlay) { e.preventDefault(); setZoom((zoom + 1) % 3); }
+  });
+
+  /* ---------- Clock + open/closed ---------- */
+  function tick() {
+    const d = new Date(); $('#clock').textContent = d.toTimeString().slice(0, 5);
+    const day = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+    const open = (day >= 1 && day <= 5 && h >= 8 && h < 17) || (day === 6 && h >= 10 && h < 14);
+    $('#todayState').textContent = open ? 'Open now' : 'Closed now';
+  }
+  tick(); setInterval(tick, 30000);
+  $('#profileSlot').textContent = $('#s-profile').value;
+  paintCba(cmds.desk);
+})();
+</script>
+</body>
+</html>

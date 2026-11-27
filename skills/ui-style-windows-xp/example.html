@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jane Doe — Illustrator</title>
+  <meta name="description" content="Portfolio of Jane Doe, editorial and picture-book illustrator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700&family=Libre+Franklin:wght@500&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page layout only. All visual styling comes from tokens.css + components.css.
+       Unprefixed classes (page, site-header, hero-actions, stack,
+       prose, tab-list, cards, card, card-meta, contact-grid, form-rows, two-col,
+       form-note, button-stack, site-footer, footer-inner) are this page's own grid/spacing,
+       NOT part of the skill's API. Every xp-* class is listed in SKILL.md. */
+    body { margin: 0; }
+    .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 16px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--xp-space-section); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--xp-space-related); }
+
+    .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--xp-space-section); }
+
+    .prose p { margin: 0 0 12px; font-size: var(--xp-text-body); line-height: var(--xp-leading-body); max-width: 62ch; }
+    .prose p:last-of-type { margin-bottom: 16px; }
+    .tab-list { margin: 0; padding-left: 18px; line-height: 1.7; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--xp-space-group); }
+    .card .xp-window-body { display: flex; flex-direction: column; gap: 10px; }
+    .card p { margin: 0; line-height: var(--xp-leading-body); }
+    .card-meta { color: #4d4d44; }
+    .card .xp-btn { align-self: flex-start; margin-top: auto; }
+
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--xp-space-group); }
+    .form-rows { display: grid; gap: 12px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px var(--xp-space-group); }
+    .form-rows input[type="text"], .form-rows input[type="email"], .form-rows input[type="date"], .form-rows textarea, .form-rows select { width: 100%; }
+    .form-note { margin: 0; font-weight: 700; }
+    .button-stack { display: flex; flex-direction: column; gap: var(--xp-space-related); }
+
+    .site-footer { padding-block: 14px; }
+    .footer-inner { max-width: 1048px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    .footer-inner p { margin: 0; }
+    .page { margin-bottom: var(--xp-space-section); }
+
+    @media (max-width: 640px) {
+      .contact-grid, .two-col { grid-template-columns: minmax(0, 1fr); }
+      .button-stack { flex-direction: row; flex-wrap: wrap; }
+      .xp-hero .xp-display { font-size: 24px; }
+    }
+  </style>
+</head>
+<body class="xp xp-backdrop xp-scroll xp-shell">
+  <a class="xp-skip xp-btn" href="#main">Skip to Content</a>
+
+  <div class="page">
+    <!-- Header window: title bar = site name (decoration, not a heading), menu bar = navigation, h1 in the body. -->
+    <header class="xp-window">
+      <div class="xp-titlebar">
+        <svg class="xp-titlebar-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <defs><linearGradient id="pad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdb9d"/><stop offset="1" stop-color="#ff9933"/></linearGradient></defs>
+          <path d="M2.5 3.5l9-1.5 1.5 10-9 1.5z" fill="url(#pad)" stroke="#996600" stroke-width=".8" stroke-linejoin="round"/>
+          <path d="M5 6l5-.8M5.3 8l4.5-.7" stroke="#996600" stroke-width=".8"/>
+          <path d="M9 13.5l4.5-8 1.3.8-4.5 8-1.6.6z" fill="#3e9ade" stroke="#003399" stroke-width=".7" stroke-linejoin="round"/>
+        </svg>
+        <span class="xp-titlebar-text">Jane Doe — Illustrator</span>
+      </div>
+      <nav aria-label="Main">
+        <ul class="xp-menubar">
+          <li><a href="#about"><span class="xp-key">A</span>bout</a></li>
+          <li><a href="#work"><span class="xp-key">W</span>ork</a></li>
+          <li><a href="#rates"><span class="xp-key">R</span>ates</a></li>
+          <li><a href="#contact"><span class="xp-key">C</span>ontact</a></li>
+        </ul>
+      </nav>
+      <div class="xp-window-body xp-hero">
+        <div>
+          <h1 class="xp-display">Pictures for books, magazines and posters</h1>
+          <p class="xp-hero__lede">I draw warm, carefully observed illustrations for editorial clients and children's publishers. Based in Rotterdam, working everywhere.</p>
+          <div class="hero-actions">
+            <a class="xp-btn xp-btn--default" href="#work">View Work</a>
+            <a class="xp-btn" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="xp-hero__facts">
+          <h2>Studio hours</h2>
+          <dl class="xp-kv">
+            <div><dt>Mon–Thu:</dt><dd>9:00–17:00</dd></div>
+            <div><dt>Friday:</dt><dd>9:00–13:00</dd></div>
+            <div><dt>Weekend:</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="xp-layout">
+      <!-- Facts task pane: BEFORE <main>, so on narrow screens hours and address sit above the content. -->
+      <aside class="xp-taskpane" aria-label="Details and address">
+        <details class="xp-taskbox" open>
+          <summary><span>Details</span></summary>
+          <div class="xp-taskbox-body">
+            <dl class="xp-kv">
+              <div><dt>Location:</dt><dd>Rotterdam, NL</dd></div>
+              <div><dt>Experience:</dt><dd>11 years</dd></div>
+              <div><dt>Available:</dt><dd>From March</dd></div>
+              <div><dt>Languages:</dt><dd>EN, NL, DE</dd></div>
+            </dl>
+          </div>
+        </details>
+
+        <details class="xp-taskbox" open>
+          <summary><span>Visit the studio</span></summary>
+          <div class="xp-taskbox-body">
+            <address class="xp-address">Witte de Withstraat 1<br>3012 BL Rotterdam<br><a href="tel:+31101234567">+31 10 123 4567</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+          </div>
+        </details>
+      </aside>
+      <main id="main" class="xp-layout__main stack" tabindex="-1">
+        <!-- About: the title bar holds the section's real heading. -->
+        <section class="xp-window" id="about" aria-labelledby="about-title">
+          <div class="xp-titlebar"><h2 id="about-title">About Jane</h2></div>
+          <div class="xp-window-body">
+            <div class="prose">
+              <p>I studied printmaking before moving to digital tools, and I still start every job with pencil thumbnails. My work leans on simple shapes, rich colour and small details for readers to find.</p>
+              <p>Clients include newspapers, museums and three picture-book publishers. I like projects where the drawing has to explain something: a process, a place, a piece of history.</p>
+            </div>
+            <div class="xp-tabs" role="tablist" aria-label="More about Jane">
+              <button class="xp-tab" role="tab" id="tab-approach" aria-selected="true" aria-controls="panel-approach">Approach</button>
+              <button class="xp-tab" role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools" tabindex="-1">Tools</button>
+              <button class="xp-tab" role="tab" id="tab-clients" aria-selected="false" aria-controls="panel-clients" tabindex="-1">Clients</button>
+            </div>
+            <div class="xp-tabpanel" role="tabpanel" id="panel-approach" aria-labelledby="tab-approach">
+              <ul class="tab-list"><li>Pencil thumbnails, then one colour rough</li><li>Two rounds of sketches in every quote</li><li>Final art delivered print-ready</li></ul>
+            </div>
+            <div class="xp-tabpanel" role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden>
+              <ul class="tab-list"><li>Pencil, ink and gouache</li><li>Procreate and Affinity</li><li>Risograph for posters</li></ul>
+            </div>
+            <div class="xp-tabpanel" role="tabpanel" id="panel-clients" aria-labelledby="tab-clients" hidden>
+              <ul class="tab-list"><li>Three picture-book publishers</li><li>Two national newspapers</li><li>City museums and festivals</li></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Work: a group of windows gets one band heading; each card's title bar holds an h3. -->
+        <section id="work" aria-labelledby="work-title">
+          <div class="xp-band"><h2 id="work-title">Selected Work</h2></div>
+          <div class="cards">
+            <article class="card xp-window">
+              <div class="xp-titlebar"><h3>Night Market</h3></div>
+              <div class="xp-window-body">
+                <div class="xp-thumb">
+                  <svg viewBox="0 0 160 100" role="img" aria-label="Thumbnail: market stalls under a yellow moon">
+                    <defs>
+                      <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#003399"/><stop offset="1" stop-color="#6666cc"/></linearGradient>
+                      <radialGradient id="moon" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffff99"/><stop offset="1" stop-color="#ffcc00"/></radialGradient>
+                    </defs>
+                    <rect width="160" height="100" fill="url(#sky1)"/>
+                    <circle cx="126" cy="24" r="12" fill="url(#moon)"/>
+                    <rect y="70" width="160" height="30" fill="#333366"/>
+                    <path d="M12 50h36l-4 10H16z" fill="#ff3300"/><rect x="16" y="60" width="28" height="16" fill="#ffdb9d"/>
+                    <path d="M62 54h36l-4 10H66z" fill="#ffcc00"/><rect x="66" y="64" width="28" height="12" fill="#ffdb9d"/>
+                    <path d="M112 52h36l-4 10h-28z" fill="#66cc33"/><rect x="116" y="62" width="28" height="14" fill="#ffdb9d"/>
+                  </svg>
+                </div>
+                <p>A 32-page picture book about a market that only opens after dark.</p>
+                <p class="card-meta">Picture book · 2025</p>
+                <a class="xp-btn" href="#contact">Ask About This</a>
+              </div>
+            </article>
+
+            <article class="card xp-window">
+              <div class="xp-titlebar"><h3>Field Guide to Moths</h3></div>
+              <div class="xp-window-body">
+                <div class="xp-thumb">
+                  <svg viewBox="0 0 160 100" role="img" aria-label="Thumbnail: a moth resting on green leaves">
+                    <defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99ff66"/><stop offset="1" stop-color="#009900"/></linearGradient></defs>
+                    <rect width="160" height="100" fill="#ccffcc"/>
+                    <ellipse cx="40" cy="78" rx="46" ry="20" fill="url(#leaf)"/><ellipse cx="128" cy="80" rx="44" ry="18" fill="url(#leaf)"/>
+                    <path d="M80 50c-20-24-44-18-40 2 3 12 22 14 40 2z" fill="#cc9900" stroke="#996600" stroke-width="1.5"/>
+                    <path d="M80 50c20-24 44-18 40 2-3 12-22 14-40 2z" fill="#cc9900" stroke="#996600" stroke-width="1.5"/>
+                    <circle cx="62" cy="46" r="5" fill="#990000"/><circle cx="98" cy="46" r="5" fill="#990000"/>
+                    <rect x="77" y="34" width="6" height="34" rx="3" fill="#663300"/>
+                  </svg>
+                </div>
+                <p>Forty species plates and cover art for a pocket field guide.</p>
+                <p class="card-meta">Non-fiction · 2024</p>
+                <a class="xp-btn" href="#contact">Ask About This</a>
+              </div>
+            </article>
+
+            <article class="card xp-window">
+              <div class="xp-titlebar"><h3>Harbour Posters</h3></div>
+              <div class="xp-window-body">
+                <div class="xp-thumb">
+                  <svg viewBox="0 0 160 100" role="img" aria-label="Thumbnail: a ship on blue waves under an orange sun">
+                    <defs>
+                      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e9ade"/><stop offset="1" stop-color="#003399"/></linearGradient>
+                      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4e2ff"/><stop offset="1" stop-color="#ffdb9d"/></linearGradient>
+                    </defs>
+                    <rect width="160" height="100" fill="url(#dusk)"/>
+                    <circle cx="124" cy="34" r="14" fill="#ff9933"/>
+                    <rect y="60" width="160" height="40" fill="url(#sea)"/>
+                    <path d="M0 72q20-6 40 0t40 0 40 0 40 0" fill="none" stroke="#deffff" stroke-width="2"/>
+                    <path d="M36 58h70l-10 12H46z" fill="#333366"/><rect x="56" y="40" width="26" height="18" fill="#ff3300"/><rect x="66" y="26" width="5" height="14" fill="#333366"/>
+                  </svg>
+                </div>
+                <p>A series of six posters for a city harbour festival.</p>
+                <p class="card-meta">Posters · 2023</p>
+                <a class="xp-btn" href="#contact">Ask About This</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Rates -->
+        <section class="xp-window" id="rates" aria-labelledby="rates-title">
+          <div class="xp-titlebar"><h2 id="rates-title">Rates</h2></div>
+          <div class="xp-window-body">
+            <ul class="xp-pricelist">
+              <li><h3 class="xp-pricelist__name">Spot illustration</h3><span class="xp-pricelist__price">from €250</span><p class="xp-pricelist__desc">One small drawing for an article or a product page.</p></li>
+              <li><h3 class="xp-pricelist__name">Editorial spread</h3><span class="xp-pricelist__price">from €900</span><p class="xp-pricelist__desc">A full-page or double-page piece with two rounds of sketches.</p></li>
+              <li><h3 class="xp-pricelist__name">Picture book</h3><span class="xp-pricelist__price">on request</span><p class="xp-pricelist__desc">32 pages including the cover, quoted per project.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="xp-window" id="contact" aria-labelledby="contact-title">
+          <div class="xp-titlebar"><h2 id="contact-title">New Project Enquiry</h2></div>
+          <form class="xp-window-body contact-grid" id="contact-form" novalidate>
+            <div class="form-rows">
+              <p class="form-note"><span class="xp-required" aria-hidden="true">*</span> Required</p>
+              <div class="two-col">
+                <div>
+                  <label class="xp-label" for="name">Name:<span class="xp-required" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+                <div>
+                  <label class="xp-label" for="email">Email address:<span class="xp-required" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-err">
+                  <p class="xp-error" id="email-err" hidden>Type an address like name@example.com.</p>
+                </div>
+              </div>
+              <div class="two-col">
+                <div>
+                  <label class="xp-label" for="type">Project type:</label>
+                  <select id="type" name="type">
+                    <option>Picture book</option>
+                    <option>Editorial illustration</option>
+                    <option>Poster or print</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="xp-label" for="deadline">Deadline:</label>
+                  <input type="date" id="deadline" name="deadline">
+                </div>
+              </div>
+              <fieldset class="xp-group">
+                <legend>Budget</legend>
+                <div class="xp-choices">
+                  <label class="xp-choice"><input type="radio" name="budget" value="small"><span>Under €1,000</span></label>
+                  <label class="xp-choice"><input type="radio" name="budget" value="medium" checked><span>€1,000 to €5,000</span></label>
+                  <label class="xp-choice"><input type="radio" name="budget" value="large"><span>Over €5,000</span></label>
+                </div>
+              </fieldset>
+              <div>
+                <label class="xp-label" for="message">Message:<span class="xp-required" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+              </div>
+              <label class="xp-choice"><input type="checkbox" name="updates"><span>Send me occasional news about new work</span></label>
+            </div>
+            <div class="button-stack">
+              <button class="xp-btn xp-btn--default" type="submit">Send</button>
+              <button class="xp-btn" type="reset">Clear</button>
+            </div>
+          </form>
+          <div class="xp-statusbar" role="status" id="form-status">
+            <p>Replies within two working days.</p>
+            <p class="xp-status-fixed">hello@example.com</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Links task pane: AFTER <main>; pure navigation, so it can drop below the content on narrow screens. -->
+      <nav class="xp-taskpane xp-taskpane--links" aria-label="Quick links">
+        <details class="xp-taskbox xp-taskbox--special" open>
+          <summary><span>Work with Jane</span></summary>
+          <div class="xp-taskbox-body">
+            <ul class="xp-tasklist">
+              <li><a href="#contact">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><defs><linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffdb9d"/></linearGradient></defs><rect x="1.5" y="3.5" width="13" height="9" rx="1" fill="url(#env)" stroke="#996600"/><path d="M2 4l6 5 6-5" fill="none" stroke="#996600"/></svg>
+                Start a project</a></li>
+              <li><a href="#rates">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><defs><linearGradient id="tag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99ff66"/><stop offset="1" stop-color="#009900"/></linearGradient></defs><path d="M2 2.5h6l6 6-5.5 5.5-6-6z" fill="url(#tag)" stroke="#006600" stroke-linejoin="round"/><circle cx="5" cy="5.5" r="1.2" fill="#fff" stroke="#006600" stroke-width=".6"/></svg>
+                See the rates</a></li>
+              <li><a href="#work">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><defs><linearGradient id="pic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4e2ff"/><stop offset="1" stop-color="#3e9ade"/></linearGradient></defs><rect x="1.5" y="2.5" width="13" height="11" fill="#fff" stroke="#003399"/><rect x="3" y="4" width="10" height="8" fill="url(#pic)"/><path d="M3 12l3.5-4 2.5 2.5 1.5-1.5L13 12z" fill="#009900"/></svg>
+                Browse the work</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="xp-taskbox">
+          <summary><span>Other Places</span></summary>
+          <div class="xp-taskbox-body">
+            <ul class="xp-tasklist">
+              <li><a href="https://example.com/shop">Print shop</a></li>
+              <li><a href="https://example.com/newsletter">Newsletter</a></li>
+            </ul>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </div>
+
+  <footer class="site-footer xp-band xp-footer">
+    <div class="footer-inner">
+      <p>© 2026 Jane Doe. Illustrations shown are placeholders.</p>
+      <p><a href="#main">Back to Top</a></p>
+    </div>
+  </footer>
+
+  <!-- Message box: title names the source, icon conveys the type, one OK button. -->
+  <dialog class="xp-dialog" id="sent-dialog" aria-labelledby="sent-title" aria-describedby="sent-text">
+    <div class="xp-window">
+      <div class="xp-titlebar xp-titlebar--compact">
+        <h2 id="sent-title">Jane Doe</h2>
+        <div class="xp-caption">
+          <button class="xp-close" type="button" aria-label="Close" data-close>
+            <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M2 2l7 7M9 2l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="xp-window-body">
+        <div class="xp-message">
+          <svg class="xp-message-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <defs><radialGradient id="info" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#b4e2ff"/><stop offset=".45" stop-color="#3e9ade"/><stop offset="1" stop-color="#003399"/></radialGradient></defs>
+            <circle cx="16" cy="16" r="13" fill="url(#info)" stroke="#003399"/>
+            <circle cx="16" cy="9.5" r="2.2" fill="#fff"/><rect x="14" y="13" width="4" height="11" rx="1.2" fill="#fff"/>
+          </svg>
+          <p id="sent-text">Thanks, your message was sent. Jane will reply to the address you entered within two working days.</p>
+        </div>
+        <form method="dialog" class="xp-dialog-buttons">
+          <button class="xp-btn xp-btn--default" autofocus>OK</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Tabs: arrow keys move between tabs.
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function select(tab) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      tab.focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      });
+    });
+
+    // Inline error balloon: check the email field when the user leaves it.
+    const email = document.getElementById('email'), emailErr = document.getElementById('email-err');
+    email.addEventListener('blur', () => {
+      const bad = email.value !== '' && !email.checkValidity();
+      email.setAttribute('aria-invalid', String(bad)); emailErr.hidden = !bad;
+    });
+
+    // Form: specific, blame-free message in the status bar; message box on success.
+    const form = document.getElementById('contact-form');
+    const status = document.querySelector('#form-status p');
+    const dialog = document.getElementById('sent-dialog');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const missing = [...form.querySelectorAll('[required]')].find(f => !f.value.trim());
+      if (missing) {
+        const label = form.querySelector(`label[for="${missing.id}"]`).textContent.replace(/[:*]/g, '').trim();
+        status.textContent = `${label} is empty. Type it in, then choose Send.`;
+        missing.focus();
+        return;
+      }
+      status.textContent = 'Replies within two working days.';
+      dialog.showModal();
+      form.reset();
+    });
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  </script>
+</body>
+</html>

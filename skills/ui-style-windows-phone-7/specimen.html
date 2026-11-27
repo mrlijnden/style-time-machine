@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Phone 7 Metro — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Phone screen: 480px WVGA width, black page, 24px left edge */
+  .spec-stage { box-sizing: border-box; width: 480px; max-width: 100%; padding: 24px var(--wp-margin); background: var(--wp-bg); outline: 1px solid var(--wp-track); }
+  .spec-stage--flush { padding-left: 0; padding-right: 0; }
+  .spec-col { display: grid; gap: var(--wp-gutter); width: 100%; min-width: 0; }
+  .spec-col--wide { gap: calc(var(--wp-gutter) * 2); }
+  .spec-scroll { height: 220px; width: 100%; overflow-y: scroll; }
+  .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec-head p { margin: 0; }
+</style>
+</head>
+<body class="wp">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <p class="wp-apptitle">Windows Phone 7 · Metro · 2010</p>
+    <p class="wp-subtle">Component sheet: flat black, one accent, 3px square borders, lowercase type.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <p class="wp-apptitle">Jane Doe Studio</p>
+        <h3 class="wp-pagetitle">settings</h3>
+        <p>Metro has no window frame or title bar. A page is the whole screen: the ALL CAPS app title, then the lowercase page title.</p>
+      </div>
+    </div>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <p class="wp-apptitle" style="padding-left: var(--wp-margin)">Jane Doe Studio</p>
+        <div class="wp-panorama"><h3 class="wp-panorama__title">studio hub</h3></div>
+      </div>
+    </div>
+    <p class="spec-note">.wp-apptitle, .wp-pagetitle, .wp-panorama, .wp-panorama__title — no inactive state: one app fills the screen</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="wp-btnrow" style="margin-top:0">
+        <button class="wp-btn" type="button">send</button>
+        <button class="wp-btn wp-btn--pressed" type="button">pressed</button>
+        <button class="wp-btn" type="button" disabled>disabled</button>
+      </div>
+      <div class="wp-appbar wp-appbar--inline wp-appbar--labels"><div class="wp-appbar__row"><button class="wp-appbar__btn" type="button" aria-label="Contact"><span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 8h16v11H5zM5 8l8 6 8-6"/></svg></span><span class="wp-appbar__hint" aria-hidden="true">contact</span></button></div></div>
+      <a class="wp-link" href="#buttons">see rates</a>
+    </div>
+    <p class="spec-note">.wp-btn, .wp-btn--pressed, :disabled, .wp-btnrow — no default button: the positive action goes first (left). Icon button: .wp-appbar__btn / __icon</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <form class="wp-form spec-col" novalidate onsubmit="return false">
+        <p class="wp-hint"><span class="wp-required" aria-hidden="true">*</span> required</p>
+        <div><label class="wp-label" for="f-empty">Company</label><input class="wp-field" id="f-empty" placeholder="Example Ltd"></div>
+        <div><label class="wp-label" for="f-filled">Name</label><input class="wp-field" id="f-filled" value="Jane Doe"></div>
+        <div><label class="wp-label" for="f-email">Email<span class="wp-required" aria-hidden="true">*</span></label><input class="wp-field" id="f-email" type="email" value="jane@" required aria-invalid="true" aria-describedby="f-email-err"><p class="wp-error" id="f-email-err">Add an address like name@example.com.</p></div>
+        <div><label class="wp-label" for="f-dis">Account number</label><input class="wp-field" id="f-dis" value="NL-0042" disabled></div>
+        <div><label class="wp-label" for="f-date">Deadline</label><input class="wp-field" id="f-date" type="date" value="2027-03-15"></div>
+        <div><label class="wp-label" for="f-msg">What do you need</label><textarea class="wp-field" id="f-msg" placeholder="A few lines is plenty"></textarea><p class="wp-hint">We reply within a day</p></div>
+      </form>
+    </div>
+    <p class="spec-note">.wp-form, .wp-label, .wp-field, .wp-required, .wp-error + aria-invalid, .wp-hint, input[type=date]</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="spec-col" style="gap:0">
+        <label class="wp-option"><input class="wp-check" type="checkbox"> Send me the newsletter</label>
+        <label class="wp-option"><input class="wp-check" type="checkbox" checked> Keep me signed in</label>
+        <label class="wp-option"><input class="wp-check wp-check--mixed" type="checkbox"> Some albums</label>
+        <label class="wp-option"><input class="wp-check" type="checkbox" disabled> Disabled</label>
+        <label class="wp-option"><input class="wp-check" type="checkbox" checked disabled> Disabled, checked</label>
+        <label class="wp-toggle">
+          <span class="wp-toggle__text"><span class="wp-label">Rush job</span><span class="wp-toggle__state" aria-hidden="true"></span></span>
+          <input class="wp-toggle__input" type="checkbox" role="switch" checked>
+          <span class="wp-toggle__switch" aria-hidden="true"></span>
+        </label>
+      </div>
+    </div>
+    <p class="spec-note">.wp-option, .wp-check, .wp-check--mixed, :disabled — toggle switch: .wp-toggle, __text, __state, __input, __switch</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-col" style="gap:0">
+        <fieldset class="wp-fieldset">
+          <legend class="wp-label">Format</legend>
+          <label class="wp-option"><input class="wp-radio" type="radio" name="fmt" checked> Print</label>
+          <label class="wp-option"><input class="wp-radio" type="radio" name="fmt"> Digital</label>
+          <label class="wp-option"><input class="wp-radio" type="radio" name="fmt" disabled> Fax (unavailable)</label>
+        </fieldset>
+        <div><label class="wp-label" for="r-next">Copies</label><input class="wp-field" id="r-next" value="2"></div>
+      </div>
+    </div>
+    <p class="spec-note">.wp-fieldset, .wp-option, .wp-radio — 24px between an option group and the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-col--wide">
+        <div><label class="wp-label" for="s-closed">Project type</label>
+          <select class="wp-select" id="s-closed"><option>editorial</option><option>book cover</option><option>picture book</option></select></div>
+        <div><p class="wp-label" id="s-open-l">Project type</p>
+          <ul class="wp-listpicker" role="listbox" aria-labelledby="s-open-l">
+            <li class="wp-listpicker__item" role="option">editorial</li>
+            <li class="wp-listpicker__item" role="option" aria-selected="true">book cover</li>
+            <li class="wp-listpicker__item" role="option">picture book</li>
+            <li class="wp-listpicker__item" role="option">something else</li>
+          </ul></div>
+      </div>
+    </div>
+    <p class="spec-note">.wp-select (closed list picker), .wp-listpicker, __item + aria-selected (expanded in place)</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--flush" style="padding-bottom:0">
+      <div class="spec-col">
+        <p class="spec-na" style="padding: 0 var(--wp-margin)">No menu bar. "•••" on the application bar opens up to five lowercase text commands; Metro menus have no separators, shortcuts, submenus or ellipses.</p>
+        <div class="wp-appbar wp-appbar--inline" data-open>
+          <div class="wp-appbar__row">
+            <span class="wp-appbar__btn"><span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 20V6M7 12l6-6 6 6"/></svg></span><span class="wp-appbar__hint">top</span></span>
+            <span class="wp-appbar__btn"><span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 8h16v11H5zM5 8l8 6 8-6"/></svg></span><span class="wp-appbar__hint">contact</span></span>
+            <button class="wp-appbar__more" type="button" aria-expanded="true" aria-label="More">•••</button>
+          </div>
+          <ul class="wp-appbar__menu">
+            <li><button class="wp-appbar__menuitem" type="button">rates</button></li>
+            <li><button class="wp-appbar__menuitem" type="button">about</button></li>
+            <li><button class="wp-appbar__menuitem" type="button" disabled>pin to start</button></li>
+            <li><button class="wp-appbar__menuitem" type="button">settings</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.wp-appbar[data-open], .wp-appbar--inline, .wp-appbar__more, .wp-appbar__menu, .wp-appbar__menuitem, :disabled</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage spec-stage--flush">
+      <div class="spec-col">
+        <p class="wp-apptitle" style="padding-left: var(--wp-margin)">Jane Doe Studio</p>
+        <nav class="wp-pivot" aria-label="Views">
+          <ul class="wp-pivot__list">
+            <li><a class="wp-pivot__item" href="#tabs" aria-current="true">all</a></li>
+            <li><a class="wp-pivot__item" href="#tabs">posters</a></li>
+            <li><a class="wp-pivot__item" href="#tabs">books</a></li>
+          </ul>
+        </nav>
+        <div style="padding: var(--wp-gutter) var(--wp-margin) 0">
+          <ul class="wp-list">
+            <li><a class="wp-list__item" href="#tabs"><span class="wp-list__title">night garden</span><span class="wp-list__sub">12 posters</span></a></li>
+            <li><a class="wp-list__item" href="#tabs"><span class="wp-list__title">the allotment</span><span class="wp-list__sub">Picture book</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.wp-pivot, __list, __item + aria-current — the pivot is Metro's tab control; its panel is plain content</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <ul class="wp-list spec-col" style="gap:0">
+        <li><a class="wp-list__item" href="#list"><span class="wp-list__title">harbour lights</span><span class="wp-list__sub">Editorial, 6 pieces</span></a></li>
+        <li><a class="wp-list__item" href="#list" aria-current="true"><span class="wp-list__title">night garden</span><span class="wp-list__sub wp-list__sub--accent">12 posters, exhibition</span></a></li>
+        <li><a class="wp-list__item" href="#list"><span class="wp-list__title">the allotment</span><span class="wp-list__sub">Picture book, 32 pages</span></a></li>
+        <li><a class="wp-list__item" href="#list"><span class="wp-list__title">city archive map</span><span class="wp-list__sub">Museum, 1 piece</span></a></li>
+      </ul>
+    </div>
+    <p class="spec-note">.wp-list, __item (+ aria-current), __title, __sub, __sub--accent — no header row, no dividers</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="spec-scroll" tabindex="0" aria-label="Scrolling list">
+        <ul class="wp-list">
+          <li><span class="wp-list__title">monday</span><span class="wp-list__sub">9 AM – 5 PM</span></li>
+          <li><span class="wp-list__title">tuesday</span><span class="wp-list__sub">9 AM – 5 PM</span></li>
+          <li><span class="wp-list__title">wednesday</span><span class="wp-list__sub">9 AM – 5 PM</span></li>
+          <li><span class="wp-list__title">thursday</span><span class="wp-list__sub">9 AM – 5 PM</span></li>
+          <li><span class="wp-list__title">friday</span><span class="wp-list__sub">9 AM – 1 PM</span></li>
+          <li><span class="wp-list__title">saturday</span><span class="wp-list__sub">CLOSED</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">automatic under .wp — a thin grey indicator, no track or arrows</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-col--wide">
+        <div><label class="wp-label" for="rg">Volume</label><input class="wp-slider" id="rg" type="range" value="40" style="--wp-value:40%"></div>
+        <div><p class="wp-label">Downloading</p><progress class="wp-progress" max="100" value="62">62%</progress></div>
+        <div><p class="wp-label">Sending...</p><progress class="wp-progress">sending</progress></div>
+      </div>
+    </div>
+    <p class="spec-note">.wp-slider (--wp-value), .wp-progress, .wp-progress:indeterminate (travelling dots)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--flush" style="padding-top:0">
+      <dialog open class="wp-dialog wp-dialog--inline" aria-labelledby="d-t">
+        <h3 class="wp-dialog__title" id="d-t">Delete this draft?</h3>
+        <p class="wp-dialog__body">The draft and its two sketches will be removed from this phone.</p>
+        <div class="wp-btnrow wp-btnrow--fill">
+          <button class="wp-btn" type="button">delete</button>
+          <button class="wp-btn" type="button">cancel</button>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.wp-dialog, .wp-dialog--inline, __title, __body, .wp-btnrow--fill — no icon; positive action first, cancel right</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--flush" style="padding-bottom:0">
+      <div class="wp-appbar wp-appbar--inline" style="width:100%">
+        <div class="wp-appbar__row">
+          <button class="wp-appbar__btn" type="button" aria-label="Back to top"><span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 20V6M7 12l6-6 6 6"/></svg></span><span class="wp-appbar__hint" aria-hidden="true">top</span></button>
+          <button class="wp-appbar__btn" type="button" aria-label="Contact"><span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 8h16v11H5zM5 8l8 6 8-6"/></svg></span><span class="wp-appbar__hint" aria-hidden="true">contact</span></button>
+          <button class="wp-appbar__btn" type="button" aria-label="Search"><span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="M15 15l5 5"/></svg></span><span class="wp-appbar__hint" aria-hidden="true">search</span></button>
+          <button class="wp-appbar__btn" type="button" aria-label="Delete" disabled><span class="wp-appbar__icon"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 8h12M10 8V6h6v2M8 8l1 12h8l1-12"/></svg></span><span class="wp-appbar__hint" aria-hidden="true">delete</span></button>
+          <button class="wp-appbar__more" type="button" aria-expanded="false" aria-label="More">•••</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.wp-appbar (+ --inline here; fixed to the bottom on a page), __row, __btn (:disabled), __icon, __hint, __more — max 4 icons</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <span class="wp-appbar__icon"><svg class="wp-icon" viewBox="0 0 26 26" aria-label="Add" role="img"><path d="M13 6v14M6 13h14"/></svg></span>
+      <span class="wp-appbar__icon"><svg class="wp-icon" viewBox="0 0 26 26" aria-label="Check" role="img"><path d="M6 13l5 5 9-10"/></svg></span>
+      <span class="wp-appbar__icon"><svg class="wp-icon" viewBox="0 0 26 26" aria-label="Search" role="img"><circle cx="11" cy="11" r="5.5"/><path d="M15 15l5 5"/></svg></span>
+      <span class="wp-appbar__icon"><svg class="wp-icon" viewBox="0 0 26 26" aria-label="Mail" role="img"><path d="M5 8h16v11H5zM5 8l8 6 8-6"/></svg></span>
+      <span class="wp-appbar__icon"><svg class="wp-icon" viewBox="0 0 26 26" aria-label="Back" role="img"><path d="M20 13H6M12 7l-6 6 6 6"/></svg></span>
+      <span class="wp-appbar__icon"><svg class="wp-icon" viewBox="0 0 26 26" aria-label="Settings" role="img"><circle cx="13" cy="13" r="3"/><path d="M13 4v4M13 18v4M4 13h4M18 13h4M7 7l2.5 2.5M16.5 16.5L19 19M7 19l2.5-2.5M16.5 9.5L19 7"/></svg></span>
+      <span class="wp-appbar__icon"><svg class="wp-icon" viewBox="0 0 26 26" aria-label="Delete" role="img"><path d="M7 8h12M10 8V6h6v2M8 8l1 12h8l1-12"/></svg></span>
+      <ul class="wp-tiles" style="width:100%">
+        <li><a class="wp-tile" href="#icons"><svg class="wp-tile__art" viewBox="0 0 173 173" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><path d="M56 64h61v46H56zM56 64l30 24 31-24"/></g></svg><span class="wp-tile__count">5</span><span class="wp-tile__title">Messages</span></a></li>
+        <li><a class="wp-tile" href="#icons"><svg class="wp-tile__art" viewBox="0 0 173 173" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><circle cx="86" cy="80" r="26"/><path d="M86 62v18l12 8"/></g></svg><span class="wp-tile__title">Alarms</span></a></li>
+      </ul>
+    </div>
+    <p class="spec-note">.wp-icon inside the 3px circle (.wp-appbar__icon); tiles: .wp-tiles, .wp-tile, __art, __count, __title</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-col--wide">
+        <div>
+          <h3 class="wp-section-title">hours</h3>
+          <dl class="wp-kv">
+            <div><dt>Mon – Thu</dt><dd>9 AM – 5 PM</dd></div>
+            <div><dt>Friday</dt><dd>9 AM – 1 PM</dd></div>
+            <div><dt>Sat &amp; Sun</dt><dd>CLOSED</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 class="wp-section-title">rates</h3>
+          <ul class="wp-pricelist">
+            <li><h4 class="wp-pricelist__name">spot illustration</h4><span class="wp-pricelist__price">€250</span><p class="wp-pricelist__desc">One small drawing for an article</p></li>
+            <li><h4 class="wp-pricelist__name">editorial spread</h4><span class="wp-pricelist__price">€900</span><p class="wp-pricelist__desc">Full page, two rounds of sketches</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="wp-section-title">find us</h3>
+          <address class="wp-address">Jane Doe Studio<br>Witte de Withstraat 1<br>3012 BL Rotterdam<br><a href="tel:+31101234567">+31 10 123 4567</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.wp-kv, .wp-pricelist (__name, __price, __desc), .wp-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

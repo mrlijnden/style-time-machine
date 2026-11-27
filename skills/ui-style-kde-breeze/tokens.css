@@ -1,0 +1,182 @@
+/* ==========================================================================
+   KDE Plasma Breeze (KDE Human Interface Guidelines, 2021) — design tokens
+   Source: KDE HIG (2021 web edition), mirrored at aresluna.org.
+   [S] = stated in the guide, [M] = measured from the guide's screenshots,
+   [A] = adapted for the web.
+   "Inspired by" Breeze — not affiliated with or endorsed by KDE e.V.
+   Light = Breeze (default). Dark = Breeze Dark via data-theme="dark" on <html>.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Noto+Sans+Mono:wght@400;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Breeze palette, named as in the guide [S] (Style › Color) ---- */
+  --breeze-paper-white: #fcfcfc;
+  --breeze-cardboard-gray: #eff0f1;
+  --breeze-alternate-gray: #bdc3c7;
+  --breeze-coastal-fog: #7f8c8d;
+  --breeze-icon-gray: #4d4d4d;
+  --breeze-burnt-charcoal: #3b4045;
+  --breeze-charcoal-gray: #31363b;
+  --breeze-shade-black: #232629;
+  --breeze-plasma-blue: #3daee9;
+  --breeze-hover-blue: #93cee9;
+  --breeze-abyss-blue: #2980b9;
+  --breeze-icon-blue: #1d99f3;
+  --breeze-deco-blue: #1e92ff;
+  --breeze-icon-red: #da4453;
+  --breeze-beware-orange: #f67400;
+  --breeze-icon-yellow: #fdbc4b;
+  --breeze-noble-fir: #27ae60;
+
+  /* ---- Colour roles (KColorScheme sets) [S] ---- */
+  --breeze-window-bg: #eff0f1;        /* Window › BackgroundNormal */
+  --breeze-window-alt: #bdc3c7;       /* Window › BackgroundAlternate */
+  --breeze-view-bg: #fcfcfc;          /* View › BackgroundNormal (lists, fields) */
+  --breeze-view-alt: #eff0f1;         /* View › BackgroundAlternate (zebra rows) */
+  --breeze-text: #232629;             /* ForegroundNormal */
+  --breeze-text-inactive: #7f8c8d;    /* ForegroundInactive — use only ≥ 14pt or decorative */
+  --breeze-text-muted: #5d6467;       /* [A] AA-safe secondary text on window bg */
+  --breeze-link: #1f6fa3;             /* [A] Abyss Blue #2980b9 darkened for 4.5:1 body-text contrast */
+  --breeze-visited: #7f8c8d;
+  --breeze-negative: #da4453;
+  --breeze-negative-ink: #b0263a;     /* [A] darker Icon Red for small error text (AA) */
+  --breeze-neutral: #f67400;
+  --breeze-positive: #27ae60;
+  --breeze-positive-ink: #1d7f46;     /* [A] */
+  --breeze-focus: #3daee9;            /* DecorationFocus */
+  --breeze-hover: #93cee9;            /* DecorationHover */
+  --breeze-selection-bg: #3daee9;     /* Selection › BackgroundNormal */
+  --breeze-selection-ink: #fcfcfc;    /* Selection › ForegroundNormal */
+  --breeze-selection-hover: rgba(61, 174, 233, 0.22); /* [M] hover row tint */
+  --breeze-tooltip-bg: #232629;
+  --breeze-tooltip-ink: #fcfcfc;
+
+  /* Complementary set — Plasma panel, titlebar-adjacent dark surfaces [S] */
+  --breeze-comp-bg: #31363b;
+  --breeze-comp-alt: #3b4045;
+  --breeze-comp-ink: #eff0f1;
+  --breeze-comp-inactive: #afb0b3;
+  --breeze-comp-focus: #1e92ff;
+  --breeze-comp-hover: #3daee6;
+
+  /* ---- Chrome, measured from the guide's Plasma 5 screenshots [M] ---- */
+  --breeze-titlebar-top: #545f67;     /* active window decoration gradient */
+  --breeze-titlebar-bottom: #475057;
+  --breeze-titlebar-ink: #eff0f1;
+  --breeze-titlebar-inactive-top: #eff0f1;
+  --breeze-titlebar-inactive-bottom: #e3e5e7;
+  --breeze-titlebar-inactive-ink: #7f8c8d;
+  --breeze-frame-border: #bcbebf;     /* tab-widget / group box / view frame */
+  --breeze-frame-fill: #f3f4f4;       /* inside tab pages and group boxes */
+  --breeze-tab-inactive: #d7dadd;     /* unselected tab fill */
+  --breeze-btn-top: #f1f2f3;          /* push button face gradient */
+  --breeze-btn-bottom: #e9eaeb;
+  --breeze-btn-border: #b0b2b3;
+  --breeze-btn-shadow: rgba(0, 0, 0, 0.1);
+  --breeze-btn-press-top: #96d3ee;    /* pressed / open / checked tool button */
+  --breeze-btn-press-bottom: #8ecbe6;
+  --breeze-check-border: #757778;     /* unchecked checkbox / radio outline */
+  --breeze-field-border: #bcbebf;
+  --breeze-separator: #d1d3d5;
+  --breeze-msg-info-bg: #cbe3f0;      /* inline message, information */
+  --breeze-msg-info-border: #6db7dd;
+  --breeze-msg-error-bg: #f4d3d7;     /* [A] same mix rule applied to Icon Red */
+  --breeze-msg-error-border: #e47d89;
+  --breeze-msg-ok-bg: #cde9d8;
+  --breeze-msg-ok-border: #6cc18f;
+  --breeze-msg-warn-bg: #fbe0c7;
+  --breeze-msg-warn-border: #f8a35a;
+
+  /* Desktop behind the window [A] — original geometric shards, not KDE artwork */
+  --breeze-desktop:
+    linear-gradient(152deg, transparent 0 46%, rgba(61,174,233,.22) 46% 60%, transparent 60%),
+    linear-gradient(28deg, transparent 0 55%, rgba(29,153,243,.18) 55% 70%, transparent 70%),
+    linear-gradient(200deg, rgba(155,89,182,.28) 0 30%, transparent 30%),
+    linear-gradient(165deg, #1b2a3a 0%, #22364d 45%, #2c3e50 70%, #1a2330 100%);
+
+  /* ---- Type [S] (Style › Typography): Noto Sans 10pt; Hack for code ---- */
+  --breeze-font: "Noto Sans", "Noto Sans UI", "Segoe UI", system-ui, sans-serif;
+  --breeze-mono: "Hack", "Noto Sans Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --breeze-fs-body: 10pt;             /* 13.33 CSS px at 96 dpi */
+  --breeze-fs-h1: 18pt;               /* 180 % */
+  --breeze-fs-h2: 13pt;               /* 130 % */
+  --breeze-fs-h3: 12pt;               /* 120 % */
+  --breeze-fs-h4: 11pt;               /* 110 % */
+  --breeze-fs-small: 8pt;             /* 80 % */
+  --breeze-fs-display: 30pt;          /* rare "exceptional focus" size, Light */
+  --breeze-lh: 1.4;
+
+  /* ---- Base units [S] (Layout › Units and Measurements) ---- */
+  --breeze-grid: 18px;                /* Units.gridUnit */
+  --breeze-s: 4px;                    /* Units.smallSpacing */
+  --breeze-l: 8px;                    /* Units.largeSpacing */
+  --breeze-gap-related: 8px;          /* related items within groups = 2 × smallSpacing */
+  --breeze-gap-label: 4px;            /* label ↔ item = smallSpacing */
+  --breeze-gap-unrelated: 12px;       /* unrelated controls ≥ 3 × smallSpacing */
+  --breeze-gap-group: 18px;           /* spacer between option groups = 18px */
+  --breeze-pad-frame: 8px;            /* padding inside group boxes / tabs ≥ 2 × smallSpacing */
+
+  /* ---- Control metrics [S]/[M] (Layout › Metrics and Placement) ---- */
+  --breeze-ctl-h: 32px;               /* buttons, line edits, combo boxes */
+  --breeze-btn-minw: 96px;            /* text buttons, Push Button page */
+  --breeze-check: 16px;               /* [M] checkbox / radio indicator */
+  --breeze-icon-s: 16px;              /* iconSizes.small */
+  --breeze-icon-sm: 22px;             /* iconSizes.smallMedium (toolbars) */
+  --breeze-icon-m: 32px;              /* iconSizes.medium (sidebar categories) */
+  --breeze-titlebar-h: 30px;          /* [M] window decoration */
+  --breeze-toolbar-h: 40px;           /* [M] */
+  --breeze-panel-h: 44px;             /* [M] Plasma panel */
+  --breeze-row-h: 36px;               /* [M] list row with 22px icon */
+  --breeze-radius: 3px;               /* [M] buttons, fields, frames */
+  --breeze-radius-check: 2px;         /* [M] */
+
+  /* ---- Elevation [S] (Style › Elevation): black, centred, offset down ---- */
+  --breeze-shadow-window: 0 12px 48px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(0, 0, 0, 0.18);
+  --breeze-shadow-menu: 0 4px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.12);
+  --breeze-shadow-ctl: 0 1px 0 var(--breeze-btn-shadow);
+
+  /* ---- Motion [A] (Style › Animations: short, purposeful) ---- */
+  --breeze-dur: 150ms;
+  --breeze-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---- Breeze Dark [S] (Style › Color › Breeze Dark) ---- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --breeze-window-bg: #31363b;
+  --breeze-window-alt: #4d4d4d;
+  --breeze-view-bg: #232629;
+  --breeze-view-alt: #31363b;
+  --breeze-text: #eff0f1;
+  --breeze-text-inactive: #bdc3c7;
+  --breeze-text-muted: #bdc3c7;
+  --breeze-link: #3daee9;
+  --breeze-negative-ink: #f08390;
+  --breeze-positive-ink: #5fd391;
+  --breeze-selection-hover: rgba(61, 174, 233, 0.28);
+  --breeze-titlebar-top: #475057;
+  --breeze-titlebar-bottom: #3b4349;
+  --breeze-frame-border: #5c6166;
+  --breeze-frame-fill: #2e3338;
+  --breeze-tab-inactive: #282c30;
+  --breeze-btn-top: #3d4349;
+  --breeze-btn-bottom: #353a3f;
+  --breeze-btn-border: #61666b;
+  --breeze-btn-shadow: rgba(0, 0, 0, 0.3);
+  --breeze-btn-press-top: #2c7fae;
+  --breeze-btn-press-bottom: #276f98;
+  --breeze-check-border: #a8abad;
+  --breeze-field-border: #5c6166;
+  --breeze-separator: #4a4f54;
+  --breeze-msg-info-bg: #2a4b5e;
+  --breeze-msg-info-border: #3daee9;
+  --breeze-msg-error-bg: #57303a;
+  --breeze-msg-error-border: #da4453;
+  --breeze-msg-ok-bg: #234a37;
+  --breeze-msg-ok-border: #27ae60;
+  --breeze-msg-warn-bg: #4f3a24;
+  --breeze-msg-warn-border: #f67400;
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sony Ericsson feature phone — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+  .spec-sheet { grid-template-columns: minmax(0, 1fr); }
+  .spec-note { overflow-wrap: anywhere; }
+  .spec-head h1 { margin: 0; font-size: 24px; font-weight: 400; }
+  .spec-head p { margin: 4px 0 0; color: var(--se-ink-soft); }
+  .spec-stage { width: var(--se-screen-w); max-width: 100%; padding: 0 0 6px; display: block; background: linear-gradient(180deg, var(--se-content-top), var(--se-content-bot)); border: 2px solid var(--se-bezel); }
+  .spec-stage .se-screen { width: 100%; height: var(--se-screen-h); padding-bottom: 0; overflow: hidden; border: 0; box-shadow: none; }
+  .spec-stage .se-statusbar, .spec-stage .se-softkeys { position: relative; top: auto; left: auto; right: auto; bottom: auto; } /* no sticky/fixed bars inside specimen stages */
+  .spec-stage .se-overlay { position: absolute; }
+  .spec-stage .se-view__body { overflow-y: auto; }
+  .spec-stage:has(> .se-screen) { padding: 0; }
+  .spec-short.se-screen { height: 300px; }
+  .spec-short .se-standby { min-height: 0; }
+  .spec-scrollbox { height: 200px; }
+  .spec-na { padding: 8px 0 0; }
+  .spec-grid { height: auto; grid-auto-rows: 84px; }
+</style>
+</head>
+<body class="se">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f26b4f"/><stop offset="1" stop-color="#b3261b"/></linearGradient>
+    <linearGradient id="g-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d4b4"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7ff"/><stop offset="1" stop-color="#1c5fc0"/></linearGradient>
+    <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc35a"/><stop offset="1" stop-color="#e9771b"/></linearGradient>
+    <linearGradient id="g-grey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset="1" stop-color="#8d8d8d"/></linearGradient>
+    <linearGradient id="g-clay" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c4a26"/><stop offset=".45" stop-color="#e08a55"/><stop offset="1" stop-color="#8a3d1e"/></linearGradient>
+    <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e36a"/><stop offset="1" stop-color="#3f9a1e"/></linearGradient>
+    <linearGradient id="g-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#f0c419"/></linearGradient>
+    <linearGradient id="g-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0350f"/><stop offset=".6" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ffe36b"/></linearGradient>
+  </defs>
+
+  <symbol id="i-studio" viewBox="0 0 48 48"><path d="M6 23 24 7l18 16v2H6z" fill="url(#g-red)"/><rect x="10" y="23" width="28" height="19" rx="1" fill="url(#g-cream)" stroke="#9b8462"/><rect x="20" y="29" width="8" height="13" fill="#8a4b2a"/><rect x="12.5" y="27" width="5" height="5" fill="url(#g-blue)"/><rect x="30.5" y="27" width="5" height="5" fill="url(#g-blue)"/><path d="M8 22 24 8l16 14" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/></symbol>
+  <symbol id="i-hours" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#g-blue)"/><circle cx="24" cy="24" r="14.5" fill="#fff"/><path d="M24 13v11l7 5" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="13" rx="13" ry="7" fill="url(#g-gloss)" opacity=".6"/></symbol>
+  <symbol id="i-prices" viewBox="0 0 48 48"><path d="M6 10h18l18 18-14 14L10 24z" fill="url(#g-orange)" stroke="#b5560f"/><circle cx="14" cy="16" r="3" fill="#fff" stroke="#b5560f"/><text x="25" y="33" font-family="Arial" font-weight="700" font-size="11" fill="#5a2600" transform="rotate(45 25 30)">kr</text><path d="M8 11h15l6 6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/></symbol>
+  <symbol id="i-classes" viewBox="0 0 48 48"><ellipse cx="24" cy="38" rx="19" ry="6" fill="url(#g-grey)" stroke="#6b6b6b"/><path d="M15 36c-2-6 2-10 3-14-2-3-1-6 6-6s8 3 6 6c1 4 5 8 3 14z" fill="url(#g-clay)"/><ellipse cx="24" cy="16.5" rx="5.5" ry="1.8" fill="#5c2a12"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="2" fill="#fff" stroke="#7a7a7a"/><rect x="8" y="12" width="32" height="24" fill="url(#g-blue)"/><circle cx="32" cy="18" r="3.5" fill="#ffe36b"/><path d="M8 36 18 23l7 8 5-5 10 10z" fill="url(#g-green)"/></symbol>
+  <symbol id="i-book" viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="33" rx="3" fill="#fff" stroke="#8a8a8a"/><path d="M7 12a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v6H7z" fill="url(#g-red)"/><rect x="14" y="5" width="3" height="8" rx="1.5" fill="#555"/><rect x="31" y="5" width="3" height="8" rx="1.5" fill="#555"/><text x="24" y="37" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#333">14</text></symbol>
+  <symbol id="i-contact" viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="37" rx="3" fill="url(#g-blue)"/><rect x="13" y="10" width="22" height="29" rx="1.5" fill="#fff"/><circle cx="24" cy="20" r="5" fill="#556"/><path d="M15 35c1-6 5-8 9-8s8 2 9 8z" fill="#556"/><rect x="39" y="12" width="3" height="7" fill="#e9771b"/><rect x="39" y="22" width="3" height="7" fill="#3f9a1e"/></symbol>
+  <symbol id="i-news" viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="26" rx="2" fill="url(#g-yellow)" stroke="#b18a12"/><path d="M5 13 24 28l19-15" fill="none" stroke="#b18a12" stroke-width="2"/><path d="M5 38 19 25m24 13L29 25" stroke="#c9a21a"/><rect x="6" y="13" width="36" height="7" fill="url(#g-gloss)" opacity=".7"/></symbol>
+  <symbol id="i-glazes" viewBox="0 0 48 48"><path d="M14 8c5 8 8 12 8 17a8 8 0 0 1-16 0c0-5 3-9 8-17z" fill="#1f6bb5"/><path d="M34 6c5 8 8 12 8 17a8 8 0 0 1-16 0c0-5 3-9 8-17z" fill="#2aa38a"/><path d="M24 18c5 8 8 12 8 17a8 8 0 0 1-16 0c0-5 3-9 8-17z" fill="#e39a1b"/><ellipse cx="21" cy="30" rx="2" ry="3.5" fill="#fff" opacity=".6"/></symbol>
+  <symbol id="i-kiln" viewBox="0 0 48 48"><rect x="7" y="14" width="34" height="29" rx="3" fill="url(#g-grey)" stroke="#5e5e5e"/><rect x="12" y="19" width="24" height="19" rx="2" fill="#2a1a12"/><path d="M24 37c-6 0-8-4-6-9 1 2 2 3 3 3-1-4 1-8 5-11-1 4 4 6 4 11 0 4-2 6-6 6z" fill="url(#g-flame)"/><rect x="17" y="8" width="5" height="7" fill="#7a7a7a"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 48 48"><path d="M24 6l3 5 6-1 1 6 5 3-3 5 3 5-5 3-1 6-6-1-3 5-3-5-6 1-1-6-5-3 3-5-3-5 5-3 1-6 6 1z" fill="url(#g-grey)" stroke="#5e5e5e"/><circle cx="24" cy="24" r="7" fill="#fff" stroke="#5e5e5e"/></symbol>
+  <symbol id="i-help" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#g-blue)"/><text x="24" y="33" text-anchor="middle" font-family="Arial" font-weight="700" font-size="26" fill="#fff">?</text><ellipse cx="24" cy="13" rx="13" ry="7" fill="url(#g-gloss)" opacity=".7"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="24" rx="2" fill="url(#g-red)"/><rect x="6" y="13" width="36" height="8" rx="2" fill="#e0533b"/><rect x="21" y="13" width="6" height="29" fill="url(#g-yellow)"/><path d="M24 13c-4-8-12-6-9-1 2 2 9 1 9 1zm0 0c4-8 12-6 9-1-2 2-9 1-9 1z" fill="#f0c419"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 48 48"><path d="M24 4 45 42H3z" fill="#fff" stroke="#d64b4b" stroke-width="3" stroke-linejoin="round"/><rect x="21.5" y="16" width="5" height="15" rx="2" fill="#222"/><circle cx="24" cy="36" r="2.8" fill="#222"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="url(#g-green)"/><path d="m14 25 7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff" stroke="#777"/><path d="m3 6 9 7 9-7" fill="none" stroke="#777" stroke-width="1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z" fill="#d6402c"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></symbol>
+  <symbol id="pot-vase" viewBox="0 0 80 60"><ellipse cx="40" cy="54" rx="22" ry="3" fill="#000" opacity=".25"/><path d="M33 8h14v4c-1 3 9 9 9 22s-7 20-16 20-16-7-16-20 10-19 9-22z" fill="currentColor"/><path d="M30 22c-3 6-3 16 1 24" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="8" rx="7" ry="1.6" fill="#000" opacity=".35"/></symbol>
+  <symbol id="pot-bowl" viewBox="0 0 80 60"><ellipse cx="40" cy="50" rx="26" ry="3" fill="#000" opacity=".25"/><path d="M12 24h56c0 14-12 26-28 26S12 38 12 24z" fill="currentColor"/><ellipse cx="40" cy="24" rx="28" ry="6" fill="currentColor"/><ellipse cx="40" cy="24" rx="24" ry="4.2" fill="#000" opacity=".3"/><path d="M18 30c3 8 9 12 15 14" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="pot-cup" viewBox="0 0 80 60"><ellipse cx="38" cy="52" rx="18" ry="3" fill="#000" opacity=".25"/><path d="M24 14h28v26c0 7-6 12-14 12s-14-5-14-12z" fill="currentColor"/><path d="M52 22c9 0 9 14 0 14" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="38" cy="14" rx="14" ry="3" fill="#000" opacity=".3"/><path d="M28 20v20" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Sony Ericsson feature phone</h1>
+    <p>UI Rulebook, 2009 · 240×320 (drawn at 1.5×) · silver title bar, glossy lime highlight, soft keys.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <div class="se-screen spec-screen">
+        <div class="se-statusbar" aria-hidden="true"><span class="se-statusbar__signal"><i></i><i></i><i></i><i></i><i></i></span><span class="se-statusbar__net">3G</span><span class="se-statusbar__clock">10:58</span><span class="se-statusbar__battery"></span></div>
+        <main class="se-views">
+          <section class="se-view" aria-labelledby="w-t">
+            <header class="se-titlebar"><svg class="se-titlebar__icon" aria-hidden="true"><use href="#i-studio"/></svg><h2 class="se-titlebar__title" id="w-t">Studio</h2></header>
+            <div class="se-view__body">
+              <ul class="se-list">
+                <li><button class="se-item is-hl" type="button"><span class="se-item__label">Opening hours</span></button></li>
+                <li><button class="se-item" type="button"><span class="se-item__label">Classes</span><span class="se-item__arrow"></span></button></li>
+                <li><button class="se-item" type="button"><span class="se-item__label">Gallery</span></button></li>
+                <li><button class="se-item" type="button"><span class="se-item__label">Contact</span></button></li>
+              </ul>
+            </div>
+          </section>
+        </main>
+        <nav class="se-softkeys" aria-label="Soft keys"><button class="se-softkey se-softkey--lsk" type="button">Options</button><button class="se-softkey se-softkey--msk" type="button">Select</button><button class="se-softkey se-softkey--rsk" type="button">Back</button></nav>
+      </div>
+    </div>
+    <p class="spec-note">.se-screen › .se-statusbar, .se-views › .se-view › .se-titlebar (__icon, __title) + .se-view__body, .se-softkeys · one view at a time, no inactive state</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <nav class="se-softkeys" aria-label="Soft keys"><button class="se-softkey se-softkey--lsk" type="button">Options</button><button class="se-softkey se-softkey--msk" type="button">Select</button><button class="se-softkey se-softkey--rsk" type="button">Back</button></nav>
+      <nav class="se-softkeys" aria-label="Soft keys, pressed and empty"><button class="se-softkey se-softkey--lsk is-pressed" type="button">Pressed</button><button class="se-softkey se-softkey--msk" type="button">Call</button><button class="se-softkey se-softkey--rsk" type="button"></button></nav>
+      <div class="se-view__pad">
+        <p class="spec-na se-legend">Commands live on the soft keys; the in-content button is a web addition:</p>
+        <div class="se-btnrow"><button class="se-btn se-btn--default" type="button">Book</button><button class="se-btn" type="button">Cancel</button></div>
+        <div class="se-btnrow"><button class="se-btn is-pressed" type="button">Pressed</button><button class="se-btn" type="button" disabled>Full</button></div>
+      </div>
+    </div>
+    <p class="spec-note">.se-softkeys › .se-softkey--lsk / --msk (bold) / --rsk, .is-pressed, empty = hidden · .se-btnrow › .se-btn, --default (lime gel), .is-pressed, :disabled</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Book a class</h2></header>
+      <div class="se-form">
+        <p class="se-legend"><span class="se-required" aria-hidden="true">*</span> Required</p>
+        <div class="se-fieldrow"><label class="se-label" for="f-name">Name <span class="se-field-mode">Abc</span></label><input class="se-field" id="f-name" type="text" placeholder="Your name"></div>
+        <div class="se-fieldrow"><label class="se-label" for="f-tel">Phone</label><input class="se-field" id="f-tel" type="tel" value="046-12 34 56"></div>
+        <div class="se-fieldrow"><label class="se-label" for="f-mail">Email <span class="se-required" aria-hidden="true">*</span></label><input class="se-field" id="f-mail" type="email" value="anna@" required aria-invalid="true" aria-describedby="f-mail-e"><p class="se-error" id="f-mail-e">Enter a full email address.</p></div>
+        <div class="se-fieldrow"><label class="se-label" for="f-card">Gift card</label><input class="se-field" id="f-card" type="text" value="NC-0042" disabled></div>
+        <div class="se-fieldrow"><label class="se-label" for="f-date">Date</label><input class="se-field" id="f-date" type="date" value="2009-03-12"></div>
+        <div class="se-fieldrow"><label class="se-label" for="f-msg">Message <span class="se-field-mode">T9</span></label><textarea class="se-field" id="f-msg">Two people, beginners.</textarea></div>
+      </div>
+    </div>
+    <p class="spec-note">.se-form › .se-legend, .se-fieldrow › .se-label (+ .se-required, .se-field-mode) + .se-field (text, tel, email, date, textarea, :disabled, aria-invalid) + .se-error</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Add-ons</h2></header>
+      <fieldset class="se-group">
+        <legend>Mark all that apply</legend>
+        <ul class="se-list">
+          <li><label class="se-item"><input class="se-check" type="checkbox"> Apron</label></li>
+          <li><label class="se-item is-hl"><input class="se-check" type="checkbox" checked> Glazing</label></li>
+          <li><label class="se-item"><input class="se-check" type="checkbox" checked> Kiln firing</label></li>
+          <li><label class="se-item"><input class="se-check" type="checkbox" disabled> Delivery</label></li>
+        </ul>
+      </fieldset>
+    </div>
+    <p class="spec-note">fieldset.se-group › .se-list › label.se-item › input.se-check (unchecked, :checked, :disabled; .is-hl = highlighted row)</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <fieldset class="se-group">
+        <legend>Class</legend>
+        <ul class="se-list">
+          <li><label class="se-item is-hl"><input class="se-radio" type="radio" name="cls" checked> Wheel basics</label></li>
+          <li><label class="se-item"><input class="se-radio" type="radio" name="cls"> Hand building</label></li>
+          <li><label class="se-item"><input class="se-radio" type="radio" name="cls" disabled> Raku (full)</label></li>
+        </ul>
+      </fieldset>
+      <div class="se-form"><div class="se-fieldrow"><label class="se-label" for="r-n">People</label><input class="se-field" id="r-n" type="text" value="2"></div></div>
+    </div>
+    <p class="spec-note">fieldset.se-group › label.se-item › input.se-radio (:checked, :disabled) · 14px (--se-group-gap) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="se-form"><div class="se-fieldrow"><label class="se-label" for="s-t">Theme</label><select class="se-field" id="s-t"><option>Silver</option><option>Amber</option><option>Night</option></select></div></div>
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Theme</h2></header>
+      <ul class="se-list">
+        <li><label class="se-item is-hl"><input class="se-radio" type="radio" name="th" checked> Silver</label></li>
+        <li><label class="se-item"><input class="se-radio" type="radio" name="th"> Amber</label></li>
+        <li><label class="se-item"><input class="se-radio" type="radio" name="th"> Night</label></li>
+      </ul>
+    </div>
+    <p class="spec-note">select.se-field (closed) · open = a new view: .se-titlebar + .se-list of radio items, MSK “Select”</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <div class="se-screen spec-screen">
+        <div class="se-statusbar" aria-hidden="true"><span class="se-statusbar__signal"><i></i><i></i><i></i><i></i><i></i></span><span class="se-statusbar__clock">10:58</span><span class="se-statusbar__battery"></span></div>
+        <main class="se-views">
+          <section class="se-view" aria-labelledby="m-t">
+            <header class="se-titlebar"><h2 class="se-titlebar__title" id="m-t">Gallery</h2></header>
+            <div class="se-view__body">
+              <ul class="se-list">
+                <li><button class="se-item" type="button"><span class="se-item__label">Celadon vase</span></button></li>
+                <li><button class="se-item" type="button"><span class="se-item__label">Tea bowl</span></button></li>
+              </ul>
+            </div>
+          </section>
+        </main>
+        <dialog class="se-overlay se-options" open aria-label="Options">
+          <ul class="se-options__panel se-list" role="menu">
+            <li role="none"><button class="se-item is-hl" type="button" role="menuitem"><span class="se-item__label">View</span></button></li>
+            <li role="none"><button class="se-item" type="button" role="menuitem"><span class="se-item__label">Send</span><span class="se-item__arrow"></span></button></li>
+            <li role="none"><button class="se-item" type="button" role="menuitem" aria-disabled="true"><span class="se-item__label">Delete</span></button></li>
+            <li class="se-options__sep" role="separator"></li>
+            <li role="none"><button class="se-item" type="button" role="menuitem"><span class="se-item__label">Settings</span></button></li>
+          </ul>
+        </dialog>
+        <nav class="se-softkeys" aria-label="Soft keys"><button class="se-softkey se-softkey--lsk" type="button"></button><button class="se-softkey se-softkey--msk" type="button">Select</button><button class="se-softkey se-softkey--rsk" type="button">Back</button></nav>
+      </div>
+    </div>
+    <p class="spec-note">No menu bar: the Option menu opens from the left soft key · dialog.se-overlay.se-options[open] › .se-options__panel › .se-item (.is-hl, __arrow submenu, aria-disabled) + .se-options__sep · no shortcuts or ellipses</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="se-tabs" role="tablist" aria-label="Studio">
+        <button class="se-tab" role="tab" aria-selected="true" aria-controls="tp" type="button"><svg aria-hidden="true"><use href="#i-classes"/></svg><span class="se-vh">Classes</span></button>
+        <button class="se-tab" role="tab" aria-selected="false" type="button"><svg aria-hidden="true"><use href="#i-kiln"/></svg><span class="se-vh">Firing</span></button>
+        <button class="se-tab" role="tab" aria-selected="false" type="button"><svg aria-hidden="true"><use href="#i-gift"/></svg><span class="se-vh">Gift cards</span></button>
+      </div>
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Classes</h2></header>
+      <div class="se-tabpanel" id="tp" role="tabpanel" aria-label="Classes">
+        <ul class="se-list">
+          <li><button class="se-item se-item--expand is-hl" type="button"><span class="se-item__text"><span class="se-item__label">Wheel basics</span><span class="se-item__sub">Thu 18:00 · 4 weeks</span></span></button></li>
+          <li><button class="se-item se-item--expand" type="button"><span class="se-item__text"><span class="se-item__label">Hand building</span><span class="se-item__sub">Sat 10:00</span></span></button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.se-tabs › .se-tab[aria-selected="true"] (icon-only; the title bar names the tab) + .se-tabpanel</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Settings</h2><span class="se-titlebar__aside">2/5</span></header>
+      <ul class="se-list">
+        <li><button class="se-item" type="button"><svg class="se-item__icon" aria-hidden="true"><use href="#i-hours"/></svg><span class="se-item__text"><span class="se-item__label">Reminders</span></span><span class="se-item__value">On</span></button></li>
+        <li><button class="se-item se-item--two is-hl" type="button"><svg class="se-item__icon" aria-hidden="true"><use href="#i-glazes"/></svg><span class="se-item__text"><span class="se-item__label">Theme</span><span class="se-item__sub">Silver</span></span></button></li>
+        <li><button class="se-item" type="button"><svg class="se-item__icon" aria-hidden="true"><use href="#i-news"/></svg><span class="se-item__label">News</span><span class="se-item__arrow"></span></button></li>
+        <li><button class="se-item" type="button" aria-disabled="true"><svg class="se-item__icon" aria-hidden="true"><use href="#i-kiln"/></svg><span class="se-item__label">Kiln log</span></button></li>
+        <li><button class="se-item" type="button"><svg class="se-item__icon" aria-hidden="true"><use href="#i-help"/></svg><span class="se-item__label">Help</span></button></li>
+      </ul>
+    </div>
+    <p class="spec-note">.se-list › .se-item (.is-hl = lime gel, --two, __icon, __text, __label, __sub, __value, __arrow, aria-disabled) · .se-titlebar__aside counter</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="se-scroll spec-scrollbox" tabindex="0" aria-label="Scrolling list">
+        <ul class="se-list">
+          <li><button class="se-item" type="button"><span class="se-item__label">Celadon vase</span></button></li>
+          <li><button class="se-item" type="button"><span class="se-item__label">Tea bowl</span></button></li>
+          <li><button class="se-item" type="button"><span class="se-item__label">Espresso cup</span></button></li>
+          <li><button class="se-item" type="button"><span class="se-item__label">Serving plate</span></button></li>
+          <li><button class="se-item" type="button"><span class="se-item__label">Jug</span></button></li>
+          <li><button class="se-item" type="button"><span class="se-item__label">Lantern</span></button></li>
+          <li><button class="se-item" type="button"><span class="se-item__label">Planter</span></button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.se-scroll (and .se-view__body): square grey indicator on the right edge</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="se-form">
+        <label class="se-label" for="vol">Volume</label>
+        <input class="se-slider" id="vol" type="range" min="0" max="8" value="5">
+        <span class="se-progress" role="progressbar" aria-label="Uploading" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><span class="se-progress__bar" style="--se-value:64%"></span></span>
+        <span class="se-progress se-progress--busy" role="progressbar" aria-label="Sending"><span class="se-progress__bar"></span></span>
+      </div>
+    </div>
+    <p class="spec-note">input.se-slider · .se-progress › __bar (--se-value) · .se-progress--busy (animated stripes)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="se-screen spec-screen">
+        <div class="se-statusbar" aria-hidden="true"><span class="se-statusbar__signal"><i></i><i></i><i></i><i></i><i></i></span><span class="se-statusbar__clock">10:58</span><span class="se-statusbar__battery"></span></div>
+        <main class="se-views">
+          <section class="se-view" aria-label="Gallery">
+            <header class="se-titlebar"><h2 class="se-titlebar__title">Gallery</h2></header>
+          </section>
+        </main>
+        <dialog class="se-overlay se-dialog" open aria-labelledby="d-m">
+          <div class="se-dialog__panel">
+            <svg class="se-dialog__icon" aria-hidden="true"><use href="#i-warn"/></svg>
+            <p class="se-dialog__msg" id="d-m">Delete photo?</p>
+            <hr class="se-dialog__rule">
+            <ul class="se-list">
+              <li><button class="se-item is-hl" type="button"><span class="se-item__label">Yes</span></button></li>
+              <li><button class="se-item" type="button"><span class="se-item__label">No</span></button></li>
+            </ul>
+          </div>
+        </dialog>
+        <nav class="se-softkeys" aria-label="Soft keys"><button class="se-softkey se-softkey--lsk" type="button"></button><button class="se-softkey se-softkey--msk" type="button">Select</button><button class="se-softkey se-softkey--rsk" type="button">Back</button></nav>
+      </div>
+    </div>
+    <p class="spec-note">dialog.se-overlay.se-dialog[open] › .se-dialog__panel › __icon, __msg, __rule + .se-list of choices · answers via the highlight and the MSK, no button row</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <div class="se-screen se-screen--wallpaper spec-screen spec-short">
+        <div class="se-statusbar" aria-hidden="true"><span class="se-statusbar__signal"><i></i><i></i><i></i><i></i><i></i></span><span class="se-statusbar__net">3G</span><span class="se-statusbar__clock">10:58</span><span class="se-statusbar__battery"></span></div>
+        <div class="se-standby"><div class="se-standby__clock">10:58</div><div class="se-standby__date">Thursday 12 March</div></div>
+        <nav class="se-softkeys" aria-label="Soft keys"><button class="se-softkey se-softkey--lsk" type="button">Hours</button><button class="se-softkey se-softkey--msk" type="button">Menu</button><button class="se-softkey se-softkey--rsk" type="button">Contact</button></nav>
+      </div>
+    </div>
+    <p class="spec-note">The soft key bar is the only command bar (.se-softkeys); on standby (.se-screen--wallpaper) it turns translucent and holds shortcuts</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Opening hours</h2></header>
+      <ul class="se-grid spec-grid" aria-label="Main menu">
+        <li><button class="se-grid__cell" type="button" aria-label="Studio"><svg aria-hidden="true"><use href="#i-studio"/></svg></button></li>
+        <li><button class="se-grid__cell is-hl" type="button" aria-label="Opening hours"><svg aria-hidden="true"><use href="#i-hours"/></svg></button></li>
+        <li><button class="se-grid__cell" type="button" aria-label="Prices"><svg aria-hidden="true"><use href="#i-prices"/></svg></button></li>
+        <li><button class="se-grid__cell" type="button" aria-label="Classes"><svg aria-hidden="true"><use href="#i-classes"/></svg></button></li>
+        <li><button class="se-grid__cell" type="button" aria-label="Gallery"><svg aria-hidden="true"><use href="#i-gallery"/></svg></button></li>
+        <li><button class="se-grid__cell" type="button" aria-label="Contact"><svg aria-hidden="true"><use href="#i-contact"/></svg></button></li>
+      </ul>
+    </div>
+    <p class="spec-note">.se-grid › .se-grid__cell (.is-hl: lime gel, icon grows 18%) · glossy full-colour 48px icons, inline SVG; the title shows the focused item</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Opening hours</h2></header>
+      <dl class="se-kv">
+        <div class="se-kv__row" tabindex="0"><dt>Thursday</dt><dd>10:00–20:00</dd></div>
+        <div class="se-kv__row is-hl" tabindex="0"><dt>Friday</dt><dd>10:00–17:00</dd></div>
+        <div class="se-kv__row" tabindex="0"><dt>Sunday</dt><dd>Closed</dd></div>
+      </dl>
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Prices</h2></header>
+      <ul class="se-list">
+        <li><button class="se-item se-item--two se-price" type="button"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">Taster</span><span class="se-price__amount">450 kr</span></span><span class="se-item__sub">2 hours, clay included</span></span></button></li>
+        <li><button class="se-item se-item--two se-price" type="button"><span class="se-item__text"><span class="se-price__head"><span class="se-item__label">4-week course</span><span class="se-price__amount">2 400 kr</span></span><span class="se-item__sub">Thursdays 18:00</span></span></button></li>
+      </ul>
+      <header class="se-titlebar"><h2 class="se-titlebar__title">Contact</h2></header>
+      <address class="se-address">Nordlys Ceramics<br>Kyrkogatan 11B<br>222 22 Lund<br><a href="tel:+4646123456">+46 46 12 34 56</a><br><a href="mailto:hej@nordlys.example">hej@nordlys.example</a></address>
+    </div>
+    <p class="spec-note">dl.se-kv › .se-kv__row (focusable, .is-hl) · .se-item--two.se-price › __head, .se-price__amount · address.se-address</p>
+  </section>
+
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

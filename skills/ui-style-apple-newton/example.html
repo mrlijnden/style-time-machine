@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Larkspur Field Architects — Apple Newton 2.0 Style Demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Unprefixed classes below are strictly page-level layout helpers for this demo */
+    .sheet-stack { display: flex; flex-direction: column; gap: 16px; }
+    .is-hidden { display: none !important; }
+    .meta-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .picker-readout { font-family: var(--newton-font-casual); font-size: var(--newton-text-l); border-bottom: 1.5px dotted var(--newton-ink); padding: 2px 2px 1px; min-height: 28px; flex: 1; }
+  </style>
+</head>
+<body class="newton">
+  <div class="newton-shell" id="newton-app">
+    <div class="newton-screen">
+
+      <!-- Top Black Folder Tab Bar (Fig. 2-9, p. 2-10; 1.png, 2.png) -->
+      <header class="newton-topbar">
+        <span class="newton-topbar__clock" id="newton-clock">10:15 Tue 3/19</span>
+        <div class="newton-picker-anchor">
+          <button
+            type="button"
+            class="newton-folder-tab"
+            id="folder-trigger"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="folder-picker"
+          >All Surveys</button>
+          <ul class="newton-picker newton-picker--down" id="folder-picker" role="menu" hidden>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="true" data-folder="all"><span class="newton-picker__check">✓</span>All Surveys</button></li>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false" data-folder="field"><span class="newton-picker__check"></span>Palo Alto Field</button></li>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false" data-folder="rates"><span class="newton-picker__check"></span>Fee Schedule</button></li>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false" data-folder="visit"><span class="newton-picker__check"></span>Site Visits</button></li>
+            <li role="none"><hr class="newton-picker__sep"></li>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitem" id="picker-toggle-lcd"><span class="newton-picker__check"></span>MessagePad LCD tint</button></li>
+            <li role="none"><hr class="newton-picker__sep newton-picker__sep--solid"></li>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitem" data-folder="all"><span class="newton-picker__check">✓</span>Internal Store</button></li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- Index Tabs (Names style, 4.png, Fig. 2-9) -->
+      <nav class="newton-tabs" aria-label="Studio sections">
+        <button type="button" class="newton-tab" aria-selected="true" data-tab="all">All</button>
+        <button type="button" class="newton-tab" aria-selected="false" data-tab="field">Field Notes</button>
+        <button type="button" class="newton-tab" aria-selected="false" data-tab="rates">Rates</button>
+        <button type="button" class="newton-tab" aria-selected="false" data-tab="visit">Request</button>
+        <button type="button" class="newton-tab" aria-selected="false" data-tab="studio">Studio</button>
+      </nav>
+
+      <!-- Main Notepad View -->
+      <main class="newton-main" id="main-content">
+
+        <!-- Pattern (c): Hero / Site Header with unambiguous single H1 + side facts -->
+        <section class="newton-hero" id="sec-hero">
+          <div class="newton-hero__main">
+            <h1 class="newton-hero__heading">Larkspur Field Architects</h1>
+            <p class="newton-hero__sub">Residential site sketching, measured surveys, and daylight studies across Palo Alto and Woodside.</p>
+          </div>
+          <aside class="newton-hero__facts" aria-label="Studio summary">
+            <!-- Pattern (a): Key-Value Rows -->
+            <dl class="newton-kv">
+              <div class="newton-kv__row">
+                <dt class="newton-kv__key">Field hours</dt>
+                <dd class="newton-kv__val">Mon–Fri, 08:00–17:30</dd>
+              </div>
+              <div class="newton-kv__row">
+                <dt class="newton-kv__key">Coverage</dt>
+                <dd class="newton-kv__val">Palo Alto, Menlo Park, Woodside</dd>
+              </div>
+              <div class="newton-kv__row">
+                <dt class="newton-kv__key">Turnaround</dt>
+                <dd class="newton-kv__val">5 business days</dd>
+              </div>
+              <div class="newton-kv__row">
+                <dt class="newton-kv__key">CA License</dt>
+                <dd class="newton-kv__val">C-24819</dd>
+              </div>
+            </dl>
+          </aside>
+        </section>
+
+        <!-- Overview Mode List (toggled via round black Overview button, Fig. 2-37) -->
+        <section id="view-overview" class="is-hidden" aria-label="Notepad overview">
+          <div class="newton-title-wrap">
+            <h2 class="newton-title">Studio Overview</h2>
+          </div>
+          <ul class="newton-overview">
+            <li class="newton-overview__row">
+              <div class="newton-overview__checkcol">
+                <input type="checkbox" class="newton-check__input" aria-label="Select Bryant Street Courtyard">
+              </div>
+              <button type="button" class="newton-overview__item" aria-current="true" data-jump="sec-field">
+                <span class="newton-overview__title">Bryant St Courtyard — Measured west gable and redwood deck...</span>
+                <span class="newton-overview__meta"><span>Tue 3/19 9:40 am</span><span>Palo Alto Field</span></span>
+              </button>
+            </li>
+            <li class="newton-overview__row">
+              <div class="newton-overview__checkcol">
+                <input type="checkbox" class="newton-check__input" aria-label="Select Survey and Drafting Fees">
+              </div>
+              <button type="button" class="newton-overview__item" data-jump="sec-rates">
+                <span class="newton-overview__title">Survey &amp; Drafting Fees — Site Walk $480, Measured Plan $1,250...</span>
+                <span class="newton-overview__meta"><span>Mon 3/18 4:15 pm</span><span>Fee Schedule</span></span>
+              </button>
+            </li>
+            <li class="newton-overview__row">
+              <div class="newton-overview__checkcol">
+                <input type="checkbox" class="newton-check__input" aria-label="Select Commission a Site Visit">
+              </div>
+              <button type="button" class="newton-overview__item" data-jump="sec-visit">
+                <span class="newton-overview__title">Site Visit Request — Schedule on-site survey and sun path log...</span>
+                <span class="newton-overview__meta"><span>Mon 3/18 2:05 pm</span><span>Site Visits</span></span>
+              </button>
+            </li>
+            <li class="newton-overview__row">
+              <div class="newton-overview__checkcol">
+                <input type="checkbox" class="newton-check__input" aria-label="Select Studio Office">
+              </div>
+              <button type="button" class="newton-overview__item" data-jump="sec-studio">
+                <span class="newton-overview__title">Palo Alto Office — 418 Waverley St, +1 (650) 555-0148...</span>
+                <span class="newton-overview__meta"><span>Fri 3/15 11:20 am</span><span>Studio</span></span>
+              </button>
+            </li>
+          </ul>
+          <div class="newton-btnrow" style="margin-top: 8px;">
+            <button type="button" class="newton-btn" id="btn-exit-overview">Show Detail</button>
+          </div>
+        </section>
+
+        <!-- Detail Notepad Sheets -->
+        <div class="sheet-stack" id="view-detail">
+
+          <!-- Sheet 1: Field Note + 1-bit Architectural Sketch -->
+          <article class="newton-sheet" id="sec-field" data-sheet="field">
+            <div class="newton-sep">
+              <div class="newton-sep__left">
+                <button type="button" class="newton-sep__icon" data-open-slip="item-info" data-item-title="Bryant St Courtyard" aria-label="Item Info for Bryant St Courtyard">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h8M2 5h8M2 8h6M2 10h8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </button>
+                <h2 class="newton-sep__title">Bryant St Courtyard</h2>
+              </div>
+              <span class="newton-sep__rule" aria-hidden="true"></span>
+              <span class="newton-sep__folder">Palo Alto</span>
+              <div class="newton-sep__actions">
+                <button type="button" class="newton-sep__icon" data-open-slip="filing" data-item-title="Bryant St Courtyard" aria-label="File Bryant St Courtyard">
+                  <svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><path d="M1 3V2h4l1 1h6v7H1V3z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </button>
+                <button type="button" class="newton-sep__icon" data-open-slip="routing" data-item-title="Bryant St Courtyard" aria-label="Route Bryant St Courtyard">
+                  <svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><rect x="1" y="1" width="11" height="8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M1 2l5.5 4L12 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="newton-note">
+              <p>Measured west gable wall at 28 ft 4 in along existing redwood deck. Heritage coast live oak canopy clears the proposed studio roof ridge by 6 ft. Morning glare cuts across the south transom at 09:30.</p>
+            </div>
+
+            <figure class="newton-sketch">
+              <svg viewBox="0 0 360 112" width="100%" height="112" role="img" aria-label="1-bit elevation sketch of Bryant Street courtyard pavilion">
+                <line x1="12" y1="92" x2="348" y2="92" stroke="currentColor" stroke-width="2"/>
+                <line x1="12" y1="96" x2="348" y2="96" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+                <!-- Main gable house -->
+                <polygon points="48,92 48,46 112,20 176,46 176,92" fill="none" stroke="currentColor" stroke-width="2"/>
+                <rect x="66" y="56" width="28" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="80" y1="56" x2="80" y2="78" stroke="currentColor" stroke-width="1.2"/>
+                <rect x="114" y="54" width="22" height="38" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <!-- Proposed studio pavilion -->
+                <polygon points="176,92 176,54 274,40 274,92" fill="none" stroke="currentColor" stroke-width="2"/>
+                <rect x="192" y="58" width="66" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="214" y1="58" x2="214" y2="82" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="236" y1="58" x2="236" y2="82" stroke="currentColor" stroke-width="1.2"/>
+                <!-- Live oak tree -->
+                <line x1="312" y1="92" x2="312" y2="50" stroke="currentColor" stroke-width="2.5"/>
+                <circle cx="312" cy="36" r="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/>
+                <circle cx="298" cy="44" r="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <!-- Dimension callout -->
+                <line x1="48" y1="104" x2="274" y2="104" stroke="currentColor" stroke-width="1"/>
+                <text x="142" y="102" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="currentColor">28' 4" SPAN</text>
+                <text x="278" y="18" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="currentColor">OAK +6' CLR</text>
+              </svg>
+              <figcaption class="newton-sketch__cap">FIG 04 // SOUTH COURTYARD ELEVATION — SCALE 1/8" = 1'-0"</figcaption>
+            </figure>
+          </article>
+
+          <!-- Sheet 2: Survey & Drafting Schedule — Pattern (b) Price List + Table -->
+          <article class="newton-sheet" id="sec-rates" data-sheet="rates">
+            <div class="newton-sep">
+              <div class="newton-sep__left">
+                <button type="button" class="newton-sep__icon" data-open-slip="item-info" data-item-title="Survey &amp; Drafting Fees" aria-label="Item Info for Survey and Drafting Fees">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h8M2 5h8M2 8h6M2 10h8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </button>
+                <h2 class="newton-sep__title">Survey &amp; Drafting Fees</h2>
+              </div>
+              <span class="newton-sep__rule" aria-hidden="true"></span>
+              <span class="newton-sep__folder">Rates</span>
+              <div class="newton-sep__actions">
+                <button type="button" class="newton-sep__icon" data-open-slip="filing" data-item-title="Survey &amp; Drafting Fees" aria-label="File Survey and Drafting Fees">
+                  <svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><path d="M1 3V2h4l1 1h6v7H1V3z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </button>
+                <button type="button" class="newton-sep__icon" data-open-slip="routing" data-item-title="Survey &amp; Drafting Fees" aria-label="Route Survey and Drafting Fees">
+                  <svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><rect x="1" y="1" width="11" height="8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M1 2l5.5 4L12 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pattern (b): Price List (prices at body size, never caption size) -->
+            <ul class="newton-prices">
+              <li class="newton-prices__row">
+                <div class="newton-prices__info">
+                  <span class="newton-prices__name">Initial Site Walk &amp; Sketch</span>
+                  <span class="newton-prices__desc">90-minute walk-through, setback review, and annotated field sheets.</span>
+                </div>
+                <span class="newton-prices__amount">$480</span>
+              </li>
+              <li class="newton-prices__row">
+                <div class="newton-prices__info">
+                  <span class="newton-prices__name">Measured As-Built Floor Plan</span>
+                  <span class="newton-prices__desc">Full laser and tape survey up to 2,800 sq ft with CAD delivery.</span>
+                </div>
+                <span class="newton-prices__amount">$1,250</span>
+              </li>
+              <li class="newton-prices__row">
+                <div class="newton-prices__info">
+                  <span class="newton-prices__name">Topographic &amp; Tree Canopy Map</span>
+                  <span class="newton-prices__desc">1-foot contours, heritage tree radii, and municipal filing sheet.</span>
+                </div>
+                <span class="newton-prices__amount">$2,400</span>
+              </li>
+              <li class="newton-prices__row">
+                <div class="newton-prices__info">
+                  <span class="newton-prices__name">Daylight &amp; Shadow Study</span>
+                  <span class="newton-prices__desc">Solstice and equinox sun diagrams for neighbor privacy review.</span>
+                </div>
+                <span class="newton-prices__amount">$950</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Sheet 3: Commission a Site Visit — Patterns (e) Validation & (f) Option Groups -->
+          <article class="newton-sheet" id="sec-visit" data-sheet="visit">
+            <div class="newton-sep">
+              <div class="newton-sep__left">
+                <button type="button" class="newton-sep__icon" data-open-slip="item-info" data-item-title="Site Visit Request" aria-label="Item Info for Site Visit Request">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h8M2 5h8M2 8h6M2 10h8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </button>
+                <h2 class="newton-sep__title">Site Visit Request</h2>
+              </div>
+              <span class="newton-sep__rule" aria-hidden="true"></span>
+              <span class="newton-sep__folder">Visits</span>
+              <div class="newton-sep__actions">
+                <button type="button" class="newton-sep__icon" data-open-slip="routing" data-item-title="Site Visit Request" aria-label="Route Site Visit Request">
+                  <svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><rect x="1" y="1" width="11" height="8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M1 2l5.5 4L12 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <form class="newton-form" id="visit-form" novalidate>
+              <p class="newton-legend"><span class="newton-required" aria-hidden="true">*</span> Required field</p>
+
+              <!-- Diamond Picker Label + Readout (Fig. 6-8, p. 6-10) -->
+              <div class="newton-field newton-field--inline">
+                <div class="newton-picker-anchor">
+                  <button
+                    type="button"
+                    class="newton-plabel"
+                    id="project-type-trigger"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-controls="project-type-picker"
+                  >Project type</button>
+                  <ul class="newton-picker newton-picker--down-left" id="project-type-picker" role="menu" hidden>
+                    <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="true" data-value="Courtyard addition"><span class="newton-picker__check">✓</span>Courtyard addition</button></li>
+                    <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false" data-value="As-built survey"><span class="newton-picker__check"></span>As-built survey</button></li>
+                    <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false" data-value="Accessory studio"><span class="newton-picker__check"></span>Accessory studio</button></li>
+                    <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false" data-value="Hillside contour map"><span class="newton-picker__check"></span>Hillside contour map</button></li>
+                  </ul>
+                </div>
+                <input type="text" class="newton-input" id="field-project" name="project" value="Courtyard addition" aria-label="Project type value">
+              </div>
+
+              <!-- Required Owner Name (no colon on label per p. A-4) -->
+              <div class="newton-field newton-field--inline">
+                <label class="newton-field__label" for="field-owner">Owner name<span class="newton-required" aria-hidden="true">*</span></label>
+                <input type="text" class="newton-input" id="field-owner" name="owner" required autocomplete="name" aria-describedby="err-owner" placeholder="Helen Vance">
+                <span class="newton-field__error" id="err-owner" role="alert" hidden>Enter the property owner name before scheduling.</span>
+              </div>
+
+              <!-- Required Parcel Street -->
+              <div class="newton-field newton-field--inline">
+                <label class="newton-field__label" for="field-street">Parcel address<span class="newton-required" aria-hidden="true">*</span></label>
+                <input type="text" class="newton-input" id="field-street" name="street" required autocomplete="street-address" aria-describedby="err-street" placeholder="742 Guinda St, Palo Alto">
+                <span class="newton-field__error" id="err-street" role="alert" hidden>Enter the parcel street address for the survey team.</span>
+              </div>
+
+              <!-- Date input (styled identically on dotted baseline) -->
+              <div class="newton-field newton-field--inline">
+                <label class="newton-field__label" for="field-date">Preferred date</label>
+                <input type="date" class="newton-input" id="field-date" name="visitDate" value="1996-03-26">
+              </div>
+
+              <!-- Pattern (f): Option Group 1 — Radio Buttons (dotted to solid black, p. 3-17) -->
+              <fieldset class="newton-option-group">
+                <legend class="newton-option-group__legend">Site Access</legend>
+                <div class="newton-option-row">
+                  <label class="newton-radio"><input type="radio" class="newton-radio__input" name="access" value="Owner Present" checked>Owner Present</label>
+                  <label class="newton-radio"><input type="radio" class="newton-radio__input" name="access" value="Gate Unlocked">Gate Unlocked</label>
+                  <label class="newton-radio"><input type="radio" class="newton-radio__input" name="access" value="Lockbox">Lockbox</label>
+                </div>
+              </fieldset>
+
+              <!-- Pattern (f): Option Group 2 — Checkboxes (dotted box + check, p. 3-18) -->
+              <fieldset class="newton-option-group">
+                <legend class="newton-option-group__legend">Deliverables</legend>
+                <div class="newton-option-row">
+                  <label class="newton-check"><input type="checkbox" class="newton-check__input" name="deliv" value="Measured plan" checked>Measured plan</label>
+                  <label class="newton-check"><input type="checkbox" class="newton-check__input" name="deliv" value="Contour survey">Contour survey</label>
+                  <label class="newton-check"><input type="checkbox" class="newton-check__input" name="deliv" value="Sun path study">Sun path study</label>
+                </div>
+              </fieldset>
+
+              <!-- Diamond-Knob Slider (Fig. 3-20, p. 3-20; 5.png) -->
+              <div class="newton-slider-wrap">
+                <div class="meta-row">
+                  <label class="newton-field__label" for="field-acres">Parcel size</label>
+                  <output id="acres-out" for="field-acres" style="font-family: var(--newton-font-mono); font-size: var(--newton-text-s); font-weight: 600;">1.25 acres</output>
+                </div>
+                <input type="range" class="newton-slider" id="field-acres" min="0.25" max="5" step="0.25" value="1.25" style="--newton-slider-pct: 21%;">
+                <div class="newton-slider__scale"><span>0.25 ac</span><span>5.0 ac</span></div>
+              </div>
+
+              <!-- Multi-line Ruled Dotted Notepad Textarea -->
+              <div class="newton-field">
+                <label class="newton-field__label" for="field-notes">Field notes</label>
+                <textarea class="newton-textarea" id="field-notes" name="notes" rows="3" placeholder="Note slopes, heritage trees, or alley setbacks"></textarea>
+              </div>
+
+              <!-- Button row right-aligned by default (p. 3-12) -->
+              <div class="newton-btnrow">
+                <button type="button" class="newton-btn" id="btn-clear-form">Clear</button>
+                <button type="submit" class="newton-btn newton-btn--primary">Schedule</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Sheet 4: Pattern (d) Semantic Address / Contact Block & Footer -->
+          <article class="newton-sheet" id="sec-studio" data-sheet="studio">
+            <div class="newton-sep">
+              <div class="newton-sep__left">
+                <button type="button" class="newton-sep__icon" data-open-slip="item-info" data-item-title="Palo Alto Studio" aria-label="Item Info for Palo Alto Studio">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2h8M2 5h8M2 8h6M2 10h8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                </button>
+                <h2 class="newton-sep__title">Palo Alto Studio</h2>
+              </div>
+              <span class="newton-sep__rule" aria-hidden="true"></span>
+              <span class="newton-sep__folder">Studio</span>
+              <div class="newton-sep__actions">
+                <button type="button" class="newton-sep__icon" data-open-slip="routing" data-item-title="Palo Alto Studio" aria-label="Route Palo Alto Studio card">
+                  <svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><rect x="1" y="1" width="11" height="8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M1 2l5.5 4L12 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <address class="newton-address">
+              <span class="newton-address__name">Larkspur Field Architects</span>
+              <span>418 Waverley Street, Suite 2B, Palo Alto, CA 94301</span>
+              <a class="newton-address__link" href="tel:+16505550148">+1 (650) 555-0148</a>
+              <a class="newton-address__link" href="mailto:desk@larkspurfield.example">desk@larkspurfield.example</a>
+            </address>
+
+            <footer class="newton-footer" style="margin-top: 10px;">
+              <span>Inspired by Apple Newton 2.0 (1996)</span>
+              <span>Palo Alto Field Archive</span>
+            </footer>
+          </article>
+
+        </div>
+      </main>
+
+      <!-- Bottom Newton Status Bar (Fig. 2-10, p. 2-11; 2.png, 4.png, 5.png) -->
+      <div class="newton-statusbar" role="toolbar" aria-label="Newton status bar">
+        <div class="newton-statusbar__group">
+          <!-- Far-left Info button (p. A-1) -->
+          <div class="newton-picker-anchor">
+            <button type="button" class="newton-btn newton-btn--icon" id="info-trigger" aria-label="Info" aria-haspopup="menu" aria-expanded="false" aria-controls="info-picker">i</button>
+            <ul class="newton-picker newton-picker--up" id="info-picker" role="menu" hidden>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitem" id="menu-about">About Larkspur</button></li>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitem" id="menu-lcd">Switch B&amp;W / LCD Tint</button></li>
+              <li role="none"><hr class="newton-picker__sep"></li>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitem" id="menu-help">Field Help</button></li>
+            </ul>
+          </div>
+
+          <!-- New button with diamond prefix (p. A-1, p. 3-26) -->
+          <div class="newton-picker-anchor">
+            <button type="button" class="newton-btn newton-btn--picker" id="new-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="new-picker">New</button>
+            <ul class="newton-picker newton-picker--up" id="new-picker" role="menu" hidden>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitem" data-new="visit">Site visit request</button></li>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitem" data-new="routing">Routing slip</button></li>
+            </ul>
+          </div>
+
+          <!-- Show button with diamond prefix (p. A-1, p. 3-26) -->
+          <div class="newton-picker-anchor">
+            <button type="button" class="newton-btn newton-btn--picker" id="show-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="show-picker">Show</button>
+            <ul class="newton-picker newton-picker--up" id="show-picker" role="menu" hidden>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="true" data-show="detail"><span class="newton-picker__check">✓</span>Detail view</button></li>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false" data-show="overview"><span class="newton-picker__check"></span>Overview list</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="newton-statusbar__group">
+          <!-- Filing folder button -->
+          <button type="button" class="newton-btn newton-btn--icon" data-open-slip="filing" data-item-title="Studio Folder" aria-label="Filing">
+            <svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 3V2h4.5L7 3.5H13V10.5H1V3z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+          </button>
+          <!-- Action routing envelope button -->
+          <button type="button" class="newton-btn newton-btn--icon" data-open-slip="routing" data-item-title="Larkspur Studio Sheet" aria-label="Action">
+            <svg width="14" height="11" viewBox="0 0 14 11" aria-hidden="true"><rect x="1" y="1" width="12" height="9" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M1 2l6 4.5L13 2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </button>
+          <!-- Bottom-right Large Close Box (p. 3-15, Fig. 3-16) -->
+          <button type="button" class="newton-close newton-close--lg" id="btn-main-close" aria-label="Close main view">×</button>
+        </div>
+      </div>
+
+      <!-- MessagePad Hardware Universal Scroll Arrows & Overview Button (Fig. 2-38, p. 2-46) -->
+      <div class="newton-hwbar" aria-label="Universal navigation">
+        <button type="button" class="newton-hwbar__btn" id="btn-scroll-up" aria-label="Scroll up">▲</button>
+        <button type="button" class="newton-hwbar__overview" id="btn-overview" aria-pressed="false" aria-label="Toggle Overview" title="Overview">●</button>
+        <button type="button" class="newton-hwbar__btn" id="btn-scroll-down" aria-label="Scroll down">▼</button>
+        <span class="newton-hwbar__label" id="view-mode-label">Detail</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dialog 1: Matte-Bordered Info Slip (Fig. 2-4, 2-14) — Regular Close Box (no adjacent buttons) -->
+  <dialog class="newton-dialog" id="dialog-info" aria-labelledby="info-slip-title">
+    <div class="newton-slip">
+      <div class="newton-slip__handle" aria-hidden="true"></div>
+      <div class="newton-slip__inner">
+        <div class="newton-title-wrap">
+          <h2 class="newton-title" id="info-slip-title">About Larkspur</h2>
+        </div>
+        <dl class="newton-kv" id="info-slip-kv">
+          <div class="newton-kv__row">
+            <dt class="newton-kv__key">Practice</dt>
+            <dd class="newton-kv__val">Larkspur Field Architects</dd>
+          </div>
+          <div class="newton-kv__row">
+            <dt class="newton-kv__key">Founded</dt>
+            <dd class="newton-kv__val">1994, Palo Alto, CA</dd>
+          </div>
+          <div class="newton-kv__row">
+            <dt class="newton-kv__key">Store</dt>
+            <dd class="newton-kv__val">Internal Store (14 KB)</dd>
+          </div>
+          <div class="newton-kv__row">
+            <dt class="newton-kv__key">Display</dt>
+            <dd class="newton-kv__val" id="info-display-mode">1-bit Monochrome HIG</dd>
+          </div>
+        </dl>
+        <div class="newton-slip__footer">
+          <button type="button" class="newton-close" data-close-dialog aria-label="Close slip">×</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 2: Matte-Bordered Filing Slip (modeled on Fig. 2-4, p. 2-6) -->
+  <dialog class="newton-dialog" id="dialog-filing" aria-labelledby="filing-slip-title">
+    <div class="newton-slip">
+      <div class="newton-slip__handle" aria-hidden="true"></div>
+      <div class="newton-slip__inner">
+        <p style="margin: 0 0 8px; font-weight: 700; font-size: var(--newton-text-s);" id="filing-slip-title">File this Note in</p>
+        <fieldset class="newton-option-group" style="margin-bottom: 10px;">
+          <legend class="newton-sr">Target folder</legend>
+          <div class="newton-option-row">
+            <label class="newton-radio"><input type="radio" class="newton-radio__input" name="file-folder" value="Palo Alto Field" checked>Palo Alto Field</label>
+            <label class="newton-radio"><input type="radio" class="newton-radio__input" name="file-folder" value="Fee Schedule">Fee Schedule</label>
+            <label class="newton-radio"><input type="radio" class="newton-radio__input" name="file-folder" value="Site Visits">Site Visits</label>
+            <label class="newton-radio"><input type="radio" class="newton-radio__input" name="file-folder" value="Unfiled">Unfiled</label>
+          </div>
+        </fieldset>
+        <div class="newton-slip__footer newton-slip__footer--split">
+          <button type="button" class="newton-btn" id="btn-filing-reset">Unfiled</button>
+          <div class="newton-btnrow">
+            <button type="button" class="newton-btn newton-btn--primary" id="btn-filing-apply">File</button>
+            <button type="button" class="newton-close newton-close--lg" data-close-dialog aria-label="Cancel filing">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 3: Striped Airmail Routing Slip (Fig. 2-5, p. 2-7; Fig. 7-8, p. 7-13) -->
+  <dialog class="newton-dialog" id="dialog-routing" aria-labelledby="routing-recipient-label">
+    <div class="newton-routing">
+      <div class="newton-routing__env">
+        <div class="newton-routing__env-inner">
+          <div class="newton-routing__top">
+            <div class="newton-routing__sender">
+              ◆ Larkspur Desk<br>Palo Alto Studio
+            </div>
+            <div class="newton-routing__stamp">
+              <span>Mail</span>
+              <span class="newton-routing__stamp-box" aria-hidden="true">
+                <svg width="16" height="12" viewBox="0 0 16 12"><rect x="1" y="1" width="14" height="10" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M1 2l7 5 7-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="newton-routing__recipient">
+            <span class="newton-field__label" id="routing-recipient-label">◆ Name</span>
+            <div class="newton-routing__recipient-val" id="routing-item-name">Bryant St Courtyard</div>
+            <div style="font-family: var(--newton-font-mono); font-size: var(--newton-text-xs);">desk@larkspurfield.example</div>
+          </div>
+        </div>
+      </div>
+      <!-- Structural seam shadow separating envelope from slide-out panel (p. 2-8) -->
+      <div class="newton-routing__seam" aria-hidden="true"></div>
+      <div class="newton-routing__panel">
+        <div class="newton-kv" style="margin-bottom: 10px;">
+          <div class="newton-kv__row">
+            <span class="newton-kv__key">◆ Format</span>
+            <span class="newton-kv__val" style="font-family: var(--newton-font-casual); font-size: var(--newton-text-m);">Measured PDF &amp; Notes</span>
+          </div>
+          <div class="newton-kv__row">
+            <span class="newton-kv__key">◆ Cover Sheet</span>
+            <span class="newton-kv__val" style="font-family: var(--newton-font-casual); font-size: var(--newton-text-m);">Standard Studio</span>
+          </div>
+        </div>
+        <fieldset class="newton-option-group" style="margin-bottom: 10px;">
+          <legend class="newton-sr">Routing options</legend>
+          <div class="newton-option-row">
+            <label class="newton-check"><input type="checkbox" class="newton-check__input" checked>Fine resolution</label>
+            <label class="newton-check"><input type="checkbox" class="newton-check__input">Keep copy in Out Box</label>
+          </div>
+        </fieldset>
+        <div class="newton-slip__footer">
+          <button type="button" class="newton-btn newton-btn--picker newton-btn--primary" id="btn-routing-send">Send</button>
+          <button type="button" class="newton-close newton-close--lg" data-close-dialog aria-label="Cancel routing">×</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 4: Wavy-Bordered Notification Alert (Fig. 2-6, 2-16, p. 2-17) -->
+  <dialog class="newton-dialog" id="dialog-alert" aria-labelledby="alert-title">
+    <div class="newton-alert">
+      <div class="newton-alert__hdr">
+        <span class="newton-alert__info" aria-hidden="true">i</span>
+        <span id="alert-title">Larkspur Notepad</span>
+      </div>
+      <p class="newton-alert__body" id="alert-message">Your site visit request has been placed in the Out Box.</p>
+      <div class="newton-alert__actions">
+        <button type="button" class="newton-close" data-close-dialog aria-label="Acknowledge alert">×</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const allPickers = [
+        { trigger: document.getElementById("folder-trigger"), menu: document.getElementById("folder-picker") },
+        { trigger: document.getElementById("project-type-trigger"), menu: document.getElementById("project-type-picker") },
+        { trigger: document.getElementById("info-trigger"), menu: document.getElementById("info-picker") },
+        { trigger: document.getElementById("new-trigger"), menu: document.getElementById("new-picker") },
+        { trigger: document.getElementById("show-trigger"), menu: document.getElementById("show-picker") }
+      ];
+
+      function closeAllPickers() {
+        allPickers.forEach(({ trigger, menu }) => {
+          trigger.setAttribute("aria-expanded", "false");
+          menu.hidden = true;
+        });
+      }
+
+      allPickers.forEach(({ trigger, menu }) => {
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = menu.hidden;
+          closeAllPickers();
+          if (willOpen) {
+            menu.hidden = false;
+            trigger.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      document.addEventListener("click", closeAllPickers);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllPickers();
+      });
+
+      // LCD Theme Toggle
+      function toggleLcd() {
+        const isLcd = root.getAttribute("data-theme") === "lcd";
+        if (isLcd) {
+          root.removeAttribute("data-theme");
+          document.getElementById("info-display-mode").textContent = "1-bit Monochrome HIG";
+        } else {
+          root.setAttribute("data-theme", "lcd");
+          document.getElementById("info-display-mode").textContent = "MessagePad Passive LCD";
+        }
+        closeAllPickers();
+      }
+      document.getElementById("picker-toggle-lcd").addEventListener("click", toggleLcd);
+      document.getElementById("menu-lcd").addEventListener("click", toggleLcd);
+
+      // Folder Filter & Index Tabs
+      const sheets = Array.from(document.querySelectorAll(".newton-sheet"));
+      const tabs = Array.from(document.querySelectorAll(".newton-tab"));
+      const folderTrigger = document.getElementById("folder-trigger");
+
+      function applyFilter(key, labelText) {
+        setOverviewMode(false);
+        sheets.forEach((s) => {
+          const match = key === "all" || s.dataset.sheet === key;
+          s.classList.toggle("is-hidden", !match);
+        });
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === key)));
+        if (labelText) folderTrigger.textContent = labelText;
+        document.querySelectorAll("#folder-picker [data-folder]").forEach((btn) => {
+          const on = btn.dataset.folder === key && btn.textContent.indexOf("Internal") === -1;
+          btn.setAttribute("aria-checked", String(on));
+          const chk = btn.querySelector(".newton-picker__check");
+          if (chk && btn.textContent.indexOf("Internal") === -1) chk.textContent = on ? "✓" : "";
+        });
+      }
+
+      document.querySelectorAll("#folder-picker [data-folder]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const label = btn.textContent.replace("✓", "").trim();
+          applyFilter(btn.dataset.folder, label === "Internal Store" ? "All Surveys" : label);
+          closeAllPickers();
+        });
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const map = { all: "All Surveys", field: "Palo Alto Field", rates: "Fee Schedule", visit: "Site Visits", studio: "Studio" };
+          applyFilter(tab.dataset.tab, map[tab.dataset.tab] || "All Surveys");
+        });
+      });
+
+      // Overview vs Detail Toggle
+      const detailView = document.getElementById("view-detail");
+      const overviewView = document.getElementById("view-overview");
+      const btnOverview = document.getElementById("btn-overview");
+      const modeLabel = document.getElementById("view-mode-label");
+
+      function setOverviewMode(isOverview) {
+        overviewView.classList.toggle("is-hidden", !isOverview);
+        detailView.classList.toggle("is-hidden", isOverview);
+        btnOverview.setAttribute("aria-pressed", String(isOverview));
+        modeLabel.textContent = isOverview ? "Overview" : "Detail";
+        document.querySelectorAll("#show-picker [data-show]").forEach((btn) => {
+          const on = (btn.dataset.show === "overview") === isOverview;
+          btn.setAttribute("aria-checked", String(on));
+          btn.querySelector(".newton-picker__check").textContent = on ? "✓" : "";
+        });
+      }
+
+      btnOverview.addEventListener("click", () => {
+        setOverviewMode(overviewView.classList.contains("is-hidden"));
+      });
+      document.getElementById("btn-exit-overview").addEventListener("click", () => setOverviewMode(false));
+
+      document.querySelectorAll("#show-picker [data-show]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setOverviewMode(btn.dataset.show === "overview");
+          closeAllPickers();
+        });
+      });
+
+      document.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyFilter("all", "All Surveys");
+          const target = document.getElementById(btn.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // Universal Scroll Arrows
+      document.getElementById("btn-scroll-up").addEventListener("click", () => window.scrollBy({ top: -220, behavior: "smooth" }));
+      document.getElementById("btn-scroll-down").addEventListener("click", () => window.scrollBy({ top: 220, behavior: "smooth" }));
+
+      // Project Type Picker
+      const projectField = document.getElementById("field-project");
+      document.querySelectorAll("#project-type-picker [data-value]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          projectField.value = btn.dataset.value;
+          document.querySelectorAll("#project-type-picker [data-value]").forEach((b) => {
+            const on = b === btn;
+            b.setAttribute("aria-checked", String(on));
+            b.querySelector(".newton-picker__check").textContent = on ? "✓" : "";
+          });
+          closeAllPickers();
+        });
+      });
+
+      // Slider live track fill & readout
+      const slider = document.getElementById("field-acres");
+      const acresOut = document.getElementById("acres-out");
+      function syncSlider() {
+        const val = parseFloat(slider.value);
+        const pct = ((val - 0.25) / (5 - 0.25)) * 100;
+        slider.style.setProperty("--newton-slider-pct", pct.toFixed(1) + "%");
+        acresOut.textContent = val.toFixed(2) + " acres";
+      }
+      slider.addEventListener("input", syncSlider);
+      syncSlider();
+
+      // Dialogs & Slips
+      const dialogInfo = document.getElementById("dialog-info");
+      const dialogFiling = document.getElementById("dialog-filing");
+      const dialogRouting = document.getElementById("dialog-routing");
+      const dialogAlert = document.getElementById("dialog-alert");
+
+      function showAlert(title, message) {
+        document.getElementById("alert-title").textContent = title;
+        document.getElementById("alert-message").textContent = message;
+        dialogAlert.showModal();
+      }
+
+      document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dlg = btn.closest("dialog");
+          if (dlg) dlg.close();
+        });
+      });
+
+      document.querySelectorAll("[data-open-slip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kind = btn.dataset.openSlip;
+          const title = btn.dataset.itemTitle || "Studio Note";
+          if (kind === "item-info") {
+            document.getElementById("info-slip-title").textContent = title;
+            dialogInfo.showModal();
+          } else if (kind === "filing") {
+            document.getElementById("filing-slip-title").textContent = "File " + title + " in";
+            dialogFiling.showModal();
+          } else if (kind === "routing") {
+            document.getElementById("routing-item-name").textContent = title;
+            dialogRouting.showModal();
+          }
+        });
+      });
+
+      document.getElementById("menu-about").addEventListener("click", () => {
+        closeAllPickers();
+        document.getElementById("info-slip-title").textContent = "About Larkspur";
+        dialogInfo.showModal();
+      });
+
+      document.getElementById("menu-help").addEventListener("click", () => {
+        closeAllPickers();
+        showAlert("Field Help", "Tap the folder tab at top to filter sheets, tap the round Overview button below to scan all notes, or tap the envelope icon to open a Routing Slip.");
+      });
+
+      document.querySelectorAll("#new-picker [data-new]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeAllPickers();
+          if (btn.dataset.new === "visit") {
+            applyFilter("all", "All Surveys");
+            document.getElementById("sec-visit").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("field-owner").focus();
+          } else {
+            document.getElementById("routing-item-name").textContent = "New Field Dispatch";
+            dialogRouting.showModal();
+          }
+        });
+      });
+
+      document.getElementById("btn-filing-apply").addEventListener("click", () => {
+        const picked = document.querySelector('input[name="file-folder"]:checked');
+        dialogFiling.close();
+        showAlert("Filing", "Note filed in " + (picked ? picked.value : "Unfiled") + ".");
+      });
+
+      document.getElementById("btn-filing-reset").addEventListener("click", () => {
+        const unfiled = document.querySelector('input[name="file-folder"][value="Unfiled"]');
+        if (unfiled) unfiled.checked = true;
+      });
+
+      document.getElementById("btn-routing-send").addEventListener("click", () => {
+        const item = document.getElementById("routing-item-name").textContent;
+        dialogRouting.close();
+        showAlert("Out Box", item + " has been queued for Mail delivery.");
+      });
+
+      document.getElementById("btn-main-close").addEventListener("click", () => {
+        showAlert("Larkspur Notepad", "This main view stays open on the web. Use the Overview button below to switch views.");
+      });
+
+      // Form Validation (Pattern e: aria-invalid + aria-describedby)
+      const visitForm = document.getElementById("visit-form");
+      const ownerInput = document.getElementById("field-owner");
+      const streetInput = document.getElementById("field-street");
+      const ownerErr = document.getElementById("err-owner");
+      const streetErr = document.getElementById("err-street");
+
+      function validateField(input, errEl) {
+        const valid = input.value.trim().length > 0;
+        input.setAttribute("aria-invalid", valid ? "false" : "true");
+        errEl.hidden = valid;
+        return valid;
+      }
+
+      ownerInput.addEventListener("input", () => { if (ownerInput.getAttribute("aria-invalid") === "true") validateField(ownerInput, ownerErr); });
+      streetInput.addEventListener("input", () => { if (streetInput.getAttribute("aria-invalid") === "true") validateField(streetInput, streetErr); });
+
+      visitForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const okOwner = validateField(ownerInput, ownerErr);
+        const okStreet = validateField(streetInput, streetErr);
+        if (!okOwner) { ownerInput.focus(); return; }
+        if (!okStreet) { streetInput.focus(); return; }
+        showAlert("Site Visit Scheduled", "Visit request for " + ownerInput.value.trim() + " at " + streetInput.value.trim() + " recorded.");
+      });
+
+      document.getElementById("btn-clear-form").addEventListener("click", () => {
+        visitForm.reset();
+        ownerInput.removeAttribute("aria-invalid");
+        streetInput.removeAttribute("aria-invalid");
+        ownerErr.hidden = true;
+        streetErr.hidden = true;
+        syncSlider();
+      });
+    })();
+  </script>
+</body>
+</html>

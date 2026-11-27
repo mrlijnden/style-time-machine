@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Amiga Workbench 2.0 (Commodore, 1991) — design tokens
+   Derived from "Amiga User Interface Style Guide" (Commodore-Amiga, Inc.,
+   Addison-Wesley, 1991). Inspired by Workbench 2.0; not affiliated with
+   Commodore or Amiga trademark holders.
+
+   Default: Classic 4-color Workbench 2.0 palette ($AAA / $000 / $FFF / $68B).
+   Set data-theme="a2024" on <html> for the 4-shade monochrome grey-scale
+   monitor palette documented in Chapter 2 (p. 17).
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Classic 4-color Workbench 2.0 hardware palette ($AAA/$000/$FFF/$68B) ---- */
+  --amiga-grey: #aaaaaa;          /* Pen 0 ($AAA): workspace, window interior, gadget face */
+  --amiga-black: #000000;         /* Pen 1 ($000): primary ink, shadow bevel, borders */
+  --amiga-white: #ffffff;         /* Pen 2 ($FFF): shine bevel, light menu bar, highlights */
+  --amiga-blue: #6688bb;          /* Pen 3 ($68B): active window frame, pressed/selected fill */
+
+  /* ---- Semantic surface & ink roles ---- */
+  --amiga-bg: var(--amiga-grey);
+  --amiga-surface: var(--amiga-grey);
+  --amiga-panel: #b6b6b6;         /* Subtle lifted card surface inside dense web pages [A] */
+  --amiga-field-bg: var(--amiga-white);
+  --amiga-menu-bg: var(--amiga-white);
+  --amiga-menu-ink: var(--amiga-black);
+  --amiga-bar-bg: var(--amiga-white);
+  --amiga-bar-ink: var(--amiga-black);
+  --amiga-ink: var(--amiga-black);
+  --amiga-ink-muted: #262626;     /* High-contrast secondary ink on #aaaaaa (6.1:1) [A] */
+  --amiga-active-bg: var(--amiga-blue);
+  --amiga-active-ink: var(--amiga-black); /* 5.8:1 contrast on #6688bb; matches Figs. 4.2, 4.5, 5.3 */
+  --amiga-inactive-bg: var(--amiga-grey);
+  --amiga-inactive-ink: var(--amiga-black);
+  --amiga-invert-bg: var(--amiga-black);
+  --amiga-invert-ink: var(--amiga-white);
+
+  /* ---- 3-D bevel pens (upper-left light source, Ch. 2 pp. 20–21) ---- */
+  --amiga-shine: var(--amiga-white);
+  --amiga-shadow: var(--amiga-black);
+
+  /* ---- Semantic feedback (monochrome-safe with recessed white badge [A]) ---- */
+  --amiga-error: #8c0000;         /* 10.0:1 on #ffffff; paired with [!] glyph for monochrome */
+  --amiga-error-bg: var(--amiga-white);
+  --amiga-focus: var(--amiga-black);
+
+  /* ---- Typography (Topaz 8/9 substitutes, OFL) ---- */
+  --amiga-font-ui: "Pixelify Sans", "Courier New", monospace;
+  --amiga-font-body: "IBM Plex Mono", "Courier New", monospace;
+  --amiga-text-xs: 12px;
+  --amiga-text-s: 13px;
+  --amiga-text-m: 14px;
+  --amiga-text-l: 16px;
+  --amiga-text-xl: 20px;
+  --amiga-text-hero: clamp(22px, 3vw, 28px);
+  --amiga-line: 1.45;
+
+  /* ---- Metrics & bevel geometry (non-square 640x200 pixel echo) ---- */
+  --amiga-max-w: 1020px;
+  --amiga-radius: 0px;
+  --amiga-bevel-h: 1px;           /* Horizontal top/bottom bevel weight (Fig. 2.2) */
+  --amiga-bevel-v: 2px;           /* Vertical left/right bevel weight (2:1 NTSC pixel ratio) */
+  --amiga-frame-w: 5px;           /* Side/bottom active window border thickness */
+  --amiga-title-h: 28px;
+  --amiga-bar-h: 28px;
+  --amiga-pad: 14px;
+  --amiga-gap: 10px;
+  --amiga-group-gap: 16px;        /* Documented gap after checkbox/radio option groups */
+}
+
+/* ---------- A2024 High-Resolution Grey-Scale Monitor Variant (Ch. 2, p. 17) ---------- */
+[data-theme="a2024"] {
+  --amiga-grey: #b2b2b2;
+  --amiga-black: #000000;
+  --amiga-white: #ffffff;
+  --amiga-blue: #787878;          /* Solid dark grey pen for A2024 monochrome display */
+  --amiga-panel: #bebebe;
+  --amiga-active-ink: #ffffff;    /* 4.5:1 on #787878 dark grey */
+  --amiga-error: #000000;
+}

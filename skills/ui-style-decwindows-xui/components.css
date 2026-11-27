@@ -1,0 +1,1359 @@
+/* ==========================================================================
+   DECwindows XUI (1988) — component stylesheet
+   Built strictly on tokens.css (--xui-*). Zero vh/dvh/svh units.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Root workspace (50% X11 stippled root window) ---------- */
+.xui {
+  margin: 0;
+  padding: 0;
+  font-family: var(--xui-font);
+  font-size: var(--xui-text-m);
+  line-height: var(--xui-line);
+  color: var(--xui-ink);
+  background-color: var(--xui-stipple-b);
+  background-image:
+    linear-gradient(45deg, var(--xui-stipple-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--xui-stipple-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--xui-stipple-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--xui-stipple-a) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.xui-workspace {
+  max-width: var(--xui-max-w);
+  margin: 0 auto;
+  padding: var(--xui-pad-l) var(--xui-pad-m) var(--xui-pad-l);
+}
+
+/* Scoped bare link styles only */
+.xui a:not([class]) {
+  color: var(--xui-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.xui a:not([class]):hover {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  text-decoration: none;
+}
+
+.xui a:not([class]):focus-visible {
+  outline: 2px solid var(--xui-focus);
+  outline-offset: 2px;
+}
+
+/* Reverse-video text selection [S] Section 8.1 */
+.xui ::selection {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+}
+
+/* Global accessible keyboard focus */
+.xui :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--xui-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Application Window [O] Figures 2-1, 2-2 ---------- */
+.xui-window {
+  background: var(--xui-surface);
+  border: var(--xui-frame-w) solid var(--xui-border);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.28);
+  position: relative;
+}
+
+.xui-window--inactive {
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.16);
+}
+
+.xui-window--shrunk .xui-menubar,
+.xui-window--shrunk .xui-window__body,
+.xui-window--shrunk .xui-window__footer {
+  display: none;
+}
+
+.xui-window__body {
+  padding: var(--xui-pad-m) var(--xui-pad-l);
+  background: var(--xui-surface);
+}
+
+.xui-window__body--flush {
+  padding: 0;
+}
+
+/* ---------- Title Bar [O] Figure 2-2 ---------- */
+/* Active window: solid black background, white bold left-aligned title.
+   Inactive window: white background, black bold title, 2px bottom border. */
+.xui-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--xui-titlebar-h);
+  padding: 3px 4px;
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  border-bottom: var(--xui-frame-w) solid var(--xui-border);
+  user-select: none;
+}
+
+.xui-window--inactive .xui-titlebar,
+.xui-titlebar--inactive {
+  background: var(--xui-surface);
+  color: var(--xui-ink);
+}
+
+.xui-titlebar__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+
+.xui-titlebar__actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+/* Square XUI title bar buttons: Shrink-to-Icon, Push-to-Back, Resize */
+.xui-titlebar__btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--xui-border);
+  background: var(--xui-surface);
+  color: var(--xui-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  box-shadow: inset 0 0 0 1px var(--xui-surface);
+}
+
+.xui-titlebar__btn:active {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+}
+
+.xui-titlebar__btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+/* ---------- Menu Bar & Pull-Down Menus [O] Figures 2-4, 4-1, 4-2, 4-3 ---------- */
+.xui-menubar {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  min-height: var(--xui-menubar-h);
+  padding: 0 6px;
+  background: var(--xui-surface);
+  border-bottom: var(--xui-border-w) solid var(--xui-border);
+  position: relative;
+  z-index: 20;
+}
+
+.xui-menubar__group {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.xui-menubar__help {
+  margin-left: auto;
+}
+
+.xui-menubar__trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--xui-ink);
+  font-family: var(--xui-font);
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  padding: 4px 10px;
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+.xui-menubar__trigger:hover {
+  outline: 1px solid var(--xui-border);
+  outline-offset: -2px;
+}
+
+.xui-menubar__trigger[aria-expanded="true"] {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  outline: none;
+}
+
+.xui-menu {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  min-width: 210px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--xui-surface);
+  border: var(--xui-border-w) solid var(--xui-border);
+  box-shadow: var(--xui-menu-shadow);
+  z-index: 40;
+}
+
+.xui-menubar__help .xui-menu {
+  left: auto;
+  right: 0;
+}
+
+.xui-menu[hidden] {
+  display: none;
+}
+
+.xui-menu__sep {
+  margin: 4px 8px;
+  border: 0;
+  border-top: 2px dotted var(--xui-rule-dot);
+}
+
+.xui-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 24px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--xui-ink);
+  font-family: var(--xui-font);
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+}
+
+/* XUI menu highlight: crisp 1px rectangular outline [O] Figures 4-3, 4-5 */
+.xui-menu__item:hover:not(:disabled),
+.xui-menu__item:focus-visible:not(:disabled) {
+  border-color: var(--xui-border);
+  outline: none;
+}
+
+.xui-menu__item:active:not(:disabled),
+.xui-menu__item.is-open {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+}
+
+.xui-menu__item:disabled {
+  color: var(--xui-ink-dim);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.xui-menu__mark {
+  position: absolute;
+  left: 8px;
+  width: 10px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.xui-menu__label {
+  flex: 1 1 auto;
+}
+
+.xui-menu__accel {
+  font-size: var(--xui-text-s);
+  font-weight: 600;
+  margin-left: 16px;
+  white-space: nowrap;
+}
+
+.xui-menu__sub {
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-xs);
+  margin-left: 12px;
+}
+
+/* ---------- Paned Window & Sash [O] Figure 3-1 ---------- */
+.xui-paned {
+  display: flex;
+  flex-direction: column;
+}
+
+.xui-pane {
+  padding: var(--xui-pad-m) var(--xui-pad-l);
+}
+
+.xui-sash {
+  height: 5px;
+  background: var(--xui-surface);
+  border-top: var(--xui-frame-w) solid var(--xui-border);
+  border-bottom: var(--xui-border-w) solid var(--xui-border);
+}
+
+/* ---------- Push Buttons & Default Push Button [O] Figures 3-6, 5-4 ---------- */
+.xui-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--xui-btn-min-w);
+  min-height: var(--xui-btn-h);
+  padding: 4px 14px;
+  background: var(--xui-surface);
+  color: var(--xui-ink);
+  border: var(--xui-border-w) solid var(--xui-border);
+  border-radius: var(--xui-radius);
+  box-shadow: var(--xui-btn-shadow);
+  font-family: var(--xui-font);
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.xui-btn:hover:not(:disabled) {
+  background: var(--xui-surface-alt);
+}
+
+/* MB1 Pressed: solid color inversion [O] Figure 3-6 */
+.xui-btn:active:not(:disabled) {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--xui-shadow), 2px 2px 0 var(--xui-shadow);
+}
+
+.xui-btn:disabled {
+  color: var(--xui-ink-dim);
+  border-color: var(--xui-ink-dim);
+  box-shadow: 1px 1px 0 var(--xui-ink-dim), 2px 2px 0 var(--xui-ink-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Default Push Button: double rectangular border [O] Figure 5-4 */
+.xui-btn--default {
+  box-shadow:
+    inset 0 0 0 2px var(--xui-surface),
+    inset 0 0 0 3px var(--xui-border),
+    var(--xui-btn-shadow);
+  padding: 5px 16px;
+}
+
+.xui-btn--default:active:not(:disabled) {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--xui-surface),
+    inset 0 0 0 3px var(--xui-invert-bg),
+    1px 1px 0 var(--xui-shadow),
+    2px 2px 0 var(--xui-shadow);
+}
+
+/* Button row: left-to-right per Section 5.4.1.2 (OK/Yes left, Cancel right) */
+.xui-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: var(--xui-gap-m);
+}
+
+.xui-buttons--spread {
+  justify-content: space-between;
+}
+
+.xui-buttons--center {
+  justify-content: center;
+}
+
+.xui-buttons--end {
+  justify-content: flex-end;
+}
+
+/* ---------- Control Panel & Radio Icons [O] Figures 3-5, 3-7 ---------- */
+.xui-panel {
+  border: var(--xui-border-w) solid var(--xui-border);
+  box-shadow: inset 0 0 0 2px var(--xui-surface), inset 0 0 0 3px var(--xui-border);
+  padding: 12px;
+  background: var(--xui-surface);
+}
+
+.xui-panel__title {
+  margin: 0 0 10px;
+  font-size: var(--xui-text-s);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.xui-radio-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  border-top: var(--xui-border-w) solid var(--xui-border);
+  border-left: var(--xui-border-w) solid var(--xui-border);
+}
+
+.xui-radio-icon {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px;
+  background: var(--xui-surface);
+  color: var(--xui-ink);
+  border: 0;
+  border-right: var(--xui-border-w) solid var(--xui-border);
+  border-bottom: var(--xui-border-w) solid var(--xui-border);
+  font-family: var(--xui-font);
+  font-size: var(--xui-text-s);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.xui-radio-icon:hover {
+  background: var(--xui-surface-alt);
+}
+
+/* Color Inversion selection method [O] Figure 3-7 */
+.xui-radio-icon[aria-pressed="true"],
+.xui-radio-icon.is-active {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  box-shadow: inset 0 0 0 2px var(--xui-surface);
+}
+
+.xui-radio-icon__glyph {
+  font-family: var(--xui-mono);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ---------- Tabs (Control-panel mode bar adapted in XUI idiom) ---------- */
+.xui-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: var(--xui-frame-w) solid var(--xui-border);
+  background: var(--xui-surface);
+  padding: 6px var(--xui-pad-l) 0;
+  gap: 4px;
+}
+
+.xui-tab {
+  appearance: none;
+  padding: 7px 14px;
+  margin-bottom: -2px;
+  background: var(--xui-surface);
+  color: var(--xui-ink);
+  border: var(--xui-border-w) solid var(--xui-border);
+  border-bottom: var(--xui-frame-w) solid var(--xui-border);
+  font-family: var(--xui-font);
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.xui-tab:hover {
+  background: var(--xui-surface-alt);
+}
+
+.xui-tab[aria-selected="true"] {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  border-bottom-color: var(--xui-invert-bg);
+}
+
+.xui-tabpanel {
+  padding: var(--xui-pad-m) var(--xui-pad-l);
+}
+
+.xui-tabpanel[hidden] {
+  display: none;
+}
+
+/* ---------- Text Entry Fields [O] Figures 5-1, 5-2, 5-4, 6-13 ---------- */
+/* Classic XUI open-top bottom-underlined entry line with left baseline tick */
+.xui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: var(--xui-gap-m);
+}
+
+.xui-field__label {
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  color: var(--xui-ink);
+}
+
+.xui-req {
+  color: var(--xui-error);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.xui-legend {
+  margin: 0 0 var(--xui-gap-m);
+  font-size: var(--xui-text-xs);
+  color: var(--xui-ink-dim);
+}
+
+.xui-field__input,
+.xui input[type="text"],
+.xui input[type="email"],
+.xui input[type="tel"],
+.xui input[type="number"],
+.xui input[type="search"],
+.xui input[type="url"],
+.xui input[type="date"],
+.xui input[type="time"],
+.xui input[type="datetime-local"],
+.xui textarea {
+  width: 100%;
+  font-family: var(--xui-font);
+  font-size: 16px; /* >=16px prevents mobile zoom */
+  line-height: 1.35;
+  color: var(--xui-ink);
+  background: var(--xui-surface);
+  border: 0;
+  border-bottom: 1px solid var(--xui-border);
+  border-left: 1px solid var(--xui-border);
+  border-radius: 0;
+  padding: 5px 6px 4px 8px;
+}
+
+.xui textarea {
+  border: 1px solid var(--xui-border);
+  min-height: 76px;
+  resize: vertical;
+}
+
+.xui-field__input:focus,
+.xui input[type="text"]:focus,
+.xui input[type="email"]:focus,
+.xui input[type="tel"]:focus,
+.xui input[type="number"]:focus,
+.xui input[type="date"]:focus,
+.xui input[type="time"]:focus,
+.xui input[type="datetime-local"]:focus,
+.xui textarea:focus {
+  outline: none;
+  border-bottom: 2px solid var(--xui-focus);
+  border-left: 2px solid var(--xui-focus);
+  background: var(--xui-surface-alt);
+}
+
+.xui-field__input[aria-invalid="true"],
+.xui input[aria-invalid="true"],
+.xui textarea[aria-invalid="true"] {
+  border-bottom: 2px solid var(--xui-error);
+  border-left: 2px solid var(--xui-error);
+  background: var(--xui-error-bg);
+}
+
+.xui-field__hint {
+  font-size: var(--xui-text-xs);
+  color: var(--xui-ink-dim);
+}
+
+.xui-field__error {
+  font-size: var(--xui-text-xs);
+  font-weight: 700;
+  color: var(--xui-error);
+  padding: 3px 6px;
+  border-left: 3px solid var(--xui-error);
+  background: var(--xui-error-bg);
+}
+
+.xui-field__error[hidden] {
+  display: none;
+}
+
+/* ---------- Option Menu (Select / Popup) [O] Figure 5-5 ---------- */
+.xui-optionmenu {
+  display: grid;
+  grid-template-columns: minmax(110px, 140px) 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--xui-gap-m);
+}
+
+.xui-optionmenu__label {
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  padding: 4px 6px;
+}
+
+.xui-optionmenu:focus-within .xui-optionmenu__label {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+}
+
+.xui-optionmenu__select {
+  appearance: none;
+  width: 100%;
+  font-family: var(--xui-font);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--xui-ink);
+  background-color: var(--xui-surface);
+  background-image: linear-gradient(45deg, transparent 50%, var(--xui-ink) 50%),
+    linear-gradient(135deg, var(--xui-ink) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: var(--xui-border-w) solid var(--xui-border);
+  border-radius: 0;
+  padding: 5px 28px 5px 8px;
+  cursor: pointer;
+}
+
+/* ---------- Toggle Buttons (Checkboxes) & Radio Buttons [O] Figure 3-6 ---------- */
+/* Checked Toggle = solid black inner square inside white gap (NOT a checkmark!).
+   Selected Radio = solid black inner circle inside white gap. */
+.xui-option-group {
+  border: 0;
+  margin: 0 0 var(--xui-group-gap);
+  padding: 0;
+}
+
+.xui-option-group__legend {
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.xui-option-group__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px 16px;
+}
+
+.xui-toggle,
+.xui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  min-height: 24px;
+}
+
+.xui-toggle input,
+.xui-radio input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--xui-control-size);
+  height: var(--xui-control-size);
+  margin: 0;
+  flex: 0 0 auto;
+  border: 1px solid var(--xui-border);
+  background: var(--xui-surface);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.xui-radio input {
+  border-radius: 50%;
+}
+
+.xui-toggle input:active,
+.xui-radio input:active {
+  border-width: 2px;
+}
+
+.xui-toggle input::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--xui-invert-bg);
+  transform: scale(0);
+}
+
+.xui-toggle input:checked::before {
+  transform: scale(1);
+}
+
+.xui-radio input::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--xui-invert-bg);
+  transform: scale(0);
+}
+
+.xui-radio input:checked::before {
+  transform: scale(1);
+}
+
+.xui-toggle input:disabled,
+.xui-radio input:disabled {
+  border-color: var(--xui-ink-dim);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Scale [O] Figure 3-8 ---------- */
+.xui-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xui-scale__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.xui-scale__readout {
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-m);
+  padding: 1px 6px;
+  border: 1px solid var(--xui-border);
+  background: var(--xui-surface);
+}
+
+.xui-scale__ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--xui-text-xs);
+  font-weight: 700;
+  font-family: var(--xui-mono);
+}
+
+.xui-scale__tick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.xui-scale__tick::after {
+  content: "";
+  width: 1px;
+  height: 6px;
+  background: var(--xui-border);
+}
+
+.xui-scale__tick:first-child::after,
+.xui-scale__tick:last-child::after {
+  height: 9px; /* Endpoints slightly longer [S] Section 3.4.1.5 */
+}
+
+.xui-scale__range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: var(--xui-surface);
+  border: 1px solid var(--xui-border);
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.xui-scale__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--xui-surface);
+  border: 2px solid var(--xui-border);
+  box-shadow: inset 0 0 0 2px var(--xui-surface), inset 0 0 0 5px var(--xui-invert-bg);
+  cursor: ew-resize;
+}
+
+.xui-scale__range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: var(--xui-surface);
+  border: 2px solid var(--xui-border);
+  box-shadow: inset 0 0 0 2px var(--xui-surface), inset 0 0 0 5px var(--xui-invert-bg);
+  cursor: ew-resize;
+}
+
+/* ---------- Scroll Bar & List Box [O] Figures 3-2, 5-6, 6-13 ---------- */
+.xui-scrollpane {
+  display: grid;
+  grid-template-columns: 1fr var(--xui-scrollbar-w);
+  border: var(--xui-border-w) solid var(--xui-border);
+  background: var(--xui-surface);
+}
+
+.xui-listbox {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 210px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.xui-listbox::-webkit-scrollbar {
+  display: none;
+}
+
+.xui-listbox__item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 0;
+  background: var(--xui-surface);
+  color: var(--xui-ink);
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-s);
+  text-align: left;
+  cursor: pointer;
+}
+
+.xui-listbox__item:hover {
+  background: var(--xui-surface-alt);
+}
+
+.xui-listbox__item[aria-selected="true"] {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  font-weight: 600;
+}
+
+/* Signature XUI vertical scrollbar: stepping arrows + narrow scroll region + wider slider */
+.xui-scrollbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-left: var(--xui-border-w) solid var(--xui-border);
+  background: var(--xui-surface);
+  padding: 3px 0;
+  user-select: none;
+}
+
+.xui-scrollbar__arrow {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--xui-ink);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.xui-scrollbar__arrow:active {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+}
+
+.xui-scrollbar__region {
+  position: relative;
+  flex: 1 1 auto;
+  width: 6px;
+  margin: 4px 0;
+  border: 1px solid var(--xui-border);
+  background: var(--xui-surface);
+}
+
+.xui-scrollbar__slider {
+  position: absolute;
+  left: -3px;
+  width: 10px;
+  top: 0%;
+  height: 40%;
+  min-height: 14px;
+  background: var(--xui-surface);
+  border: 1px solid var(--xui-border);
+  box-shadow: 0 1px 0 var(--xui-border);
+}
+
+/* Native browser scrollbars in XUI windows */
+.xui * {
+  scrollbar-color: var(--xui-ink) var(--xui-surface);
+  scrollbar-width: thin;
+}
+
+/* ---------- Data Table ---------- */
+.xui-table-wrap {
+  overflow-x: auto;
+  border: var(--xui-border-w) solid var(--xui-border);
+}
+
+.xui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--xui-text-s);
+  background: var(--xui-surface);
+}
+
+.xui-table th,
+.xui-table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--xui-border);
+  vertical-align: top;
+}
+
+.xui-table thead th {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.xui-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.xui-table tbody tr:hover {
+  background: var(--xui-surface-alt);
+}
+
+/* ---------- Modal & Modeless Dialog Boxes [O] Figures 5-1, 6-9, 6-10, 6-11 ---------- */
+.xui-dialog {
+  padding: 0;
+  border: var(--xui-frame-w) solid var(--xui-border);
+  background: var(--xui-surface);
+  color: var(--xui-ink);
+  max-width: min(460px, calc(100% - 24px));
+  width: 100%;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.xui-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+/* Modal dialog double-line frame without title bar [O] Figures 5-1, 6-11 */
+.xui-dialog--modal {
+  padding: 3px;
+}
+
+.xui-dialog__inner {
+  border: var(--xui-border-w) solid var(--xui-border);
+  padding: var(--xui-pad-l);
+}
+
+.xui-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: var(--xui-gap-m);
+}
+
+/* Solid black square icon badge (! for Caution, * for Message) [O] Figures 6-10, 6-11 */
+.xui-dialog__badge {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  display: grid;
+  place-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.xui-dialog__msg {
+  margin: 0 0 8px;
+  font-size: var(--xui-text-l);
+  font-weight: 700;
+  text-align: center;
+}
+
+.xui-dialog__sub {
+  margin: 0 0 var(--xui-gap-m);
+  font-size: var(--xui-text-m);
+  text-align: left; /* Section 6.2.2: primary centered, instructional flush left */
+}
+
+.xui-dialog__path {
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-s);
+  text-align: center;
+  margin: 0 0 10px;
+  word-break: break-word;
+}
+
+/* ---------- Content Patterns (a)–(f) ---------- */
+
+/* (c) Hero / Site Header with Side Facts */
+.xui-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr);
+  gap: var(--xui-pad-l);
+  align-items: start;
+}
+
+.xui-hero__title {
+  margin: 0 0 8px;
+  font-size: var(--xui-text-hero);
+  font-weight: 700;
+  line-height: var(--xui-line-tight);
+  letter-spacing: -0.01em;
+}
+
+.xui-hero__kicker {
+  margin: 0 0 6px;
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-xs);
+  font-weight: 600;
+  color: var(--xui-ink-dim);
+}
+
+.xui-hero__lead {
+  margin: 0 0 14px;
+  font-size: var(--xui-text-m);
+}
+
+.xui-hero__facts {
+  border: var(--xui-border-w) solid var(--xui-border);
+  box-shadow: inset 0 0 0 2px var(--xui-surface), inset 0 0 0 3px var(--xui-border);
+  padding: 12px 14px;
+  background: var(--xui-surface);
+}
+
+.xui-hero__facts-title {
+  margin: 0 0 8px;
+  font-size: var(--xui-text-s);
+  font-weight: 700;
+  padding-bottom: 4px;
+  border-bottom: 2px dotted var(--xui-rule-dot);
+}
+
+/* (a) Key–Value Rows */
+.xui-kv {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.xui-kv__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px dotted var(--xui-ink-dim);
+}
+
+.xui-kv__row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.xui-kv__key {
+  font-weight: 700;
+  font-size: var(--xui-text-s);
+}
+
+.xui-kv__val {
+  margin: 0;
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-s);
+  text-align: right;
+}
+
+/* (b) Price List (body-size prices, never caption size) */
+.xui-pricelist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--xui-border-w) solid var(--xui-border);
+}
+
+.xui-pricelist__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--xui-rule-dot);
+  align-items: baseline;
+}
+
+.xui-pricelist__item:last-child {
+  border-bottom: var(--xui-border-w) solid var(--xui-border);
+}
+
+.xui-pricelist__name {
+  font-size: var(--xui-text-m);
+  font-weight: 700;
+}
+
+.xui-pricelist__desc {
+  grid-column: 1;
+  font-size: var(--xui-text-s);
+  color: var(--xui-ink-dim);
+  margin: 0;
+}
+
+.xui-pricelist__price {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-m); /* Body size, never caption size */
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* (d) Semantic Address / Contact Block */
+.xui-address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: var(--xui-border-w) solid var(--xui-border);
+  background: var(--xui-surface-alt);
+  font-size: var(--xui-text-m);
+}
+
+.xui-address__org {
+  font-weight: 700;
+}
+
+.xui-address__line {
+  margin: 0;
+}
+
+.xui-address__link {
+  color: var(--xui-ink);
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-s);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.xui-address__link:hover {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  text-decoration: none;
+}
+
+/* ---------- Icon Box & Mobile Navigation [O] Figure 2-3 ---------- */
+.xui-iconbox {
+  background: var(--xui-surface);
+  border: var(--xui-frame-w) solid var(--xui-border);
+}
+
+.xui-iconbox__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--xui-border);
+}
+
+.xui-iconbox__item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 0;
+  background: var(--xui-surface);
+  color: var(--xui-ink);
+  font-family: var(--xui-font);
+  font-size: var(--xui-text-s);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.xui-iconbox__item:hover {
+  background: var(--xui-surface-alt);
+}
+
+.xui-iconbox__glyph {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border: 2px solid var(--xui-border);
+  box-shadow: inset 0 0 0 2px var(--xui-surface), inset 0 0 0 3px var(--xui-border);
+  display: grid;
+  place-content: center;
+  font-family: var(--xui-mono);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--xui-surface);
+}
+
+/* Displayed window icon is dimmed in the Icon Box [S] Section 2.1.1 */
+.xui-iconbox__item[aria-pressed="false"] .xui-iconbox__glyph {
+  border-style: dotted;
+  box-shadow: none;
+  color: var(--xui-ink-dim);
+}
+
+/* ---------- Status Area / Footer [S] Glossary: status area ---------- */
+.xui-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 6px 12px;
+  border-top: var(--xui-border-w) solid var(--xui-border);
+  background: var(--xui-surface-alt);
+  font-family: var(--xui-mono);
+  font-size: var(--xui-text-xs);
+  color: var(--xui-ink-dim);
+}
+
+/* ---------- Static States: Pop-up List, Pressed Button, Dialog, Disabled ---------- */
+/* Option-menu pop-up / any menu drawn open in flow [O] Figure 5-5 */
+.xui-menu--static {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: max-content;
+  min-width: 180px;
+}
+
+/* Submenu icon drawn as a hollow arrow (matches the scroll arrows) */
+.xui-menu__sub svg {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+/* MB1-pressed push button drawn statically (same as :active) */
+.xui-btn.is-pressed {
+  background: var(--xui-invert-bg);
+  color: var(--xui-invert-ink);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--xui-shadow), 2px 2px 0 var(--xui-shadow);
+}
+
+/* Dialog drawn in place for documentation (non-modal <dialog open>) */
+.xui-dialog--static {
+  position: static;
+  display: block;
+  margin: 0;
+}
+
+/* Dimmed (insensitive) controls and their labels */
+.xui-toggle:has(input:disabled),
+.xui-radio:has(input:disabled) {
+  color: var(--xui-ink-dim);
+  cursor: not-allowed;
+}
+
+.xui .xui-field__input:disabled,
+.xui textarea:disabled {
+  color: var(--xui-ink-dim);
+  border-color: var(--xui-ink-dim);
+  border-bottom-style: dotted;
+  background: var(--xui-surface-alt);
+  cursor: not-allowed;
+}
+
+.xui-scale__range:disabled {
+  border-color: var(--xui-ink-dim);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Graphic glyphs inside Icon Box tiles */
+.xui-iconbox__glyph svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Responsive Adaptation ---------- */
+@media (max-width: 760px) {
+  .xui-workspace {
+    padding: 10px 8px 16px;
+  }
+
+  .xui-window__body,
+  .xui-pane,
+  .xui-tabpanel {
+    padding: 12px;
+  }
+
+  .xui-tabs {
+    padding: 6px 10px 0;
+    gap: 4px;
+  }
+
+  .xui-tab {
+    padding: 7px 10px;
+    font-size: var(--xui-text-xs);
+    margin-bottom: 0;
+    border-bottom-width: 1px;
+  }
+
+  .xui-hero {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .xui-optionmenu {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .xui-btn {
+    min-height: 38px;
+  }
+
+  .xui-iconbox__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xui * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

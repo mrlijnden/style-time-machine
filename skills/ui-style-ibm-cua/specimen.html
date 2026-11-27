@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBM CUA '91 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  .spec { min-width: 0; }
+  .spec-sheet { background: var(--cua-page); }
+  .spec-stage { background: var(--cua-surface); border: 1px solid var(--cua-border); }
+  .spec-stage--desk { background-color: var(--cua-desktop); background-image: radial-gradient(var(--cua-desktop-grid) 1px, transparent 1px); background-size: 6px 6px; }
+  .spec-head h1 { margin: 0 0 4px; font-size: var(--cua-text-lg); }
+  .spec-head p { margin: 0; }
+  .spec-w { width: 400px; max-width: 100%; }
+  .spec-w--sm { width: 260px; max-width: 100%; }
+  .spec-w--lg { width: 620px; max-width: 100%; }
+  .spec-col { display: grid; gap: 8px; justify-items: start; }
+  .spec-room { min-height: 230px; }
+  .spec-scroll { height: 150px; }
+  .spec-full { flex-basis: 100%; }
+</style>
+</head>
+<body class="cua">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>IBM SAA CUA '91</h1>
+    <p>IBM, 1991–1993 (OS/2 2.x Workplace Shell). Chiseled grey windows, navy title bars, underlined mnemonics, spiral-bound notebooks.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desk">
+      <section class="cua-window spec-w" aria-label="Active window">
+        <div class="cua-window__inner">
+          <header class="cua-titlebar">
+            <button type="button" class="cua-sysmenu" aria-label="System menu"><span class="cua-sysmenu__glyph" aria-hidden="true"></span></button>
+            <div class="cua-titlebar__main">
+              <span class="cua-titlebar__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" fill="#fff" stroke="#000"/><rect x="1" y="1" width="3" height="14" fill="#808080"/><path d="M6 5h7M6 8h6M6 11h7" stroke="#000080"/></svg></span>
+              <div class="cua-titlebar__title">Ledger - Details View</div>
+            </div>
+            <div class="cua-winbtns">
+              <button type="button" class="cua-winbtn cua-winbtn--min" aria-label="Minimize"></button>
+              <button type="button" class="cua-winbtn cua-winbtn--max" aria-label="Maximize"></button>
+            </div>
+          </header>
+          <div class="cua-status"><span>12 objects</span><span>3 selected</span></div>
+          <div class="cua-client">Active window: navy title bar, 4px bevelled sizing border.</div>
+          <div class="cua-infoarea"><span>Select an object, then choose an action.</span></div>
+        </div>
+      </section>
+      <section class="cua-window spec-w" aria-label="Inactive window">
+        <div class="cua-window__inner">
+          <header class="cua-titlebar cua-titlebar--inactive">
+            <button type="button" class="cua-sysmenu" aria-label="System menu"><span class="cua-sysmenu__glyph" aria-hidden="true"></span></button>
+            <div class="cua-titlebar__main"><div class="cua-titlebar__title">Fee Schedule - Settings</div></div>
+            <div class="cua-winbtns">
+              <button type="button" class="cua-winbtn cua-winbtn--min" aria-label="Minimize"></button>
+              <button type="button" class="cua-winbtn cua-winbtn--max" aria-label="Maximize"></button>
+            </div>
+          </header>
+          <div class="cua-client">Inactive window: grey title bar.</div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.cua-window, __inner, .cua-titlebar, --inactive, .cua-sysmenu, __glyph, .cua-titlebar__main, __icon, __title, .cua-winbtns, .cua-winbtn--min/--max, .cua-status, .cua-client, .cua-infoarea</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="cua-btnrow">
+        <button type="button" class="cua-btn cua-btn--default"><u class="cua-mnem">O</u>K</button>
+        <button type="button" class="cua-btn"><u class="cua-mnem">C</u>ancel</button>
+        <button type="button" class="cua-btn" disabled><u class="cua-mnem">A</u>pply</button>
+        <button type="button" class="cua-btn is-pressed"><u class="cua-mnem">D</u>etails</button>
+        <button type="button" class="cua-btn"><u class="cua-mnem">H</u>elp</button>
+      </div>
+      <button type="button" class="cua-btn cua-btn--sm"><u class="cua-mnem">T</u>ree</button>
+      <div class="cua-spin">
+        <input type="number" class="cua-field cua-spin__input" value="12" aria-label="Copies">
+        <div class="cua-spin__btns">
+          <button type="button" class="cua-spin__btn" aria-label="Increase">▲</button>
+          <button type="button" class="cua-spin__btn" aria-label="Decrease">▼</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.cua-btnrow (left-aligned, default first, Help last), .cua-btn, --default, :disabled, .is-pressed, --sm, .cua-spin (spin button)</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <form class="cua-form spec-w" novalidate>
+        <p class="cua-req-legend"><span class="cua-req">*</span> Required field</p>
+        <div class="cua-field-row">
+          <label class="cua-label" for="f-name"><u class="cua-mnem">N</u>ame</label>
+          <div class="cua-control-col"><input type="text" class="cua-field" id="f-name"></div>
+        </div>
+        <div class="cua-field-row">
+          <label class="cua-label" for="f-firm"><u class="cua-mnem">F</u>irm</label>
+          <div class="cua-control-col"><input type="text" class="cua-field" id="f-firm" value="Monarch Ledger"></div>
+        </div>
+        <div class="cua-field-row">
+          <label class="cua-label" for="f-mail"><u class="cua-mnem">E</u>mail <span class="cua-req">*</span></label>
+          <div class="cua-control-col">
+            <input type="email" class="cua-field" id="f-mail" value="desk@" required aria-invalid="true" aria-describedby="f-mail-err">
+            <p class="cua-error" id="f-mail-err">! Type a complete address, for example desk@example.org.</p>
+          </div>
+        </div>
+        <div class="cua-field-row">
+          <label class="cua-label" for="f-acct">Account</label>
+          <div class="cua-control-col"><input type="text" class="cua-field" id="f-acct" value="A-1042" disabled></div>
+        </div>
+        <div class="cua-field-row">
+          <label class="cua-label" for="f-date"><u class="cua-mnem">D</u>ue date</label>
+          <div class="cua-control-col"><input type="date" class="cua-field" id="f-date" value="1993-03-31"></div>
+        </div>
+        <div class="cua-field-row">
+          <label class="cua-label" for="f-notes">N<u class="cua-mnem">o</u>tes</label>
+          <div class="cua-control-col"><textarea class="cua-field" id="f-notes" rows="3">Quarterly close.</textarea></div>
+        </div>
+      </form>
+    </div>
+    <p class="spec-note">.cua-form, .cua-req-legend, .cua-field-row, .cua-label, .cua-req, .cua-control-col, .cua-field (--on-page on white notebook pages), [aria-invalid], .cua-error, :disabled</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <label class="cua-check"><input type="checkbox"><span>Include <u class="cua-mnem">a</u>rchived</span></label>
+        <label class="cua-check"><input type="checkbox" checked><span>Show <u class="cua-mnem">t</u>otals</span></label>
+        <label class="cua-check"><input type="checkbox" disabled><span>Lock <u class="cua-mnem">l</u>edger</span></label>
+        <label class="cua-check"><input type="checkbox" aria-checked="mixed"><span>All <u class="cua-mnem">f</u>iles (some selected)</span></label>
+      </div>
+    </div>
+    <p class="spec-note">.cua-check (bevelled square, ✓), :disabled dims, aria-checked="mixed" / :indeterminate = shaded square</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <form class="cua-form spec-w">
+        <fieldset class="cua-optgroup">
+          <legend class="cua-optgroup__legend">Cycle</legend>
+          <div class="cua-optgroup__list">
+            <label class="cua-radio"><input type="radio" name="r-cyc" checked><span><u class="cua-mnem">A</u>nnual</span></label>
+            <label class="cua-radio"><input type="radio" name="r-cyc"><span><u class="cua-mnem">Q</u>uarterly</span></label>
+            <label class="cua-radio"><input type="radio" name="r-cyc" disabled><span><u class="cua-mnem">M</u>onthly</span></label>
+          </div>
+        </fieldset>
+        <div class="cua-field-row">
+          <label class="cua-label" for="r-ref"><u class="cua-mnem">R</u>eference</label>
+          <div class="cua-control-col"><input type="text" class="cua-field" id="r-ref" value="SB-2026"></div>
+        </div>
+      </form>
+    </div>
+    <p class="spec-note">.cua-optgroup, __legend, __list, .cua-radio; 16px --cua-space-group before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-col spec-w--sm">
+        <label class="cua-label" for="s-std">S<u class="cua-mnem">t</u>andard</label>
+        <div class="cua-combo">
+          <select class="cua-combo__select" id="s-std"><option>ERISA / IRC 430</option><option>GASB 75</option></select>
+          <span class="cua-combo__btn" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="spec-w--sm">
+        <span class="cua-label" id="s-open-l">Cycle</span>
+        <div class="cua-combo">
+          <select class="cua-combo__select" aria-labelledby="s-open-l"><option>Quarterly</option></select>
+          <span class="cua-combo__btn" aria-hidden="true"></span>
+        </div>
+        <ul class="cua-listbox" role="listbox" aria-labelledby="s-open-l">
+          <li class="cua-listbox__opt" role="option">Annual</li>
+          <li class="cua-listbox__opt" role="option">Biennial</li>
+          <li class="cua-listbox__opt" role="option" aria-selected="true">Quarterly</li>
+          <li class="cua-listbox__opt" role="option" aria-disabled="true">Monthly</li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.cua-combo, __select, __btn; open list: .cua-combo + .cua-listbox (__opt[aria-selected="true"])</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--desk">
+      <section class="cua-window spec-w" aria-label="Window with action bar">
+        <div class="cua-window__inner">
+          <header class="cua-titlebar">
+            <button type="button" class="cua-sysmenu" aria-label="System menu"><span class="cua-sysmenu__glyph" aria-hidden="true"></span></button>
+            <div class="cua-titlebar__main"><div class="cua-titlebar__title">Client Ledger - Details View</div></div>
+          </header>
+          <nav class="cua-menubar" aria-label="Action bar">
+            <div class="cua-menubar__group"><button type="button" class="cua-menubar__item" aria-expanded="false"><u class="cua-mnem">L</u>edger</button></div>
+            <div class="cua-menubar__group">
+              <button type="button" class="cua-menubar__item" aria-haspopup="true" aria-expanded="true"><u class="cua-mnem">E</u>dit</button>
+              <ul class="cua-menu" role="menu">
+                <li role="none"><button type="button" class="cua-menu__item" role="menuitem" disabled><span><u class="cua-mnem">U</u>ndo</span><span class="cua-menu__shortcut">Alt+Bksp</span></button></li>
+                <li role="none"><hr class="cua-menu__sep"></li>
+                <li role="none"><button type="button" class="cua-menu__item" role="menuitem"><span>Cu<u class="cua-mnem">t</u></span><span class="cua-menu__shortcut">Shift+Del</span></button></li>
+                <li role="none"><button type="button" class="cua-menu__item" role="menuitem"><span><u class="cua-mnem">C</u>opy</span><span class="cua-menu__shortcut">Ctrl+Ins</span></button></li>
+                <li role="none"><button type="button" class="cua-menu__item" role="menuitem"><span><u class="cua-mnem">P</u>aste</span><span class="cua-menu__shortcut">Shift+Ins</span></button></li>
+                <li role="none"><hr class="cua-menu__sep"></li>
+                <li role="none"><button type="button" class="cua-menu__item" role="menuitem" aria-haspopup="menu"><span><u class="cua-mnem">S</u>ort</span><span class="cua-menu__arrow" aria-hidden="true"></span></button></li>
+                <li role="none"><button type="button" class="cua-menu__item" role="menuitem"><span><u class="cua-mnem">F</u>ind…</span></button></li>
+              </ul>
+            </div>
+            <div class="cua-menubar__group"><button type="button" class="cua-menubar__item" aria-expanded="false"><u class="cua-mnem">V</u>iew</button></div>
+            <div class="cua-menubar__group"><button type="button" class="cua-menubar__item" aria-expanded="false"><u class="cua-mnem">H</u>elp</button></div>
+          </nav>
+          <div class="cua-client spec-room"></div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.cua-menubar, __group, __item[aria-expanded="true"], .cua-mnem, .cua-menu, __item, :disabled, __shortcut, __sep, __arrow</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="cua-notebook spec-w--lg">
+        <div class="cua-notebook__spine" aria-hidden="true"></div>
+        <div class="cua-notebook__sheet">
+          <section class="cua-notebook__page" id="t-p1" role="tabpanel" aria-labelledby="t-1">
+            <h3 class="cua-notebook__heading">Fee Schedule</h3>
+            <p>Divider tabs on the right turn to a section; the arrows turn pages within it.</p>
+          </section>
+          <footer class="cua-notebook__footer">
+            <span class="cua-notebook__section-note">Section: Fees</span>
+            <div class="cua-notebook__pager">
+              <span>Page 2 of 4</span>
+              <div class="cua-notebook__arrows">
+                <button type="button" class="cua-notebook__arrow" aria-label="Previous page">◀</button>
+                <button type="button" class="cua-notebook__arrow" aria-label="Next page">▶</button>
+              </div>
+            </div>
+          </footer>
+        </div>
+        <div class="cua-notebook__tabs" role="tablist" aria-label="Sections">
+          <button type="button" class="cua-notebook__tab" role="tab" aria-selected="false" tabindex="-1"><span><u class="cua-mnem">O</u>verview</span></button>
+          <button type="button" class="cua-notebook__tab" role="tab" id="t-1" aria-selected="true" aria-controls="t-p1"><span><u class="cua-mnem">F</u>ees</span></button>
+          <button type="button" class="cua-notebook__tab" role="tab" aria-selected="false" tabindex="-1"><span><u class="cua-mnem">L</u>edger</span></button>
+          <button type="button" class="cua-notebook__tab" role="tab" aria-selected="false" tabindex="-1"><span><u class="cua-mnem">C</u>ontact</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.cua-notebook, __spine, __sheet, __page, __heading, __footer, __section-note, __pager, __arrows, __arrow, __tabs, __tab[aria-selected="true"]</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="cua-scrollpane spec-w--lg">
+        <table class="cua-details">
+          <thead><tr><th scope="col">Object</th><th scope="col">Standard</th><th scope="col">Cycle</th><th scope="col">Fee</th></tr></thead>
+          <tbody>
+            <tr class="cua-details__row"><td>Valuation Pack</td><td>IRC 430</td><td>Annual</td><td class="cua-details__num">$4,800</td></tr>
+            <tr class="cua-details__row is-selected"><td>OPEB Ledger</td><td>GASB 75</td><td>Biennial</td><td class="cua-details__num">$7,250</td></tr>
+            <tr class="cua-details__row"><td>Trial Balance Audit</td><td>NAIC</td><td>Annual</td><td class="cua-details__num">$11,400</td></tr>
+            <tr class="cua-details__row"><td>Net Cost Memo</td><td>ASC 715</td><td>Quarterly</td><td class="cua-details__num">$2,900</td></tr>
+            <tr class="cua-details__row"><td>Reserve Opinion</td><td>NAIC SAO</td><td>Annual</td><td class="cua-details__num">$8,600</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cua-scrollpane spec-w--sm">
+        <ul class="cua-tree">
+          <li class="cua-tree__branch">
+            <button type="button" class="cua-tree__toggle" aria-expanded="true"><span class="cua-tree__box" aria-hidden="true">-</span><span>FY 1993 Workpapers</span></button>
+            <ul class="cua-tree__children">
+              <li class="cua-tree__leaf">Valuation.rpt</li>
+              <li class="cua-tree__leaf">Opinion.rpt</li>
+            </ul>
+          </li>
+          <li class="cua-tree__branch"><button type="button" class="cua-tree__toggle" aria-expanded="false"><span class="cua-tree__box" aria-hidden="true">+</span><span>Archive</span></button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">Container views: .cua-scrollpane + .cua-details (__row.is-selected, __num); .cua-tree (__branch, __toggle, __box, __children, __leaf)</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="cua-scrollpane spec-w--sm spec-scroll" tabindex="0" aria-label="Client list">
+        <ul class="cua-tree">
+          <li class="cua-tree__leaf">Abbott Pension Trust</li>
+          <li class="cua-tree__leaf">Bayview Municipal</li>
+          <li class="cua-tree__leaf">Carver Mutual</li>
+          <li class="cua-tree__leaf">Delmar Captive</li>
+          <li class="cua-tree__leaf">Easton Retirement</li>
+          <li class="cua-tree__leaf">Fairfield County</li>
+          <li class="cua-tree__leaf">Greenway Benefits</li>
+          <li class="cua-tree__leaf">Harbor Insurance</li>
+          <li class="cua-tree__leaf">Ironbridge Fund</li>
+          <li class="cua-tree__leaf">Jasper Holdings</li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.cua-scrollpane: recessed #989898 shaft, bevelled 3D thumb</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="cua-slider spec-w">
+        <label class="cua-label" for="rg-conf">Reserve <u class="cua-mnem">c</u>onfidence</label>
+        <div class="cua-slider__bar">
+          <input type="range" id="rg-conf" class="cua-slider__input" min="85" max="99" step="1" value="95">
+          <div class="cua-notebook__arrows">
+            <button type="button" class="cua-notebook__arrow" aria-label="Decrease">◂</button>
+            <button type="button" class="cua-notebook__arrow" aria-label="Increase">▸</button>
+          </div>
+        </div>
+        <div class="cua-slider__ticks" aria-hidden="true"><span>85%</span><span>90%</span><span>95%</span><span>99%</span></div>
+      </div>
+      <div class="spec-col spec-w">
+        <span class="cua-label" id="rg-prog">Copying workpapers: 60%</span>
+        <div class="cua-progress spec-w" role="progressbar" aria-labelledby="rg-prog" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--cua-progress: 60%"><span class="cua-progress__fill"></span></div>
+      </div>
+    </div>
+    <p class="spec-note">.cua-slider, __bar, __input, __ticks (+ ◂ ▸ fine-step arrows); .cua-progress, __fill (read-only progress indicator)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desk">
+      <div class="cua-dialog" role="alertdialog" aria-labelledby="d-title" aria-describedby="d-text">
+        <div class="cua-window__inner">
+          <header class="cua-titlebar">
+            <button type="button" class="cua-sysmenu" aria-label="System menu"><span class="cua-sysmenu__glyph" aria-hidden="true"></span></button>
+            <div class="cua-titlebar__main"><h3 class="cua-titlebar__title" id="d-title">Client Ledger - Warning</h3></div>
+          </header>
+          <div class="cua-dialog__body">
+            <span class="cua-msgicon cua-msgicon--warn" aria-hidden="true">!</span>
+            <p class="cua-dialog__text" id="d-text">The filing deadline for this valuation is in 3 days. Continue scheduling it for the next cycle?</p>
+          </div>
+          <div class="cua-dialog__actions">
+            <div class="cua-btnrow">
+              <button type="button" class="cua-btn cua-btn--default"><u class="cua-mnem">C</u>ontinue</button>
+              <button type="button" class="cua-btn">Cancel</button>
+              <button type="button" class="cua-btn"><u class="cua-mnem">H</u>elp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spec-col">
+        <span class="cua-msgicon cua-msgicon--info" aria-hidden="true">i</span>
+        <span class="cua-msgicon cua-msgicon--action" aria-hidden="true">?</span>
+      </div>
+    </div>
+    <p class="spec-note">.cua-dialog, .cua-window__inner, .cua-titlebar, __body, .cua-msgicon--info / --warn / --action, __text, __actions (buttons left-aligned, default first)</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--desk">
+      <nav class="cua-desktop-bar spec-full" aria-label="Workplace objects">
+        <button type="button" class="cua-icon cua-icon--in-use is-selected">
+          <span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><rect x="2" y="2" width="20" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="2" y="2" width="4" height="20" fill="#4a4a4a" stroke="#000"/><rect x="22" y="4" width="4" height="5" fill="#000080" stroke="#000"/><rect x="22" y="10" width="4" height="5" fill="#ccc" stroke="#000"/></svg></span>
+          <span class="cua-icon__label">Notebook</span>
+        </button>
+        <button type="button" class="cua-icon">
+          <span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><path d="M2 6h8l2-3h14v18H2z" fill="#e6d69c" stroke="#000" stroke-width="1.5"/><path d="M2 9h24" stroke="#000"/></svg></span>
+          <span class="cua-icon__label">Client Ledger</span>
+        </button>
+        <button type="button" class="cua-icon">
+          <span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><rect x="3" y="2" width="22" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="3" y="2" width="22" height="5" fill="#ccc" stroke="#000"/><path d="M6 11h16M6 15h16M16 7v14" stroke="#000"/></svg></span>
+          <span class="cua-icon__label">Fee Schedule</span>
+        </button>
+        <button type="button" class="cua-icon">
+          <span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><rect x="4" y="9" width="20" height="10" fill="#ccc" stroke="#000" stroke-width="1.5"/><rect x="8" y="3" width="12" height="6" fill="#fff" stroke="#000"/><rect x="8" y="16" width="12" height="6" fill="#fff" stroke="#000"/></svg></span>
+          <span class="cua-icon__label">Printer</span>
+        </button>
+      </nav>
+      <div class="cua-viewbar spec-full">
+        <strong>Client Ledger</strong>
+        <div class="cua-btnrow" role="group" aria-label="View">
+          <button type="button" class="cua-btn cua-btn--sm is-pressed"><u class="cua-mnem">D</u>etails</button>
+          <button type="button" class="cua-btn cua-btn--sm"><u class="cua-mnem">T</u>ree</button>
+          <button type="button" class="cua-btn cua-btn--sm"><u class="cua-mnem">I</u>cons</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">Workplace objects: .cua-desktop-bar, .cua-icon (--in-use hatching, .is-selected), __glyph, __label; view switcher: .cua-viewbar + .cua-btn--sm</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="cua-iconview spec-full">
+        <button type="button" class="cua-icon"><span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><path d="M2 6h8l2-3h14v18H2z" fill="#e6d69c" stroke="#000" stroke-width="1.5"/><path d="M2 9h24" stroke="#000"/></svg></span><span class="cua-icon__label">Folder</span></button>
+        <button type="button" class="cua-icon is-selected"><span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><path d="M7 1h10l5 5v17H7z" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M10 10h9M10 14h9M10 18h6" stroke="#000080"/></svg></span><span class="cua-icon__label">Report</span></button>
+        <button type="button" class="cua-icon"><span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><rect x="3" y="2" width="22" height="15" fill="#ccc" stroke="#000" stroke-width="1.5"/><rect x="6" y="5" width="16" height="9" fill="#5b7c94" stroke="#000"/><path d="M9 20h10v2H9z" fill="#808080" stroke="#000"/></svg></span><span class="cua-icon__label">System</span></button>
+        <button type="button" class="cua-icon"><span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><rect x="4" y="2" width="20" height="20" fill="#000080" stroke="#000" stroke-width="1.5"/><rect x="8" y="2" width="12" height="7" fill="#ccc" stroke="#000"/><rect x="7" y="13" width="14" height="9" fill="#fff" stroke="#000"/></svg></span><span class="cua-icon__label">Drive A</span></button>
+        <button type="button" class="cua-icon"><span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><path d="M5 6h18l-2 16H7z" fill="#ccc" stroke="#000" stroke-width="1.5"/><path d="M3 6h22M11 3h6v3" stroke="#000" stroke-width="1.5" fill="none"/></svg></span><span class="cua-icon__label">Shredder</span></button>
+        <button type="button" class="cua-icon cua-icon--in-use"><span class="cua-icon__glyph" aria-hidden="true"><svg width="28" height="24" viewBox="0 0 28 24"><circle cx="14" cy="12" r="10" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M14 5v7h5" stroke="#000" stroke-width="1.5" fill="none"/></svg></span><span class="cua-icon__label">Clock (in use)</span></button>
+      </div>
+    </div>
+    <p class="spec-note">.cua-iconview, .cua-icon, .is-selected, --in-use, __glyph, __label</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <dl class="cua-kv spec-w">
+        <div class="cua-kv__row"><dt class="cua-kv__key">Office hours</dt><dd class="cua-kv__val">Mon–Fri, 08:30–17:30</dd></div>
+        <div class="cua-kv__row"><dt class="cua-kv__key">Saturday</dt><dd class="cua-kv__val">By appointment</dd></div>
+        <div class="cua-kv__row"><dt class="cua-kv__key">Sunday</dt><dd class="cua-kv__val">Closed</dd></div>
+      </dl>
+      <ul class="cua-pricelist spec-w">
+        <li class="cua-pricelist__item"><div class="cua-pricelist__head"><span class="cua-pricelist__name">Annual valuation</span><span class="cua-pricelist__price">$4,800</span></div><p class="cua-pricelist__desc">Certified funding report for the plan year.</p></li>
+        <li class="cua-pricelist__item"><div class="cua-pricelist__head"><span class="cua-pricelist__name">OPEB footnote ledger</span><span class="cua-pricelist__price">$7,250</span></div><p class="cua-pricelist__desc">Sensitivity schedules and audit workpapers.</p></li>
+        <li class="cua-pricelist__item"><div class="cua-pricelist__head"><span class="cua-pricelist__name">Net cost memo</span><span class="cua-pricelist__price">$2,900</span></div><p class="cua-pricelist__desc">Quarterly roll-forward for the controller.</p></li>
+      </ul>
+      <address class="cua-address">
+        <strong class="cua-address__line">Monarch Actuarial &amp; Ledger Systems</strong>
+        <span class="cua-address__line">200 Main Street, Suite 4</span>
+        <span class="cua-address__line">White Plains, NY 10601</span>
+        <span class="cua-address__line"><a href="tel:+19145550148">+1 (914) 555-0148</a> · <a href="mailto:desk@monarch.example">desk@monarch.example</a></span>
+      </address>
+    </div>
+    <p class="spec-note">.cua-kv (__row, __key, __val), .cua-pricelist (__item, __head, __name, __price, __desc), .cua-address (__line)</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

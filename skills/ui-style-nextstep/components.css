@@ -1,0 +1,1313 @@
+/* ==========================================================================
+   NeXTSTEP 3.0 (1992–1993) — components. Requires tokens.css.
+   Floating vertical menus, solid-black key title bars, left-side dimpled
+   scrollers, chiseled 2px bevel buttons with Return glyph, column browser,
+   grooved boxes, right-edge Dock tiles, and empty-titlebar Attention Panels.
+   ========================================================================== */
+
+.next {
+  margin: 0;
+  background-color: var(--next-workspace);
+  color: var(--next-ink);
+  font-family: var(--next-font);
+  font-size: var(--next-text-m);
+  line-height: var(--next-line);
+  -webkit-font-smoothing: antialiased;
+}
+.next *, .next *::before, .next *::after { box-sizing: border-box; }
+.next a:not([class]) {
+  color: var(--next-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.next a:not([class]):hover {
+  background: var(--next-highlight-bg);
+  color: var(--next-highlight-ink);
+}
+.next :focus-visible {
+  outline: 2px solid var(--next-focus);
+  outline-offset: 1px;
+}
+.next ::selection {
+  background: var(--next-selection-bg);
+  color: var(--next-ink);
+}
+
+/* Skip link */
+.next-skip {
+  position: absolute;
+  left: -9999px;
+}
+.next-skip:focus {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 200;
+  padding: 5px 10px;
+  background: var(--next-black);
+  color: var(--next-white);
+  border: 1px solid var(--next-white);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Workspace Shell: Floating Left Menu + Stage + Right Application Dock
+   ========================================================================== */
+.next-workspace {
+  max-width: var(--next-max-w);
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+  display: grid;
+  grid-template-columns: var(--next-menu-w) minmax(0, 1fr) var(--next-tile-size);
+  gap: 14px;
+  align-items: start;
+}
+.next-stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Mobile header bar (replaces floating vertical menu on narrow viewports) */
+.next-mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--next-black);
+  color: var(--next-white);
+  border: 1px solid var(--next-border);
+}
+.next-mobile-bar__brand {
+  font-weight: 700;
+  font-size: var(--next-text-m);
+  letter-spacing: 0.01em;
+}
+.next-mobile-bar__toggle {
+  min-height: 30px;
+  padding: 3px 10px;
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  font: inherit;
+  font-size: var(--next-text-s);
+  font-weight: 700;
+  box-shadow: var(--next-bevel-raised);
+  cursor: pointer;
+}
+.next-mobile-bar__toggle[aria-expanded="true"] {
+  background: var(--next-highlight-bg);
+  box-shadow: var(--next-bevel-pressed);
+}
+
+/* ==========================================================================
+   Floating Vertical Main Menu & Attached Submenu [O] (pp. 5, 56–58)
+   ========================================================================== */
+.next-menu-rail {
+  position: relative;
+  z-index: 30;
+}
+.next-menu {
+  width: var(--next-menu-w);
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+.next-menu__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--next-title-h);
+  padding: 3px 8px;
+  background: var(--next-title-key-bg);
+  color: var(--next-title-key-ink);
+  font-size: var(--next-text-s);
+  font-weight: 700;
+  border-bottom: 1px solid var(--next-border);
+}
+.next-menu__close {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  box-shadow: var(--next-bevel-raised);
+  font-size: 11px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+.next-menu__close:active {
+  background: var(--next-highlight-bg);
+  box-shadow: var(--next-bevel-pressed);
+}
+.next-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.next-menu__list > li {
+  position: relative;
+}
+.next-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 25px;
+  padding: 3px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  font: inherit;
+  font-size: var(--next-text-s);
+  text-align: left;
+  text-decoration: none;
+  box-shadow: var(--next-bevel-raised);
+  cursor: pointer;
+}
+.next-menu__list > li:last-child > .next-menu__item {
+  border-bottom: 0;
+}
+.next-menu__item:hover:not(:disabled),
+.next-menu__item:focus-visible:not(:disabled),
+.next-menu__item.is-active,
+.next-menu__item[aria-expanded="true"] {
+  background: var(--next-highlight-bg);
+  color: var(--next-highlight-ink);
+}
+.next-menu__item:disabled,
+.next-menu__item[aria-disabled="true"] {
+  color: var(--next-ink-disabled);
+  cursor: default;
+}
+.next-menu__arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid var(--next-ink);
+  flex-shrink: 0;
+}
+.next-menu__item:disabled .next-menu__arrow {
+  border-left-color: var(--next-ink-disabled);
+}
+.next-menu__key {
+  font-family: var(--next-font);
+  font-size: var(--next-text-xs);
+  color: inherit;
+  flex-shrink: 0;
+}
+
+/* Attached submenu flush to the right of its parent menu */
+.next-menu--submenu {
+  position: absolute;
+  top: 0;
+  left: calc(100% - 1px);
+  width: 164px;
+  z-index: 40;
+}
+.next-menu--submenu[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Standard Windows & Panels [O] (pp. 4, 32, 35, 44–46)
+   ========================================================================== */
+.next-window {
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  min-width: 0;
+}
+.next-window__bar {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 26px;
+  align-items: center;
+  min-height: var(--next-title-h);
+  padding: 2px 5px;
+  background: var(--next-title-key-bg);
+  color: var(--next-title-key-ink);
+  border-bottom: 1px solid var(--next-border);
+}
+/* Main window (not key): dark gray title bar, white text [S] (p. 35) */
+.next-window--main > .next-window__bar {
+  background: var(--next-title-main-bg);
+  color: var(--next-title-main-ink);
+}
+/* Inactive window / non-key panel: light gray title bar, black text [O] (pp. 4, 35) */
+.next-window--inactive > .next-window__bar {
+  background: var(--next-title-idle-bg);
+  color: var(--next-title-idle-ink);
+  box-shadow: var(--next-bevel-raised);
+}
+.next-window__title {
+  margin: 0;
+  text-align: center;
+  font-size: var(--next-text-s);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.01em;
+}
+.next-window__btn {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  box-shadow: var(--next-bevel-raised);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+.next-window__btn:active {
+  background: var(--next-highlight-bg);
+  box-shadow: var(--next-bevel-pressed);
+}
+.next-window__btn--mini {
+  justify-self: start;
+}
+.next-window__btn--close {
+  justify-self: end;
+}
+.next-window__btn svg {
+  width: 10px;
+  height: 10px;
+  display: block;
+}
+.next-window__body {
+  padding: var(--next-pad);
+  background: var(--next-pane);
+}
+.next-window__body--chrome {
+  background: var(--next-chrome);
+}
+/* Standard window 8px notched bottom resize bar [O] (p. 4, 32) */
+.next-window__resize {
+  height: var(--next-resize-h);
+  background: var(--next-chrome);
+  border-top: 1px solid var(--next-border);
+  box-shadow: inset 0 1px 0 var(--next-bevel-hi);
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+}
+.next-window__resize span:nth-child(2) {
+  border-left: 1px solid var(--next-border);
+  border-right: 1px solid var(--next-border);
+  box-shadow: inset 1px 0 0 var(--next-bevel-hi), inset -1px 0 0 var(--next-bevel-lo);
+}
+
+/* ==========================================================================
+   Left-Side Scroller Pane [O] (pp. 4, 8, 82–84)
+   ========================================================================== */
+.next-scrollpane {
+  display: grid;
+  grid-template-columns: var(--next-scroller-w) minmax(0, 1fr);
+  background: var(--next-pane);
+}
+.next-scroller {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  user-select: none;
+}
+/* 2-bit dithered scroller well [O] (pp. 4, 8, 82) */
+.next-scroller__bar {
+  flex: 1;
+  min-height: 76px;
+  padding: 2px;
+  background-color: var(--next-light);
+  background-image:
+    linear-gradient(45deg, var(--next-dark) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--next-dark) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--next-dark) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--next-dark) 75%);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+  position: relative;
+}
+.next-scroller__knob {
+  position: relative;
+  width: 100%;
+  height: 46%;
+  min-height: 22px;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+  display: grid;
+  place-items: center;
+  transition: transform 140ms ease;
+}
+/* Iconic circular dimple centered on NeXT scroller knob [O] (p. 82) */
+.next-scroller__knob::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--next-dark);
+  box-shadow: inset 1px 1px 0 var(--next-black), 1px 1px 0 var(--next-white);
+}
+/* Paired arrow buttons grouped at bottom of vertical scroller [O] (p. 82) */
+.next-scroller__arrows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--next-border);
+}
+.next-scroller__btn {
+  width: 100%;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  box-shadow: var(--next-bevel-raised);
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+}
+.next-scroller__btn:last-child { border-bottom: 0; }
+.next-scroller__btn:active {
+  background: var(--next-highlight-bg);
+}
+.next-scrollpane__content {
+  min-width: 0;
+  padding: var(--next-pad);
+  background: var(--next-pane);
+}
+
+/* Native browser scrollbar styling where supported */
+.next-scrollbox {
+  overflow-y: auto;
+  scrollbar-color: var(--next-chrome) var(--next-dark);
+  scrollbar-width: thin;
+}
+.next-scrollbox::-webkit-scrollbar { width: 15px; height: 15px; }
+.next-scrollbox::-webkit-scrollbar-track { background: var(--next-dark); border: 1px solid var(--next-border); }
+.next-scrollbox::-webkit-scrollbar-thumb { background: var(--next-chrome); border: 1px solid var(--next-border); box-shadow: var(--next-bevel-raised); }
+
+/* ==========================================================================
+   Buttons & Default Return-Arrow Button [O] (pp. 6, 48, 75–77)
+   ========================================================================== */
+.next-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;   /* Right-aligned by default [S] (p. 48) */
+  gap: 8px;
+  margin-top: 14px;
+}
+.next-buttons--start {
+  justify-content: flex-start;
+}
+.next-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 28px;
+  min-width: 78px;
+  padding: 4px 14px;
+  border: 1px solid var(--next-border);
+  border-radius: var(--next-radius);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  font: inherit;
+  font-size: var(--next-text-s);
+  font-weight: 400;
+  text-decoration: none;
+  box-shadow: var(--next-bevel-control);
+  cursor: pointer;
+}
+.next-btn:hover:not(:disabled) {
+  background: #bcbcbc;
+}
+.next-btn:active:not(:disabled),
+.next-btn[aria-pressed="true"],
+.next-btn.is-pressed {
+  background: var(--next-highlight-bg);
+  color: var(--next-highlight-ink);
+  box-shadow: var(--next-bevel-pressed);
+}
+.next-btn:disabled {
+  color: var(--next-ink-disabled);
+  cursor: default;
+}
+/* Default button: bent Return arrow on right; hides when window is not key [S] (p. 77) */
+.next-btn--default {
+  font-weight: 600;
+  padding-right: 11px;
+}
+.next-btn__return {
+  display: inline-block;
+  width: 15px;
+  height: 11px;
+  flex-shrink: 0;
+}
+.next-window--main .next-btn__return,
+.next-window--inactive .next-btn__return {
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   Multiform / Graphical Radio Tabs [O] (pp. 7, 45–46, 78)
+   ========================================================================== */
+.next-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  margin-bottom: 14px;
+}
+.next-tab {
+  flex: 1 1 auto;
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 0;
+  border-right: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  font: inherit;
+  font-size: var(--next-text-s);
+  font-weight: 600;
+  box-shadow: var(--next-bevel-raised);
+  cursor: pointer;
+}
+.next-tab:last-child { border-right: 0; }
+.next-tab[aria-selected="true"] {
+  background: var(--next-highlight-bg);
+  color: var(--next-highlight-ink);
+  box-shadow: var(--next-bevel-pressed);
+}
+.next-tabpanel[hidden] { display: none; }
+
+/* ==========================================================================
+   NeXT Column Browser [O] (pp. 6, 8, 85)
+   ========================================================================== */
+.next-browser {
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  padding: 4px;
+  box-shadow: var(--next-bevel-recessed);
+}
+.next-browser__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.35fr);
+  gap: 4px;
+}
+.next-browser__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.next-browser__hdr {
+  padding: 3px 6px;
+  background: var(--next-dark);
+  color: var(--next-white);
+  border: 1px solid var(--next-border);
+  box-shadow: inset 1px 1px 0 #777777, inset -1px -1px 0 #333333;
+  text-align: center;
+  font-size: var(--next-text-xs);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.next-browser__pane {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  min-height: 150px;
+}
+.next-browser__track {
+  border-right: 1px solid var(--next-border);
+  background-color: var(--next-light);
+  background-image:
+    linear-gradient(45deg, var(--next-dark) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--next-dark) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--next-dark) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--next-dark) 75%);
+  background-size: 2px 2px;
+  background-position: 0 0, 0 1px, 1px -1px, -1px 0;
+  padding: 1px;
+}
+.next-browser__track-knob {
+  display: block;
+  width: 100%;
+  height: 54px;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+}
+.next-browser__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--next-chrome);
+}
+.next-browser__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 7px;
+  border: 0;
+  background: transparent;
+  color: var(--next-ink);
+  font: inherit;
+  font-size: var(--next-text-s);
+  text-align: left;
+  cursor: pointer;
+}
+.next-browser__item:hover {
+  background: #c8c8c8;
+}
+.next-browser__item[aria-selected="true"] {
+  background: var(--next-highlight-bg);
+  color: var(--next-highlight-ink);
+  font-weight: 600;
+}
+.next-browser__branch {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+  border-left: 5px solid var(--next-ink);
+  flex-shrink: 0;
+}
+.next-browser__preview {
+  padding: 8px 10px;
+  background: var(--next-pane);
+  border: 1px solid var(--next-border);
+  font-size: var(--next-text-s);
+  min-height: 150px;
+}
+/* Horizontal scroller at bottom of browser with left-paired arrows [O] (p. 8) */
+.next-browser__hscroll {
+  display: flex;
+  align-items: stretch;
+  height: 17px;
+  margin-top: 4px;
+  border: 1px solid var(--next-border);
+  background: var(--next-dark);
+}
+.next-browser__hbtn {
+  width: 17px;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  box-shadow: var(--next-bevel-raised);
+  font-size: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.next-browser__hbar {
+  flex: 1;
+  padding: 1px 2px;
+  display: flex;
+  align-items: stretch;
+}
+.next-browser__hknob {
+  width: 68%;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+  display: grid;
+  place-items: center;
+}
+.next-browser__hknob::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--next-dark);
+  box-shadow: inset 1px 1px 0 var(--next-black), 1px 1px 0 var(--next-white);
+}
+
+/* ==========================================================================
+   Grooved Boxes, Form Fields, Switches, Radios, Pop-ups & Sliders [O] (p. 7)
+   ========================================================================== */
+.next-box {
+  margin: 0 0 var(--next-space-group);
+  padding: 10px 12px 12px;
+  border: 1px solid var(--next-bevel-lo);
+  box-shadow: 1px 1px 0 var(--next-bevel-hi);
+  background: var(--next-chrome);
+}
+.next-box__title {
+  padding: 0 6px;
+  background: var(--next-chrome);
+  font-size: var(--next-text-s);
+  font-weight: 700;
+  color: var(--next-ink);
+}
+
+.next-legend {
+  margin: 0 0 12px;
+  font-size: var(--next-text-xs);
+  color: var(--next-ink-muted);
+}
+.next-req {
+  font-weight: 700;
+  color: var(--next-error-ink);
+  margin-left: 2px;
+}
+
+.next-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+  align-items: start;
+}
+@media (min-width: 560px) {
+  .next-field-row {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .next-label {
+    text-align: right;
+    padding-top: 5px;
+  }
+}
+.next-label {
+  font-size: var(--next-text-s);
+  font-weight: 700;
+  color: var(--next-ink);
+}
+.next-field,
+.next input[type="date"],
+.next input[type="time"],
+.next input[type="datetime-local"] {
+  width: 100%;
+  min-height: 29px;
+  padding: 4px 7px;
+  border: 1px solid var(--next-border);
+  border-radius: var(--next-radius);
+  background: var(--next-pane);
+  color: var(--next-ink);
+  font: inherit;
+  font-size: var(--next-text-m);
+  box-shadow: inset 1px 1px 0 var(--next-bevel-lo), inset -1px -1px 0 var(--next-bevel-hi);
+}
+textarea.next-field {
+  min-height: 76px;
+  resize: vertical;
+}
+.next-field[aria-invalid="true"] {
+  border: 2px solid var(--next-error-ink);
+  background: #fff6f6;
+}
+.next-field:disabled {
+  background: var(--next-chrome);
+  color: var(--next-ink-disabled);
+  cursor: default;
+}
+.next-error {
+  margin: 4px 0 0;
+  padding: 3px 6px;
+  background: var(--next-error-bg);
+  border-left: 3px solid var(--next-error-ink);
+  font-size: var(--next-text-xs);
+  font-weight: 700;
+  color: var(--next-error-ink);
+}
+.next-error[hidden] { display: none; }
+
+/* Pop-up List & Pull-down List [O] (pp. 7, 76, 78) */
+.next-popup,
+.next-pulldown {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 29px;
+  padding: 4px 28px 4px 8px;
+  border: 1px solid var(--next-border);
+  border-radius: var(--next-radius);
+  background-color: var(--next-chrome);
+  color: var(--next-ink);
+  font: inherit;
+  font-size: var(--next-text-s);
+  box-shadow: var(--next-bevel-control);
+  cursor: pointer;
+}
+/* Pop-up list uses stacked-square drop indicator [O] (p. 78) */
+.next-popup {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Crect x='2' y='2' width='8' height='6' fill='%23000000'/%3E%3Crect x='1' y='1' width='7' height='5' fill='%23ffffff' stroke='%23000000' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+/* Pull-down list uses beveled downward triangle [O] (p. 76) */
+.next-pulldown {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpolygon points='1,1 9,1 5,7' fill='%23ffffff' stroke='%23000000' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+/* Option Groups: documented gap below checkboxes/radios before next field [A] */
+.next-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--next-space-group);
+}
+.next-options--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.next-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: var(--next-text-s);
+  cursor: pointer;
+}
+/* Dimmed (disabled) switch or radio: label and control in dark gray [S] (p. 76) */
+.next-option:has(input:disabled) {
+  color: var(--next-ink-disabled);
+  cursor: default;
+}
+.next-option input:disabled {
+  border-color: var(--next-ink-disabled);
+  box-shadow: none;
+  cursor: default;
+}
+/* NeXT Switch (checkbox) [O] (pp. 7, 77) */
+.next-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  box-shadow: var(--next-bevel-raised);
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.next-switch:checked {
+  background: var(--next-chrome);
+  box-shadow: var(--next-bevel-pressed);
+}
+.next-switch:checked::before {
+  content: "";
+  width: 8px;
+  height: 5px;
+  margin-top: -2px;
+  border: solid var(--next-ink);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+/* NeXT Standard Radio Button [O] (p. 7, Window Inspector) */
+.next-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  box-shadow: inset 1px 1px 0 var(--next-bevel-lo), inset -1px -1px 0 var(--next-bevel-hi);
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.next-radio:checked {
+  background: var(--next-highlight-bg);
+  box-shadow: inset 1px 1px 0 var(--next-black), inset -1px -1px 0 var(--next-bevel-lo);
+}
+.next-radio:checked::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--next-white);
+  border: 1px solid var(--next-bevel-lo);
+}
+
+/* Slider [O] (p. 7) */
+.next-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.next-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  height: 16px;
+  margin: 0;
+  background: var(--next-dark);
+  border: 1px solid var(--next-border);
+  box-shadow: inset 1px 1px 0 var(--next-black), inset -1px -1px 0 var(--next-bevel-hi);
+}
+.next-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 14px;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+  cursor: pointer;
+}
+.next-slider__val {
+  min-width: 44px;
+  padding: 2px 6px;
+  background: var(--next-pane);
+  border: 1px solid var(--next-border);
+  font-family: var(--next-mono);
+  font-size: var(--next-text-xs);
+  text-align: right;
+}
+
+/* ==========================================================================
+   Attention Panel (<dialog>) [O] (pp. 5, 47–48, 77)
+   ========================================================================== */
+.next-alert {
+  padding: 0;
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  width: min(92vw, 430px);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+.next-alert::backdrop {
+  background: rgba(0, 0, 0, 0.38);
+}
+/* Empty solid black title bar — signature of NeXTSTEP Attention Panels [O] (p. 5) */
+.next-alert__bar {
+  height: 22px;
+  background: var(--next-black);
+  border-bottom: 1px solid var(--next-border);
+}
+.next-alert__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--next-bevel-lo);
+  box-shadow: 0 1px 0 var(--next-bevel-hi);
+}
+.next-alert__icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+  display: grid;
+  place-items: center;
+}
+.next-alert__title {
+  margin: 0;
+  font-size: var(--next-text-alert);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.next-alert__body {
+  padding: 14px 16px 16px;
+}
+.next-alert__msg {
+  margin: 0;
+  font-size: var(--next-text-m);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Application Dock & Miniwindows [O] (pp. 5–6, NeXTstep Concepts Fig. 2)
+   ========================================================================== */
+.next-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+}
+.next-tile {
+  position: relative;
+  width: var(--next-tile-size);
+  height: var(--next-tile-size);
+  padding: 4px 4px 8px;
+  border: 1px solid var(--next-border);
+  border-top: 0;
+  background: var(--next-chrome);
+  color: var(--next-ink);
+  box-shadow: var(--next-bevel-control);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.next-tile:first-child {
+  border-top: 1px solid var(--next-border);
+}
+.next-tile:hover {
+  background: #bdbdbd;
+}
+.next-tile.is-launching,
+.next-tile:active {
+  background: var(--next-highlight-bg);
+  box-shadow: var(--next-bevel-pressed);
+}
+.next-tile__icon {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+.next-tile__label {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Three small dots in lower-left corner when docked app is not running [S] (p. 6) */
+.next-tile__dots {
+  position: absolute;
+  left: 4px;
+  bottom: 3px;
+  display: inline-flex;
+  gap: 2px;
+}
+.next-tile__dots span {
+  width: 2px;
+  height: 2px;
+  background: var(--next-black);
+  box-shadow: 0 1px 0 var(--next-white);
+}
+.next-tile.is-running .next-tile__dots {
+  display: none;
+}
+
+/* Miniaturized window tile [O] (p. 5) */
+.next-miniwindow {
+  margin-top: 12px;
+  width: var(--next-tile-size);
+  height: var(--next-tile-size);
+  border: 1px solid var(--next-border);
+  background: var(--next-chrome);
+  box-shadow: var(--next-bevel-control);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  cursor: pointer;
+  color: var(--next-ink);
+  font: inherit;
+}
+.next-miniwindow__bar {
+  width: 100%;
+  padding: 2px 3px;
+  background: var(--next-black);
+  color: var(--next-white);
+  font-size: 8px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.next-miniwindow__body {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+
+/* ==========================================================================
+   Content Patterns: Hero+Side Facts, KV Rows, Price List, Table, Address, Footer
+   ========================================================================== */
+/* (c) Hero / Site Header with side facts */
+.next-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--next-border);
+}
+.next-hero__kicker {
+  margin: 0 0 4px;
+  font-family: var(--next-mono);
+  font-size: var(--next-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--next-ink-on-pane-muted);
+}
+.next-hero__title {
+  margin: 0 0 8px;
+  font-size: var(--next-text-hero);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.next-hero__lead {
+  margin: 0;
+  font-size: var(--next-text-m);
+  color: var(--next-ink);
+}
+.next-hero__facts {
+  padding: 10px 12px;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+}
+.next-hero__facts-title {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--next-border);
+  font-size: var(--next-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* (a) Key-Value rows */
+.next-kv {
+  margin: 0;
+  padding: 0;
+}
+.next-kv > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--next-dark);
+  font-size: var(--next-text-s);
+}
+.next-kv > div:last-child { border-bottom: 0; }
+.next-kv dt {
+  font-weight: 700;
+  color: var(--next-ink);
+}
+.next-kv dd {
+  margin: 0;
+  font-family: var(--next-mono);
+  font-size: var(--next-text-xs);
+  text-align: right;
+  color: var(--next-ink);
+}
+
+/* (b) Price list — price always at body size (14px), never caption size */
+.next-pricelist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--next-border);
+}
+.next-pricelist__row {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--next-border);
+  background: var(--next-pane);
+}
+.next-pricelist__row:last-child { border-bottom: 0; }
+.next-pricelist__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.next-pricelist__name {
+  margin: 0;
+  font-size: var(--next-text-m);
+  font-weight: 700;
+}
+.next-pricelist__price {
+  font-family: var(--next-mono);
+  font-size: var(--next-text-m);   /* Body size — never caption size */
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 1px 7px;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+}
+.next-pricelist__desc {
+  margin: 4px 0 0;
+  font-size: var(--next-text-s);
+  color: var(--next-ink-on-pane-muted);
+}
+
+/* Data Table (uses dark-gray beveled column headers matching NeXT Browser) */
+.next-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--next-border);
+}
+.next-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--next-text-s);
+  background: var(--next-pane);
+}
+.next-table th {
+  padding: 6px 10px;
+  background: var(--next-dark);
+  color: var(--next-white);
+  border-right: 1px solid var(--next-border);
+  border-bottom: 1px solid var(--next-border);
+  text-align: left;
+  font-weight: 700;
+}
+.next-table th:last-child { border-right: 0; }
+.next-table td {
+  padding: 6px 10px;
+  border-right: 1px solid var(--next-light);
+  border-bottom: 1px solid var(--next-light);
+  vertical-align: top;
+}
+.next-table td:last-child { border-right: 0; }
+.next-table tbody tr:last-child td { border-bottom: 0; }
+
+/* (d) Address / Contact Block */
+.next-address {
+  font-style: normal;
+  padding: 10px 12px;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+  font-size: var(--next-text-s);
+  line-height: 1.55;
+}
+.next-address__line {
+  display: block;
+}
+.next-address__link {
+  color: var(--next-ink);
+  font-family: var(--next-mono);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.next-address__link:hover {
+  background: var(--next-highlight-bg);
+}
+
+/* Status / Footer Strip */
+.next-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 7px 12px;
+  background: var(--next-chrome);
+  border: 1px solid var(--next-border);
+  box-shadow: var(--next-bevel-raised);
+  font-size: var(--next-text-xs);
+  color: var(--next-ink);
+}
+
+/* Status banner inside forms */
+.next-status {
+  margin: 10px 0 0;
+  padding: 6px 10px;
+  background: var(--next-pane);
+  border: 1px solid var(--next-border);
+  font-size: var(--next-text-s);
+  font-weight: 600;
+}
+.next-status[hidden] { display: none; }
+
+/* ==========================================================================
+   Responsive Adaptation (< 860px & < 620px)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .next-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 8px 20px;
+  }
+  .next-mobile-bar {
+    display: flex;
+  }
+  .next-menu-rail {
+    display: none;
+  }
+  .next-menu-rail.is-open {
+    display: block;
+  }
+  .next-menu {
+    width: 100%;
+  }
+  .next-menu--submenu {
+    position: static;
+    width: 100%;
+    border-top: 0;
+    box-shadow: none;
+  }
+  .next-dock {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  .next-tile {
+    border: 1px solid var(--next-border);
+  }
+  .next-miniwindow {
+    margin: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .next-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .next-browser__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .next-scrollpane {
+    grid-template-columns: 15px minmax(0, 1fr);
+  }
+  .next-field,
+  .next input[type="date"],
+  .next input[type="time"],
+  .next input[type="datetime-local"],
+  .next-popup,
+  .next-pulldown {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+  .next-btn {
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-scroller__knob {
+    transition: none;
+  }
+}

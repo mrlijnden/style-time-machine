@@ -1,0 +1,1680 @@
+/* ==========================================================================
+   Java Look and Feel "Metal" (Sun Microsystems, 1999) — Components
+   Built exclusively on tokens.css (--jmetal-*). Prefix: .jmetal-*
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.jmetal {
+  margin: 0;
+  padding: 16px;
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-body);
+  line-height: var(--jmetal-line-body);
+  color: var(--jmetal-ink);
+  background-color: var(--jmetal-desktop-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scope bare links strictly so component buttons/tabs/menus are never overridden */
+.jmetal a:not([class]) {
+  color: var(--jmetal-ink-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.jmetal a:not([class]):hover {
+  background-color: var(--jmetal-surface-selection);
+  color: var(--jmetal-ink);
+}
+
+.jmetal a:not([class]):focus-visible {
+  outline: 2px solid var(--jmetal-border-active);
+  outline-offset: 1px;
+}
+
+/* Keyboard focus utility for interactive controls */
+.jmetal :focus-visible {
+  outline: 2px solid var(--jmetal-border-active);
+  outline-offset: 1px;
+}
+
+.jmetal-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Desktop Wrapper ─────────────────────────────────────────────────────── */
+.jmetal-desktop {
+  max-width: var(--jmetal-container-max);
+  margin: 0 auto;
+}
+
+/* ── Primary Window (JFrame) & Internal Frame (JInternalFrame) ───────────── */
+.jmetal-frame {
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-active);
+  box-shadow:
+    inset 0 0 0 1px var(--jmetal-primary-2),
+    inset 0 0 0 2px var(--jmetal-border-active),
+    0 0 0 1px var(--jmetal-black);
+  padding: 3px;
+}
+
+.jmetal-frame__body {
+  background: var(--jmetal-surface);
+  border-top: 1px solid var(--jmetal-border-active);
+}
+
+.jmetal-iframe {
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-active);
+  box-shadow:
+    inset 1px 1px 0 var(--jmetal-white),
+    inset 0 0 0 2px var(--jmetal-primary-2),
+    inset 0 0 0 3px var(--jmetal-border-active);
+  padding: 3px;
+}
+
+.jmetal-iframe--inactive {
+  border-color: var(--jmetal-border-dark);
+  box-shadow:
+    inset 1px 1px 0 var(--jmetal-white),
+    inset 0 0 0 2px var(--jmetal-secondary-2),
+    inset 0 0 0 3px var(--jmetal-border-dark);
+}
+
+.jmetal-iframe__body {
+  background: var(--jmetal-surface);
+  padding: var(--jmetal-space-margin) var(--jmetal-space-group) var(--jmetal-space-group) var(--jmetal-space-margin);
+}
+
+/* ── Title Bar (Active, Inactive, Palette) with Metal Bump Drag Area ─────── */
+.jmetal-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 4px;
+  background-color: var(--jmetal-surface-title-active);
+  color: var(--jmetal-ink);
+  border-bottom: 1px solid var(--jmetal-border-active);
+  box-shadow: inset 1px 1px 0 var(--jmetal-white);
+  user-select: none;
+}
+
+.jmetal-titlebar--inactive {
+  background-color: var(--jmetal-surface-title-inactive);
+  border-bottom-color: var(--jmetal-border-dark);
+}
+
+.jmetal-titlebar--palette {
+  min-height: 16px;
+  padding: 1px 3px;
+  background-color: var(--jmetal-surface-palette);
+  border-bottom-color: var(--jmetal-border-active);
+}
+
+.jmetal-titlebar__icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jmetal-titlebar__title {
+  margin: 0;
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--jmetal-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Iconic Metal bump texture strip across title bar drag area */
+.jmetal-titlebar__bumps {
+  flex: 1 1 24px;
+  height: 12px;
+  min-width: 16px;
+  background-image: var(--jmetal-bumps-primary);
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+
+.jmetal-titlebar--inactive .jmetal-titlebar__bumps {
+  background-image: var(--jmetal-bumps-neutral);
+}
+
+.jmetal-titlebar--palette .jmetal-titlebar__bumps {
+  height: 10px;
+  background-image: var(--jmetal-bumps-thumb);
+}
+
+.jmetal-titlebar__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.jmetal-winbtn {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jmetal-surface-title-active);
+  border: 1px solid transparent;
+  color: var(--jmetal-ink);
+  cursor: pointer;
+}
+
+.jmetal-winbtn:hover,
+.jmetal-winbtn:focus-visible {
+  border-color: var(--jmetal-border-active);
+  box-shadow: inset 1px 1px 0 var(--jmetal-white);
+  outline: none;
+}
+
+.jmetal-winbtn:active {
+  background: var(--jmetal-primary-2);
+  box-shadow: inset 1px 1px 0 var(--jmetal-border-active);
+}
+
+.jmetal-titlebar--inactive .jmetal-winbtn {
+  background: var(--jmetal-surface-title-inactive);
+}
+
+/* ── Menu Bar & Drop-Down Menus (Ch. 9) ──────────────────────────────────── */
+.jmetal-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  padding: 1px 4px 2px;
+  background: var(--jmetal-surface);
+  border-bottom: 1px solid var(--jmetal-border-dark);
+  box-shadow: 0 1px 0 var(--jmetal-white);
+  position: relative;
+  z-index: 30;
+}
+
+.jmetal-menu-wrap {
+  position: relative;
+}
+
+.jmetal-menu-trigger {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 3px 8px;
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--jmetal-ink);
+  cursor: pointer;
+}
+
+.jmetal-menu-trigger:hover,
+.jmetal-menu-trigger[aria-expanded="true"] {
+  background: var(--jmetal-surface-menu-active);
+  border-color: var(--jmetal-border-active);
+  color: var(--jmetal-ink);
+}
+
+:root[data-theme="high-contrast"] .jmetal-menu-trigger:hover,
+:root[data-theme="high-contrast"] .jmetal-menu-trigger[aria-expanded="true"] {
+  color: var(--jmetal-white);
+}
+
+.jmetal-mnemonic {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.jmetal-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-active);
+  box-shadow: inset 1px 1px 0 var(--jmetal-white);
+  z-index: 50;
+}
+
+.jmetal-menu[hidden] {
+  display: none;
+}
+
+.jmetal-menu__item {
+  width: 100%;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 10px 4px 18px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--jmetal-ink);
+  cursor: pointer;
+}
+
+.jmetal-menu__item:hover:not(:disabled),
+.jmetal-menu__item:focus-visible:not(:disabled) {
+  background: var(--jmetal-surface-menu-active);
+  color: var(--jmetal-ink);
+  outline: none;
+}
+
+:root[data-theme="high-contrast"] .jmetal-menu__item:hover:not(:disabled),
+:root[data-theme="high-contrast"] .jmetal-menu__item:focus-visible:not(:disabled) {
+  color: var(--jmetal-white);
+}
+
+.jmetal-menu__item:disabled {
+  color: var(--jmetal-ink-disabled);
+  cursor: default;
+}
+
+.jmetal-menu__accel {
+  font-size: var(--jmetal-size-small);
+  font-weight: 400;
+  color: var(--jmetal-ink-label);
+  white-space: nowrap;
+}
+
+.jmetal-menu__item:hover:not(:disabled) .jmetal-menu__accel {
+  color: var(--jmetal-ink);
+}
+
+.jmetal-menu__item:disabled .jmetal-menu__accel {
+  color: var(--jmetal-ink-disabled);
+}
+
+/* Static highlighted (armed) menu item, e.g. a menu drawn open in docs */
+.jmetal-menu__item.is-highlighted {
+  background: var(--jmetal-surface-menu-active);
+}
+
+:root[data-theme="high-contrast"] .jmetal-menu__item.is-highlighted {
+  color: var(--jmetal-white);
+}
+
+/* Cascading-menu arrow at the right edge of a menu item */
+.jmetal-menu__arrow {
+  flex: 0 0 auto;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 4px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.jmetal-menu__sep {
+  height: 2px;
+  margin: 3px 1px;
+  background: var(--jmetal-border-active);
+  border-bottom: 1px solid var(--jmetal-white);
+}
+
+/* ── Mobile Navigation Strip ─────────────────────────────────────────────── */
+.jmetal-mobilenav {
+  display: none;
+  padding: 4px 6px;
+  background: var(--jmetal-surface);
+  border-bottom: 1px solid var(--jmetal-border-dark);
+  box-shadow: inset 0 1px 0 var(--jmetal-white);
+  gap: var(--jmetal-space-tight);
+  overflow-x: auto;
+}
+
+.jmetal-mobilenav__link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  text-decoration: none;
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  color: var(--jmetal-ink);
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+}
+
+.jmetal-mobilenav__link[aria-current="true"] {
+  background: var(--jmetal-surface-selection);
+  border-color: var(--jmetal-border-active);
+}
+
+/* ── Toolbar (JToolBar) with Metal Bump Drag Grip (Ch. 9) ────────────────── */
+.jmetal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jmetal-space-group);
+  padding: 3px 6px 4px 4px;
+  margin-top: 1px;
+  background: var(--jmetal-surface);
+  border-bottom: 1px solid var(--jmetal-border-dark);
+  box-shadow: inset 0 1px 0 var(--jmetal-white);
+}
+
+.jmetal-toolbar__grip {
+  width: 10px;
+  height: 24px;
+  flex: 0 0 auto;
+  background-image: var(--jmetal-bumps-neutral);
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  cursor: grab;
+  margin-right: -4px;
+}
+
+.jmetal-toolbar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jmetal-space-toolbar);
+}
+
+.jmetal-toolbtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 2px 6px;
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-small);
+  font-weight: 700;
+  color: var(--jmetal-ink);
+  cursor: pointer;
+}
+
+.jmetal-toolbtn--rollover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.jmetal-toolbtn--rollover:hover,
+.jmetal-toolbtn--rollover:focus-visible {
+  border-color: var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+}
+
+.jmetal-toolbtn:active,
+.jmetal-toolbtn[aria-pressed="true"] {
+  background: var(--jmetal-surface-pressed);
+  border-color: var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-pressed);
+}
+
+.jmetal-toolbtn:focus-visible {
+  outline: 1px solid var(--jmetal-primary-2);
+  outline-offset: -3px;
+}
+
+.jmetal-toolbtn:disabled {
+  color: var(--jmetal-ink-disabled);
+  border-color: var(--jmetal-border-inactive);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ── Split Pane (JSplitPane) with Bumped Divider & Zoom Buttons (Ch. 7) ──── */
+.jmetal-split {
+  display: grid;
+  grid-template-columns: 236px 10px minmax(0, 1fr);
+  background: var(--jmetal-surface);
+}
+
+.jmetal-split__pane {
+  min-width: 0;
+  padding: var(--jmetal-space-margin);
+}
+
+.jmetal-split__pane--nav {
+  padding: var(--jmetal-space-group) 8px var(--jmetal-space-group) var(--jmetal-space-margin);
+}
+
+.jmetal-split__divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+  gap: 2px;
+  background-color: var(--jmetal-surface);
+  background-image: var(--jmetal-bumps-neutral);
+  background-repeat: repeat;
+  background-position: 2px 34px;
+  image-rendering: pixelated;
+  border-left: 1px solid var(--jmetal-border-dark);
+  border-right: 1px solid var(--jmetal-white);
+  cursor: col-resize;
+}
+
+.jmetal-split__zoom {
+  appearance: none;
+  width: 8px;
+  height: 11px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jmetal-surface);
+  border: 0;
+  color: var(--jmetal-border-active);
+  font-size: 8px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.jmetal-split__zoom:hover {
+  color: var(--jmetal-ink);
+}
+
+/* ── Panels & Titled Borders (Ch. 4 Fig. 31) ─────────────────────────────── */
+.jmetal-panel {
+  background: var(--jmetal-surface);
+  padding: var(--jmetal-space-margin) var(--jmetal-space-group) var(--jmetal-space-group) var(--jmetal-space-margin);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+}
+
+.jmetal-panel--inset {
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+}
+
+/* Titled border panel: 12px top/left, 11px bottom/right (Ch. 4 Fig. 31) */
+.jmetal-fieldset {
+  margin: 0 0 var(--jmetal-space-group);
+  padding: var(--jmetal-space-margin) var(--jmetal-space-group) var(--jmetal-space-group) var(--jmetal-space-margin);
+  border: 1px solid var(--jmetal-secondary-2);
+  box-shadow: inset 1px 1px 0 var(--jmetal-white), 1px 1px 0 var(--jmetal-white);
+}
+
+.jmetal-fieldset > legend {
+  padding: 0 5px;
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  color: var(--jmetal-ink-label);
+}
+
+/* ── Tabbed Pane (JTabbedPane) with Iconic Diagonal-Cut Top-Left Corners ─── */
+.jmetal-tabs {
+  display: block;
+}
+
+.jmetal-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2px;
+  padding-left: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.jmetal-tab {
+  appearance: none;
+  position: relative;
+  padding: 5px 14px 5px 16px;
+  margin-bottom: -1px;
+  border: 0;
+  background: transparent;
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--jmetal-ink);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+/* Outer 1px #666666 diagonal-cut polygon */
+.jmetal-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--jmetal-border-dark);
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px);
+}
+
+/* Inner fill + top-left crisp highlight polygon */
+.jmetal-tab::after {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 0 1px;
+  z-index: -1;
+  background: var(--jmetal-surface-tab-inactive);
+  box-shadow: inset 0 1px 0 var(--jmetal-surface);
+  clip-path: polygon(7.5px 0, 100% 0, 100% 100%, 0 100%, 0 7.5px);
+}
+
+.jmetal-tab:hover::after {
+  background: #b6b6c8;
+}
+
+.jmetal-tab[aria-selected="true"] {
+  z-index: 3;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.jmetal-tab[aria-selected="true"]::after {
+  inset: 1px 1px -1px 1px;
+  background: var(--jmetal-surface);
+  box-shadow: inset 1px 1px 0 var(--jmetal-white);
+}
+
+.jmetal-tab:focus-visible {
+  outline: 1px solid var(--jmetal-primary-1);
+  outline-offset: -4px;
+}
+
+.jmetal-tabpanel {
+  position: relative;
+  z-index: 1;
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow:
+    inset 1px 1px 0 var(--jmetal-white),
+    1px 1px 0 var(--jmetal-white);
+  padding: var(--jmetal-space-margin) var(--jmetal-space-group) var(--jmetal-space-group) var(--jmetal-space-margin);
+}
+
+.jmetal-tabpanel[hidden] {
+  display: none;
+}
+
+/* ── Scroll Pane & Metal Bumped Scrollbar (Ch. 7 Fig. 64) ────────────────── */
+.jmetal-scrollpane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--jmetal-scrollbar-size);
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+}
+
+/* Scroll pane that relies on the view's own (styled) native scrollbar instead
+   of the drawn .jmetal-scrollbar rail: one column, no empty gutter. */
+.jmetal-scrollpane--native {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.jmetal-scrollpane__view {
+  overflow: auto;
+  max-height: 290px;
+  padding: 6px;
+}
+
+/* Firefox only: in Chromium, scrollbar-width/-color switch off the bumped
+   ::-webkit-scrollbar styling below, so keep them behind @supports. */
+@supports not selector(::-webkit-scrollbar) {
+  .jmetal-scrollpane__view {
+    scrollbar-width: thin;
+    scrollbar-color: var(--jmetal-primary-2) var(--jmetal-surface);
+  }
+}
+
+.jmetal-scrollpane__view::-webkit-scrollbar {
+  width: var(--jmetal-scrollbar-size);
+  height: var(--jmetal-scrollbar-size);
+}
+
+.jmetal-scrollpane__view::-webkit-scrollbar-track {
+  background: var(--jmetal-surface);
+  border-left: 1px solid var(--jmetal-border-dark);
+}
+
+.jmetal-scrollpane__view::-webkit-scrollbar-thumb {
+  background-color: var(--jmetal-primary-2);
+  background-image: var(--jmetal-bumps-thumb);
+  border: 1px solid var(--jmetal-border-active);
+  box-shadow: inset 1px 1px 0 var(--jmetal-primary-3);
+  min-height: var(--jmetal-scrollbar-size);
+}
+
+/* Dedicated visual Metal scrollbar rail (cross-browser guaranteed fidelity) */
+.jmetal-scrollbar {
+  display: flex;
+  flex-direction: column;
+  width: var(--jmetal-scrollbar-size);
+  background: var(--jmetal-surface);
+  border-left: 1px solid var(--jmetal-border-dark);
+  box-shadow: inset 1px 0 0 var(--jmetal-secondary-2);
+  user-select: none;
+}
+
+.jmetal-scrollbar__arrow {
+  appearance: none;
+  width: 100%;
+  height: var(--jmetal-scrollbar-size);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jmetal-surface);
+  border: 0;
+  border-bottom: 1px solid var(--jmetal-border-dark);
+  box-shadow: inset 1px 1px 0 var(--jmetal-white);
+  color: var(--jmetal-ink);
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.jmetal-scrollbar__arrow:last-child {
+  border-bottom: 0;
+  border-top: 1px solid var(--jmetal-border-dark);
+}
+
+.jmetal-scrollbar__arrow:active {
+  background: var(--jmetal-surface-pressed);
+}
+
+.jmetal-scrollbar__track {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 48px;
+}
+
+.jmetal-scrollbar__thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 44%;
+  min-height: var(--jmetal-scrollbar-size);
+  background-color: var(--jmetal-primary-2);
+  background-image: var(--jmetal-bumps-thumb);
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  border-top: 1px solid var(--jmetal-border-active);
+  border-bottom: 1px solid var(--jmetal-border-active);
+  border-right: 1px solid var(--jmetal-border-active);
+  box-shadow: inset 1px 1px 0 var(--jmetal-primary-3);
+}
+
+/* ── Command Buttons & Toggle Buttons (Ch. 10) ───────────────────────────── */
+.jmetal-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--jmetal-control-min-h);
+  min-width: 78px;
+  padding: 4px var(--jmetal-space-margin);
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+  border-radius: var(--jmetal-radius);
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--jmetal-ink);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jmetal-btn:hover:not(:disabled) {
+  background: #d5d5dc;
+}
+
+.jmetal-btn:active:not(:disabled),
+.jmetal-btn--toggle[aria-pressed="true"] {
+  background: var(--jmetal-surface-pressed);
+  box-shadow: var(--jmetal-flush-pressed);
+}
+
+/* A mnemonic span must not pick up the icon gap ("D iscard") */
+.jmetal-btn:has(> .jmetal-mnemonic) {
+  gap: 0;
+}
+
+/* Static pressed state (same as :active) */
+.jmetal-btn.is-pressed {
+  background: var(--jmetal-surface-pressed);
+  box-shadow: var(--jmetal-flush-pressed);
+}
+
+/* Periwinkle-lavender focus rectangle inside button (DefaultMetalTheme) */
+.jmetal-btn:focus-visible {
+  outline: 1px solid var(--jmetal-primary-1);
+  outline-offset: -4px;
+  box-shadow: var(--jmetal-flush-raised), 0 0 0 1px var(--jmetal-primary-2);
+}
+
+/* Default command button: heavy double border (Ch. 8 & 10 Fig. 117) */
+.jmetal-btn--default {
+  border-color: var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-default);
+}
+
+.jmetal-btn--default:focus-visible {
+  outline: 1px solid var(--jmetal-primary-1);
+  outline-offset: -5px;
+}
+
+.jmetal-btn--default:active:not(:disabled) {
+  background: var(--jmetal-surface-pressed);
+  box-shadow: inset 0 0 0 2px var(--jmetal-border-dark), 1px 1px 0 var(--jmetal-white);
+}
+
+.jmetal-btn:disabled {
+  color: var(--jmetal-ink-disabled);
+  border-color: var(--jmetal-border-inactive);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Command button row: right-aligned by default (Ch. 8), 5px gap, 17px top separation */
+.jmetal-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--jmetal-space-tight);
+  margin-top: var(--jmetal-space-cmd-gap);
+}
+
+.jmetal-btn-row--start {
+  justify-content: flex-start;
+}
+
+.jmetal-btn-row--compact {
+  margin-top: var(--jmetal-space-group);
+}
+
+/* ── Forms, Labels, Text Fields, Combo Boxes, Validation (Ch. 10 & 11) ───── */
+.jmetal-required-legend {
+  margin: 0 0 var(--jmetal-space-group);
+  font-size: var(--jmetal-size-small);
+  color: var(--jmetal-ink-muted);
+}
+
+.jmetal-req {
+  color: var(--jmetal-ink-error);
+  font-weight: 700;
+}
+
+.jmetal-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jmetal-space-group);
+}
+
+.jmetal-field-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  column-gap: var(--jmetal-space-margin);
+  row-gap: 4px;
+  align-items: start;
+}
+
+.jmetal-label {
+  display: block;
+  padding-top: 5px;
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--jmetal-ink-label);
+}
+
+.jmetal-label--inactive {
+  color: var(--jmetal-ink-disabled);
+}
+
+.jmetal-field-ctrl {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Editable text fields — includes date, time, datetime-local per template */
+.jmetal-input,
+input[type="text"].jmetal-input,
+input[type="email"].jmetal-input,
+input[type="tel"].jmetal-input,
+input[type="number"].jmetal-input,
+input[type="password"].jmetal-input,
+input[type="search"].jmetal-input,
+input[type="url"].jmetal-input,
+input[type="date"].jmetal-input,
+input[type="time"].jmetal-input,
+input[type="datetime-local"].jmetal-input,
+textarea.jmetal-input {
+  width: 100%;
+  min-height: var(--jmetal-control-min-h);
+  padding: 4px 6px;
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+  border-radius: var(--jmetal-radius);
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-body);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--jmetal-ink);
+}
+
+textarea.jmetal-input {
+  min-height: 76px;
+  resize: vertical;
+}
+
+/* Noneditable text field: Secondary 3 gray background (Ch. 11 Fig. 142) */
+.jmetal-input--readonly,
+.jmetal-input[readonly] {
+  background: var(--jmetal-surface-readonly);
+}
+
+.jmetal-input:focus {
+  outline: 2px solid var(--jmetal-border-active);
+  outline-offset: -2px;
+}
+
+.jmetal-input[aria-invalid="true"],
+.jmetal-select[aria-invalid="true"] {
+  border-color: var(--jmetal-ink-error);
+  background: var(--jmetal-error-bg);
+  box-shadow: inset 1px 1px 0 var(--jmetal-ink-error), 1px 1px 0 var(--jmetal-white);
+}
+
+.jmetal-input:disabled,
+.jmetal-select:disabled {
+  background: var(--jmetal-surface);
+  color: var(--jmetal-ink-disabled);
+  border-color: var(--jmetal-border-inactive);
+  box-shadow: none;
+}
+
+/* Inline validation error message (paired with aria-describedby) */
+.jmetal-error {
+  margin: 0;
+  padding: 4px 7px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--jmetal-size-small);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--jmetal-ink-error);
+  background: var(--jmetal-error-bg);
+  border: 1px solid var(--jmetal-ink-error);
+  box-shadow: 1px 1px 0 var(--jmetal-white);
+}
+
+.jmetal-error[hidden] {
+  display: none;
+}
+
+.jmetal-error::before {
+  content: "!";
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jmetal-alert-error);
+  color: var(--jmetal-white);
+  font-size: 11px;
+  font-weight: 700;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+/* Noneditable Combo Box (Ch. 10 Fig. 129: gray flush-3D button with downward arrow) */
+.jmetal-select {
+  appearance: none;
+  width: 100%;
+  min-height: var(--jmetal-control-min-h);
+  padding: 4px 28px 4px 8px;
+  background-color: var(--jmetal-surface);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpolygon points='2,4 10,4 6,9' fill='%23000000'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+  border-radius: var(--jmetal-radius);
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  color: var(--jmetal-ink);
+  cursor: pointer;
+}
+
+.jmetal-select:focus-visible {
+  outline: 2px solid var(--jmetal-border-active);
+  outline-offset: -2px;
+}
+
+/* Editable Combo Box (Ch. 10 Fig. 130: white input + flush-3D arrow button) */
+.jmetal-combobox {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.jmetal-combobox > .jmetal-input {
+  flex: 1 1 auto;
+  border-right: 0;
+}
+
+.jmetal-combobox__btn {
+  appearance: none;
+  flex: 0 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+  color: var(--jmetal-ink);
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.jmetal-combobox__btn:active {
+  background: var(--jmetal-surface-pressed);
+  box-shadow: var(--jmetal-flush-pressed);
+}
+
+/* ── Checkboxes, Radio Buttons & Option Groups (Ch. 4 & 10: 5px / 11px) ──── */
+/* Documented 11px gap after an option group before the next field/group (never 0) */
+.jmetal-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jmetal-space-tight); /* 5px actual = 6px perceived */
+  margin: 0 0 var(--jmetal-space-group); /* 11px actual = 12px perceived */
+  padding: 0;
+  border: 0;
+}
+
+.jmetal-option-group:last-child {
+  margin-bottom: var(--jmetal-space-group);
+}
+
+.jmetal-check,
+.jmetal-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--jmetal-ink);
+  cursor: pointer;
+}
+
+.jmetal-check input,
+.jmetal-radio input {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+  cursor: pointer;
+  position: relative;
+}
+
+.jmetal-check input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 6.2 L4.8 9.2 L10.2 2.4' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+}
+
+.jmetal-radio input {
+  border-radius: 50%;
+}
+
+.jmetal-radio input:checked::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--jmetal-ink);
+}
+
+.jmetal-check input:disabled,
+.jmetal-radio input:disabled {
+  border-color: var(--jmetal-border-inactive);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.jmetal-check:has(input:disabled),
+.jmetal-radio:has(input:disabled) {
+  color: var(--jmetal-ink-disabled);
+  cursor: not-allowed;
+}
+
+/* ── Sliders (JSlider) & Progress Bars (JProgressBar) (Ch. 10) ───────────── */
+.jmetal-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jmetal-slider {
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.jmetal-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--jmetal-primary-2) 0%,
+    var(--jmetal-primary-2) var(--jmetal-fill, 50%),
+    var(--jmetal-surface) var(--jmetal-fill, 50%),
+    var(--jmetal-surface) 100%
+  );
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+}
+
+/* Iconic Metal pentagonal bumped shield thumb */
+.jmetal-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 17px;
+  margin-top: -6px;
+  background-color: var(--jmetal-primary-2);
+  background-image: var(--jmetal-bumps-thumb);
+  border: 1px solid var(--jmetal-black);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+
+.jmetal-slider::-moz-range-track {
+  height: 6px;
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+}
+
+.jmetal-slider::-moz-range-progress {
+  height: 6px;
+  background: var(--jmetal-primary-2);
+}
+
+.jmetal-slider::-moz-range-thumb {
+  width: 15px;
+  height: 17px;
+  border-radius: 0;
+  background-color: var(--jmetal-primary-2);
+  background-image: var(--jmetal-bumps-thumb);
+  border: 1px solid var(--jmetal-black);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+
+.jmetal-slider__ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--jmetal-size-small);
+  font-family: var(--jmetal-font-mono);
+  color: var(--jmetal-ink-label);
+}
+
+.jmetal-progress {
+  position: relative;
+  height: 20px;
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+  overflow: hidden;
+}
+
+.jmetal-progress__bar {
+  height: 100%;
+  background: var(--jmetal-primary-2);
+  border-right: 1px solid var(--jmetal-border-active);
+  box-shadow: inset 1px 1px 0 var(--jmetal-primary-3);
+}
+
+.jmetal-progress__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--jmetal-size-small);
+  font-weight: 700;
+  color: var(--jmetal-ink);
+}
+
+/* ── Tree View (JTree), List (JList), Table (JTable) (Ch. 12) ────────────── */
+.jmetal-tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--jmetal-size-control);
+}
+
+.jmetal-tree__branch {
+  margin: 0 0 0 14px;
+  padding: 0 0 0 8px;
+  list-style: none;
+  border-left: 1px dotted var(--jmetal-secondary-2);
+}
+
+.jmetal-tree__branch[hidden] {
+  display: none;
+}
+
+.jmetal-tree__row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 3px 5px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-control);
+  font-weight: 400;
+  color: var(--jmetal-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.jmetal-tree__row:hover {
+  background: #ececf6;
+}
+
+.jmetal-tree__row[aria-current="true"],
+.jmetal-tree__row[aria-selected="true"] {
+  background: var(--jmetal-surface-selection);
+  border-color: var(--jmetal-border-active);
+  font-weight: 700;
+}
+
+.jmetal-tree__turner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-active);
+  font-size: 9px;
+  line-height: 1;
+  color: var(--jmetal-ink);
+}
+
+.jmetal-list {
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+}
+
+.jmetal-list__item {
+  width: 100%;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--jmetal-font-ui);
+  font-size: var(--jmetal-size-body);
+  color: var(--jmetal-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.jmetal-list__item[aria-selected="true"] {
+  background: var(--jmetal-surface-selection);
+  border-color: var(--jmetal-border-active);
+  font-weight: 700;
+}
+
+.jmetal-table-wrap {
+  overflow-x: auto;
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+}
+
+.jmetal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--jmetal-size-body);
+  background: var(--jmetal-surface-field);
+}
+
+.jmetal-table th {
+  padding: 5px 8px;
+  text-align: left;
+  background: var(--jmetal-surface);
+  color: var(--jmetal-ink);
+  font-size: var(--jmetal-size-control);
+  font-weight: 400;
+  border-right: 1px solid var(--jmetal-border-dark);
+  border-bottom: 1px solid var(--jmetal-border-dark);
+  box-shadow: inset 1px 1px 0 var(--jmetal-white);
+  white-space: nowrap;
+}
+
+/* Ch. 12 Fig. 158: sorted column header renders in bold */
+.jmetal-table th[aria-sort] {
+  font-weight: 700;
+}
+
+.jmetal-table td {
+  padding: 5px 8px;
+  border-right: 1px solid var(--jmetal-secondary-2);
+  border-bottom: 1px solid var(--jmetal-secondary-2);
+  vertical-align: top;
+}
+
+.jmetal-table tr.is-selected td {
+  background: var(--jmetal-surface-selection);
+}
+
+.jmetal-table td.is-focused {
+  background: var(--jmetal-surface-field);
+  box-shadow: inset 0 0 0 1px var(--jmetal-border-active);
+}
+
+.jmetal-table .is-num {
+  text-align: right;
+  font-family: var(--jmetal-font-mono);
+  white-space: nowrap;
+}
+
+/* ── JOptionPane Alert & Dialog (<dialog>) (Ch. 8) ───────────────────────── */
+.jmetal-dialog {
+  padding: 3px;
+  width: min(460px, calc(100% - 24px));
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-active);
+  box-shadow:
+    inset 0 0 0 1px var(--jmetal-primary-2),
+    inset 0 0 0 2px var(--jmetal-border-active),
+    0 0 0 1px var(--jmetal-black);
+  color: var(--jmetal-ink);
+}
+
+.jmetal-dialog::backdrop {
+  background: rgba(34, 38, 52, 0.45);
+}
+
+.jmetal-dialog__body {
+  padding: var(--jmetal-space-margin) var(--jmetal-space-group) var(--jmetal-space-group) var(--jmetal-space-margin);
+}
+
+.jmetal-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--jmetal-space-margin);
+}
+
+.jmetal-alert__icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jmetal-alert__heading {
+  margin: 0 0 4px;
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  color: var(--jmetal-ink);
+}
+
+.jmetal-alert__msg {
+  margin: 0;
+  font-size: var(--jmetal-size-body);
+  line-height: var(--jmetal-line-body);
+  color: var(--jmetal-ink);
+}
+
+/* ── Tooltip (Ch. 9) & Flush 3D Icon Helper ──────────────────────────────── */
+.jmetal-tooltip {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--jmetal-surface-tooltip);
+  border: 1px solid var(--jmetal-border-active);
+  font-size: var(--jmetal-size-small);
+  font-weight: 400;
+  color: var(--jmetal-ink);
+}
+
+.jmetal-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ── Content Pattern (c): Hero / Site Header + Side Facts ────────────────── */
+.jmetal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+  gap: var(--jmetal-space-margin);
+  padding: var(--jmetal-space-margin);
+  margin-bottom: var(--jmetal-space-margin);
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+}
+
+.jmetal-hero__eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--jmetal-font-mono);
+  font-size: var(--jmetal-size-small);
+  font-weight: 600;
+  color: var(--jmetal-ink-label);
+}
+
+.jmetal-hero__title {
+  margin: 0 0 6px;
+  font-size: var(--jmetal-size-title);
+  font-weight: 700;
+  line-height: var(--jmetal-line-tight);
+  color: var(--jmetal-ink);
+}
+
+.jmetal-hero__lead {
+  margin: 0 0 10px;
+  font-size: var(--jmetal-size-body);
+  color: var(--jmetal-ink);
+}
+
+.jmetal-hero__facts {
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-raised);
+  padding: 10px 11px;
+}
+
+.jmetal-hero__facts-title {
+  margin: 0 0 8px;
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  color: var(--jmetal-ink-label);
+}
+
+/* ── Content Pattern (a): Key–Value Rows ─────────────────────────────────── */
+.jmetal-kv {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.jmetal-kv__row {
+  display: grid;
+  grid-template-columns: minmax(96px, 132px) minmax(0, 1fr);
+  gap: var(--jmetal-space-margin);
+  align-items: baseline;
+  padding-bottom: 4px;
+  border-bottom: 1px dotted var(--jmetal-secondary-2);
+}
+
+.jmetal-kv__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.jmetal-kv__key {
+  font-size: var(--jmetal-size-control);
+  font-weight: 700;
+  color: var(--jmetal-ink-label);
+}
+
+.jmetal-kv__val {
+  margin: 0;
+  font-size: var(--jmetal-size-body);
+  color: var(--jmetal-ink);
+}
+
+/* ── Content Pattern (b): Price List (body-size prices, never caption) ───── */
+.jmetal-pricelist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+}
+
+.jmetal-pricelist__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--jmetal-space-margin);
+  align-items: baseline;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--jmetal-secondary-2);
+}
+
+.jmetal-pricelist__item:last-child {
+  border-bottom: 0;
+}
+
+.jmetal-pricelist__item:nth-child(even) {
+  background: #f5f5fa;
+}
+
+.jmetal-pricelist__name {
+  display: block;
+  font-size: var(--jmetal-size-body);
+  font-weight: 700;
+  color: var(--jmetal-ink);
+}
+
+.jmetal-pricelist__desc {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--jmetal-size-small);
+  color: var(--jmetal-ink-muted);
+}
+
+.jmetal-pricelist__price {
+  font-family: var(--jmetal-font-mono);
+  font-size: var(--jmetal-size-body); /* Strictly body size — never shrunk to caption */
+  font-weight: 600;
+  color: var(--jmetal-ink);
+  white-space: nowrap;
+}
+
+/* ── Content Pattern (d): Address / Contact Block ────────────────────────── */
+.jmetal-address {
+  font-style: normal;
+  background: var(--jmetal-surface-field);
+  border: 1px solid var(--jmetal-border-dark);
+  box-shadow: var(--jmetal-flush-inset);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--jmetal-size-body);
+}
+
+.jmetal-address__name {
+  font-weight: 700;
+  color: var(--jmetal-ink);
+}
+
+.jmetal-address__link {
+  color: var(--jmetal-ink-link);
+  text-decoration: underline;
+  font-family: var(--jmetal-font-mono);
+  font-size: var(--jmetal-size-body);
+  user-select: text;
+}
+
+.jmetal-address__link:hover {
+  background: var(--jmetal-surface-selection);
+  color: var(--jmetal-ink);
+}
+
+/* ── Footer & Status Bar ─────────────────────────────────────────────────── */
+.jmetal-footer {
+  background: var(--jmetal-surface);
+  border-top: 1px solid var(--jmetal-border-dark);
+  box-shadow: inset 0 1px 0 var(--jmetal-white);
+  padding: 4px 6px;
+}
+
+.jmetal-statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: var(--jmetal-size-small);
+}
+
+.jmetal-statusbar__cell {
+  padding: 2px 8px;
+  background: var(--jmetal-surface);
+  border: 1px solid var(--jmetal-secondary-2);
+  box-shadow: inset 1px 1px 0 var(--jmetal-secondary-1), 1px 1px 0 var(--jmetal-white);
+  color: var(--jmetal-ink);
+}
+
+/* ── Responsive Adaptation (≤ 760px tablet / 390px phone) ────────────────── */
+@media (max-width: 780px) {
+  body.jmetal {
+    padding: 8px;
+  }
+
+  .jmetal-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jmetal-split__pane--nav {
+    display: none;
+  }
+
+  .jmetal-split__divider {
+    display: none;
+  }
+
+  .jmetal-mobilenav {
+    display: flex;
+  }
+
+  .jmetal-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jmetal-field-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  .jmetal-label {
+    padding-top: 0;
+  }
+
+  .jmetal-btn,
+  .jmetal-input,
+  .jmetal-select {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.jmetal {
+    padding: 4px;
+  }
+
+  .jmetal-kv__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .jmetal-pricelist__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .jmetal-toolbar__grip {
+    display: none;
+  }
+
+  .jmetal-titlebar__bumps {
+    min-width: 8px;
+  }
+
+  .jmetal-btn-row {
+    justify-content: stretch;
+  }
+
+  .jmetal-btn-row > .jmetal-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jmetal *,
+  .jmetal *::before,
+  .jmetal *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

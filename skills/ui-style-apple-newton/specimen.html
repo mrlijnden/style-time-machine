@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Newton 2.0 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Device style: every stage is a 320px MessagePad 2000 screen (white 1-bit view) on the desk mat */
+  body.newton { padding: 0; }
+  .spec-sheet, .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec-note { overflow-wrap: anywhere; }
+  .spec-head h1 { margin: 0 0 4px; font-size: 22px; }
+  .spec-head p { margin: 0; }
+  .spec-stage { box-sizing: border-box; width: 320px; max-width: 100%; min-width: 0; padding: 12px; gap: 12px; background: var(--newton-bg); border: var(--newton-border-std) solid var(--newton-ink); border-radius: var(--newton-radius-btn); }
+  .spec-stage--flush { padding: 0; display: block; }
+  .spec-col { flex: 1 1 100%; min-width: 0; }
+  .spec-stack { display: grid; gap: 10px; align-content: start; }
+  .spec-drop { padding-bottom: 176px; }
+  .spec-up { padding-top: 132px; }
+</style>
+</head>
+<body class="newton">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Apple Newton 2.0</h1>
+    <p>Newton OS 2.0 on the MessagePad, 1996. 1-bit ink, dotted baselines, matte slips, diamond pickers.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <div class="newton-slip spec-col">
+        <div class="newton-slip__handle" aria-hidden="true"></div>
+        <div class="newton-slip__inner">
+          <div class="newton-title-wrap"><h3 class="newton-title">About Notes</h3></div>
+          <p>A movable matte slip: checkerboard band, drag notch at top centre. Newton has no inactive window state.</p>
+          <div class="newton-slip__footer"><button type="button" class="newton-close" aria-label="Close slip">×</button></div>
+        </div>
+      </div>
+      <div class="newton-panel spec-col">A stationary panel: plain 2px rounded border.</div>
+    </div>
+    <p class="spec-note">.newton-slip, __handle, __inner, __footer, .newton-title-wrap, .newton-title, .newton-close; .newton-panel</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <button type="button" class="newton-btn">Clear</button>
+      <button type="button" class="newton-btn newton-btn--primary">Schedule</button>
+      <button type="button" class="newton-btn" disabled>Send</button>
+      <button type="button" class="newton-btn" aria-pressed="true">Pressed</button>
+      <button type="button" class="newton-btn newton-btn--picker">New</button>
+      <button type="button" class="newton-btn newton-btn--icon" aria-label="Info">i</button>
+      <button type="button" class="newton-close" aria-label="Close">×</button>
+      <button type="button" class="newton-close newton-close--lg" aria-label="Close">×</button>
+    </div>
+    <p class="spec-note">.newton-btn, --primary, :disabled (dotted grey), [aria-pressed="true"] (black), --picker (◆), --icon, .newton-close, --lg</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="newton-form spec-col">
+        <p class="newton-legend"><span class="newton-required" aria-hidden="true">*</span> Required field</p>
+        <div class="newton-field newton-field--inline"><label class="newton-field__label" for="f1">Project</label><input class="newton-input" id="f1" placeholder="Courtyard"></div>
+        <div class="newton-field newton-field--inline"><label class="newton-field__label" for="f2">Parcel</label><input class="newton-input" id="f2" value="742 Guinda St"></div>
+        <div class="newton-field newton-field--inline"><label class="newton-field__label" for="f3">Owner name<span class="newton-required" aria-hidden="true">*</span></label><input class="newton-input" id="f3" required aria-invalid="true" aria-describedby="f3-e"><span class="newton-field__error" id="f3-e">Enter the owner name before scheduling.</span></div>
+        <div class="newton-field newton-field--inline"><label class="newton-field__label" for="f4">Store</label><input class="newton-input" id="f4" value="Internal" disabled></div>
+        <div class="newton-field newton-field--inline"><label class="newton-field__label" for="f5">Date</label><input class="newton-input" id="f5" type="date" value="1996-03-26"></div>
+        <div class="newton-field"><label class="newton-field__label" for="f6">Field notes</label><textarea class="newton-textarea" id="f6" rows="3">West gable 28 ft 4 in.</textarea></div>
+      </div>
+    </div>
+    <p class="spec-note">.newton-form, .newton-legend, .newton-required, .newton-field(--inline), __label, .newton-input (dotted baseline), [aria-invalid="true"], .newton-field__error, :disabled, .newton-textarea (ruled)</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <fieldset class="newton-option-group">
+        <legend class="newton-option-group__legend">Deliverables</legend>
+        <div class="newton-option-row">
+          <label class="newton-check"><input type="checkbox" class="newton-check__input">Contour survey</label>
+          <label class="newton-check"><input type="checkbox" class="newton-check__input" checked>Measured plan</label>
+          <label class="newton-check"><input type="checkbox" class="newton-check__input" disabled>Sun path</label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="spec-note">.newton-option-group, __legend, .newton-option-row, .newton-check, __input (dotted box + ✓). No mixed state.</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="newton-form spec-col">
+        <fieldset class="newton-option-group">
+          <legend class="newton-option-group__legend">Site Access</legend>
+          <div class="newton-option-row">
+            <label class="newton-radio"><input type="radio" class="newton-radio__input" name="a" checked>Owner Present</label>
+            <label class="newton-radio"><input type="radio" class="newton-radio__input" name="a">Lockbox</label>
+            <label class="newton-radio"><input type="radio" class="newton-radio__input" name="a" disabled>Gate Unlocked</label>
+          </div>
+        </fieldset>
+        <div class="newton-field newton-field--inline"><label class="newton-field__label" for="r-n">Gate code</label><input class="newton-input" id="r-n" value="4417"></div>
+      </div>
+    </div>
+    <p class="spec-note">.newton-radio, __input (dotted circle → solid); --newton-gap-option-group (14px) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="spec-stack spec-col spec-drop">
+        <div class="newton-field newton-field--inline">
+          <div class="newton-picker-anchor">
+            <button type="button" class="newton-plabel" aria-haspopup="menu" aria-expanded="true" aria-controls="pk">Project type</button>
+            <ul class="newton-picker newton-picker--down-left" id="pk" role="menu">
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="true"><span class="newton-picker__check">✓</span>Courtyard addition</button></li>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false"><span class="newton-picker__check"></span>As-built survey</button></li>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false"><span class="newton-picker__check"></span>Accessory studio</button></li>
+              <li role="none"><hr class="newton-picker__sep"></li>
+              <li role="none"><button type="button" class="newton-picker__item" role="menuitem" disabled><span class="newton-picker__check"></span>Other…</button></li>
+            </ul>
+          </div>
+          <input type="text" class="newton-input" value="Courtyard addition" aria-label="Project type value">
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.newton-picker-anchor, .newton-plabel[aria-expanded="true"] (◆ label), .newton-picker (shown, no [hidden]), --down-left, __item, __check (✓), __sep</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <p class="spec-na">No menu bar: commands come from ◆ picker buttons on the status bar and the folder tab. No shortcuts or submenus.</p>
+      <div class="spec-stack spec-col spec-up">
+        <div class="newton-picker-anchor">
+          <button type="button" class="newton-btn newton-btn--picker" aria-haspopup="menu" aria-expanded="true" aria-controls="pm">Show</button>
+          <ul class="newton-picker newton-picker--up" id="pm" role="menu">
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="true"><span class="newton-picker__check">✓</span>Detail view</button></li>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitemradio" aria-checked="false"><span class="newton-picker__check"></span>Overview list</button></li>
+            <li role="none"><hr class="newton-picker__sep"></li>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitem" disabled><span class="newton-picker__check"></span>Sort by folder</button></li>
+            <li role="none"><hr class="newton-picker__sep newton-picker__sep--solid"></li>
+            <li role="none"><button type="button" class="newton-picker__item" role="menuitem"><span class="newton-picker__check"></span>Prefs…</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.newton-btn--picker[aria-expanded="true"], .newton-picker--up, __sep (dotted group), __sep--solid (store)</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage spec-stage--flush">
+      <nav class="newton-tabs" aria-label="Sections">
+        <button type="button" class="newton-tab" aria-selected="true">All</button>
+        <button type="button" class="newton-tab" aria-selected="false">Field</button>
+        <button type="button" class="newton-tab" aria-selected="false">Rates</button>
+        <button type="button" class="newton-tab" aria-selected="false">Studio</button>
+      </nav>
+      <div class="newton-main"><p>Index tabs sit on a 2px baseline; the selected one is solid black.</p></div>
+    </div>
+    <p class="spec-note">.newton-tabs, .newton-tab[aria-selected="true"], .newton-main</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <ul class="newton-overview spec-col">
+        <li class="newton-overview__row"><div class="newton-overview__checkcol"><input type="checkbox" class="newton-check__input" aria-label="Select"></div><button type="button" class="newton-overview__item" aria-current="true"><span class="newton-overview__title">Bryant St Courtyard</span><span class="newton-overview__meta"><span>Tue 3/19</span><span>Field</span></span></button></li>
+        <li class="newton-overview__row"><div class="newton-overview__checkcol"><input type="checkbox" class="newton-check__input" aria-label="Select"></div><button type="button" class="newton-overview__item"><span class="newton-overview__title">Survey Fees</span><span class="newton-overview__meta"><span>Mon 3/18</span><span>Rates</span></span></button></li>
+        <li class="newton-overview__row"><div class="newton-overview__checkcol"><input type="checkbox" class="newton-check__input" checked aria-label="Select"></div><button type="button" class="newton-overview__item"><span class="newton-overview__title">Site Visit Request</span><span class="newton-overview__meta"><span>Mon 3/18</span><span>Visits</span></span></button></li>
+        <li class="newton-overview__row"><div class="newton-overview__checkcol"><input type="checkbox" class="newton-check__input" aria-label="Select"></div><button type="button" class="newton-overview__item"><span class="newton-overview__title">Palo Alto Office</span><span class="newton-overview__meta"><span>Fri 3/15</span><span>Studio</span></span></button></li>
+      </ul>
+      <table class="newton-table">
+        <thead><tr><th>Survey</th><th>Fee</th></tr></thead>
+        <tbody><tr><td>Site walk</td><td>$480</td></tr><tr><td>Measured plan</td><td>$1,250</td></tr><tr><td>Contours</td><td>$900</td></tr></tbody>
+      </table>
+    </div>
+    <p class="spec-note">.newton-overview, __row, __checkcol, __item[aria-current="true"] (inverted), __title, __meta; .newton-table</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="newton-scroll newton-note spec-col" tabindex="0" aria-label="Scrolling note">
+        <p>Newton had no on-screen scroll bars: the ▲ ▼ universal scroll arrows below the screen move every view. On the web, overflow gets this thin 1-bit bar.</p>
+        <p>Measured west gable wall at 28 ft 4 in along the redwood deck. Heritage oak canopy clears the ridge by 6 ft. Morning glare across the south transom at 09:30. Alley setback 5 ft. Gas meter on the north side.</p>
+        <p>Second visit: confirm the sewer cleanout location and photograph the stair stringers.</p>
+      </div>
+      <div class="newton-hwbar spec-col"><button type="button" class="newton-hwbar__btn" aria-label="Scroll up">▲</button><button type="button" class="newton-hwbar__overview" aria-pressed="false" aria-label="Overview">●</button><button type="button" class="newton-hwbar__btn" aria-label="Scroll down">▼</button></div>
+    </div>
+    <p class="spec-note">.newton-scroll (web overflow bar); native scrolling is .newton-hwbar ▲ ● ▼</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="newton-slider-wrap spec-col">
+        <label class="newton-field__label" for="sl">Parcel size</label>
+        <input type="range" class="newton-slider" id="sl" min="0" max="100" value="40" style="--newton-slider-pct: 40%;">
+        <div class="newton-slider__scale"><span>0.25 ac</span><span>5.0 ac</span></div>
+      </div>
+      <div class="newton-progress spec-col" role="progressbar" aria-label="Sending"></div>
+    </div>
+    <p class="spec-note">.newton-slider-wrap, .newton-slider (--newton-slider-pct sets the black fill), __scale; .newton-progress (barber pole, indeterminate)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="newton-alert spec-col" role="alertdialog" aria-labelledby="al-t" aria-describedby="al-m">
+        <div class="newton-alert__hdr"><span class="newton-alert__info" aria-hidden="true">i</span><span id="al-t">Notepad</span></div>
+        <p class="newton-alert__body" id="al-m">Delete the selected note? This cannot be undone.</p>
+        <div class="newton-alert__actions"><button type="button" class="newton-btn">Cancel</button><button type="button" class="newton-btn newton-btn--primary">Delete</button></div>
+      </div>
+    </div>
+    <p class="spec-note">.newton-alert (wavy border), __hdr, __info, __body, __actions: Cancel then the action at right (confirmation); a lone .newton-close for notifications. Modal use wraps it in dialog.newton-dialog.</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--flush">
+      <header class="newton-topbar"><span class="newton-topbar__clock">10:15 Tue 3/19</span><button type="button" class="newton-folder-tab">All Notes</button></header>
+      <div class="newton-main"><p>Top folder tab bar, bottom status bar, hardware arrows.</p></div>
+      <div class="newton-statusbar" role="toolbar" aria-label="Status bar">
+        <div class="newton-statusbar__group"><button type="button" class="newton-btn newton-btn--icon" aria-label="Info">i</button><button type="button" class="newton-btn newton-btn--picker">New</button><button type="button" class="newton-btn newton-btn--picker">Show</button></div>
+        <div class="newton-statusbar__group"><button type="button" class="newton-btn newton-btn--icon" aria-label="Action"><svg width="14" height="11" viewBox="0 0 14 11" aria-hidden="true"><rect x="1" y="1" width="12" height="9" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M1 2l6 4.5L13 2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button><button type="button" class="newton-close newton-close--lg" aria-label="Close">×</button></div>
+      </div>
+      <div class="newton-hwbar"><button type="button" class="newton-hwbar__btn" aria-label="Scroll up">▲</button><button type="button" class="newton-hwbar__overview" aria-pressed="true" aria-label="Overview">●</button><button type="button" class="newton-hwbar__btn" aria-label="Scroll down">▼</button><span class="newton-hwbar__label">Overview</span></div>
+    </div>
+    <p class="spec-note">.newton-topbar, __clock, .newton-folder-tab; .newton-statusbar, __group (info/New/Show left, Action/Close right); .newton-hwbar, __btn, __overview[aria-pressed], __label</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <ul class="newton-extras spec-col" role="listbox" aria-label="Extras">
+        <li><button type="button" class="newton-extras__item" role="option" aria-selected="true"><svg class="newton-extras__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h18v24H7z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M10 10h12M10 15h12M10 20h8" stroke="#000" stroke-width="1.5" stroke-dasharray="1.5 1.5"/></svg><span class="newton-extras__label">Notes</span></button></li>
+        <li><button type="button" class="newton-extras__item" role="option" aria-selected="false"><svg class="newton-extras__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v20H5z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M5 12h22" stroke="#000" stroke-width="3"/><path d="M10 4v5M22 4v5" stroke="#000" stroke-width="2"/><path d="M10 17h3v3h-3z" fill="#000"/></svg><span class="newton-extras__label">Dates</span></button></li>
+        <li><button type="button" class="newton-extras__item" role="option" aria-selected="false"><svg class="newton-extras__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h20v20H6z" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="16" cy="13" r="4" fill="none" stroke="#000" stroke-width="2"/><path d="M9 25c1-5 4-7 7-7s6 2 7 7" fill="none" stroke="#000" stroke-width="2"/></svg><span class="newton-extras__label">Names</span></button></li>
+        <li><button type="button" class="newton-extras__item" role="option" aria-selected="false"><svg class="newton-extras__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h24v16H4z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M4 10l12 9 12-9" fill="none" stroke="#000" stroke-width="2"/></svg><span class="newton-extras__label">In Box</span></button></li>
+        <li><button type="button" class="newton-extras__item" role="option" aria-selected="false"><svg class="newton-extras__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#fff" stroke="#000" stroke-width="2"/><path d="M16 9v7l5 3" fill="none" stroke="#000" stroke-width="2"/></svg><span class="newton-extras__label">Clock</span></button></li>
+        <li><button type="button" class="newton-extras__item" role="option" aria-selected="false"><svg class="newton-extras__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M9 8h14v5H9z" fill="#000"/><path d="M9 16h3v3H9zM14.5 16h3v3h-3zM20 16h3v3h-3zM9 22h3v3H9zM14.5 22h3v3h-3zM20 22h3v3h-3z" fill="#000"/></svg><span class="newton-extras__label">Calculator</span></button></li>
+      </ul>
+    </div>
+    <p class="spec-note">.newton-extras, __item[aria-selected="true"], __icon (32px, 1-bit, 2px strokes), __label</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <dl class="newton-kv spec-col">
+        <div class="newton-kv__row"><dt class="newton-kv__key">Field hours</dt><dd class="newton-kv__val">Mon–Fri, 08:00–17:30</dd></div>
+        <div class="newton-kv__row"><dt class="newton-kv__key">Saturday</dt><dd class="newton-kv__val">By appointment</dd></div>
+      </dl>
+      <ul class="newton-prices spec-col">
+        <li class="newton-prices__row"><div class="newton-prices__info"><span class="newton-prices__name">Site Walk</span><span class="newton-prices__desc">Two-hour survey with notes.</span></div><span class="newton-prices__amount">$480</span></li>
+        <li class="newton-prices__row"><div class="newton-prices__info"><span class="newton-prices__name">Measured Plan</span><span class="newton-prices__desc">Laser survey and CAD.</span></div><span class="newton-prices__amount">$1,250</span></li>
+      </ul>
+      <address class="newton-address spec-col"><span class="newton-address__name">Larkspur Field Architects</span><span>418 Waverley St, Palo Alto</span><a class="newton-address__link" href="tel:+16505550148">+1 (650) 555-0148</a><a class="newton-address__link" href="mailto:desk@larkspur.example">desk@larkspur.example</a></address>
+    </div>
+    <p class="spec-note">.newton-kv, __row, __key, __val; .newton-prices, __row, __info, __name, __desc, __amount; .newton-address, __name, __link</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECwindows XUI — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Sheet on the window surface; each stage sits on the stippled X11 root window (tokens only). */
+  .spec-sheet { background: var(--xui-surface); color: var(--xui-ink); }
+  .spec-head h1 { margin: 0 0 4px; font-size: var(--xui-text-hero); }
+  .spec-head p { margin: 0; font-size: var(--xui-text-s); }
+  .spec-stage {
+    border: var(--xui-border-w) solid var(--xui-border);
+    background-color: var(--xui-stipple-b);
+    background-image:
+      linear-gradient(45deg, var(--xui-stipple-a) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--xui-stipple-a) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--xui-stipple-a) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--xui-stipple-a) 75%);
+    background-size: 4px 4px;
+    background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  }
+  html.spec-only .spec-stage { border: 0; }
+  .spec-stage .spec-na { background: var(--xui-surface); border: var(--xui-border-w) solid var(--xui-border); padding: 6px 10px; }
+  .spec-w { width: min(100%, 420px); flex: 0 1 420px; }
+  .spec-wide { width: 100%; flex: 1 1 100%; }
+  .spec-tall { min-height: 90px; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .spec-stack { display: grid; gap: 14px; }
+  .spec-scroll { height: 150px; overflow: auto; padding: 10px 12px; border: var(--xui-border-w) solid var(--xui-border); }
+  .spec-scroll p { margin: 0 0 10px; }
+  #menu .spec-stage { min-height: 260px; }
+</style>
+</head>
+<body class="xui">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>DECwindows XUI</h1>
+    <p>Digital Equipment Corporation, XUI Style Guide 1988. 1-bit workstation chrome: black active title bars, stepped button shadows, Help flush right.</p>
+  </header>
+
+  <!-- 1. Window -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="Active window">
+        <header class="xui-titlebar">
+          <button type="button" class="xui-titlebar__btn" aria-label="Shrink to icon"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="1.2"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.2"/></svg></button>
+          <span class="xui-titlebar__title">Lab_Console: SIGNAL.DAT</span>
+          <div class="xui-titlebar__actions">
+            <button type="button" class="xui-titlebar__btn" aria-label="Push to back"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.3"/><rect x="5" y="5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+            <button type="button" class="xui-titlebar__btn" aria-label="Resize"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"/><polyline points="1,6 8,6 8,13" fill="none" stroke="currentColor" stroke-width="1.3"/><polyline points="1,9 5,9 5,13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+          </div>
+        </header>
+        <div class="xui-window__body xui-window__body--flush">
+          <div class="xui-paned">
+            <section class="xui-pane">Active window: solid black title bar, white title, Shrink-to-Icon left, Push-to-Back and Resize right.</section>
+            <div class="xui-sash" role="separator"></div>
+            <section class="xui-pane">Lower pane below the sash.</section>
+          </div>
+        </div>
+      </section>
+      <section class="xui-window xui-window--inactive spec-w" aria-label="Inactive window">
+        <header class="xui-titlebar">
+          <button type="button" class="xui-titlebar__btn" aria-label="Shrink to icon"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="1.2"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.2"/></svg></button>
+          <span class="xui-titlebar__title">Booking: REQUEST.FRM</span>
+          <div class="xui-titlebar__actions">
+            <button type="button" class="xui-titlebar__btn" aria-label="Push to back"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.3"/><rect x="5" y="5" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+          </div>
+        </header>
+        <div class="xui-window__body spec-tall">Inactive window: white title bar with a 2px bottom rule.</div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-window, --inactive, .xui-titlebar (--inactive), __btn, __title, __actions, .xui-window__body (--flush), .xui-paned, .xui-pane, .xui-sash</p>
+  </section>
+
+  <!-- 2. Buttons -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <section class="xui-window" aria-label="Push buttons">
+        <div class="xui-window__body spec-stack">
+          <div class="spec-row">
+            <button type="button" class="xui-btn xui-btn--default">OK</button>
+            <button type="button" class="xui-btn">Apply</button>
+            <button type="button" class="xui-btn">Cancel</button>
+            <button type="button" class="xui-btn" disabled>Reset</button>
+            <button type="button" class="xui-btn is-pressed">Pressed</button>
+          </div>
+          <div class="xui-radio-icons" role="group" aria-label="Waveform">
+            <button type="button" class="xui-radio-icon" aria-pressed="true"><span class="xui-radio-icon__glyph" aria-hidden="true">∿</span><span>Sine</span></button>
+            <button type="button" class="xui-radio-icon" aria-pressed="false"><span class="xui-radio-icon__glyph" aria-hidden="true">⊓</span><span>Square</span></button>
+            <button type="button" class="xui-radio-icon" aria-pressed="false"><span class="xui-radio-icon__glyph" aria-hidden="true">⋀</span><span>Triangle</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-btn, --default (double rectangle), .is-pressed / :active, :disabled · row .xui-buttons (left; --spread, --center, --end) · radio icons .xui-radio-icon[aria-pressed]</p>
+  </section>
+
+  <!-- 3. Fields -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="Text entry fields">
+        <div class="xui-window__body">
+          <p class="xui-legend"><span class="xui-req" aria-hidden="true">*</span> Required field</p>
+          <div class="xui-field"><label class="xui-field__label" for="f1">Organization</label><input class="xui-field__input" id="f1" type="text"></div>
+          <div class="xui-field"><label class="xui-field__label" for="f2">Instrument</label><input class="xui-field__input" id="f2" type="text" value="B&amp;K 4189 microphone"></div>
+          <div class="xui-field">
+            <label class="xui-field__label" for="f3">Email<span class="xui-req">*</span></label>
+            <input class="xui-field__input" id="f3" type="email" value="lab@" required aria-invalid="true" aria-describedby="f3-h f3-e">
+            <span class="xui-field__hint" id="f3-h">The certificate is sent here.</span>
+            <span class="xui-field__error" id="f3-e">Enter a complete address, such as lab@example.com.</span>
+          </div>
+          <div class="xui-field"><label class="xui-field__label" for="f4">Request number</label><input class="xui-field__input" id="f4" type="text" value="Assigned on submit" disabled></div>
+          <div class="xui-field"><label class="xui-field__label" for="f5">Drop-off date</label><input class="xui-field__input" id="f5" type="date" value="1988-06-14"></div>
+          <div class="xui-field"><label class="xui-field__label" for="f6">Notes</label><textarea id="f6">Check high-frequency roll-off.</textarea></div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-field, __label, __input (text, date…), textarea, __hint, __error, .xui-req, .xui-legend, [aria-invalid], :disabled</p>
+  </section>
+
+  <!-- 4. Checkboxes -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <section class="xui-window" aria-label="Toggle buttons">
+        <div class="xui-window__body">
+          <div class="spec-stack">
+            <label class="xui-toggle"><input type="checkbox"><span>Return by courier</span></label>
+            <label class="xui-toggle"><input type="checkbox" checked><span>Printed certificate</span></label>
+            <label class="xui-toggle"><input type="checkbox" disabled><span>Rush (bench full)</span></label>
+            <label class="xui-toggle"><input type="checkbox" checked disabled><span>NIST trace (always)</span></label>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-toggle (toggle button: filled inner square, not a checkmark) · no mixed state in XUI</p>
+  </section>
+
+  <!-- 5. Radios -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="Radio buttons">
+        <div class="xui-window__body">
+          <fieldset class="xui-option-group">
+            <legend class="xui-option-group__legend">Service tier</legend>
+            <div class="xui-option-group__grid">
+              <label class="xui-radio"><input type="radio" name="tier" checked><span>Standard</span></label>
+              <label class="xui-radio"><input type="radio" name="tier"><span>Priority</span></label>
+              <label class="xui-radio"><input type="radio" name="tier" disabled><span>Same day</span></label>
+            </div>
+          </fieldset>
+          <div class="xui-field"><label class="xui-field__label" for="r1">Reference</label><input class="xui-field__input" id="r1" type="text"></div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-option-group, __legend, __grid, .xui-radio · gap to next field = --xui-group-gap (16px)</p>
+  </section>
+
+  <!-- 6. Select -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="Option menu">
+        <div class="xui-window__body spec-stack">
+          <div class="xui-optionmenu"><label class="xui-optionmenu__label" for="s1">Weighting</label><select class="xui-optionmenu__select" id="s1"><option>A-weighted</option><option>C-weighted</option><option>Z (flat)</option></select></div>
+          <ul class="xui-menu xui-menu--static" role="listbox" aria-label="Weighting (open)">
+            <li role="none"><button type="button" class="xui-menu__item" role="option" aria-selected="false"><span class="xui-menu__label">A-weighted</span></button></li>
+            <li role="none"><button type="button" class="xui-menu__item is-open" role="option" aria-selected="true"><span class="xui-menu__label">C-weighted</span></button></li>
+            <li role="none"><button type="button" class="xui-menu__item" role="option" aria-selected="false"><span class="xui-menu__label">Z (flat)</span></button></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-optionmenu, __label (inverts on focus), __select · open pop-up: .xui-menu.xui-menu--static, current item .is-open</p>
+  </section>
+
+  <!-- 7. Menu -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <nav class="xui-menubar spec-wide" aria-label="Menu bar">
+        <div class="xui-menubar__group">
+          <button type="button" class="xui-menubar__trigger" aria-haspopup="true" aria-expanded="true" aria-controls="sm-file">File</button>
+          <ul class="xui-menu" id="sm-file" role="menu">
+            <li role="none"><button type="button" class="xui-menu__item" role="menuitem"><span class="xui-menu__label">New</span><span class="xui-menu__accel">Alt/N</span></button></li>
+            <li role="none"><button type="button" class="xui-menu__item" role="menuitem"><span class="xui-menu__label">Open...</span><span class="xui-menu__accel">Alt/O</span></button></li>
+            <li role="none"><button type="button" class="xui-menu__item" role="menuitem" disabled><span class="xui-menu__label">Revert</span></button></li>
+            <li role="none"><hr class="xui-menu__sep"></li>
+            <li role="none"><button type="button" class="xui-menu__item" role="menuitem"><span class="xui-menu__mark">■</span><span class="xui-menu__label">Auto-Log Trace</span><span class="xui-menu__accel">F6</span></button></li>
+            <li role="none"><button type="button" class="xui-menu__item" role="menuitem"><span class="xui-menu__label">Export</span><span class="xui-menu__sub" aria-hidden="true"><svg viewBox="0 0 10 10"><polygon points="9,5 4,1 4,3 1,3 1,7 4,7 4,9" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></button></li>
+            <li role="none"><hr class="xui-menu__sep"></li>
+            <li role="none"><button type="button" class="xui-menu__item" role="menuitem"><span class="xui-menu__label">Exit</span><span class="xui-menu__accel">Ctrl/Z</span></button></li>
+          </ul>
+        </div>
+        <div class="xui-menubar__group"><button type="button" class="xui-menubar__trigger" aria-expanded="false">Edit</button></div>
+        <div class="xui-menubar__group"><button type="button" class="xui-menubar__trigger" aria-expanded="false">Bench</button></div>
+        <div class="xui-menubar__group"><button type="button" class="xui-menubar__trigger" aria-expanded="false">Customize</button></div>
+        <div class="xui-menubar__group xui-menubar__help"><button type="button" class="xui-menubar__trigger" aria-expanded="false">Help</button></div>
+      </nav>
+    </div>
+    <p class="spec-note">.xui-menubar, __group, __help (flush right), __trigger[aria-expanded], .xui-menu, __item, __mark (■ toggle / ● radio), __label, __accel, __sub, __sep</p>
+  </section>
+
+  <!-- 8. Tabs -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="Mode bar">
+        <header class="xui-titlebar"><span class="xui-titlebar__title">Lab_Console: RATES</span></header>
+        <div class="xui-tabs" role="tablist">
+          <button type="button" class="xui-tab" role="tab" aria-selected="true" id="tb1" aria-controls="tp1">Rates</button>
+          <button type="button" class="xui-tab" role="tab" aria-selected="false">Standards</button>
+          <button type="button" class="xui-tab" role="tab" aria-selected="false">Panel</button>
+        </div>
+        <div class="xui-tabpanel" role="tabpanel" id="tp1" aria-labelledby="tb1">Calibration rates for microphones, meters and analyzers. (Mode bar: a web adaptation of the XUI control strip.)</div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-tabs, .xui-tab[aria-selected="true"], .xui-tabpanel</p>
+  </section>
+
+  <!-- 9. List -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="List box">
+        <div class="xui-window__body">
+          <div class="xui-scrollpane">
+            <ul class="xui-listbox" role="listbox" aria-label="Certificates">
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>BK4189_CAL.DAT;4</span><span>12 KB</span></button></li>
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="true"><span>PISTON_4228.LOG;9</span><span>8 KB</span></button></li>
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>CHAMBER_FLOOR.FFT;7</span><span>42 KB</span></button></li>
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>HP3561A_VERIFY.DAT;3</span><span>19 KB</span></button></li>
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>NIST_TRACE_88.TXT;5</span><span>5 KB</span></button></li>
+            </ul>
+            <div class="xui-scrollbar" aria-hidden="true">
+              <button type="button" class="xui-scrollbar__arrow" tabindex="-1"><svg width="10" height="10" viewBox="0 0 10 10"><polygon points="5,1 9,6 7,6 7,9 3,9 3,6 1,6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+              <div class="xui-scrollbar__region"><div class="xui-scrollbar__slider"></div></div>
+              <button type="button" class="xui-scrollbar__arrow" tabindex="-1"><svg width="10" height="10" viewBox="0 0 10 10"><polygon points="5,9 9,4 7,4 7,1 3,1 3,4 1,4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="xui-window spec-w" aria-label="Table">
+        <div class="xui-window__body">
+          <div class="xui-table-wrap">
+            <table class="xui-table">
+              <thead><tr><th>Instrument</th><th>Due</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>B&amp;K 4189</td><td>06-14</td><td>On bench</td></tr>
+                <tr><td>HP 3561A</td><td>06-17</td><td>Queued</td></tr>
+                <tr><td>GenRad 1982</td><td>06-20</td><td>Parts</td></tr>
+                <tr><td>Larson 824</td><td>06-22</td><td>Queued</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-scrollpane, .xui-listbox, __item[aria-selected="true"] · .xui-table-wrap, .xui-table (inverted header)</p>
+  </section>
+
+  <!-- 10. Scrollbar -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="XUI scroll bar">
+        <div class="xui-window__body">
+          <div class="xui-scrollpane">
+            <ul class="xui-listbox" role="listbox" aria-label="Log">
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>08:02 BENCH POWER ON</span></button></li>
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>08:10 PISTONPHONE WARM</span></button></li>
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>08:31 SWEEP 20 HZ-20 KHZ</span></button></li>
+              <li role="none"><button type="button" class="xui-listbox__item" role="option" aria-selected="false"><span>08:44 RESULT -26.02 DB</span></button></li>
+            </ul>
+            <div class="xui-scrollbar" aria-hidden="true">
+              <button type="button" class="xui-scrollbar__arrow" tabindex="-1"><svg width="10" height="10" viewBox="0 0 10 10"><polygon points="5,1 9,6 7,6 7,9 3,9 3,6 1,6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+              <div class="xui-scrollbar__region"><div class="xui-scrollbar__slider"></div></div>
+              <button type="button" class="xui-scrollbar__arrow" tabindex="-1"><svg width="10" height="10" viewBox="0 0 10 10"><polygon points="5,9 9,4 7,4 7,1 3,1 3,4 1,4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="xui-window spec-w" aria-label="Native scrolling">
+        <div class="xui-window__body">
+          <div class="spec-scroll" tabindex="0" aria-label="Scrolling text">
+            <p>Native browser scrollbars inside .xui get thin black-on-white colours.</p>
+            <p>Instruments are logged on arrival and warmed for thirty minutes before any sweep.</p>
+            <p>Each certificate lists the reference standard and its own calibration date.</p>
+            <p>Results outside tolerance are reported before any adjustment.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-scrollbar, __arrow (hollow stepping arrows), __region (6px), __slider (10px) · native: scrollbar-color set on .xui *</p>
+  </section>
+
+  <!-- 11. Range -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="Scale">
+        <div class="xui-window__body">
+          <div class="xui-panel spec-stack">
+            <h3 class="xui-panel__title">Attenuator</h3>
+            <div class="xui-scale">
+              <div class="xui-scale__header"><label for="sc1">Gain</label><output class="xui-scale__readout" for="sc1">-12 dB</output></div>
+              <div class="xui-scale__ticks" aria-hidden="true"><span class="xui-scale__tick">-60</span><span class="xui-scale__tick">-40</span><span class="xui-scale__tick">-20</span><span class="xui-scale__tick">0</span></div>
+              <input id="sc1" type="range" class="xui-scale__range" min="-60" max="0" value="-12">
+            </div>
+            <div class="xui-scale">
+              <div class="xui-scale__header"><label for="sc2">Trim (locked)</label><output class="xui-scale__readout" for="sc2">0 dB</output></div>
+              <input id="sc2" type="range" class="xui-scale__range" min="-6" max="6" value="0" disabled>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-panel, __title, .xui-scale, __header, __readout, __ticks, __tick (long endpoints), __range · XUI has no progress bar; use a Scale as a read-only gauge</p>
+  </section>
+
+  <!-- 12. Dialog -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <dialog class="xui-dialog xui-dialog--modal xui-dialog--static" open aria-labelledby="dl-msg">
+        <div class="xui-dialog__inner">
+          <div class="xui-dialog__head">
+            <span class="xui-dialog__badge" aria-hidden="true">!</span>
+            <div>
+              <p class="xui-dialog__msg" id="dl-msg">Reset all request fields?</p>
+              <p class="xui-dialog__path">DUA0:[LAB]REQUEST.FRM</p>
+              <p class="xui-dialog__sub">Entries you have not submitted will be cleared.</p>
+            </div>
+          </div>
+          <div class="xui-buttons xui-buttons--spread">
+            <button type="button" class="xui-btn">Yes</button>
+            <button type="button" class="xui-btn xui-btn--default">Cancel</button>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="xui-dialog xui-dialog--modal xui-dialog--static" open aria-labelledby="dl-msg2">
+        <div class="xui-dialog__inner">
+          <div class="xui-dialog__head">
+            <span class="xui-dialog__badge" aria-hidden="true">✳</span>
+            <div><p class="xui-dialog__msg" id="dl-msg2">Request submitted.</p><p class="xui-dialog__sub">Your bench slot is confirmed for 14 June.</p></div>
+          </div>
+          <div class="xui-buttons xui-buttons--center"><button type="button" class="xui-btn xui-btn--default">OK</button></div>
+        </div>
+      </dialog>
+    </div>
+    <p class="spec-note">.xui-dialog (--modal double frame, --static + [open] here), __inner, __head, __badge (! Caution, ✳ Message), __msg, __path, __sub · Yes left, Cancel right and default for destructive actions</p>
+  </section>
+
+  <!-- 13. Toolbar -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-wide">No toolbar in XUI: commands live in the menu bar (see Menu). The Icon Box is the session's window switcher, shown here.</p>
+      <nav class="xui-iconbox spec-wide" aria-label="Icon Box">
+        <div class="xui-titlebar xui-titlebar--inactive"><span class="xui-titlebar__title">Icon Box</span></div>
+        <div class="xui-iconbox__grid">
+          <button type="button" class="xui-iconbox__item" aria-pressed="false"><span class="xui-iconbox__glyph" aria-hidden="true">LC</span><span>Lab_Console</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true">BK</span><span>Booking</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="false"><span class="xui-iconbox__glyph" aria-hidden="true">DR</span><span>Directory</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true">?</span><span>Help</span></button>
+        </div>
+      </nav>
+    </div>
+    <p class="spec-note">.xui-iconbox, __grid, __item ([aria-pressed="false"] = window open, dotted icon; "true" = shrunk), __glyph</p>
+  </section>
+
+  <!-- 14. Icons -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <nav class="xui-iconbox spec-wide" aria-label="Application icons">
+        <div class="xui-iconbox__grid">
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="14" height="10"/><line x1="6" y1="16" x2="12" y2="16"/><line x1="9" y1="13" x2="9" y2="16"/></svg></span><span>DECterm</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="14" height="10"/><polyline points="2,4 9,10 16,4"/></svg></span><span>Mail</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="14" height="13"/><line x1="2" y1="7" x2="16" y2="7"/><line x1="6" y1="1" x2="6" y2="5"/><line x1="12" y1="1" x2="12" y2="5"/></svg></span><span>Calendar</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="false"><span class="xui-iconbox__glyph" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="7"/><polyline points="9,4 9,9 12,11"/></svg></span><span>Clock</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h7l3 3v11H4z"/><line x1="7" y1="8" x2="11" y2="8"/><line x1="7" y1="11" x2="11" y2="11"/></svg></span><span>Notepad</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1,9 4,9 6,4 9,14 12,6 14,9 17,9"/></svg></span><span>Analyzer</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="8" height="5"/><rect x="2" y="7" width="14" height="6"/><rect x="5" y="11" width="8" height="5"/></svg></span><span>Print</span></button>
+          <button type="button" class="xui-iconbox__item" aria-pressed="true"><span class="xui-iconbox__glyph" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h5l2 2h7v9H2z"/></svg></span><span>Files</span></button>
+        </div>
+      </nav>
+    </div>
+    <p class="spec-note">.xui-iconbox__glyph with inline 1-bit SVG (double-framed tile; dotted when the window is open)</p>
+  </section>
+
+  <!-- 15. Patterns -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <section class="xui-window spec-w" aria-label="Hours">
+        <header class="xui-titlebar xui-titlebar--inactive"><span class="xui-titlebar__title">Hours</span></header>
+        <div class="xui-window__body">
+          <dl class="xui-kv">
+            <div class="xui-kv__row"><dt class="xui-kv__key">Mon–Fri</dt><dd class="xui-kv__val">08:00–17:30</dd></div>
+            <div class="xui-kv__row"><dt class="xui-kv__key">Saturday</dt><dd class="xui-kv__val">By appointment</dd></div>
+            <div class="xui-kv__row"><dt class="xui-kv__key">Turnaround</dt><dd class="xui-kv__val">5 working days</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="xui-window spec-w" aria-label="Rates">
+        <header class="xui-titlebar xui-titlebar--inactive"><span class="xui-titlebar__title">Rates</span></header>
+        <div class="xui-window__body">
+          <ul class="xui-pricelist">
+            <li class="xui-pricelist__item"><span class="xui-pricelist__name">Microphone sweep</span><p class="xui-pricelist__desc">20 Hz–20 kHz free-field curve.</p><span class="xui-pricelist__price">$185.00</span></li>
+            <li class="xui-pricelist__item"><span class="xui-pricelist__name">Sound level meter</span><p class="xui-pricelist__desc">IEC class check with certificate.</p><span class="xui-pricelist__price">$240.00</span></li>
+            <li class="xui-pricelist__item"><span class="xui-pricelist__name">Analyzer flatness</span><p class="xui-pricelist__desc">Full-band verification.</p><span class="xui-pricelist__price">$320.00</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="xui-window spec-w" aria-label="Contact">
+        <header class="xui-titlebar xui-titlebar--inactive"><span class="xui-titlebar__title">Directory</span></header>
+        <div class="xui-window__body">
+          <address class="xui-address">
+            <span class="xui-address__org">Maynard Signal Lab</span>
+            <p class="xui-address__line">12 Mill Pond Road, Maynard, MA 01754</p>
+            <p class="xui-address__line">Tel: <a class="xui-address__link" href="tel:+19785550142">+1 (978) 555-0142</a></p>
+            <p class="xui-address__line">Mail: <a class="xui-address__link" href="mailto:bench@maynardsignal.example">bench@maynardsignal.example</a></p>
+          </address>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.xui-kv, __row, __key, __val · .xui-pricelist, __item, __name, __desc, __price (body size) · .xui-address, __org, __line, __link</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

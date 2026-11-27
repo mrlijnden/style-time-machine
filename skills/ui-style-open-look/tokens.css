@@ -1,0 +1,58 @@
+/* ==========================================================================
+   OPEN LOOK (Sun Microsystems / AT&T, 1989–1990) — design tokens
+   Derived from "OPEN LOOK Graphical User Interface Application Style
+   Guidelines" (Addison-Wesley, 1990). Not affiliated with Sun/AT&T/Oracle.
+   Default: 1989 crisp 1-bit monochrome workstation plates.
+   Set data-theme="3d" on <html> for the 1990 OpenWindows 3D grey look.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Monochrome 1989 palette [O] (Plates 1–5) ---- */
+  --ol-bg: #ffffff;
+  --ol-surface: #ffffff;
+  --ol-control-bg: #ffffff;
+  --ol-ink: #000000;
+  --ol-ink-muted: #4a4a4a;
+  --ol-invert-bg: #000000;
+  --ol-invert-ink: #ffffff;
+  --ol-border: #000000;
+  --ol-bevel-light: #ffffff;
+  --ol-bevel-dark: #000000;
+  --ol-stipple-a: #c4c4c4;
+  --ol-stipple-b: #ffffff;
+  --ol-shadow-dot: #000000;
+  --ol-error: #a30000;
+
+  /* ---- Typography [S]→[A] (Lucida Sans → IBM Plex Sans) ---- */
+  --ol-font: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --ol-mono: "IBM Plex Mono", "Courier New", monospace;
+  --ol-text-xs: 12px;
+  --ol-text-s: 13px;
+  --ol-text-m: 14px;
+  --ol-text-l: 16px;
+  --ol-text-hero: clamp(22px, 3.2vw, 30px);
+  --ol-line: 1.42;
+
+  /* ---- Metrics ---- */
+  --ol-max-w: 1020px;
+  --ol-radius-pill: 999px;
+  --ol-radius-box: 0px;
+  --ol-pad: 14px;
+  --ol-gap: 10px;
+  --ol-shadow-off: 6px;
+}
+
+/* ---------- 1990 OpenWindows 3D Grey Variant ---------- */
+[data-theme="3d"] {
+  --ol-bg: #e2e2e2;
+  --ol-surface: #dfdfdf;
+  --ol-control-bg: #d4d4d4;
+  --ol-stipple-a: #7e96a8;
+  --ol-stipple-b: #92a8b8;
+  --ol-bevel-light: #ffffff;
+  --ol-bevel-dark: #707070;
+}

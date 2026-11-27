@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Windows Phone 7 "Metro" (2010) — design tokens
+   Inspired by the UI Design and Interaction Guide for Windows Phone 7 (v2.0,
+   July 2010). Not affiliated with or endorsed by Microsoft.
+   Phone pixels (480x800 WVGA screen) are used 1:1 as CSS px.
+   [S] = stated in the guide text, [O] = observed/measured in the guide's
+   480x800 screenshots, [A] = adaptation for the web. See SOURCES.md.
+   Theme:  <html>                 -> dark (default)
+           <html data-theme="light"> -> light
+   Accent: <html data-accent="blue|magenta|purple|teal|lime|brown|pink|orange|red|green">
+           (default blue) or set the four --wp-accent* properties yourself.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap");
+
+:root {
+  /* ---- The ten theme accents, exact hex from the Themes page [S] ---- */
+  --wp-blue:    #1ba1e2;  /* default accent */
+  --wp-magenta: #ff0097;
+  --wp-purple:  #a200ff;
+  --wp-teal:    #00aba9;  /* "viridian" on the swatch */
+  --wp-lime:    #8cbf26;
+  --wp-brown:   #996600;
+  --wp-pink:    #e671b8;  /* swatch value; the body text repeats FF0097 by mistake */
+  --wp-orange:  #f09609;
+  --wp-red:     #e51400;
+  --wp-green:   #339933;
+
+  /* ---- Type: Segoe WP is proprietary -> free substitutes [A] ----
+     "Segoe UI" is only used if the visitor already has it (Windows); never embed it. */
+  --wp-font: "Segoe UI", "Selawik", "Open Sans", "Noto Sans", system-ui, sans-serif;
+  --wp-weight-light: 300;      /* Segoe WP Semi-light -> Light 300 */
+  --wp-weight-regular: 400;
+  --wp-weight-semibold: 600;
+  --wp-weight-bold: 700;
+
+  /* Type ramp, measured on the 480x800 screenshots [O]. Labels/body at 20px
+     match the stated "nothing under 15 pt" rule (15 pt = 20 px) [S]. */
+  --wp-text-panorama: clamp(88px, 20vw, 186px); /* panorama title ~186px, cropped [O] */
+  --wp-text-title: clamp(44px, 11vw, 72px);     /* page title, pivot headers, panorama section titles 72px [O] */
+  --wp-text-xl: clamp(32px, 7vw, 43px);         /* list item titles, panorama list 43px [O] */
+  --wp-text-large: 32px;                        /* app bar menu items [O] */
+  --wp-text-medium: 25px;                       /* button text, text box text ~25px [O] */
+  --wp-text-normal: 20px;                       /* body, labels, sub-lines 20px [O]/[S] */
+  --wp-text-apptitle: 22px;                     /* ALL CAPS app title, semibold ~22px [O] */
+  --wp-text-hint: 14px;                         /* app bar icon text hints only [O] */
+  --wp-line: 1.35;
+  --wp-tracking-title: -0.02em;                 /* big semilight titles sit tight [O] */
+
+  /* ---- Metrics ---- */
+  --wp-margin: 24px;            /* left/right page margin [O]: every figure starts at x=24 */
+  --wp-gutter: 12px;            /* tile gap, control outer margin [O] */
+  --wp-gap-min: 8px;            /* min space between touch targets (2 mm) [S] */
+  --wp-target-min: 34px;        /* min touch target (9 mm) [S]; 26px absolute floor [S] */
+  --wp-control-h: 48px;         /* visible height of button / text box [O] */
+  --wp-border: 3px;             /* button, text box, toggle and app bar circle stroke [O] */
+  --wp-tile: 173px;             /* tile image size [S] */
+  --wp-tile-small: 63px;        /* app-list icon [S] */
+  --wp-appbar-h: 72px;          /* application bar height, portrait [S] */
+  --wp-appbar-icon: 48px;       /* icon image size, white on transparent [S]; circle drawn by bar [S] */
+  --wp-appbar-pitch: 84px;      /* centre-to-centre of icon buttons [O] */
+  --wp-appbar-max: 4;           /* up to four icon buttons [S] */
+  --wp-menu-max: 5;             /* up to five menu items [S] */
+  --wp-check: 32px;             /* check box square / radio circle [O] */
+  --wp-slider-h: 12px;          /* slider track [O] */
+  --wp-progress-h: 4px;         /* progress line [O] */
+  --wp-radius: 0;               /* everything is square; only radios and app bar buttons are round [O] */
+
+  /* ---- Motion [A]: describes the tilt and the flip/turnstile transitions ---- */
+  --wp-ease: cubic-bezier(0.1, 0.9, 0.2, 1);    /* fast start, long soft landing */
+  --wp-dur-press: 100ms;
+  --wp-dur-page: 350ms;
+  --wp-tilt: perspective(800px) rotateX(5deg) scale(0.97);
+
+  /* ---- Default accent preset (blue) ---- */
+  --wp-accent: var(--wp-blue);          /* raw swatch: rules, bars, big shapes */
+  --wp-accent-on-dark: #1ba1e2;         /* accent as text on black, >= 4.5:1 [A] */
+  --wp-accent-on-light: #157cae;        /* accent as text on white, >= 4.5:1 [A] */
+  --wp-accent-fill: #157cae;            /* tile/toast fill under white text, >= 4.5:1 [A] */
+}
+
+/* ---- Accent presets: raw swatch + AA-safe variants [S]+[A] ----
+   on-dark  = mixed with white until it reaches 4.5:1 on #000
+   on-light = mixed with black until it reaches 4.5:1 on #fff
+   fill     = same as on-light (white text on it reaches 4.5:1) */
+[data-accent="blue"]    { --wp-accent: #1ba1e2; --wp-accent-on-dark: #1ba1e2; --wp-accent-on-light: #157cae; --wp-accent-fill: #157cae; }
+[data-accent="magenta"] { --wp-accent: #ff0097; --wp-accent-on-dark: #ff0097; --wp-accent-on-light: #e00085; --wp-accent-fill: #e00085; }
+[data-accent="purple"]  { --wp-accent: #a200ff; --wp-accent-on-dark: #b129ff; --wp-accent-on-light: #a200ff; --wp-accent-fill: #a200ff; }
+[data-accent="teal"]    { --wp-accent: #00aba9; --wp-accent-on-dark: #00aba9; --wp-accent-on-light: #008280; --wp-accent-fill: #008280; }
+[data-accent="lime"]    { --wp-accent: #8cbf26; --wp-accent-on-dark: #8cbf26; --wp-accent-on-light: #5c7e19; --wp-accent-fill: #5c7e19; }
+[data-accent="brown"]   { --wp-accent: #996600; --wp-accent-on-dark: #a8781a; --wp-accent-on-light: #996600; --wp-accent-fill: #996600; }
+[data-accent="pink"]    { --wp-accent: #e671b8; --wp-accent-on-dark: #e671b8; --wp-accent-on-light: #af568c; --wp-accent-fill: #af568c; }
+[data-accent="orange"]  { --wp-accent: #f09609; --wp-accent-on-dark: #f09609; --wp-accent-on-light: #a36606; --wp-accent-fill: #a36606; }
+[data-accent="red"]     { --wp-accent: #e51400; --wp-accent-on-dark: #ef3b2a; --wp-accent-on-light: #e51400; --wp-accent-fill: #e51400; }
+[data-accent="green"]   { --wp-accent: #339933; --wp-accent-on-dark: #339933; --wp-accent-on-light: #2c852c; --wp-accent-fill: #2c852c; }
+
+/* ---- Theme: DARK (default; also usable on a subtree) ---- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --wp-bg: #000000;                  /* [S] dark background; [O] pure black */
+  --wp-fg: #ffffff;                  /* [O] */
+  --wp-subtle: #bfbfbf;              /* labels, sub-lines [O] */
+  --wp-inactive: #666666;            /* inactive pivot headers (72px text, 3.7:1 = large-text AA) [O] */
+  --wp-disabled: #666666;            /* disabled text and borders [O] */
+  --wp-chrome: #1f1f1f;              /* application bar, menus, message boxes [O] */
+  --wp-field-bg: #bfbfbf;            /* text box / check box rest fill [O] */
+  --wp-field-fg: #000000;
+  --wp-field-border: #bfbfbf;
+  --wp-field-bg-focus: #ffffff;      /* text box focus = white [O] */
+  --wp-track: #333333;               /* slider / progress track [O] */
+  --wp-placeholder-tile: #4d4d4d;    /* empty thumbnail grey in the panorama figure [O] */
+  --wp-scrim: rgba(0, 0, 0, 0.6);
+  --wp-accent-text: var(--wp-accent-on-dark);
+  --wp-error-text: #ef3b2a;          /* [A] red lifted for text on black, 5.3:1 */
+}
+
+/* ---- Theme: LIGHT ---- */
+[data-theme="light"] {
+  color-scheme: light;
+  --wp-bg: #ffffff;                  /* [S] light background */
+  --wp-fg: #000000;
+  --wp-subtle: #595959;              /* [A] darkened grey so 20px labels pass AA */
+  --wp-inactive: #8c8c8c;            /* [O] pale grey pivot headers; 3.4:1 large text */
+  --wp-disabled: #999999;
+  --wp-chrome: #dddddd;              /* [O approx.] light app bar */
+  --wp-field-bg: #e6e6e6;            /* [A] light grey fill ... */
+  --wp-field-fg: #000000;
+  --wp-field-border: #6b6b6b;        /* [A] ... with a 3px border so the box is 3:1 against white */
+  --wp-field-bg-focus: #ffffff;
+  --wp-track: #cccccc;
+  --wp-placeholder-tile: #cccccc;
+  --wp-scrim: rgba(255, 255, 255, 0.7);
+  --wp-accent-text: var(--wp-accent-on-light);
+  --wp-error-text: #e51400;          /* stated red, 4.7:1 on white */
+}

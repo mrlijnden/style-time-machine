@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="fluent-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thorne &amp; Wick Bookkeeping — Office 2007 Fluent UI demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page-layout helpers only (unprefixed classes never draw chrome). */
+    .shell { position: relative; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 28px; }
+    .estimate { margin: 6px 0 16px; padding: 8px 12px; border: 1px solid #7ba0cd; background: #f3f7fb; font-size: 14px; }
+    .estimate strong { font-size: 17px; color: #1f497d; }
+    .notices { margin: 0 0 13px; padding-left: 20px; }
+    .tight { margin-bottom: 4px !important; }
+    .qat-below { display: none; padding: 2px 6px; border-bottom: 1px solid #8db2e3; background: linear-gradient(#eaf2fd, #d6e4f6); }
+    .qat-below.on { display: flex; gap: 2px; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="fluent">
+
+<!-- Icon sprite: original glyphs drawn in the glossy 2007 manner (dark outline, gradient fill, white highlight). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d0ff"/><stop offset=".5" stop-color="#4f8fe0"/><stop offset="1" stop-color="#2459b3"/></linearGradient>
+    <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ee8e"/><stop offset=".5" stop-color="#6cb33f"/><stop offset="1" stop-color="#3b7d1c"/></linearGradient>
+    <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a3"/><stop offset=".5" stop-color="#f7a33a"/><stop offset="1" stop-color="#d0670d"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3a6"/><stop offset=".5" stop-color="#e2493a"/><stop offset="1" stop-color="#a71d12"/></linearGradient>
+    <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ef"/></linearGradient>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#b9820c"/></linearGradient>
+    <linearGradient id="g-grey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".5" stop-color="#c3cbd6"/><stop offset="1" stop-color="#8b96a6"/></linearGradient>
+  </defs>
+  <symbol id="i-logo" viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="25" rx="2" fill="url(#g-green)" stroke="#2c5e14"/><rect x="8" y="4" width="3" height="25" fill="#2f6a17" opacity=".55"/><path d="M14 10h10M14 14h10M14 18h7" stroke="#eaffd6" stroke-width="1.6"/><rect x="22" y="20" width="7" height="6" rx="1" fill="url(#g-gold)" stroke="#8a5d05"/><path d="M6 5.5h20" stroke="#fff" stroke-opacity=".6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 32 32"><rect x="3.5" y="6.5" width="25" height="22" rx="1.5" fill="url(#g-paper)" stroke="#5a6f8f"/><rect x="3.5" y="6.5" width="25" height="7" fill="url(#g-red)" stroke="#8c1f15"/><rect x="9" y="3.5" width="3" height="6" rx="1" fill="url(#g-grey)" stroke="#5a6070"/><rect x="20" y="3.5" width="3" height="6" rx="1" fill="url(#g-grey)" stroke="#5a6070"/><g fill="#7e93b3"><rect x="7" y="16" width="4" height="3"/><rect x="14" y="16" width="4" height="3"/><rect x="21" y="16" width="4" height="3"/><rect x="7" y="22" width="4" height="3"/><rect x="21" y="22" width="4" height="3"/></g><rect x="13.5" y="21.5" width="5" height="4" fill="url(#g-orange)" stroke="#a14f07"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 32 32"><rect x="2.5" y="7.5" width="27" height="18" rx="1.5" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M3 8.5l13 10 13-10" fill="none" stroke="#5a6f8f" stroke-width="1.2"/><path d="M3 25l10-8M29 25l-10-8" stroke="#9aaac2"/><circle cx="25" cy="22" r="0" /></symbol>
+  <symbol id="i-phone" viewBox="0 0 32 32"><path d="M8 4.5c2 0 3.5 1 4.2 2.8l1.2 3.4c.5 1.4-.2 2.5-1.6 3.2l-1.4.7c1.3 3 3.6 5.5 6.6 7l.8-1.3c.8-1.3 2-1.9 3.3-1.4l3.4 1.3c1.7.7 2.6 2.2 2.4 4.1-.3 2.6-2.6 4.4-5.4 4.1C11.6 27.5 4.6 20.4 4 10.1 3.8 7 5.5 4.5 8 4.5z" fill="url(#g-blue)" stroke="#1c4687"/><path d="M7 7c1-1 3-.8 3.6.7" stroke="#e6f1ff" stroke-width="1.3" fill="none"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 29.5S6.5 18.6 6.5 12a9.5 9.5 0 0 1 19 0c0 6.6-9.5 17.5-9.5 17.5z" fill="url(#g-red)" stroke="#8c1f15"/><circle cx="16" cy="12" r="3.6" fill="#fff" stroke="#8c1f15"/><path d="M10 9a6.5 6.5 0 0 1 5-4" stroke="#ffe0da" stroke-width="1.4" fill="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill="url(#g-blue)" stroke="#1c4687"/><circle cx="16" cy="16" r="9.5" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M16 9v7l5 3" stroke="#1f3f74" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 10a10 10 0 0 1 7-5" stroke="#eaf3ff" stroke-width="1.4" fill="none"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 32 32"><path d="M4.5 7.5c4-2 8-2 11.5 0v20c-3.5-2-7.5-2-11.5 0z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M27.5 7.5c-4-2-8-2-11.5 0v20c3.5-2 7.5-2 11.5 0z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M7 11h6M7 14h6M7 17h6M19 11h6M19 14h6M19 17h4" stroke="#4f81bd"/><path d="M19 21h6" stroke="#c0504d" stroke-width="1.4"/><path d="M7 21h6" stroke="#9bbb59" stroke-width="1.4"/></symbol>
+  <symbol id="i-vat" viewBox="0 0 32 32"><path d="M7.5 3.5h17v25l-3-2-2.7 2-2.8-2-2.8 2-2.7-2-3 2z" fill="url(#g-paper)" stroke="#5a6f8f"/><circle cx="12.5" cy="11" r="2" fill="none" stroke="#c0504d" stroke-width="1.6"/><circle cx="19.5" cy="18" r="2" fill="none" stroke="#c0504d" stroke-width="1.6"/><path d="M20 9.5L12 19.5" stroke="#c0504d" stroke-width="1.8"/><path d="M11 23h10" stroke="#9aaac2"/></symbol>
+  <symbol id="i-payroll" viewBox="0 0 32 32"><circle cx="11" cy="10" r="4.5" fill="url(#g-orange)" stroke="#a14f07"/><path d="M3.5 26c0-5 3.3-8.5 7.5-8.5s7.5 3.5 7.5 8.5z" fill="url(#g-blue)" stroke="#1c4687"/><circle cx="22" cy="12" r="4" fill="url(#g-orange)" stroke="#a14f07"/><path d="M15.5 26.5c.4-4.5 3-7.5 6.5-7.5s6.5 3 6.5 7.5z" fill="url(#g-green)" stroke="#2c5e14"/></symbol>
+  <symbol id="i-print" viewBox="0 0 32 32"><rect x="8.5" y="3.5" width="15" height="10" fill="url(#g-paper)" stroke="#5a6f8f"/><rect x="3.5" y="11.5" width="25" height="11" rx="2" fill="url(#g-grey)" stroke="#4d5767"/><rect x="8.5" y="18.5" width="15" height="10" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M11 22h10M11 25h7" stroke="#4f81bd"/><circle cx="24.5" cy="15" r="1.2" fill="#6cb33f"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 32 32"><ellipse cx="13" cy="24" rx="9.5" ry="3.5" fill="url(#g-gold)" stroke="#8a5d05"/><ellipse cx="13" cy="20" rx="9.5" ry="3.5" fill="url(#g-gold)" stroke="#8a5d05"/><ellipse cx="13" cy="16" rx="9.5" ry="3.5" fill="url(#g-gold)" stroke="#8a5d05"/><circle cx="22" cy="11" r="7.5" fill="url(#g-gold)" stroke="#8a5d05"/><text x="22" y="14.6" font-size="10" font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="#7a4f00">£</text></symbol>
+  <symbol id="i-calc" viewBox="0 0 32 32"><rect x="6.5" y="3.5" width="19" height="25" rx="2" fill="url(#g-grey)" stroke="#4d5767"/><rect x="9" y="6" width="14" height="5" fill="#d9f0c8" stroke="#5a7a44"/><g fill="#fff" stroke="#5a6070"><rect x="9" y="14" width="3.5" height="3"/><rect x="14.3" y="14" width="3.5" height="3"/><rect x="9" y="19" width="3.5" height="3"/><rect x="14.3" y="19" width="3.5" height="3"/><rect x="9" y="24" width="3.5" height="2.5"/><rect x="14.3" y="24" width="3.5" height="2.5"/></g><rect x="19.5" y="14" width="3.5" height="12.5" fill="url(#g-orange)" stroke="#a14f07"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 32 32"><path d="M6.5 2.5h13l6 6v21h-19z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M19.5 2.5v6h6" fill="#dfe6ef" stroke="#5a6f8f"/><path d="M10 13h12M10 17h12M10 21h12M10 25h8" stroke="#4f81bd"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1" fill="url(#g-blue)" stroke="#1c4687"/><rect x="4" y="2" width="8" height="5" fill="#fff"/><rect x="4" y="10" width="8" height="4.5" fill="#c9d6e8"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M5 3L1.5 6.5 5 10V8c3.5-.3 6 .7 7.5 4 0-4.5-2.8-7-7.5-7z" fill="url(#g-blue)" stroke="#1c4687" stroke-linejoin="round"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 16 16"><path d="M11 3l3.5 3.5L11 10V8c-3.5-.3-6 .7-7.5 4 0-4.5 2.8-7 7.5-7z" fill="url(#g-blue)" stroke="#1c4687" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 32 32"><rect x="4.5" y="4.5" width="23" height="23" rx="2" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M8.5 16.5l5 5 10-12" fill="none" stroke="url(#g-green)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 16.5l5 5 10-12" fill="none" stroke="#2c5e14" stroke-width=".8"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 32 32"><path d="M4.5 21.5l12-12 9 9-7 7h-8z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M16.5 9.5l5-5 9 9-5 5z" fill="url(#g-red)" stroke="#8c1f15"/><path d="M5 28.5h22" stroke="#5a6f8f"/></symbol>
+  <symbol id="i-person" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6" fill="url(#g-orange)" stroke="#a14f07"/><path d="M5.5 28.5c0-7 4.5-11 10.5-11s10.5 4 10.5 11z" fill="url(#g-blue)" stroke="#1c4687"/></symbol>
+  <symbol id="i-person2" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6" fill="url(#g-orange)" stroke="#a14f07"/><path d="M5.5 28.5c0-7 4.5-11 10.5-11s10.5 4 10.5 11z" fill="url(#g-green)" stroke="#2c5e14"/></symbol>
+  <symbol id="i-award" viewBox="0 0 32 32"><path d="M10 18l-3 11 5-2.5 3 4 2-10zM22 18l3 11-5-2.5-3 4-2-10z" fill="url(#g-blue)" stroke="#1c4687"/><circle cx="16" cy="13" r="9" fill="url(#g-gold)" stroke="#8a5d05"/><circle cx="16" cy="13" r="5.5" fill="none" stroke="#fff6c9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 32 32"><rect x="6.5" y="3.5" width="19" height="25" rx="1" fill="url(#g-blue)" stroke="#1c4687"/><rect x="9" y="3.5" width="2" height="25" fill="#1c4687" opacity=".4"/><rect x="13" y="8" width="10" height="5" fill="#fff" stroke="#9ab"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 32 32"><path d="M16 3L30 28H2z" fill="url(#g-gold)" stroke="#8a5d05" stroke-linejoin="round"/><path d="M16 11v9" stroke="#3b2a00" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="24" r="1.8" fill="#3b2a00"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path d="M2.5 1.5h6l2 2v7h-8z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M5.5 5.5h6l2 2v7h-8z" fill="url(#g-paper)" stroke="#5a6f8f"/></symbol>
+  <symbol id="i-highlight" viewBox="0 0 16 16"><rect x="1" y="12" width="14" height="3.5" fill="#ffff00"/><path d="M4 11l6-8 3 2-6 8H4z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M4 11l3 0" stroke="#5a6f8f"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 16 16"><path d="M1.5 2.5h13v8.5h-7l-3.5 3v-3H1.5z" fill="url(#g-paper)" stroke="#5a6f8f"/><path d="M4 6h8M4 8.5h5" stroke="#4f81bd"/></symbol>
+  <symbol id="i-up" viewBox="0 0 7 5"><path d="M0 5L3.5 1 7 5z" fill="#3c4f6b"/></symbol>
+  <symbol id="i-down" viewBox="0 0 7 5"><path d="M0 0l3.5 4L7 0z" fill="#3c4f6b"/></symbol>
+  <symbol id="i-more" viewBox="0 0 7 5"><path d="M0 0h7" stroke="#3c4f6b"/><path d="M0 1.5l3.5 3.5L7 1.5z" fill="#3c4f6b"/></symbol>
+  <symbol id="i-v-print" viewBox="0 0 14 14"><rect x="2.5" y="1.5" width="9" height="11" fill="#fff" stroke="#2c4b7c"/><path d="M4.5 4h5M4.5 6h5M4.5 8h5" stroke="#6a87b4"/></symbol>
+  <symbol id="i-v-read" viewBox="0 0 14 14"><rect x=".5" y="2.5" width="6" height="9" fill="#fff" stroke="#2c4b7c"/><rect x="7.5" y="2.5" width="6" height="9" fill="#fff" stroke="#2c4b7c"/></symbol>
+  <symbol id="i-v-web" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="#d9e8fb" stroke="#2c4b7c"/><path d="M1.5 7h11M7 1.5c-3 3.5-3 7.5 0 11M7 1.5c3 3.5 3 7.5 0 11" fill="none" stroke="#2c4b7c" stroke-width=".8"/></symbol>
+</svg>
+
+<div class="shell">
+<div class="fluent-app" id="app">
+
+  <div class="fluent-chrome">
+  <!-- Title bar: Application Button, Quick Access Toolbar, "Document – Application" title, caption buttons.
+       Title-bar text is decoration (a span); the page's only <h1> is the document Title further down. -->
+  <header class="fluent-titlebar">
+    <button class="fluent-appbtn" id="appBtn" aria-haspopup="true" aria-expanded="false" aria-controls="appMenu" aria-label="Thorne &amp; Wick menu"
+            data-tip-title="Thorne &amp; Wick menu" data-tip-desc="Save our contact card, print the price list, send us a link or read recent practice notices.">
+      <svg class="fluent-appbtn__logo" aria-hidden="true"><use href="#i-logo"/></svg>
+    </button>
+    <div class="fluent-qat" id="qat" role="toolbar" aria-label="Quick Access Toolbar">
+      <button class="fluent-qat__btn" data-qat="print" aria-label="Print price list" data-tip-title="Print Price List" data-tip-key="Ctrl+P" data-tip-desc="Print a copy of our fees for your records."><svg aria-hidden="true"><use href="#i-print"/></svg></button>
+      <button class="fluent-qat__btn" data-qat="undo" id="qatUndo" aria-label="Undo" data-tip-title="Undo" data-tip-key="Ctrl+Z" data-tip-desc="Undo the last change to the package or estimate." disabled><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button class="fluent-qat__btn" data-qat="redo" id="qatRedo" aria-label="Redo" data-tip-title="Redo" data-tip-key="Ctrl+Y" data-tip-desc="Redo the change you just undid." disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+    </div>
+    <button class="fluent-qat__more" id="qatMore" aria-haspopup="true" aria-expanded="false" aria-label="Customize Quick Access Toolbar" data-tip-title="Customize Quick Access Toolbar"></button>
+    <span class="fluent-ctxlabel" id="ctxLabel" hidden>Enquiry Tools</span>
+    <span class="fluent-title"><span class="fluent-title__doc" id="docName">Home</span><span class="fluent-title__dash"> – </span><span class="fluent-title__app">Thorne &amp; Wick Bookkeeping</span></span>
+    <div class="fluent-captions">
+      <button class="fluent-caption" id="capMin" aria-label="Minimize the Ribbon" data-tip-title="Minimize the Ribbon" data-tip-key="Ctrl+F1" data-tip-desc="Show only the tab names. Click a tab to open its commands over the page."><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 8h8" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button class="fluent-caption" id="capMax" aria-label="Maximize" data-tip-title="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1.5" width="8" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1 2h8" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button class="fluent-caption fluent-caption--close" id="capClose" aria-label="Close" data-tip-title="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Application Menu: two vertical panes, commands left, recent items right -->
+  <div class="fluent-appmenu" id="appMenu" role="menu" aria-label="Thorne &amp; Wick menu" hidden>
+    <div class="fluent-appmenu__panes">
+      <div class="fluent-appmenu__left">
+        <button class="fluent-appmenu__item" role="menuitem" data-act="new"><svg aria-hidden="true"><use href="#i-doc"/></svg><span><u>N</u>ew Enquiry</span></button>
+        <button class="fluent-appmenu__item" role="menuitem" data-act="vcard"><svg aria-hidden="true"><use href="#i-person"/></svg><span><u>S</u>ave Contact Card</span></button>
+        <button class="fluent-appmenu__item" role="menuitem" data-act="print"><svg aria-hidden="true"><use href="#i-print"/></svg><span><u>P</u>rint Price List</span></button>
+        <div class="fluent-appmenu__sep" role="separator"></div>
+        <button class="fluent-appmenu__item fluent-appmenu__item--sub" role="menuitem" id="sendItem" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Sen<u>d</u></span></button>
+        <button class="fluent-appmenu__item" role="menuitem" data-act="hours"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Opening <u>H</u>ours</span></button>
+        <div class="fluent-appmenu__sep" role="separator"></div>
+        <button class="fluent-appmenu__item" role="menuitem" data-act="close"><svg aria-hidden="true"><use href="#i-book"/></svg><span><u>C</u>lose Menu</span></button>
+      </div>
+      <div class="fluent-appmenu__right" id="appRight">
+        <div id="recentPane">
+          <p class="fluent-appmenu__heading">Recent Practice Notices</p>
+          <a class="fluent-appmenu__recent" href="#notices" data-close><u>1</u><span>Making Tax Digital for Income Tax: who joins in April</span></a>
+          <a class="fluent-appmenu__recent" href="#notices" data-close><u>2</u><span>Self Assessment: 31 January payment reminder</span></a>
+          <a class="fluent-appmenu__recent" href="#notices" data-close><u>3</u><span>Christmas and New Year opening hours</span></a>
+        </div>
+        <div id="sendPane" hidden>
+          <p class="fluent-appmenu__heading">Send a copy of our details to someone</p>
+          <a class="fluent-appmenu__rich" href="mailto:?subject=Thorne%20%26%20Wick%20Bookkeeping&amp;body=Bookkeepers%20in%20Leeds%3A%200113%20496%200721" data-close><svg width="32" height="32" aria-hidden="true"><use href="#i-mail"/></svg><span><strong><u>E</u>-mail a Friend</strong><small>Open a new message with our phone number in it.</small></span></a>
+          <button class="fluent-appmenu__rich" style="background:none;width:100%;text-align:left" data-act="copylink"><svg width="32" height="32" aria-hidden="true"><use href="#i-copy"/></svg><span><strong>Copy <u>L</u>ink</strong><small>Copy this page’s address to the clipboard.</small></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="fluent-appmenu__foot">
+      <button class="fluent-btn" data-act="callback"><svg aria-hidden="true"><use href="#i-phone"/></svg>Request a Call Back</button>
+      <button class="fluent-btn" data-act="close"><span>E<u>x</u>it Menu</span></button>
+    </div>
+  </div>
+
+  <!-- Customize Quick Access Toolbar menu -->
+  <div class="fluent-menu" id="qatMenu" role="menu" aria-label="Customize Quick Access Toolbar" hidden style="top:26px;left:96px">
+    <div class="fluent-menu__heading">Customize Quick Access Toolbar</div>
+    <button class="fluent-menu__item" role="menuitemcheckbox" aria-checked="true" data-qatshow="print">Print Price List</button>
+    <button class="fluent-menu__item" role="menuitemcheckbox" aria-checked="true" data-qatshow="undo">Undo</button>
+    <button class="fluent-menu__item" role="menuitemcheckbox" aria-checked="true" data-qatshow="redo">Redo</button>
+    <div class="fluent-menu__sep" role="separator"></div>
+    <button class="fluent-menu__item" role="menuitemcheckbox" aria-checked="false" id="qatBelow"><u>S</u>how Below the Ribbon</button>
+    <button class="fluent-menu__item" role="menuitemcheckbox" aria-checked="false" id="qatMinimize">Mi<u>n</u>imize the Ribbon</button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="fluent-tabstrip">
+    <div class="fluent-tabs" role="tablist" aria-label="Ribbon" id="tabs">
+      <button class="fluent-tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-key="H">Home</button>
+      <button class="fluent-tab" role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false" tabindex="-1" data-key="S">Services</button>
+      <button class="fluent-tab" role="tab" id="tab-fees" aria-controls="panel-fees" aria-selected="false" tabindex="-1" data-key="F">Fees</button>
+      <button class="fluent-tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" data-key="A">About</button>
+      <button class="fluent-tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-key="C">Contact</button>
+      <button class="fluent-tab fluent-tab--contextual" role="tab" id="tab-enquiry" aria-controls="panel-enquiry" aria-selected="false" tabindex="-1" data-key="JE" hidden>Enquiry</button>
+    </div>
+    <button class="fluent-help" id="helpBtn" aria-label="Help" data-tip-title="Help" data-tip-key="F1" data-tip-desc="Hold the pointer over any command for a description. Press Alt to show KeyTips for every tab.">?</button>
+  </div>
+
+  <div class="qat-below" id="qatBelowBar" role="toolbar" aria-label="Quick Access Toolbar (below the Ribbon)"></div>
+
+  <!-- Ribbon -->
+  <div class="fluent-ribbon" id="ribbon">
+
+    <!-- HOME -->
+    <div class="fluent-ribbon__panel" role="tabpanel" id="panel-home" aria-labelledby="tab-home">
+      <div class="fluent-group fluent-group--collapsible" role="group" aria-label="Get in Touch">
+        <button class="fluent-group__collapsed" aria-expanded="false"><span class="fluent-group__collapsed-icon"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>Get in Touch<span class="fluent-arrow"></span></button>
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-go="enquiry" data-tip-title="Book a Call" data-tip-desc="Fill in a short enquiry and we will ring you within one working day." data-kt="B"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Book a Call</button>
+          <div class="fluent-stack">
+            <a class="fluent-btn-small" href="tel:+441134960721" data-tip-title="Call the Practice" data-tip-desc="0113 496 0721 — weekdays 08:30 to 17:30." data-kt="T"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+            <a class="fluent-btn-small" href="mailto:hello@thorneandwick.co.uk" data-tip-title="E-mail" data-tip-desc="hello@thorneandwick.co.uk — we reply the same day." data-kt="E"><svg aria-hidden="true"><use href="#i-mail"/></svg>E-mail</a>
+            <button class="fluent-btn-small" data-go="contact" data-tip-title="Directions" data-tip-desc="Our address on Call Lane, two minutes from Leeds station." data-kt="D"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</button>
+          </div>
+        </div>
+        <div class="fluent-group__label">Get in Touch</div>
+        <button class="fluent-launcher" data-act="callback" aria-label="Request a call back" data-tip-title="Request a Call Back" data-tip-desc="Open the call-back form with all the options."></button>
+      </div>
+
+      <div class="fluent-group fluent-group--collapsible" role="group" aria-label="Packages">
+        <button class="fluent-group__collapsed" aria-expanded="false"><span class="fluent-group__collapsed-icon"><svg aria-hidden="true"><use href="#i-coins"/></svg></span>Packages<span class="fluent-arrow"></span></button>
+        <div class="fluent-group__body">
+          <div class="fluent-gallery" id="gallery">
+            <div class="fluent-gallery__items" id="galleryItems">
+              <button class="fluent-gallery__item" data-pkg="sole" aria-pressed="false" data-tip-title="Sole Trader" data-tip-desc="Quarterly books, MTD submissions and your Self Assessment. From £65 a month."><span class="fluent-gallery__swatch" style="background:linear-gradient(#dbe5f1 0 40%,#4f81bd 40% 52%,#dbe5f1 52%)"></span>Sole Trader</button>
+              <button class="fluent-gallery__item" data-pkg="landlord" aria-pressed="false" data-tip-title="Landlord" data-tip-desc="Rental income and expenses for up to three properties. From £45 a month."><span class="fluent-gallery__swatch" style="background:linear-gradient(#ebf1dd 0 40%,#9bbb59 40% 52%,#ebf1dd 52%)"></span>Landlord</button>
+              <button class="fluent-gallery__item" data-pkg="ltd" aria-pressed="false" data-tip-title="Small Limited Company" data-tip-desc="Monthly books, VAT returns and a year-end pack for your accountant. From £145 a month."><span class="fluent-gallery__swatch" style="background:linear-gradient(#f2dcdb 0 40%,#c0504d 40% 52%,#f2dcdb 52%)"></span>Small Ltd</button>
+              <button class="fluent-gallery__item" data-pkg="payroll" aria-pressed="false" data-tip-title="Payroll Only" data-tip-desc="Monthly payroll, RTI and pension uploads. £6 per employee, minimum £30." hidden><span class="fluent-gallery__swatch" style="background:linear-gradient(#e5dfec 0 40%,#8064a2 40% 52%,#e5dfec 52%)"></span>Payroll Only</button>
+            </div>
+            <div class="fluent-gallery__nav">
+              <button id="galUp" aria-label="Previous row" disabled><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+              <button id="galDown" aria-label="Next row"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+              <button id="galMore" aria-label="More packages" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="fluent-group__label">Packages</div>
+      </div>
+
+      <div class="fluent-group" role="group" aria-label="Go To">
+        <div class="fluent-group__body">
+          <div class="fluent-stack">
+            <button class="fluent-btn-small" data-go="services" data-tip-title="Services" data-tip-desc="Jump to what we do."><svg aria-hidden="true"><use href="#i-ledger"/></svg>Services</button>
+            <button class="fluent-btn-small" data-go="fees" data-tip-title="Fees" data-tip-desc="Jump to the price list."><svg aria-hidden="true"><use href="#i-coins"/></svg>Fees</button>
+            <button class="fluent-btn-small" data-go="about" data-tip-title="About" data-tip-desc="Jump to who we are."><svg aria-hidden="true"><use href="#i-person"/></svg>About</button>
+          </div>
+        </div>
+        <div class="fluent-group__label">Go To</div>
+      </div>
+
+      <div class="fluent-group" role="group" aria-label="Opening Hours">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-go="hours" data-tip-title="Opening Hours" data-tip-desc="See today’s hours highlighted in the sidebar."><svg aria-hidden="true"><use href="#i-clock"/></svg><span id="openState">Hours</span></button>
+        </div>
+        <div class="fluent-group__label">Opening Hours</div>
+        <button class="fluent-launcher" data-act="hours" aria-label="Full opening hours" data-tip-title="Opening Hours" data-tip-desc="Show the full week, including bank holidays."></button>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="fluent-ribbon__panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services" hidden>
+      <div class="fluent-group" role="group" aria-label="Bookkeeping">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-go="svc-books" data-tip-title="Monthly Bookkeeping" data-tip-desc="We record every sale, purchase and bank line in Xero, QuickBooks or FreeAgent."><svg aria-hidden="true"><use href="#i-ledger"/></svg>Monthly Books</button>
+          <div class="fluent-stack">
+            <button class="fluent-btn-small" data-go="svc-books"><svg aria-hidden="true"><use href="#i-check"/></svg>Bank Reconciliation</button>
+            <button class="fluent-btn-small" data-go="svc-books"><svg aria-hidden="true"><use href="#i-doc"/></svg>Receipts &amp; Invoices</button>
+            <button class="fluent-btn-small" data-go="svc-books"><svg aria-hidden="true"><use href="#i-book"/></svg>Year-End Pack</button>
+          </div>
+        </div>
+        <div class="fluent-group__label">Bookkeeping</div>
+      </div>
+      <div class="fluent-group" role="group" aria-label="Tax">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-go="svc-vat" data-tip-title="VAT Returns" data-tip-desc="Quarterly VAT returns filed through Making Tax Digital software."><svg aria-hidden="true"><use href="#i-vat"/></svg>VAT Returns</button>
+          <button class="fluent-btn-large" data-go="svc-vat" data-tip-title="Self Assessment" data-tip-desc="Your personal tax return, prepared from your books and filed before 31 January."><svg aria-hidden="true"><use href="#i-doc"/></svg>Self Assessment</button>
+        </div>
+        <div class="fluent-group__label">Tax</div>
+      </div>
+      <div class="fluent-group" role="group" aria-label="Payroll">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-go="svc-payroll" data-tip-title="Payroll &amp; RTI" data-tip-desc="Payslips, RTI submissions to HMRC and P60s at year end."><svg aria-hidden="true"><use href="#i-payroll"/></svg>Payroll &amp; RTI</button>
+          <div class="fluent-stack fluent-stack--two">
+            <button class="fluent-btn-small" data-go="svc-payroll"><svg aria-hidden="true"><use href="#i-coins"/></svg>Pensions</button>
+            <button class="fluent-btn-small" data-go="svc-payroll"><svg aria-hidden="true"><use href="#i-doc"/></svg>P60s and P11Ds</button>
+          </div>
+        </div>
+        <div class="fluent-group__label">Payroll</div>
+      </div>
+    </div>
+
+    <!-- FEES -->
+    <div class="fluent-ribbon__panel" role="tabpanel" id="panel-fees" aria-labelledby="tab-fees" hidden>
+      <div class="fluent-group" role="group" aria-label="Price List">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-act="print" data-tip-title="Print Price List" data-tip-key="Ctrl+P" data-tip-desc="Print the fees section."><svg aria-hidden="true"><use href="#i-print"/></svg>Print</button>
+          <div class="fluent-stack fluent-stack--two">
+            <span class="fluent-row" style="font-size:12px">Show prices:</span>
+            <div class="fluent-btngroup" role="group" aria-label="Billing period">
+              <button aria-pressed="true" data-period="month" style="padding:0 6px">Monthly</button>
+              <button aria-pressed="false" data-period="year" style="padding:0 6px">Yearly</button>
+            </div>
+          </div>
+        </div>
+        <div class="fluent-group__label">Price List</div>
+      </div>
+      <div class="fluent-group" role="group" aria-label="Estimate">
+        <div class="fluent-group__body">
+          <div class="fluent-stack">
+            <label class="fluent-row" for="txCombo"><span>Transactions:</span>
+              <select class="fluent-combo" id="txCombo" style="width:112px">
+                <option value="0">Up to 50 / mo</option>
+                <option value="40">51–150 / mo</option>
+                <option value="95">151–400 / mo</option>
+              </select></label>
+            <label class="fluent-row"><input type="checkbox" class="fluent-check" id="optVat"> VAT registered (+£25)</label>
+            <label class="fluent-row"><input type="checkbox" class="fluent-check" id="optPayroll"> Payroll, up to 5 staff (+£30)</label>
+          </div>
+          <button class="fluent-btn-large" data-go="estimate" data-tip-title="Show Estimate" data-tip-desc="Scroll to your running monthly estimate."><svg aria-hidden="true"><use href="#i-calc"/></svg>Estimate</button>
+        </div>
+        <div class="fluent-group__label">Estimate</div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="fluent-ribbon__panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+      <div class="fluent-group" role="group" aria-label="The Practice">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-go="about"><svg aria-hidden="true"><use href="#i-book"/></svg>Our Story</button>
+          <button class="fluent-btn-large" data-go="creds" data-tip-title="Credentials" data-tip-desc="Both partners are AAT licensed and ICB members, supervised for anti-money laundering."><svg aria-hidden="true"><use href="#i-award"/></svg>Credentials</button>
+          <button class="fluent-btn-large" data-go="notices"><svg aria-hidden="true"><use href="#i-warn"/></svg>Notices</button>
+        </div>
+        <div class="fluent-group__label">The Practice</div>
+      </div>
+      <div class="fluent-group" role="group" aria-label="People">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-go="about" data-tip-title="Ruth Thorne" data-tip-desc="Partner. Twelve years in practice; looks after VAT and Self Assessment clients."><svg aria-hidden="true"><use href="#i-person"/></svg>Ruth Thorne</button>
+          <button class="fluent-btn-large" data-go="about" data-tip-title="Dev Wick" data-tip-desc="Partner. Former payroll bureau manager; runs payroll and pensions."><svg aria-hidden="true"><use href="#i-person2"/></svg>Dev Wick</button>
+        </div>
+        <div class="fluent-group__label">People</div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="fluent-ribbon__panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+      <div class="fluent-group" role="group" aria-label="Contact">
+        <div class="fluent-group__body">
+          <a class="fluent-btn-large" href="tel:+441134960721"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+          <a class="fluent-btn-large" href="mailto:hello@thorneandwick.co.uk"><svg aria-hidden="true"><use href="#i-mail"/></svg>E-mail</a>
+          <button class="fluent-btn-large" data-go="contact"><svg aria-hidden="true"><use href="#i-pin"/></svg>Address</button>
+        </div>
+        <div class="fluent-group__label">Contact</div>
+      </div>
+      <div class="fluent-group" role="group" aria-label="Booking">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-go="enquiry"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Book a Call</button>
+        </div>
+        <div class="fluent-group__label">Booking</div>
+        <button class="fluent-launcher" data-act="callback" aria-label="Request a call back" data-tip-title="Request a Call Back" data-tip-desc="Open the call-back form."></button>
+      </div>
+    </div>
+
+    <!-- CONTEXTUAL: Enquiry Tools > Enquiry -->
+    <div class="fluent-ribbon__panel" role="tabpanel" id="panel-enquiry" aria-labelledby="tab-enquiry" hidden>
+      <div class="fluent-group" role="group" aria-label="Form">
+        <div class="fluent-group__body">
+          <button class="fluent-btn-large" data-act="check" data-tip-title="Check Form" data-tip-desc="Find any missing or mistyped answers before you send."><svg aria-hidden="true"><use href="#i-check"/></svg>Check Form</button>
+          <button class="fluent-btn-large" data-act="clear" data-tip-title="Clear Form" data-tip-desc="Remove everything you have typed."><svg aria-hidden="true"><use href="#i-clear"/></svg>Clear Form</button>
+        </div>
+        <div class="fluent-group__label">Form</div>
+      </div>
+      <div class="fluent-group" role="group" aria-label="Meeting">
+        <div class="fluent-group__body">
+          <div class="fluent-stack fluent-stack--two">
+            <button class="fluent-btn-small" aria-pressed="true" data-meet="phone"><svg aria-hidden="true"><use href="#i-phone"/></svg>Phone Call</button>
+            <button class="fluent-btn-small" aria-pressed="false" data-meet="office"><svg aria-hidden="true"><use href="#i-pin"/></svg>Office Visit</button>
+          </div>
+        </div>
+        <div class="fluent-group__label">Meeting</div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /.fluent-chrome -->
+
+  <!-- Document workspace -->
+  <main class="fluent-workspace" id="workspace">
+    <article class="fluent-page fluent-doc" id="page">
+
+      <!-- (c) Hero: Title + Subtitle; sidebar text box with opening hours (stacks first on mobile) -->
+      <section class="fluent-hero" aria-labelledby="pageTitle">
+        <div>
+          <h1 class="fluent-doc-title" id="pageTitle">Thorne &amp; Wick Bookkeeping</h1>
+          <p class="fluent-doc-subtitle">A two-person bookkeeping practice in Leeds</p>
+          <p>We keep the books for sole traders, landlords and small limited companies across West Yorkshire. You send the receipts; we reconcile the bank, file the VAT return and hand your accountant a tidy year-end pack.</p>
+          <p class="tight">Fixed monthly fees, no hourly billing, and you always speak to one of the two partners.</p>
+        </div>
+        <aside class="fluent-hero__aside" id="hours" aria-labelledby="hoursTitle">
+          <h2 id="hoursTitle">Opening hours</h2>
+          <!-- (a) key–value rows -->
+          <dl class="fluent-kv" id="hoursList">
+            <div data-day="1"><dt>Monday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>08:30–17:30</dd></div>
+            <div data-day="2"><dt>Tuesday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>08:30–17:30</dd></div>
+            <div data-day="3"><dt>Wednesday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>08:30–17:30</dd></div>
+            <div data-day="4"><dt>Thursday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>08:30–19:00</dd></div>
+            <div data-day="5"><dt>Friday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>08:30–15:00</dd></div>
+            <div data-day="6"><dt>Saturday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>By appointment</dd></div>
+            <div data-day="0"><dt>Sunday</dt><span class="fluent-kv__leader" aria-hidden="true"></span><dd>Closed</dd></div>
+          </dl>
+          <p class="tight"><a href="tel:+441134960721">0113 496 0721</a></p>
+        </aside>
+      </section>
+
+      <h2 id="services">Services</h2>
+      <div class="two-col">
+        <div id="svc-books">
+          <h3>Monthly bookkeeping</h3>
+          <p>Every bank line matched, every invoice chased. We work in Xero, QuickBooks or FreeAgent and send a one-page summary on the 10th of each month.</p>
+        </div>
+        <div id="svc-vat">
+          <h3>VAT and Self Assessment</h3>
+          <p>Quarterly VAT returns through Making Tax Digital software, and your personal tax return prepared straight from the books.</p>
+        </div>
+        <div id="svc-payroll">
+          <h3>Payroll and pensions</h3>
+          <p>Payslips, RTI submissions and pension uploads for teams of one to twenty-five, with P60s ready before the end of May.</p>
+        </div>
+        <div>
+          <h3>Year-end pack</h3>
+          <p>Trial balance, fixed asset register and notes, handed to your accountant so their bill comes down too.</p>
+        </div>
+      </div>
+
+      <h2 id="fees">Fees</h2>
+      <p>Prices exclude VAT. Hover over a package in the <strong>Packages</strong> gallery on the Home tab to preview it here.</p>
+      <!-- (b) price list -->
+      <ul class="fluent-pricelist" id="pricelist">
+        <li class="fluent-pricelist__row" data-pkg="sole">
+          <div class="fluent-pricelist__head"><h3 class="fluent-pricelist__name">Sole Trader</h3><span class="fluent-pricelist__leader" aria-hidden="true"></span><span class="fluent-pricelist__price" data-month="65">£65 a month</span></div>
+          <p class="fluent-pricelist__desc">Quarterly bookkeeping, MTD updates and your Self Assessment return.</p>
+        </li>
+        <li class="fluent-pricelist__row" data-pkg="landlord">
+          <div class="fluent-pricelist__head"><h3 class="fluent-pricelist__name">Landlord</h3><span class="fluent-pricelist__leader" aria-hidden="true"></span><span class="fluent-pricelist__price" data-month="45">£45 a month</span></div>
+          <p class="fluent-pricelist__desc">Rent, repairs and mortgage interest for up to three properties.</p>
+        </li>
+        <li class="fluent-pricelist__row" data-pkg="ltd">
+          <div class="fluent-pricelist__head"><h3 class="fluent-pricelist__name">Small Limited Company</h3><span class="fluent-pricelist__leader" aria-hidden="true"></span><span class="fluent-pricelist__price" data-month="145">£145 a month</span></div>
+          <p class="fluent-pricelist__desc">Monthly books, quarterly VAT and a year-end pack for your accountant.</p>
+        </li>
+        <li class="fluent-pricelist__row" data-pkg="payroll">
+          <div class="fluent-pricelist__head"><h3 class="fluent-pricelist__name">Payroll Only</h3><span class="fluent-pricelist__leader" aria-hidden="true"></span><span class="fluent-pricelist__price" data-month="30">£30 a month</span></div>
+          <p class="fluent-pricelist__desc">£6 per employee per month, minimum £30. Includes pension uploads.</p>
+        </li>
+      </ul>
+
+      <div class="estimate" id="estimate" aria-live="polite">Your estimate: <strong id="estTotal">choose a package</strong> <span id="estNote"></span></div>
+
+      <h3>What each package includes</h3>
+      <div class="fluent-table-wrap">
+        <table class="fluent-table">
+          <thead><tr><th scope="col">Included</th><th scope="col">Sole Trader</th><th scope="col">Landlord</th><th scope="col">Small Ltd</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bank reconciliation</th><td>Quarterly</td><td>Quarterly</td><td>Monthly</td></tr>
+            <tr><th scope="row">MTD submissions</th><td>Yes</td><td>Yes</td><td>VAT only</td></tr>
+            <tr><th scope="row">Self Assessment</th><td>Yes</td><td>Yes</td><td>Directors, £95 each</td></tr>
+            <tr><th scope="row">Year-end pack</th><td>—</td><td>—</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="about">About the practice</h2>
+      <p><strong>Ruth Thorne</strong> spent twelve years at a Wakefield accountancy firm before setting up on her own in 2019. <strong>Dev Wick</strong> ran a payroll bureau in Bradford and joined as partner in 2021. Between them they look after about ninety clients from a first-floor office on Call Lane.</p>
+      <p id="creds">Both partners are AAT licensed accountants and members of the Institute of Certified Bookkeepers, and the practice is supervised by HMRC for anti-money laundering.</p>
+      <h3 id="notices">Practice notices</h3>
+      <ul class="notices">
+        <li>Making Tax Digital for Income Tax starts in April for sole traders and landlords over £50,000 turnover. We will move you across at no charge.</li>
+        <li>Self Assessment returns and payments are due by 31 January. Send us your papers by 30 November.</li>
+        <li>Christmas: closed from 24 December, open again on 2 January.</li>
+      </ul>
+
+      <h2 id="contact">Contact and booking</h2>
+      <div class="two-col">
+        <div>
+          <!-- (d) address -->
+          <address class="fluent-address">
+            <strong>Thorne &amp; Wick Bookkeeping</strong><br>
+            First Floor, 14 Call Lane<br>
+            Leeds LS1 6DT<br>
+            Phone: <a href="tel:+441134960721">0113 496 0721</a><br>
+            E-mail: <a href="mailto:hello@thorneandwick.co.uk">hello@thorneandwick.co.uk</a>
+          </address>
+          <p>Two minutes’ walk from Leeds station. Visitor parking at the Criterion Place car park.</p>
+        </div>
+
+        <!-- (e) required fields + validation; (f) option groups -->
+        <form class="fluent-form" id="enquiry" novalidate aria-labelledby="enqTitle">
+          <h3 id="enqTitle" style="margin-top:0">Book a free 20-minute call</h3>
+          <p class="fluent-legend">Fields marked <span class="fluent-req" aria-hidden="true">*</span> are required.</p>
+          <div class="fluent-field-row">
+            <label class="fluent-label" for="fName">Name <span class="fluent-req" aria-hidden="true">*</span></label>
+            <div><input class="fluent-field" id="fName" name="name" autocomplete="name" required data-msg="Type your name." aria-describedby="fName-err"><p class="fluent-error" id="fName-err"></p></div>
+          </div>
+          <div class="fluent-field-row">
+            <label class="fluent-label" for="fEmail">E-mail <span class="fluent-req" aria-hidden="true">*</span></label>
+            <div><input class="fluent-field" id="fEmail" name="email" type="email" autocomplete="email" required data-msg="Type your e-mail address." aria-describedby="fEmail-err"><p class="fluent-error" id="fEmail-err"></p></div>
+          </div>
+          <div class="fluent-field-row">
+            <label class="fluent-label" for="fDate">Preferred day</label>
+            <div><input class="fluent-field" id="fDate" name="date" type="date"></div>
+          </div>
+          <div class="fluent-field-row">
+            <label class="fluent-label" for="fBiz">Business type</label>
+            <div><select class="fluent-select" id="fBiz" name="biz" style="width:100%">
+              <option>Sole trader</option><option>Landlord</option><option>Limited company</option><option>Partnership</option>
+            </select></div>
+          </div>
+          <fieldset class="fluent-options" style="margin-top:4px">
+            <legend class="fluent-section" style="width:100%">How should we meet?</legend>
+            <label class="fluent-option"><input type="radio" class="fluent-radio" name="meet" value="phone" checked> Phone call</label>
+            <label class="fluent-option"><input type="radio" class="fluent-radio" name="meet" value="office"> Visit the office</label>
+          </fieldset>
+          <fieldset class="fluent-options">
+            <legend class="fluent-section" style="width:100%">I need help with</legend>
+            <div class="fluent-options--inline fluent-options" style="margin:0">
+              <label class="fluent-option"><input type="checkbox" class="fluent-check" name="need" value="books"> Bookkeeping</label>
+              <label class="fluent-option"><input type="checkbox" class="fluent-check" name="need" value="vat"> VAT</label>
+              <label class="fluent-option"><input type="checkbox" class="fluent-check" name="need" value="payroll"> Payroll</label>
+            </div>
+          </fieldset>
+          <div class="fluent-field-row">
+            <label class="fluent-label" for="fMsg">Anything else?</label>
+            <div><textarea class="fluent-field" id="fMsg" name="msg"></textarea></div>
+          </div>
+          <div class="fluent-buttons">
+            <button type="reset" class="fluent-btn">Clear</button>
+            <button type="submit" class="fluent-btn fluent-btn--default">Send Enquiry</button>
+          </div>
+          <p id="formStatus" role="status" style="margin:8px 0 0;font-family:var(--fluent-font-ui);font-size:12px"></p>
+        </form>
+      </div>
+
+      <footer class="fluent-docfooter">
+        <span>Thorne &amp; Wick Bookkeeping · 14 Call Lane, Leeds LS1 6DT</span>
+        <span>AAT licensed · ICB member · Page 1</span>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Status bar: status on the left, view controls + zoom slider on the right -->
+  <footer class="fluent-statusbar">
+    <div class="fluent-statusbar__left">
+      <span class="fluent-statusbar__item">Page: 1 of 1</span>
+      <span class="fluent-statusbar__item" id="wordCount">Words: 0</span>
+      <span class="fluent-statusbar__item fluent-statusbar__item--wide" id="statusMsg">English (U.K.)</span>
+    </div>
+    <div class="fluent-statusbar__right">
+      <button class="fluent-viewbtn" aria-pressed="true" data-view="print" aria-label="Print Layout"><svg aria-hidden="true"><use href="#i-v-print"/></svg></button>
+      <button class="fluent-viewbtn" aria-pressed="false" data-view="web" aria-label="Web Layout"><svg aria-hidden="true"><use href="#i-v-web"/></svg></button>
+      <div class="fluent-zoom">
+        <output class="fluent-zoom__value" id="zoomVal" for="zoom">100%</output>
+        <button class="fluent-zoom__step" id="zoomOut" aria-label="Zoom out">−</button>
+        <input class="fluent-zoom__slider" id="zoom" type="range" min="60" max="160" step="10" value="100" aria-label="Zoom">
+        <button class="fluent-zoom__step" id="zoomIn" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Floating layers -->
+<div class="fluent-screentip" id="tip" role="tooltip" hidden></div>
+<div class="fluent-minibar" id="minibar" role="toolbar" aria-label="Mini Toolbar" hidden>
+  <button class="fluent-btn-small" data-mini="copy" aria-label="Copy"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+  <button class="fluent-btn-small" data-mini="mark"><svg aria-hidden="true"><use href="#i-highlight"/></svg>Highlight</button>
+  <button class="fluent-btn-small" data-mini="ask"><svg aria-hidden="true"><use href="#i-quote"/></svg>Ask About This</button>
+</div>
+<div class="fluent-menu" id="galleryMenu" role="menu" aria-label="All packages" hidden style="width:244px">
+  <div class="fluent-menu__heading">All Packages</div>
+  <div class="fluent-gallery__grid">
+    <button class="fluent-gallery__item" role="menuitem" data-pkgpick="sole"><span class="fluent-gallery__swatch" style="background:linear-gradient(#dbe5f1 0 40%,#4f81bd 40% 52%,#dbe5f1 52%)"></span>Sole Trader</button>
+    <button class="fluent-gallery__item" role="menuitem" data-pkgpick="landlord"><span class="fluent-gallery__swatch" style="background:linear-gradient(#ebf1dd 0 40%,#9bbb59 40% 52%,#ebf1dd 52%)"></span>Landlord</button>
+    <button class="fluent-gallery__item" role="menuitem" data-pkgpick="ltd"><span class="fluent-gallery__swatch" style="background:linear-gradient(#f2dcdb 0 40%,#c0504d 40% 52%,#f2dcdb 52%)"></span>Small Ltd</button>
+    <button class="fluent-gallery__item" role="menuitem" data-pkgpick="payroll"><span class="fluent-gallery__swatch" style="background:linear-gradient(#e5dfec 0 40%,#8064a2 40% 52%,#e5dfec 52%)"></span>Payroll Only</button>
+  </div>
+  <div class="fluent-menu__sep" role="separator"></div>
+  <button class="fluent-menu__item" role="menuitem" data-pkgpick="none"><svg aria-hidden="true"><use href="#i-clear"/></svg><u>C</u>lear Package</button>
+</div>
+
+<!-- Dialog: call back -->
+<dialog class="fluent-dialog" id="dlgCallback" aria-labelledby="dlgCbTitle">
+  <div class="fluent-dialog__titlebar"><h2 class="fluent-dialog__title" id="dlgCbTitle">Request a Call Back</h2>
+    <button class="fluent-caption fluent-caption--close" data-dlgclose aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+  <form class="fluent-dialog__body" id="cbForm" novalidate>
+    <p class="fluent-legend">Fields marked <span class="fluent-req" aria-hidden="true">*</span> are required.</p>
+    <div class="fluent-field-row">
+      <label class="fluent-label" for="cbName">Your name <span class="fluent-req" aria-hidden="true">*</span></label>
+      <div><input class="fluent-field" id="cbName" required data-msg="Type your name." aria-describedby="cbName-err"><p class="fluent-error" id="cbName-err"></p></div>
+    </div>
+    <div class="fluent-field-row">
+      <label class="fluent-label" for="cbPhone">Phone number <span class="fluent-req" aria-hidden="true">*</span></label>
+      <div><input class="fluent-field" id="cbPhone" type="tel" required data-msg="Type a phone number we can ring." aria-describedby="cbPhone-err" autocomplete="tel"><p class="fluent-error" id="cbPhone-err"></p></div>
+    </div>
+    <div class="fluent-field-row">
+      <label class="fluent-label" for="cbWhen">Ring me at</label>
+      <div><input class="fluent-field" id="cbWhen" type="datetime-local"></div>
+    </div>
+    <fieldset class="fluent-options">
+      <legend class="fluent-section" style="width:100%">Best time</legend>
+      <label class="fluent-option"><input type="radio" class="fluent-radio" name="cbt" checked> Morning</label>
+      <label class="fluent-option"><input type="radio" class="fluent-radio" name="cbt"> Afternoon</label>
+      <label class="fluent-option"><input type="radio" class="fluent-radio" name="cbt"> Thursday evening</label>
+    </fieldset>
+    <div class="fluent-buttons">
+      <button type="submit" class="fluent-btn fluent-btn--default">OK</button>
+      <button type="button" class="fluent-btn" data-dlgclose>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog: hours -->
+<dialog class="fluent-dialog" id="dlgHours" aria-labelledby="dlgHoursTitle">
+  <div class="fluent-dialog__titlebar"><h2 class="fluent-dialog__title" id="dlgHoursTitle">Opening Hours</h2>
+    <button class="fluent-caption fluent-caption--close" data-dlgclose aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+  <div class="fluent-dialog__body">
+    <p class="fluent-section" style="margin-top:0">Regular week</p>
+    <dl class="fluent-kv" id="hoursCopy"></dl>
+    <p class="fluent-section">Bank holidays</p>
+    <p class="fluent-alert__msg" style="margin-bottom:12px">Closed on bank holidays. During January we also open Saturday mornings, 09:00–12:00, for Self Assessment clients.</p>
+    <div class="fluent-buttons"><button class="fluent-btn fluent-btn--default" data-dlgclose>OK</button></div>
+  </div>
+</dialog>
+
+<!-- Alert -->
+<dialog class="fluent-dialog" id="dlgAlert" aria-labelledby="dlgAlertTitle" aria-describedby="dlgAlertMsg">
+  <div class="fluent-dialog__titlebar"><h2 class="fluent-dialog__title" id="dlgAlertTitle">Thorne &amp; Wick Bookkeeping</h2></div>
+  <div class="fluent-dialog__body">
+    <div class="fluent-alert__row">
+      <svg class="fluent-alert__icon" aria-hidden="true"><use href="#i-warn"/></svg>
+      <p class="fluent-alert__msg" id="dlgAlertMsg"><strong id="alertHead">Clear the enquiry form?</strong><span id="alertBody">Everything you have typed will be removed.</span></p>
+    </div>
+    <div class="fluent-buttons">
+      <button class="fluent-btn fluent-btn--default" id="alertYes">Clear Form</button>
+      <button class="fluent-btn" data-dlgclose>Cancel</button>
+    </div>
+  </div>
+</dialog>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const app = $('#app'), ribbon = $('#ribbon');
+  const tabs = $$('.fluent-tab');
+  const status = msg => { $('#statusMsg').textContent = msg; };
+
+  /* ---------- Tabs ---------- */
+  function visibleTabs() { return tabs.filter(t => !t.hidden); }
+  function selectTab(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
+    });
+    $('#docName').textContent = tab.textContent.trim();
+    if (ribbon.classList.contains('fluent-ribbon--minimized')) {
+      $$('.fluent-ribbon__panel').forEach(p => p.classList.remove('is-popped'));
+      $('#' + tab.getAttribute('aria-controls')).classList.add('is-popped');
+    }
+    closeCollapsed();
+    if (focus) tab.focus();
+  }
+  tabs.forEach(t => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('dblclick', () => setMinimized(!ribbon.classList.contains('fluent-ribbon--minimized')));
+    t.addEventListener('keydown', e => {
+      const vis = visibleTabs(), i = vis.indexOf(t);
+      if (e.key === 'ArrowRight' && i < vis.length - 1) { e.preventDefault(); selectTab(vis[i + 1], true); }
+      if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); selectTab(vis[i - 1], true); }
+    });
+  });
+  // Scroll wheel over the Ribbon moves between tabs, without wrapping (p. 22)
+  ribbon.addEventListener('wheel', e => {
+    if (ribbon.classList.contains('fluent-ribbon--minimized') || e.target.closest('select')) return;
+    if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const vis = visibleTabs(), cur = vis.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    const next = vis[cur + (e.deltaY > 0 ? 1 : -1)];
+    e.preventDefault();
+    if (next) selectTab(next);
+  }, { passive: false });
+
+  /* ---------- Minimize Ribbon ---------- */
+  function setMinimized(on) {
+    ribbon.classList.toggle('fluent-ribbon--minimized', on);
+    $('#qatMinimize').setAttribute('aria-checked', on);
+    $('#capMin').setAttribute('aria-label', on ? 'Expand the Ribbon' : 'Minimize the Ribbon');
+    $$('.fluent-ribbon__panel').forEach(p => p.classList.remove('is-popped'));
+  }
+  $('#capMin').addEventListener('click', () => setMinimized(!ribbon.classList.contains('fluent-ribbon--minimized')));
+  $('#capMax').addEventListener('click', () => app.classList.toggle('fluent-app--maximized'));
+  document.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'F1') { e.preventDefault(); setMinimized(!ribbon.classList.contains('fluent-ribbon--minimized')); } });
+
+  /* ---------- Popups (Application Menu, QAT menu, gallery menu) ---------- */
+  const appBtn = $('#appBtn'), appMenu = $('#appMenu'), qatMenu = $('#qatMenu'), qatMore = $('#qatMore');
+  const galMenu = $('#galleryMenu'), galMore = $('#galMore');
+  function closePopups(except) {
+    if (except !== appMenu) { appMenu.hidden = true; appBtn.setAttribute('aria-expanded', 'false'); showSend(false); }
+    if (except !== qatMenu) { qatMenu.hidden = true; qatMore.setAttribute('aria-expanded', 'false'); }
+    if (except !== galMenu) { galMenu.hidden = true; galMore.setAttribute('aria-expanded', 'false'); }
+  }
+  function toggle(menu, btn) {
+    const open = menu.hidden;
+    closePopups(menu); hideTip();
+    menu.hidden = !open; btn.setAttribute('aria-expanded', open);
+    if (open) { const first = menu.querySelector('button, a'); first && first.focus(); }
+  }
+  appBtn.addEventListener('click', e => { e.stopPropagation(); toggle(appMenu, appBtn); });
+  qatMore.addEventListener('click', e => { e.stopPropagation(); toggle(qatMenu, qatMore); });
+  galMore.addEventListener('click', e => {
+    e.stopPropagation();
+    const r = $('#gallery').getBoundingClientRect();
+    galMenu.style.left = Math.max(4, Math.min(r.left + scrollX, document.documentElement.clientWidth - 250)) + 'px';
+    galMenu.style.top = (r.top + scrollY) + 'px';
+    toggle(galMenu, galMore);
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.fluent-appmenu, .fluent-menu')) closePopups(); if (!e.target.closest('.fluent-group--collapsible')) closeCollapsed(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const wasOpen = !appMenu.hidden; closePopups(); closeCollapsed(); hideMini(); if (wasOpen) appBtn.focus(); } });
+  $$('[data-close]').forEach(a => a.addEventListener('click', () => closePopups()));
+
+  // "Send" opens its items over the right pane after hovering 300 ms (p. 13)
+  const sendItem = $('#sendItem'); let sendTimer;
+  function showSend(on) { $('#sendPane').hidden = !on; $('#recentPane').hidden = on; sendItem.setAttribute('aria-expanded', on); }
+  sendItem.addEventListener('mouseenter', () => { sendTimer = setTimeout(() => showSend(true), 300); });
+  sendItem.addEventListener('mouseleave', () => clearTimeout(sendTimer));
+  sendItem.addEventListener('click', e => { e.stopPropagation(); showSend(true); $('#sendPane a').focus(); });
+  $$('.fluent-appmenu__item:not(#sendItem)').forEach(i => i.addEventListener('mouseenter', () => { clearTimeout(sendTimer); showSend(false); }));
+
+  /* ---------- QAT customisation ---------- */
+  $$('[data-qatshow]').forEach(item => item.addEventListener('click', e => {
+    e.stopPropagation();
+    const on = item.getAttribute('aria-checked') !== 'true';
+    item.setAttribute('aria-checked', on);
+    $$('[data-qat="' + item.dataset.qatshow + '"]').forEach(b => b.hidden = !on);
+  }));
+  $('#qatBelow').addEventListener('click', e => {
+    e.stopPropagation();
+    const below = $('#qatBelowBar'), on = !below.classList.contains('on'), qat = $('#qat');
+    $('#qatBelow').setAttribute('aria-checked', on);
+    below.classList.toggle('on', on);
+    $$('.fluent-qat__btn').forEach(b => (on ? below : qat).appendChild(b));
+    qat.style.visibility = on ? 'hidden' : '';
+  });
+  $('#qatMinimize').addEventListener('click', e => { e.stopPropagation(); setMinimized($('#qatMinimize').getAttribute('aria-checked') !== 'true'); closePopups(); });
+
+  /* ---------- Collapsed groups (narrow widths) ---------- */
+  function closeCollapsed() { $$('.fluent-group--collapsible.is-open').forEach(g => { g.classList.remove('is-open'); g.querySelector('.fluent-group__collapsed').setAttribute('aria-expanded', 'false'); }); }
+  $$('.fluent-group__collapsed').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const g = b.parentElement, open = !g.classList.contains('is-open');
+    closeCollapsed();
+    if (open) {
+      g.style.setProperty('--pop-left', Math.max(0, Math.min(b.offsetLeft - b.parentElement.parentElement.scrollLeft, ribbon.clientWidth - 330)) + 'px');
+      g.classList.add('is-open'); b.setAttribute('aria-expanded', 'true');
+      const f = g.querySelector('.fluent-group__body button, .fluent-group__body a'); f && f.focus();
+    }
+  }));
+
+  /* ---------- Commands ---------- */
+  function go(id) {
+    const el = document.getElementById(id === 'hours' ? 'hours' : id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    el.classList.remove('fluent-flash'); void el.offsetWidth; el.classList.add('fluent-flash');
+    if (id === 'enquiry') setTimeout(() => $('#fName').focus({ preventScroll: true }), 400);
+  }
+  const dlg = { callback: $('#dlgCallback'), hours: $('#dlgHours'), alert: $('#dlgAlert') };
+  let alertAction = null;
+  function confirmBox(head, body, okLabel, action) {
+    $('#alertHead').textContent = head; $('#alertBody').textContent = body; $('#alertYes').textContent = okLabel;
+    alertAction = action; dlg.alert.showModal();
+  }
+  $('#alertYes').addEventListener('click', () => { dlg.alert.close(); alertAction && alertAction(); });
+  $$('[data-dlgclose]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); b.closest('dialog').close(); }));
+  $('#hoursCopy').innerHTML = $('#hoursList').innerHTML;
+
+  function act(name) {
+    closePopups(); hideTip();
+    switch (name) {
+      case 'print': window.print(); break;
+      case 'hours': dlg.hours.showModal(); break;
+      case 'callback': dlg.callback.showModal(); $('#cbName').focus(); break;
+      case 'close': appBtn.focus(); break;
+      case 'new': $('#enquiry').reset(); clearErrors($('#enquiry')); go('enquiry'); break;
+      case 'copylink': navigator.clipboard && navigator.clipboard.writeText(location.href).then(() => status('Link copied'), () => status('Copy not allowed here')); break;
+      case 'vcard': {
+        const v = 'BEGIN:VCARD\nVERSION:3.0\nORG:Thorne & Wick Bookkeeping\nTEL;TYPE=WORK:+441134960721\nEMAIL:hello@thorneandwick.co.uk\nADR;TYPE=WORK:;;First Floor, 14 Call Lane;Leeds;;LS1 6DT;United Kingdom\nEND:VCARD';
+        const a = document.createElement('a'); a.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(v); a.download = 'thorne-and-wick.vcf'; a.click();
+        status('Contact card saved'); break;
+      }
+      case 'check': validate($('#enquiry')); go('enquiry'); break;
+      case 'clear': confirmBox('Clear the enquiry form?', 'Everything you have typed will be removed.', 'Clear Form', () => { $('#enquiry').reset(); clearErrors($('#enquiry')); syncMeet(); }); break;
+    }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-act]'); if (a) { e.stopPropagation(); act(a.dataset.act); return; }
+    const g = e.target.closest('[data-go]'); if (g) { closePopups(); closeCollapsed(); go(g.dataset.go); }
+  });
+  $('#capClose').addEventListener('click', () => confirmBox('Close Thorne & Wick Bookkeeping?', 'This only closes the demo window frame; nothing is lost. Choose Cancel to stay.', 'Close', () => { app.style.opacity = '.35'; status('Window closed — reload to reopen'); }));
+  $$('[data-qat]').forEach(b => b.addEventListener('click', () => { if (b.dataset.qat === 'print') act('print'); }));
+
+  /* ---------- Packages gallery: live preview on hover, commit on click ---------- */
+  let committed = null, period = 'month';
+  const history = [], future = [];
+  const base = { sole: 65, landlord: 45, ltd: 145, payroll: 30 };
+  const names = { sole: 'Sole Trader', landlord: 'Landlord', ltd: 'Small Limited Company', payroll: 'Payroll Only' };
+  function money(n) { return '£' + n.toLocaleString('en-GB'); }
+  function renderEstimate(pkg, preview) {
+    $$('.fluent-pricelist__row').forEach(r => r.classList.toggle('is-preview', !!pkg && r.dataset.pkg === pkg));
+    if (!pkg) { $('#estTotal').textContent = 'choose a package'; $('#estNote').textContent = ''; return; }
+    const extra = +$('#txCombo').value + ($('#optVat').checked ? 25 : 0) + ($('#optPayroll').checked ? 30 : 0);
+    const m = base[pkg] + extra;
+    $('#estTotal').textContent = period === 'month' ? money(m) + ' a month' : money(m * 12) + ' a year';
+    $('#estNote').textContent = '— ' + names[pkg] + (extra ? ' with extras' : '') + (preview ? ' (preview)' : '');
+  }
+  function commit(pkg, record = true) {
+    if (record) { history.push(committed); future.length = 0; }
+    committed = pkg;
+    $$('#galleryItems .fluent-gallery__item').forEach(i => i.setAttribute('aria-pressed', i.dataset.pkg === pkg));
+    renderEstimate(pkg);
+    $('#qatUndo').disabled = !history.length; $('#qatRedo').disabled = !future.length;
+  }
+  $$('#galleryItems .fluent-gallery__item').forEach(i => {
+    i.addEventListener('mouseenter', () => renderEstimate(i.dataset.pkg, true));
+    i.addEventListener('focus', () => renderEstimate(i.dataset.pkg, true));
+    i.addEventListener('mouseleave', () => renderEstimate(committed));
+    i.addEventListener('blur', () => renderEstimate(committed));
+    i.addEventListener('click', () => { commit(i.dataset.pkg); status(names[i.dataset.pkg] + ' selected'); });
+  });
+  $$('[data-pkgpick]').forEach(m => { if (m.dataset.pkgpick !== 'none') { m.addEventListener('mouseenter', () => renderEstimate(m.dataset.pkgpick, true)); m.addEventListener('mouseleave', () => renderEstimate(committed)); } });
+  $$('[data-pkgpick]').forEach(m => m.addEventListener('click', () => { const p = m.dataset.pkgpick === 'none' ? null : m.dataset.pkgpick; commit(p); closePopups(); go('estimate'); }));
+  $('#qatUndo').addEventListener('click', () => { if (!history.length) return; future.push(committed); commit(history.pop(), false); });
+  $('#qatRedo').addEventListener('click', () => { if (!future.length) return; history.push(committed); commit(future.pop(), false); });
+  // Gallery rows: one row visible at a time (3 items); up/down page by a full row (p. 101)
+  const items = $$('#galleryItems .fluent-gallery__item'); let row = 0;
+  function showRow() {
+    items.forEach((it, idx) => it.hidden = Math.floor(idx / 3) !== row);
+    $('#galUp').disabled = row === 0; $('#galDown').disabled = (row + 1) * 3 >= items.length;
+  }
+  $('#galUp').addEventListener('click', () => { row = Math.max(0, row - 1); showRow(); });
+  $('#galDown').addEventListener('click', () => { row++; showRow(); });
+  showRow();
+  ['#txCombo', '#optVat', '#optPayroll'].forEach(s => $(s).addEventListener('change', () => renderEstimate(committed)));
+  $$('[data-period]').forEach(b => b.addEventListener('click', () => {
+    period = b.dataset.period;
+    $$('[data-period]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.fluent-pricelist__price').forEach(p => { const m = +p.dataset.month; p.textContent = period === 'month' ? money(m) + ' a month' : money(m * 12) + ' a year'; });
+    renderEstimate(committed);
+  }));
+
+  /* ---------- Opening hours: today ---------- */
+  const now = new Date(), day = now.getDay();
+  const todayRow = $('#hoursList [data-day="' + day + '"]'); todayRow && todayRow.classList.add('is-today');
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const close = { 1: 1050, 2: 1050, 3: 1050, 4: 1140, 5: 900 }[day];
+  $('#openState').textContent = close && mins >= 510 && mins < close ? 'Open Now' : 'Closed Now';
+
+  /* ---------- Contextual tab: appears while the enquiry form is in use; never auto-selected (p. 92) ---------- */
+  const ctxTab = $('#tab-enquiry'), ctxLabel = $('#ctxLabel');
+  function placeCtx() { const r = ctxTab.getBoundingClientRect(), a = app.getBoundingClientRect(); ctxLabel.style.left = (r.left - a.left - 1) + 'px'; ctxLabel.style.width = Math.max(r.width + 2, 90) + 'px'; }
+  $('#enquiry').addEventListener('focusin', () => { if (ctxTab.hidden) { ctxTab.hidden = false; ctxLabel.hidden = false; placeCtx(); status('Enquiry Tools available'); } });
+  addEventListener('resize', () => { if (!ctxTab.hidden) placeCtx(); });
+  function syncMeet() { const v = ($('#enquiry').elements.meet.value) || 'phone'; $$('[data-meet]').forEach(b => b.setAttribute('aria-pressed', b.dataset.meet === v)); }
+  $$('[data-meet]').forEach(b => b.addEventListener('click', () => { $('#enquiry').elements.meet.value = b.dataset.meet; syncMeet(); }));
+  $$('#enquiry [name=meet]').forEach(r => r.addEventListener('change', syncMeet));
+
+  /* ---------- Validation ---------- */
+  function clearErrors(form) { $$('.fluent-field', form).forEach(f => f.removeAttribute('aria-invalid')); $$('.fluent-error', form).forEach(e => e.textContent = ''); }
+  function validate(form) {
+    clearErrors(form); let first = null;
+    $$('[required]', form).forEach(f => {
+      let msg = '';
+      if (!f.value.trim()) msg = f.dataset.msg || 'This box cannot be empty.';
+      else if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) msg = 'Type an e-mail address such as name@example.co.uk.';
+      else if (f.type === 'tel' && f.value.replace(/\D/g, '').length < 10) msg = 'Type the full number, including the area code.';
+      if (msg) { f.setAttribute('aria-invalid', 'true'); $('#' + f.getAttribute('aria-describedby')).textContent = msg; first = first || f; }
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  $('#enquiry').addEventListener('submit', e => { e.preventDefault(); if (validate(e.target)) { $('#formStatus').textContent = 'Thank you — Ruth or Dev will call you within one working day.'; status('Enquiry sent'); } else $('#formStatus').textContent = ''; });
+  $('#enquiry').addEventListener('reset', () => { clearErrors($('#enquiry')); $('#formStatus').textContent = ''; setTimeout(syncMeet); });
+  $('#cbForm').addEventListener('submit', e => { e.preventDefault(); if (validate(e.target)) { dlg.callback.close(); status('Call back requested'); e.target.reset(); } });
+
+  /* ---------- Enhanced ScreenTips: 900 ms hover, 5px below the Ribbon, left-aligned with the control (p. 115–118) ---------- */
+  const tip = $('#tip'); let tipTimer;
+  function showTip(el) {
+    const t = el.dataset.tipTitle; if (!t) return;
+    tip.innerHTML = '';
+    const h = document.createElement('p'); h.className = 'fluent-screentip__title';
+    h.textContent = t + (el.dataset.tipKey ? ' (' + el.dataset.tipKey + ')' : ''); tip.appendChild(h);
+    if (el.dataset.tipDesc) { const b = document.createElement('div'); b.className = 'fluent-screentip__body'; const p = document.createElement('p'); p.textContent = el.dataset.tipDesc; b.appendChild(p); tip.appendChild(b); }
+    const f = document.createElement('div'); f.className = 'fluent-screentip__foot'; f.textContent = 'Press F1 for more help.'; tip.appendChild(f);
+    const r = el.getBoundingClientRect(), inRibbon = el.closest('.fluent-ribbon');
+    const anchorBottom = inRibbon ? ribbon.getBoundingClientRect().bottom : r.bottom;
+    tip.hidden = false;
+    const maxLeft = document.documentElement.clientWidth - tip.offsetWidth - 4;
+    tip.style.left = (Math.max(4, Math.min(r.left, maxLeft)) + scrollX) + 'px';
+    tip.style.top = (anchorBottom + 5 + scrollY) + 'px';
+    tipTimer = setTimeout(hideTip, 20000);
+  }
+  function hideTip() { clearTimeout(tipTimer); tip.hidden = true; }
+  $$('[data-tip-title]').forEach(el => {
+    el.addEventListener('mouseenter', () => { clearTimeout(tipTimer); tipTimer = setTimeout(() => showTip(el), 900); });
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('mousedown', hideTip);
+  });
+  document.addEventListener('keydown', e => { if (e.key !== 'Alt') hideTip(); });
+
+  /* ---------- KeyTips: press and release Alt (p. 80–87) ---------- */
+  let keytips = [], altDown = false, ktTab = null;
+  function clearKT() { keytips.forEach(k => k.remove()); keytips = []; ktTab = null; }
+  function addKT(el, label, below) {
+    const r = el.getBoundingClientRect(); if (!r.width) return;
+    const k = document.createElement('div'); k.className = 'fluent-keytip'; k.textContent = label; document.body.appendChild(k);
+    k.style.left = (r.left + r.width / 2 - k.offsetWidth / 2 + scrollX) + 'px';
+    k.style.top = (r.top + (below ? r.height - 4 : r.height * 0.66) + scrollY) + 'px';
+    keytips.push(k);
+  }
+  function showTabKT() {
+    clearKT();
+    addKT(appBtn, 'F', true);
+    $$('.fluent-qat__btn:not([hidden])').forEach((b, i) => addKT(b, String(i + 1), false));
+    visibleTabs().forEach(t => addKT(t, t.dataset.key, true));
+    ktTab = 'tabs';
+  }
+  document.addEventListener('keydown', e => { altDown = e.key === 'Alt' && !e.repeat ? true : (e.key === 'Alt' ? altDown : false); });
+  document.addEventListener('keyup', e => {
+    if (e.key === 'Alt' && altDown) { e.preventDefault(); altDown = false; if (keytips.length) clearKT(); else showTabKT(); return; }
+    if (!keytips.length || e.ctrlKey || e.metaKey) return;
+    const k = e.key.toUpperCase();
+    if (ktTab === 'tabs') {
+      if (k === 'F') { clearKT(); appBtn.click(); return; }
+      const n = parseInt(k, 10); const qb = $$('.fluent-qat__btn:not([hidden])')[n - 1];
+      if (qb) { clearKT(); qb.click(); return; }
+      const t = visibleTabs().find(t => t.dataset.key === k || t.dataset.key[0] === k);
+      if (t) { selectTab(t, true); clearKT(); return; }
+    }
+    if (e.key === 'Escape') clearKT();
+  });
+  document.addEventListener('mousedown', () => { if (keytips.length) clearKT(); });
+
+  /* ---------- Mini Toolbar on mouse text selection (p. 107–111) ---------- */
+  const mini = $('#minibar'), page = $('#page'); let miniActive = false, miniEntered = false, miniText = '';
+  function hideMini() { mini.hidden = true; miniActive = false; }
+  page.addEventListener('mouseup', e => {
+    if (e.target.closest('input, textarea, select, button')) return;
+    setTimeout(() => {
+      const sel = getSelection(), txt = sel ? sel.toString().trim() : '';
+      if (!txt) return;
+      miniText = txt; mini.hidden = false; miniActive = true; miniEntered = false;
+      const w = mini.offsetWidth, h = mini.offsetHeight;
+      const x = Math.max(4, Math.min(e.clientX, document.documentElement.clientWidth - w - 4));
+      const y = Math.max(4, e.clientY - h - 11);              // bottom-left corner ~11px above the pointer
+      mini.style.left = (x + scrollX) + 'px'; mini.style.top = (y + scrollY) + 'px';
+      mini.style.opacity = .25;
+    });
+  });
+  document.addEventListener('mousemove', e => {
+    if (!miniActive) return;
+    const r = mini.getBoundingClientRect();
+    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+    const d = Math.hypot(dx, dy);
+    if (d === 0) miniEntered = true;
+    const fade = miniEntered ? 44 : 22, dismiss = miniEntered ? 176 : 44;
+    if (d > dismiss) { hideMini(); return; }
+    mini.style.opacity = d === 0 ? 1 : Math.max(0.12, 1 - d / fade);
+  });
+  page.addEventListener('mousedown', e => { if (!e.target.closest('#minibar')) hideMini(); });
+  addEventListener('scroll', hideMini, { passive: true });
+  mini.addEventListener('mousedown', e => e.preventDefault());
+  mini.addEventListener('click', e => {
+    const b = e.target.closest('[data-mini]'); if (!b) return;
+    if (b.dataset.mini === 'copy') navigator.clipboard && navigator.clipboard.writeText(miniText).then(() => status('Copied'), () => status('Copy not allowed here'));
+    if (b.dataset.mini === 'mark') {
+      const sel = getSelection();
+      if (sel.rangeCount) { try { const m = document.createElement('mark'); sel.getRangeAt(0).surroundContents(m); } catch (err) { status('Select text within one paragraph to highlight'); } }
+    }
+    if (b.dataset.mini === 'ask') { $('#fMsg').value = 'About “' + miniText.slice(0, 160) + '”: '; hideMini(); go('enquiry'); setTimeout(() => $('#fMsg').focus({ preventScroll: true }), 450); }
+  });
+
+  /* ---------- Status bar: word count, views, zoom ---------- */
+  $('#wordCount').textContent = 'Words: ' + page.innerText.split(/\s+/).filter(Boolean).length;
+  const zoom = $('#zoom');
+  function setZoom(v) { v = Math.max(60, Math.min(160, v)); zoom.value = v; $('#zoomVal').textContent = v + '%'; page.style.setProperty('--fluent-zoom', v / 100); }
+  zoom.addEventListener('input', () => setZoom(+zoom.value));
+  $('#zoomOut').addEventListener('click', () => setZoom(+zoom.value - 10));
+  $('#zoomIn').addEventListener('click', () => setZoom(+zoom.value + 10));
+  $$('[data-view]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    page.classList.toggle('fluent-page--web', b.dataset.view === 'web');
+  }));
+})();
+</script>
+</body>
+</html>

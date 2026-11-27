@@ -1,0 +1,1369 @@
+/* ==========================================================================
+   Classic Macintosh (Apple Desktop Interface, 1987) — components
+   Requires tokens.css. Strict 1-bit monochrome chrome, 6-line pinstripes,
+   50% stippled desktop, doubly-outlined default buttons, X-marked checkboxes,
+   shadowed 1987 pop-up menus, Note Pad desk accessory, and double-framed alerts.
+   ========================================================================== */
+
+/* ---------- Base Desktop Surface [O] (Fig. 2-1, p. 21) ---------- */
+.mac87 {
+  margin: 0;
+  min-height: 100%;
+  color: var(--mac87-ink);
+  font-family: var(--mac87-font-body);
+  font-size: var(--mac87-text-m);
+  line-height: var(--mac87-line);
+  /* Classic 50% stippled black-and-white desktop pattern */
+  background-color: var(--mac87-stipple-light);
+  background-image:
+    linear-gradient(45deg, var(--mac87-stipple-dark) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--mac87-stipple-dark) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--mac87-stipple-dark) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--mac87-stipple-dark) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+
+.mac87 *,
+.mac87 *::before,
+.mac87 *::after {
+  box-sizing: border-box;
+}
+
+/* Scope bare links carefully so buttons, tabs, and menus are never tinted */
+.mac87 a:not([class]),
+.mac87-address a {
+  color: var(--mac87-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mac87 a:not([class]):hover,
+.mac87-address a:hover {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+  text-decoration: none;
+}
+
+.mac87 :focus-visible {
+  outline: 2px solid var(--mac87-black);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.mac87-skip {
+  position: absolute;
+  left: -9999px;
+}
+.mac87-skip:focus {
+  position: fixed;
+  top: 4px;
+  left: 8px;
+  z-index: 200;
+  padding: 4px 10px;
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+  font-family: var(--mac87-font-sys);
+  text-decoration: none;
+}
+
+/* ---------- Global Top Menu Bar [S][O] (Fig. 3-18, 3-19, pp. 65–69) ---------- */
+.mac87-menubar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: var(--mac87-menubar-h);
+  padding: 0 8px;
+  background: var(--mac87-white);
+  border-bottom: 1px solid var(--mac87-border);
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-sys);
+  letter-spacing: 0.01em;
+}
+
+.mac87-menubar__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mac87-menubar__item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.mac87-menubar__trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 11px;
+  border: 0;
+  background: transparent;
+  color: var(--mac87-ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mac87-menubar__trigger:hover,
+.mac87-menubar__trigger[aria-expanded="true"] {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+
+.mac87-menubar__trigger:disabled,
+.mac87-menubar__trigger[aria-disabled="true"] {
+  color: var(--mac87-ink-dim);
+  cursor: default;
+}
+.mac87-menubar__trigger:disabled:hover,
+.mac87-menubar__trigger[aria-disabled="true"]:hover {
+  background: transparent;
+  color: var(--mac87-ink-dim);
+}
+
+.mac87-menubar__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  font-family: var(--mac87-font-mono);
+  font-size: var(--mac87-text-xs);
+  color: var(--mac87-ink);
+  white-space: nowrap;
+}
+
+/* Pull-down Menu [O] (Fig. 3-19, 3-22, pp. 65–70) */
+.mac87-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 120;
+  min-width: 210px;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+  background: var(--mac87-white);
+  border: 1px solid var(--mac87-border);
+  border-top: 0;
+  box-shadow: 2px 2px 0 var(--mac87-shadow);
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-m);
+}
+.mac87-menu[hidden] {
+  display: none;
+}
+
+.mac87-menu__sep {
+  height: 0;
+  margin: 3px 0;
+  border-top: 1px dotted var(--mac87-divider);
+}
+
+.mac87-menu__cmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 3px 10px 3px 22px;
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--mac87-ink);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mac87-menu__cmd[aria-checked="true"]::before {
+  content: "✓";
+  position: absolute;
+  left: 7px;
+  font-family: var(--mac87-font-body);
+  font-weight: 700;
+}
+
+.mac87-menu__cmd:hover:not(:disabled),
+.mac87-menu__cmd:focus-visible:not(:disabled) {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+  outline: none;
+}
+
+.mac87-menu__cmd:disabled {
+  color: var(--mac87-ink-dim);
+  cursor: default;
+}
+
+.mac87-menu__key {
+  font-family: var(--mac87-font-body);
+  font-size: var(--mac87-text-xs);
+  letter-spacing: 0.04em;
+}
+
+/* Mobile menu bar toggle */
+.mac87-mobile-toggle {
+  display: none;
+  align-items: center;
+  padding: 2px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--mac87-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mac87-mobile-toggle[aria-expanded="true"] {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+
+@media (max-width: 640px) {
+  .mac87-menubar {
+    flex-wrap: wrap;
+    padding: 0 4px;
+  }
+  .mac87-menubar__status {
+    display: none;
+  }
+  .mac87-menubar__trigger {
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+  .mac87-menu {
+    min-width: 185px;
+    max-width: calc(100vw - 16px);
+  }
+}
+
+/* ---------- Desktop Workspace Container ---------- */
+.mac87-desktop {
+  max-width: var(--mac87-max-w);
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+
+@media (max-width: 640px) {
+  .mac87-desktop {
+    padding: 10px 8px 24px;
+  }
+}
+
+/* ---------- Standard Document Window [O] (Fig. 3-3, 3-4, pp. 43–45) ---------- */
+.mac87-window {
+  background: var(--mac87-surface);
+  border: 1px solid var(--mac87-border);
+  border-radius: var(--mac87-radius-win);
+  box-shadow: 2px 2px 0 var(--mac87-shadow);
+  margin-bottom: 18px;
+}
+
+/* Active Title Bar: 6 horizontal 1px pinstripes + white cutouts */
+.mac87-window__titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mac87-titlebar-h);
+  padding: 2px 32px;
+  background: var(--mac87-white);
+  border-bottom: 1px solid var(--mac87-border);
+  user-select: none;
+}
+
+/* Exactly 6 crisp horizontal 1px black pinstripes (11px band) */
+.mac87-window__titlebar::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 50%;
+  height: 11px;
+  transform: translateY(-50%);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--mac87-black) 0 1px,
+    var(--mac87-white) 1px 2px
+  );
+  pointer-events: none;
+}
+
+.mac87-window__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 9px;
+  background: var(--mac87-white);
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-sys);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Close box (left) & Zoom box (right) with 2px white pinstripe cutouts */
+.mac87-closebox,
+.mac87-zoombox {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+  box-shadow: -2px 0 0 var(--mac87-white), 2px 0 0 var(--mac87-white);
+  cursor: pointer;
+}
+.mac87-closebox {
+  left: 9px;
+}
+.mac87-closebox:active {
+  background: var(--mac87-invert-bg);
+}
+.mac87-zoombox {
+  right: 9px;
+}
+/* Nested upper-left square inside Zoom box [O] (Fig. 3-3) */
+.mac87-zoombox::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--mac87-border);
+  border-bottom: 1px solid var(--mac87-border);
+}
+.mac87-zoombox:active {
+  background: var(--mac87-invert-bg);
+}
+.mac87-zoombox:active::after {
+  border-color: var(--mac87-white);
+}
+
+/* Inactive Window State [O] (Fig. 3-4, p. 44): no pinstripes, no boxes, blank scrollbars */
+.mac87-window--inactive {
+  box-shadow: 1px 1px 0 var(--mac87-shadow);
+}
+.mac87-window--inactive .mac87-window__titlebar::before {
+  display: none;
+}
+.mac87-window--inactive .mac87-closebox,
+.mac87-window--inactive .mac87-zoombox {
+  visibility: hidden;
+}
+.mac87-window--inactive .mac87-scrollbar__arrow,
+.mac87-window--inactive .mac87-scrollbar__thumb {
+  visibility: hidden;
+}
+.mac87-window--inactive .mac87-scrollbar__track {
+  background: var(--mac87-white);
+}
+
+/* Finder-style Double-Ruled Info Bar [O] (Fig. 2-1, p. 21) */
+.mac87-infobar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 12px 6px;
+  background: var(--mac87-white);
+  border-bottom: 1px solid var(--mac87-border);
+  box-shadow: inset 0 -2px 0 var(--mac87-white), inset 0 -3px 0 var(--mac87-border);
+  font-family: var(--mac87-font-mono);
+  font-size: var(--mac87-text-xs);
+}
+
+/* Window Content + Classic 16px Scrollbar Frame [O] (Fig. 3-3, 3-7, pp. 43, 49) */
+.mac87-scrollframe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--mac87-scrollbar-w);
+}
+
+.mac87-window__body {
+  padding: var(--mac87-pad-lg);
+  min-width: 0;
+  background: var(--mac87-white);
+}
+
+.mac87-scrollbar {
+  display: flex;
+  flex-direction: column;
+  width: var(--mac87-scrollbar-w);
+  border-left: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+  user-select: none;
+}
+
+.mac87-scrollbar__arrow {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--mac87-scrollbar-w);
+  border: 0;
+  background: var(--mac87-white);
+  color: var(--mac87-ink);
+  padding: 0;
+  cursor: pointer;
+}
+.mac87-scrollbar__arrow:first-child {
+  border-bottom: 1px solid var(--mac87-border);
+}
+.mac87-scrollbar__arrow:last-child {
+  border-top: 1px solid var(--mac87-border);
+}
+.mac87-scrollbar__arrow:active {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+.mac87-scrollbar__arrow svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+}
+
+.mac87-scrollbar__track {
+  position: relative;
+  flex: 1;
+  min-height: 60px;
+  /* Light stippled scroll-bar gray area [O] (Fig. 3-7) */
+  background-color: var(--mac87-white);
+  background-image:
+    linear-gradient(45deg, var(--mac87-scroll-dot) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--mac87-scroll-dot) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--mac87-scroll-dot) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--mac87-scroll-dot) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+
+.mac87-scrollbar__thumb {
+  position: absolute;
+  top: 14%;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: var(--mac87-white);
+  border-top: 1px solid var(--mac87-border);
+  border-bottom: 1px solid var(--mac87-border);
+}
+
+/* Bottom horizontal scrollbar + iconic overlapping-squares Size Box [O] (Fig. 3-3) */
+.mac87-hscroll {
+  display: grid;
+  grid-template-columns: var(--mac87-scrollbar-w) 1fr var(--mac87-scrollbar-w) var(--mac87-scrollbar-w);
+  height: var(--mac87-scrollbar-w);
+  border-top: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+}
+.mac87-hscroll__arrow {
+  display: grid;
+  place-items: center;
+  background: var(--mac87-white);
+  border-right: 1px solid var(--mac87-border);
+}
+.mac87-hscroll__arrow--right {
+  border-right: 1px solid var(--mac87-border);
+  border-left: 1px solid var(--mac87-border);
+}
+.mac87-hscroll__track {
+  position: relative;
+  background-color: var(--mac87-white);
+  background-image:
+    linear-gradient(45deg, var(--mac87-scroll-dot) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--mac87-scroll-dot) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--mac87-scroll-dot) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--mac87-scroll-dot) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+.mac87-hscroll__thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8%;
+  width: 24px;
+  background: var(--mac87-white);
+  border-left: 1px solid var(--mac87-border);
+  border-right: 1px solid var(--mac87-border);
+}
+.mac87-sizebox {
+  position: relative;
+  background: var(--mac87-white);
+}
+.mac87-sizebox::before,
+.mac87-sizebox::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+}
+.mac87-sizebox::before {
+  width: 9px;
+  height: 9px;
+  right: 2px;
+  bottom: 2px;
+}
+.mac87-sizebox::after {
+  width: 6px;
+  height: 6px;
+  left: 2px;
+  top: 2px;
+}
+
+@media (max-width: 640px) {
+  .mac87-scrollframe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mac87-scrollbar,
+  .mac87-hscroll {
+    display: none;
+  }
+  .mac87-window__body {
+    padding: var(--mac87-pad);
+  }
+}
+
+/* Native scrollbar styling for inner scrolling panes */
+.mac87-scrollbox {
+  overflow: auto;
+  border: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+  scrollbar-width: thin;
+  scrollbar-color: var(--mac87-black) var(--mac87-white);
+}
+.mac87-scrollbox::-webkit-scrollbar {
+  width: var(--mac87-scrollbar-w);
+  height: var(--mac87-scrollbar-w);
+}
+.mac87-scrollbox::-webkit-scrollbar-track {
+  background: var(--mac87-white);
+  border-left: 1px solid var(--mac87-border);
+}
+.mac87-scrollbox::-webkit-scrollbar-thumb {
+  background: var(--mac87-white);
+  border: 1px solid var(--mac87-border);
+}
+
+/* ---------- Note Pad Desk Accessory [O] (Fig. 3-17, p. 63) ---------- */
+.mac87-notepad__body {
+  padding: 14px 14px 8px;
+  min-height: 158px;
+  background: var(--mac87-white);
+  font-size: var(--mac87-text-s);
+}
+.mac87-notepad__heading {
+  margin: 0 0 8px;
+  font-family: var(--mac87-font-sys);
+  font-size: 15px;
+  font-weight: 600;
+}
+.mac87-notepad__foot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 28px;
+  border-bottom: 1px solid var(--mac87-border);
+  box-shadow: 0 2px 0 var(--mac87-white), 0 3px 0 var(--mac87-border);
+  margin-bottom: 3px;
+  background: var(--mac87-white);
+}
+/* Iconic folded bottom-left dog-ear corner to turn Note Pad pages */
+.mac87-notepad__dogear {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background:
+    linear-gradient(45deg, var(--mac87-white) 47%, var(--mac87-black) 47% 53%, var(--mac87-white) 53%);
+  border-top: 1px solid var(--mac87-border);
+  border-right: 1px solid var(--mac87-border);
+  cursor: pointer;
+}
+.mac87-notepad__dogear:hover {
+  background:
+    linear-gradient(45deg, #e0e0e0 47%, var(--mac87-black) 47% 53%, var(--mac87-white) 53%);
+}
+.mac87-notepad__page {
+  padding-bottom: 4px;
+  font-family: var(--mac87-font-mono);
+  font-size: var(--mac87-text-xs);
+  font-weight: 600;
+}
+
+/* ---------- Push Buttons & Default Button [S][O] (Fig. 3-10, 3-15, pp. 56–61) ---------- */
+/* Right-aligned by default per Apple HIG lower-right placement; add --start for left */
+.mac87-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+}
+.mac87-buttons--start {
+  justify-content: flex-start;
+}
+
+.mac87-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 72px;
+  min-height: var(--mac87-control-h);
+  padding: 4px 14px;
+  border: 1px solid var(--mac87-border);
+  border-radius: var(--mac87-radius-btn);
+  background: var(--mac87-white);
+  color: var(--mac87-ink);
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-m);
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mac87-btn:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+.mac87-btn:active:not(:disabled) {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+
+/* Signature doubly-outlined default button: 3px outer ring + 1px white gap */
+.mac87-btn--default {
+  margin: 4px;
+  box-shadow:
+    0 0 0 1px var(--mac87-white),
+    0 0 0 4px var(--mac87-black);
+}
+.mac87-btn--default:focus-visible {
+  outline: 2px solid var(--mac87-black);
+  outline-offset: 6px;
+}
+
+.mac87-btn:disabled {
+  border-color: var(--mac87-ink-dim);
+  color: var(--mac87-ink-dim);
+  cursor: not-allowed;
+}
+.mac87-btn--default:disabled {
+  box-shadow:
+    0 0 0 1px var(--mac87-white),
+    0 0 0 4px var(--mac87-ink-dim);
+}
+
+/* ---------- View Tabs Bar (1987 Palette/Segmented Adaptation) ---------- */
+.mac87-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+}
+
+.mac87-tab {
+  flex: 0 1 auto;
+  min-height: 30px;
+  padding: 5px 14px;
+  border: 0;
+  border-right: 1px solid var(--mac87-border);
+  border-bottom: 1px solid var(--mac87-border);
+  margin-bottom: -1px;
+  background: var(--mac87-white);
+  color: var(--mac87-ink);
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-m);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mac87-tab:hover:not([aria-selected="true"]) {
+  background: #ececec;
+}
+.mac87-tab[aria-selected="true"] {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+.mac87-tabpanel[hidden] {
+  display: none;
+}
+
+/* ---------- Tool / Pattern Palette [O] (Fig. 3-45, p. 90) ---------- */
+.mac87-palette {
+  display: inline-grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  width: 100%;
+  border-top: 1px solid var(--mac87-border);
+  border-left: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+}
+.mac87-palette__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border: 0;
+  border-right: 1px solid var(--mac87-border);
+  border-bottom: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+  color: var(--mac87-ink);
+  font-family: var(--mac87-font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+.mac87-palette__cell:hover:not([aria-pressed="true"]) {
+  background: #efefef;
+}
+.mac87-palette__cell[aria-pressed="true"] {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+  font-weight: 600;
+}
+
+/* ---------- Form Controls: Text Fields, Pop-up Menus, Checkboxes, Radios ---------- */
+.mac87-legend {
+  margin: 0 0 12px;
+  font-size: var(--mac87-text-xs);
+  color: var(--mac87-ink-muted);
+}
+.mac87-req {
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.mac87-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: var(--mac87-field-gap);
+}
+
+.mac87-label {
+  display: inline-block;
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-m);
+  font-weight: 600;
+}
+
+.mac87-field,
+.mac87 input[type="date"].mac87-field,
+.mac87 input[type="time"].mac87-field,
+.mac87 input[type="datetime-local"].mac87-field {
+  width: 100%;
+  min-height: var(--mac87-control-h);
+  padding: 5px 8px;
+  border: 1px solid var(--mac87-border);
+  border-radius: 0;
+  background: var(--mac87-white);
+  color: var(--mac87-ink);
+  font-family: var(--mac87-font-body);
+  font-size: var(--mac87-text-m);
+}
+
+textarea.mac87-field {
+  min-height: 78px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.mac87-field:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--mac87-black);
+}
+
+.mac87-field:disabled {
+  border-color: var(--mac87-ink-dim);
+  color: var(--mac87-ink-dim);
+  background: #f7f7f7;
+}
+
+.mac87-field[aria-invalid="true"] {
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--mac87-black);
+}
+
+/* Inline validation error in authentic 1-bit monochrome idiom */
+.mac87-error {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 3px 0 0;
+  font-size: var(--mac87-text-xs);
+  font-weight: 700;
+  color: var(--mac87-ink);
+}
+.mac87-error::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+  font-family: var(--mac87-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.mac87-error[hidden] {
+  display: none;
+}
+
+/* 1987 Shadowed Pop-up Menu Select [S][O] (Fig. 3-43, 3-44, p. 89) */
+.mac87-popup-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--mac87-field-gap);
+}
+.mac87-popup-row .mac87-label {
+  padding: 2px 5px;
+}
+/* Title inverts white-on-black while pop-up menu has focus/open [S] p. 89 */
+.mac87-popup-row:focus-within .mac87-label {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+
+.mac87-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--mac87-control-h);
+  max-width: 100%;
+  padding: 4px 28px 4px 10px;
+  border: 1px solid var(--mac87-border);
+  border-radius: 0;
+  background:
+    var(--mac87-white)
+    no-repeat right 8px center / 10px 6px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23000000'/%3E%3C/svg%3E");
+  color: var(--mac87-ink);
+  box-shadow: 2px 2px 0 var(--mac87-shadow);
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-m);
+  font-weight: 500;
+  cursor: pointer;
+}
+.mac87-select:disabled {
+  border-color: var(--mac87-ink-dim);
+  color: var(--mac87-ink-dim);
+  box-shadow: 2px 2px 0 var(--mac87-ink-dim);
+}
+
+/* Option Groups (Checkboxes & Radio Buttons) [S][O] (Fig. 3-11, p. 57) */
+.mac87-optgroup {
+  margin: 0 0 var(--mac87-group-gap);
+  padding: 10px 12px;
+  border: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+}
+.mac87-optgroup > legend {
+  padding: 0 6px;
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-m);
+  font-weight: 600;
+}
+.mac87-optgroup__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mac87-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: var(--mac87-text-m);
+  cursor: pointer;
+}
+
+/* 1987 Check Box: square 1px black frame, diagonal X when checked (Fig. 3-11) */
+.mac87-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--mac87-border);
+  border-radius: 0;
+  background: var(--mac87-white);
+  cursor: pointer;
+}
+.mac87-check:checked {
+  background:
+    var(--mac87-white)
+    no-repeat center / 12px 12px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' stroke='%23000000' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+.mac87-check:active {
+  box-shadow: inset 0 0 0 1px var(--mac87-black);
+}
+.mac87-check:disabled {
+  border-color: var(--mac87-ink-dim);
+  cursor: not-allowed;
+}
+
+/* 1987 Radio Button: circle 1px black frame, solid black center dot (Fig. 3-11) */
+.mac87-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--mac87-border);
+  border-radius: 50%;
+  background: var(--mac87-white);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.mac87-radio:checked::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mac87-black);
+}
+.mac87-radio:active {
+  box-shadow: inset 0 0 0 1px var(--mac87-black);
+}
+.mac87-radio:disabled {
+  border-color: var(--mac87-ink-dim);
+  cursor: not-allowed;
+}
+
+/* ---------- Modal Alert & Dialog Boxes [S][O] (Fig. 3-13, 3-15, pp. 59–61) ---------- */
+.mac87-alert {
+  padding: 2px;
+  border: 1px solid var(--mac87-border);
+  border-radius: 0;
+  background: var(--mac87-white);
+  color: var(--mac87-ink);
+  width: min(92vw, 430px);
+  box-shadow: 3px 3px 0 var(--mac87-shadow);
+}
+.mac87-alert::backdrop {
+  background: rgba(0, 0, 0, 0.28);
+}
+.mac87-alert__inner {
+  border: 2px solid var(--mac87-border);
+  padding: 18px 20px 16px;
+  background: var(--mac87-white);
+}
+.mac87-alert__grid {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.mac87-alert__icon {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+.mac87-alert__icon[hidden],
+.mac87-btn[hidden] {
+  display: none;
+}
+.mac87-alert__title {
+  margin: 0 0 6px;
+  font-family: var(--mac87-font-sys);
+  font-size: 16px;
+  font-weight: 700;
+}
+.mac87-alert__msg {
+  margin: 0;
+  font-size: var(--mac87-text-m);
+  line-height: 1.42;
+}
+
+/* ---------- Finder List / Data Table [O] (Fig. 3-20, p. 68) ---------- */
+.mac87-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+}
+.mac87-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--mac87-text-s);
+}
+.mac87-table th {
+  padding: 6px 10px;
+  text-align: left;
+  font-family: var(--mac87-font-sys);
+  font-weight: 600;
+  border-bottom: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+}
+.mac87-table td {
+  padding: 6px 10px;
+  border-bottom: 1px dotted var(--mac87-divider);
+  vertical-align: top;
+}
+.mac87-table tr:last-child td {
+  border-bottom: 0;
+}
+.mac87-table tbody tr {
+  cursor: pointer;
+}
+.mac87-table tbody tr:hover {
+  background: #efefef;
+}
+.mac87-table tbody tr[aria-selected="true"] {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+
+/* ---------- Desktop Finder Icons [O] (Fig. 2-1, 3-2, pp. 21, 41) ---------- */
+.mac87-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+}
+.mac87-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 82px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mac87-ink);
+  cursor: pointer;
+}
+.mac87-icon__glyph {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+.mac87-icon__label {
+  padding: 1px 5px;
+  background: var(--mac87-white);
+  border: 1px solid transparent;
+  font-family: var(--mac87-font-body);
+  font-size: var(--mac87-text-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.mac87-icon[aria-pressed="true"] .mac87-icon__label,
+.mac87-icon:focus-visible .mac87-icon__label {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+
+/* ---------- Content Patterns (a–f) ---------- */
+
+/* (c) Hero / Site Header with Side Facts */
+.mac87-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--mac87-border);
+}
+@media (max-width: 720px) {
+  .mac87-hero {
+    grid-template-columns: 1fr;
+  }
+}
+.mac87-hero__kicker {
+  margin: 0 0 4px;
+  font-family: var(--mac87-font-mono);
+  font-size: var(--mac87-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mac87-ink-muted);
+}
+.mac87-hero__title {
+  margin: 0 0 8px;
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-hero);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.mac87-hero__lead {
+  margin: 0 0 12px;
+  font-size: var(--mac87-text-m);
+}
+.mac87-hero__facts {
+  padding: 10px 12px;
+  border: 1px solid var(--mac87-border);
+  box-shadow: 2px 2px 0 var(--mac87-shadow);
+  background: var(--mac87-white);
+}
+.mac87-hero__facts-title {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--mac87-border);
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-m);
+  font-weight: 700;
+}
+
+/* Section heading inside a window */
+.mac87-section-title {
+  margin: 18px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--mac87-border);
+  font-family: var(--mac87-font-sys);
+  font-size: var(--mac87-text-l);
+  font-weight: 700;
+}
+.mac87-section-title:first-child {
+  margin-top: 0;
+}
+
+/* (a) Key–Value Rows (Hours, Specs) */
+.mac87-kv {
+  margin: 0;
+  padding: 0;
+}
+.mac87-kv > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--mac87-divider);
+  font-size: var(--mac87-text-xs);
+}
+.mac87-kv > div:last-child {
+  border-bottom: 0;
+}
+.mac87-kv dt {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mac87-kv dd {
+  margin: 0;
+  font-family: var(--mac87-font-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* (b) Price List — price strictly at body size (14px), never caption size */
+.mac87-pricelist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mac87-pricelist > li {
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--mac87-divider);
+}
+.mac87-pricelist > li:last-child {
+  border-bottom: 0;
+}
+.mac87-pricelist__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.mac87-pricelist__name {
+  margin: 0;
+  font-family: var(--mac87-font-sys);
+  font-size: 15px;
+  font-weight: 600;
+}
+.mac87-pricelist__price {
+  flex: none;
+  font-family: var(--mac87-font-mono);
+  font-size: var(--mac87-text-m);
+  font-weight: 600;
+}
+.mac87-pricelist__desc {
+  margin: 3px 0 0;
+  font-size: var(--mac87-text-s);
+  color: var(--mac87-ink-muted);
+}
+
+/* (d) Semantic Address / Contact Block */
+.mac87-address {
+  font-style: normal;
+  padding: 10px 12px;
+  border: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+  font-family: var(--mac87-font-mono);
+  font-size: var(--mac87-text-s);
+  line-height: 1.6;
+}
+
+/* Classic Desktop Status Footer */
+.mac87-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--mac87-white);
+  border: 1px solid var(--mac87-border);
+  box-shadow: 2px 2px 0 var(--mac87-shadow);
+  font-family: var(--mac87-font-mono);
+  font-size: var(--mac87-text-xs);
+}
+
+/* ---------- Hierarchical & Pop-up Menus, Static States [S] (Fig. 3-41, 3-43, pp. 87–89) ---------- */
+/* Hierarchical item: right-pointing black triangle at the menu's right edge */
+.mac87-menu__sub {
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Pop-up menu drawn open in flow: current item checked, overlapping the box */
+.mac87-menu--popup {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: max-content;
+  min-width: 160px;
+  border-top: 1px solid var(--mac87-border);
+}
+
+/* Pressed button drawn statically (same inversion as :active) */
+.mac87-btn.is-pressed {
+  background: var(--mac87-invert-bg);
+  color: var(--mac87-invert-ink);
+}
+
+/* Dimmed option labels follow their disabled control */
+.mac87-option:has(> :disabled) {
+  color: var(--mac87-ink-dim);
+  cursor: not-allowed;
+}
+.mac87-check:disabled:checked {
+  opacity: 0.55;
+}
+.mac87-radio:disabled:checked::before {
+  background: var(--mac87-ink-dim);
+}
+
+/* Alert drawn in place for documentation (non-modal <dialog open>) */
+.mac87-alert--static {
+  position: static;
+  display: block;
+  margin: 0;
+  max-width: 100%;
+}
+
+/* Dial [S] (p. 57): a scroll-bar-like control that sets a value */
+.mac87-dial {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--mac87-scrollbar-w);
+  margin: 0;
+  border: 1px solid var(--mac87-border);
+  border-radius: 0;
+  background-color: var(--mac87-white);
+  background-image:
+    linear-gradient(45deg, var(--mac87-scroll-dot) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--mac87-scroll-dot) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--mac87-scroll-dot) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--mac87-scroll-dot) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  cursor: pointer;
+}
+.mac87-dial::-webkit-slider-runnable-track {
+  height: calc(var(--mac87-scrollbar-w) - 2px);
+  background: transparent;
+}
+.mac87-dial::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--mac87-scrollbar-w);
+  height: calc(var(--mac87-scrollbar-w) - 2px);
+  border: 0;
+  border-left: 1px solid var(--mac87-border);
+  border-right: 1px solid var(--mac87-border);
+  border-radius: 0;
+  background: var(--mac87-white);
+}
+.mac87-dial::-moz-range-track {
+  height: calc(var(--mac87-scrollbar-w) - 2px);
+  background: transparent;
+}
+.mac87-dial::-moz-range-thumb {
+  width: var(--mac87-scrollbar-w);
+  height: calc(var(--mac87-scrollbar-w) - 2px);
+  border: 0;
+  border-left: 1px solid var(--mac87-border);
+  border-right: 1px solid var(--mac87-border);
+  border-radius: 0;
+  background: var(--mac87-white);
+}
+.mac87-dial:disabled {
+  background: var(--mac87-white);
+  border-color: var(--mac87-ink-dim);
+  cursor: not-allowed;
+}
+.mac87-dial:disabled::-webkit-slider-thumb {
+  visibility: hidden;
+}
+
+/* Progress dial [O] (Fig. 3-49): framed bar filling with solid black + caption */
+.mac87-progress {
+  display: grid;
+  gap: 4px;
+}
+.mac87-progress__bar {
+  height: 14px;
+  border: 1px solid var(--mac87-border);
+  background: var(--mac87-white);
+}
+.mac87-progress__fill {
+  height: 100%;
+  background: var(--mac87-black);
+}
+.mac87-progress__label {
+  font-size: var(--mac87-text-s);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mac87 * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

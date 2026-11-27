@@ -1,0 +1,698 @@
+/* ==========================================================================
+   Android Holo (2012) — components. Requires tokens.css.
+   Every value comes from a --holo-* token; see SKILL.md for usage.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+.holo,
+.holo-base {
+  margin: 0;
+  font-family: var(--holo-font);
+  font-size: var(--holo-text-body);
+  line-height: var(--holo-line);
+  color: var(--holo-text-primary);
+  background-color: var(--holo-bg);
+  background-image: var(--holo-bg-image);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+  scrollbar-color: var(--holo-scrollbar) transparent;
+}
+.holo ::selection { background: var(--holo-focused-fill); color: inherit; }
+.holo a:not([class]) { color: var(--holo-accent-text); text-underline-offset: 2px; }
+.holo a:not([class]):active { background: var(--holo-focused-fill); }
+
+/* Scroll indicator: thin, no track, no arrows (WebKit/Blink; Firefox uses scrollbar-color). */
+.holo ::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
+.holo ::-webkit-scrollbar-thumb { background: var(--holo-scrollbar); border-radius: var(--holo-radius); }
+.holo ::-webkit-scrollbar-track,
+.holo ::-webkit-scrollbar-corner { background: transparent; }
+
+/* One focus treatment everywhere: 2px ring at pressed value (guide's "optional 2dp border"). */
+.holo :focus-visible {
+  outline: var(--holo-field-rule-focus) solid var(--holo-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Type roles ---------- */
+.holo-display {          /* web-only hero size, Roboto Light in accent */
+  font-weight: var(--holo-weight-light);
+  font-size: var(--holo-text-display);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--holo-accent-large);
+  margin: 0;
+}
+.holo-text-large  { font-size: var(--holo-text-large);  font-weight: var(--holo-weight-regular); line-height: 1.25; }
+.holo-text-medium { font-size: var(--holo-text-medium); font-weight: var(--holo-weight-regular); line-height: 1.3; }
+.holo-text-small  { font-size: var(--holo-text-small); }
+.holo-text-micro  { font-size: var(--holo-text-micro); }
+.holo-text-secondary { color: var(--holo-text-secondary); }
+.holo-caps { text-transform: uppercase; font-weight: var(--holo-weight-bold); letter-spacing: 0.02em; }
+
+/* ---------- Panel / surface ---------- */
+.holo-surface {
+  background: var(--holo-surface);
+  color: var(--holo-text-primary);
+  box-shadow: var(--holo-shadow);
+}
+
+/* ---------- Section header (all caps + rule) ---------- */
+.holo-section-header {
+  margin: 0;
+  padding: 0 var(--holo-gap) 4px;
+  font-size: var(--holo-text-small);
+  font-weight: var(--holo-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--holo-text-tertiary);
+  border-bottom: var(--holo-section-rule) solid var(--holo-section-line);
+}
+
+/* ---------- Hero / site header ----------
+   The action bar is the site header; the hero below it holds the page's <h1>
+   (.holo-display), a lede and buttons, plus side facts (hours) from 800px. */
+.holo-hero { display: grid; gap: calc(var(--holo-margin) * 2); padding: calc(var(--holo-margin) * 3) 0 calc(var(--holo-margin) * 2); }
+.holo-hero__lede { max-width: 36em; margin: var(--holo-margin) 0 0; font-size: var(--holo-text-medium); color: var(--holo-text-secondary); }
+.holo-hero__aside { min-width: 0; }
+.holo-hero__aside > .holo-kv { margin-top: var(--holo-gap); }
+@media (min-width: 800px) { .holo-hero { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+
+/* ---------- Address / contact block ---------- */
+.holo-address { margin: var(--holo-gap) var(--holo-gap) 0; font-style: normal; font-size: var(--holo-text-body); line-height: 1.6; user-select: text; }
+
+/* ---------- Helpers ---------- */
+.holo-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.holo-skip { position: absolute; left: -999px; }
+.holo-skip:focus { left: var(--holo-margin); top: var(--holo-gap); z-index: 99; background: var(--holo-surface); padding: var(--holo-gap); }
+.holo-fieldset { border: 0; margin: 0; padding: 0 var(--holo-gap); min-width: 0; }
+.holo-fieldset > legend.holo-label { padding: 0; }
+/* Form/button row: secondary (borderless) left, primary (.holo-btn) right. */
+.holo-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--holo-gap); margin-top: var(--holo-margin); }
+
+/* ---------- Action bar ---------- */
+.holo-actionbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  min-height: var(--holo-actionbar-h);
+  padding: 0 0 0 var(--holo-gap);
+  background-color: var(--holo-actionbar-bg);
+  background-image: var(--holo-actionbar-texture);
+  color: var(--holo-text-primary);
+  border-bottom: var(--holo-title-rule) solid var(--holo-actionbar-rule);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+.holo-actionbar__home {          /* app icon (+ optional Up caret) */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--holo-unit);
+  padding: 0 var(--holo-gap) 0 0;
+  color: inherit;
+  text-decoration: none;
+}
+.holo-actionbar__home:active { background: var(--holo-pressed); }
+.holo-actionbar__up {            /* the left-pointing caret */
+  width: 0; height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 5px solid var(--holo-icon-color);
+}
+.holo-actionbar__icon { width: var(--holo-icon-actionbar); height: var(--holo-icon-actionbar); flex: none; }
+.holo-actionbar__title {
+  margin: 0 0 0 var(--holo-gap);
+  font-size: var(--holo-text-medium);
+  font-weight: var(--holo-weight-regular);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--holo-text-primary);
+}
+.holo-actionbar__subtitle {
+  display: block;
+  font-size: var(--holo-text-small);
+  color: var(--holo-text-secondary);
+}
+.holo-actionbar__spacer { flex: 1; }
+.holo-actionbar__actions { display: flex; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+
+/* Action button: 48x48 touch target, 32px icon box, no border. */
+.holo-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--holo-unit);
+  height: var(--holo-unit);
+  padding: 0 var(--holo-gap);
+  border: 0;
+  background: transparent;
+  color: var(--holo-text-primary);
+  font: inherit;
+  font-size: var(--holo-text-small);
+  font-weight: var(--holo-weight-bold);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--holo-duration);
+}
+.holo-action svg { width: var(--holo-icon-optical); height: var(--holo-icon-optical); fill: var(--holo-icon-color); }
+.holo-action[aria-current="page"] { box-shadow: inset 0 calc(-1 * var(--holo-tab-indicator)) 0 var(--holo-tab-indicator-color); }
+.holo-action:focus-visible { outline-offset: -4px; background: var(--holo-focused-fill); }
+.holo-action:active { background: var(--holo-pressed); color: var(--holo-pressed-text); }
+
+/* Action overflow (three dots) built on <details>. */
+.holo-overflow { position: relative; }
+.holo-overflow > summary { list-style: none; }
+.holo-overflow > summary::-webkit-details-marker { display: none; }
+.holo-overflow > .holo-menu { position: absolute; right: 0; top: 100%; }
+
+/* ---------- Popup menu / spinner dropdown ---------- */
+.holo-menu {
+  min-width: 200px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--holo-surface-raised);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+}
+.holo-menu > li + li { border-top: 1px solid var(--holo-divider); }
+.holo-menu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--holo-unit);
+  padding: 0 var(--holo-margin);
+  border: 0;
+  background: transparent;
+  color: var(--holo-text-primary);
+  font: inherit;
+  font-size: var(--holo-text-medium);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.holo-menu__item:focus-visible { outline-offset: -2px; background: var(--holo-focused-fill); }
+.holo-menu__item:active,
+.holo-menu__item[aria-checked="true"],
+.holo-menu__item[aria-selected="true"] { background: var(--holo-pressed); color: var(--holo-pressed-text); }
+.holo-menu__item:disabled,
+.holo-menu__item[aria-disabled="true"] { opacity: var(--holo-disabled-opacity); pointer-events: none; }
+/* Static menu/dropdown in normal flow (docs/specimens, or a spinner's list drawn open) */
+.holo-menu--static { position: static; display: block; }
+
+/* ---------- Responsive site nav ----------
+   >= 600px: links live in the action bar (.holo-actionbar__nav).
+   <  600px: the same links move to a stacked tab bar under it (.holo-stacked-tabs). */
+.holo-actionbar__nav { display: none; }
+.holo-stacked-tabs { position: sticky; top: calc(var(--holo-actionbar-h) + 2px); z-index: 9; }
+@media (min-width: 600px) {
+  .holo-actionbar__nav { display: flex; }
+  .holo-stacked-tabs { display: none; }
+}
+
+/* ---------- Tabs (fixed; add --scroll for stacked/scrollable) ---------- */
+.holo-tabs {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--holo-tabbar-bg);
+}
+.holo-tabs > li { flex: 1 1 0; display: flex; position: relative; }
+.holo-tabs > li + li::before {   /* inset vertical divider */
+  content: "";
+  position: absolute;
+  left: 0; top: 12px; bottom: 12px;
+  width: 1px;
+  background: var(--holo-tab-divider);
+}
+.holo-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--holo-unit);
+  padding: 0 var(--holo-margin);
+  border: 0;
+  background: transparent;
+  color: var(--holo-text-primary);
+  font: inherit;
+  font-size: var(--holo-text-micro);
+  font-weight: var(--holo-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.holo-tab[aria-selected="true"],
+.holo-tab[aria-current] {
+  box-shadow: inset 0 calc(-1 * var(--holo-tab-indicator)) 0 var(--holo-tab-indicator-color);
+}
+.holo-tab:focus-visible { outline-offset: -4px; background: var(--holo-focused-fill); }
+.holo-tab:active { background: var(--holo-pressed); color: var(--holo-pressed-text); }
+.holo-tabs--scroll { overflow-x: auto; scrollbar-width: none; }
+.holo-tabs--scroll::-webkit-scrollbar { display: none; }
+.holo-tabs--scroll > li { flex: 0 0 auto; }
+
+/* ---------- Buttons ---------- */
+.holo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--holo-gap);
+  min-width: 88px;
+  min-height: var(--holo-btn-h);
+  margin: 4px 0;                    /* body 40 + margins = 48 rhythm */
+  padding: 0 var(--holo-margin);
+  border: 0;
+  border-radius: var(--holo-radius);
+  background: var(--holo-btn-bg);
+  box-shadow: inset 0 1px 0 var(--holo-btn-edge-top), 0 1px 0 var(--holo-btn-edge-bottom);
+  color: var(--holo-btn-text);
+  font: inherit;
+  font-size: var(--holo-text-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--holo-duration), color var(--holo-duration);
+}
+.holo-btn--small { min-height: var(--holo-btn-h-small); min-width: 64px; font-size: var(--holo-text-small); padding: 0 12px; }
+.holo-btn:focus-visible {
+  background: var(--holo-focused-fill);
+  outline: var(--holo-field-rule-focus) solid var(--holo-focus-ring);
+  outline-offset: 0;
+}
+.holo-btn:active {
+  background: var(--holo-pressed);
+  color: var(--holo-pressed-text);
+  box-shadow: 0 0 0 4px var(--holo-focused-fill);
+}
+.holo-btn--pressed {            /* static pressed state (docs/specimens); live pressing uses :active */
+  background: var(--holo-pressed);
+  color: var(--holo-pressed-text);
+  box-shadow: 0 0 0 4px var(--holo-focused-fill);
+}
+.holo-btn:disabled,
+.holo-btn[aria-disabled="true"] { opacity: var(--holo-disabled-opacity); pointer-events: none; }
+
+/* Borderless: no fill or bevel; only state colours. */
+.holo-btn--borderless { background: transparent; box-shadow: none; }
+.holo-btn--borderless:focus-visible { outline-offset: -2px; }
+.holo-btn--borderless:active { box-shadow: none; }
+
+/* Pointer hover is NOT in the 2012 guide — a faint web-only hint. */
+@media (hover: hover) {
+  .holo-btn:hover:not(:active),
+  .holo-tab:hover:not(:active),
+  .holo-action:hover:not(:active),
+  .holo-menu__item:hover:not(:active) { background-image: linear-gradient(rgba(51, 181, 229, 0.15), rgba(51, 181, 229, 0.15)); }
+}
+
+/* Dialog-style button bar: full width, divided, dismissive left / affirmative right. */
+.holo-btnbar {
+  display: flex;
+  border-top: 1px solid var(--holo-divider);
+}
+.holo-btnbar > .holo-btn {
+  flex: 1;
+  margin: 0;
+  min-height: var(--holo-unit);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--holo-text-small);
+}
+.holo-btnbar > .holo-btn + .holo-btn { border-left: 1px solid var(--holo-divider); }
+.holo-btnbar > .holo-btn:active { background: var(--holo-pressed); }
+
+/* ---------- Text field: underline with raised end ticks ---------- */
+.holo-field,
+.holo :where(input[type="date"], input[type="time"], input[type="datetime-local"]) {   /* date/time inputs get the field look with or without .holo-field */
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--holo-row-h);
+  padding: 12px var(--holo-gap) 8px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  --_line: var(--holo-field-line);
+  --_w: var(--holo-field-rule);
+  background-image:
+    linear-gradient(var(--_line), var(--_line)),
+    linear-gradient(var(--_line), var(--_line)),
+    linear-gradient(var(--_line), var(--_line));
+  background-repeat: no-repeat;
+  background-size: 100% var(--_w), var(--_w) 6px, var(--_w) 6px;
+  background-position: left bottom 4px, left bottom 4px, right bottom 4px;
+  color: var(--holo-text-primary);
+  font: inherit;
+  font-size: var(--holo-text-medium);
+  caret-color: var(--holo-blue);
+  resize: vertical;
+}
+.holo-field::placeholder { color: var(--holo-text-secondary); opacity: 1; }
+/* Visible label above a field (placeholders are hints, never labels). Inset
+   8px so it lines up with the text inside the underline field. */
+.holo-label { display: block; margin-top: 4px; padding: 0 var(--holo-gap); font-size: var(--holo-text-small); color: var(--holo-text-secondary); }
+/* Helper / error text under a field or form. */
+.holo-hint { margin: 4px var(--holo-gap) 0; font-size: var(--holo-text-small); color: var(--holo-text-secondary); }
+.holo-hint:empty { display: none; }
+.holo :where(input[type="date"], input[type="time"], input[type="datetime-local"]):focus,
+.holo-field:focus { outline: none; --_line: var(--holo-blue); --_w: var(--holo-field-rule-focus); }
+.holo-field:focus-visible { outline: none; }
+[data-theme="light"] .holo :where(input[type="date"], input[type="time"], input[type="datetime-local"]):focus,
+[data-theme="light"] .holo-field:focus { --_line: var(--holo-focus-ring); }
+.holo :where(input[type="date"], input[type="time"], input[type="datetime-local"]):disabled,
+.holo-field:disabled { opacity: var(--holo-disabled-opacity); }
+.holo-field[aria-invalid="true"] { --_line: var(--holo-red); }
+.holo :where(input[type="date"], input[type="time"], input[type="datetime-local"]) { min-width: 0; }  /* native picker follows color-scheme (set per theme in tokens.css) */
+.holo :where(input[type="date"], input[type="time"], input[type="datetime-local"])::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.7; }
+textarea.holo-field { min-height: calc(var(--holo-row-h) * 2); }
+
+/* ---------- Spinner (select): underline + corner triangle ---------- */
+.holo-select {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--holo-row-h);
+  padding: 12px 28px 8px var(--holo-gap);
+  border: 0;
+  border-radius: 0;
+  --_line: var(--holo-field-line);
+  background-color: transparent;
+  background-image:
+    linear-gradient(135deg, transparent 50%, var(--_line) 50%),
+    linear-gradient(var(--_line), var(--_line));
+  background-repeat: no-repeat;
+  background-size: 9px 9px, 100% 1px;
+  background-position: right 1px bottom 5px, left bottom 4px;
+  color: var(--holo-text-primary);
+  font: inherit;
+  font-size: var(--holo-text-medium);
+  cursor: pointer;
+}
+.holo-select option { background: var(--holo-surface-raised); color: var(--holo-text-primary); }
+.holo-select:focus-visible {
+  outline: var(--holo-field-rule-focus) solid var(--holo-focus-ring);
+  outline-offset: 0;
+  background-color: var(--holo-focused-fill);
+}
+.holo-select:active { background-color: var(--holo-pressed); color: var(--holo-pressed-text); }
+.holo-select:disabled { opacity: var(--holo-disabled-opacity); }
+
+/* ---------- Checkbox: square box, blue tick breaking out of the top-right ---------- */
+.holo-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 12px;                      /* 48px target */
+  border-radius: 0;
+  --_box: var(--holo-check-box);
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--_box), var(--_box)), linear-gradient(var(--_box), var(--_box)),
+    linear-gradient(var(--_box), var(--_box)), linear-gradient(var(--_box), var(--_box));
+  background-repeat: no-repeat;
+  background-size: 16px 1px, 16px 1px, 1px 16px, 1px 16px;
+  background-position: 2px 6px, 2px 21px, 2px 6px, 17px 6px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.holo-check:checked {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13.5l4.5 4.5L21.5 3.5' fill='none' stroke='%2333b5e5' stroke-width='3.2' stroke-linecap='square'/%3E%3C/svg%3E"),
+    linear-gradient(var(--_box), var(--_box)), linear-gradient(var(--_box), var(--_box)),
+    linear-gradient(var(--_box), var(--_box)), linear-gradient(var(--_box), var(--_box));
+  background-size: 24px 24px, 16px 1px, 16px 1px, 1px 16px, 1px 16px;
+  background-position: 0 0, 2px 6px, 2px 21px, 2px 6px, 17px 6px;
+}
+.holo-check:focus-visible { outline-offset: -1px; --_box: var(--holo-focus-ring); background-color: var(--holo-focused-fill); }
+.holo-check:active { background-color: var(--holo-pressed); }
+.holo-check:disabled { opacity: var(--holo-disabled-opacity); cursor: default; }
+
+/* ---------- Radio: thin ring, blue dot ---------- */
+.holo-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 15px;
+  border: 1px solid var(--holo-check-box);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.holo-radio:checked {
+  background: radial-gradient(circle, var(--holo-blue) 0 4.5px, var(--holo-blue-dark) 5px, transparent 5.5px);
+}
+.holo-radio:focus-visible { outline-offset: 2px; box-shadow: 0 0 0 6px var(--holo-focused-fill); }
+.holo-radio:active { box-shadow: 0 0 0 8px var(--holo-pressed); }
+.holo-radio:disabled { opacity: var(--holo-disabled-opacity); }
+
+/* Label row for check/radio/switch: 48px line item */
+.holo-option {
+  display: flex;
+  align-items: center;
+  min-height: var(--holo-row-h);
+  gap: 4px;
+  font-size: var(--holo-text-medium);
+  cursor: pointer;
+}
+.holo-option > .holo-check,
+.holo-option > .holo-radio { margin-left: 0; }
+/* Option groups end with a 16px gap before the next field (rows are 48px, but the
+   next label would otherwise sit right under the last option). */
+.holo-fieldset { margin-bottom: var(--holo-margin); }
+.holo-fieldset:last-child { margin-bottom: 0; }
+.holo-option + :not(.holo-option) { margin-top: var(--holo-margin); }
+
+/* Required marker + inline error */
+.holo-required { margin-left: 2px; color: var(--holo-accent-text); }
+.holo-error { margin: 4px var(--holo-gap) 0; font-size: var(--holo-text-small); color: var(--holo-error-text); }
+.holo-error[hidden] { display: none; }
+
+/* ---------- On/off switch: rectangular track, half-width labelled thumb ----------
+   <label class="holo-switch"><span>Label</span>
+     <input type="checkbox" role="switch">
+     <span class="holo-switch__track" aria-hidden="true"><span>Off</span><span>On</span></span>
+   </label> */
+.holo-switch { display: inline-flex; align-items: center; gap: var(--holo-margin); min-height: var(--holo-row-h); cursor: pointer; }
+.holo-switch--row { display: flex; justify-content: space-between; width: 100%; }
+.holo-switch > input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.holo-switch__track {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  width: 92px;
+  height: 26px;
+  background: var(--holo-switch-track);
+  font-size: var(--holo-text-small);
+  text-transform: uppercase;
+  line-height: 26px;
+  text-align: center;
+  user-select: none;
+}
+.holo-switch__track > span { color: transparent; transition: background-color var(--holo-duration); }
+.holo-switch > input:not(:checked) + .holo-switch__track > span:first-child { background: var(--holo-switch-off-thumb); color: #ffffff; }
+.holo-switch > input:checked + .holo-switch__track > span:last-child { background: var(--holo-switch-on-thumb); color: #ffffff; }
+.holo-switch > input:focus-visible + .holo-switch__track { outline: var(--holo-field-rule-focus) solid var(--holo-focus-ring); outline-offset: 2px; }
+.holo-switch > input:active + .holo-switch__track { box-shadow: 0 0 0 4px var(--holo-focused-fill); }
+.holo-switch > input:disabled + .holo-switch__track { opacity: var(--holo-disabled-opacity); }
+
+/* ---------- Seek bar (range) ----------
+   Set style="--holo-seek: 40%" (and update on input) for the WebKit fill. */
+.holo-seek {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: var(--holo-unit);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.holo-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(var(--holo-blue), var(--holo-blue)) 0 0 / var(--holo-seek, 50%) 100% no-repeat, var(--holo-track);
+}
+.holo-seek::-moz-range-track { height: 3px; background: var(--holo-track); }
+.holo-seek::-moz-range-progress { height: 3px; background: var(--holo-blue); }
+.holo-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  margin-top: -5.5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--holo-blue);
+  box-shadow: 0 0 0 7px rgba(51, 181, 229, 0.25);
+}
+.holo-seek::-moz-range-thumb {
+  width: 14px; height: 14px; border: 0; border-radius: 50%;
+  background: var(--holo-blue);
+  box-shadow: 0 0 0 7px rgba(51, 181, 229, 0.25);
+}
+.holo-seek:focus-visible { outline: none; }
+.holo-seek:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--holo-focus-ring), 0 0 0 9px var(--holo-focused-fill); }
+.holo-seek:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--holo-focus-ring), 0 0 0 9px var(--holo-focused-fill); }
+.holo-seek:active::-webkit-slider-thumb { background: var(--holo-surface); box-shadow: inset 0 0 0 3px var(--holo-blue), 0 0 0 12px rgba(51, 181, 229, 0.45); }
+.holo-seek:active::-moz-range-thumb { background: var(--holo-surface); box-shadow: inset 0 0 0 3px var(--holo-blue), 0 0 0 12px rgba(51, 181, 229, 0.45); }
+.holo-seek:disabled { opacity: var(--holo-disabled-opacity); }
+
+/* ---------- Progress (determinate bar; indeterminate = no value attr) ---------- */
+.holo-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  background: var(--holo-track);
+  color: var(--holo-blue);
+}
+.holo-progress::-webkit-progress-bar { background: var(--holo-track); }
+.holo-progress::-webkit-progress-value { background: var(--holo-blue); }
+.holo-progress::-moz-progress-bar { background: var(--holo-blue); }
+.holo-progress:indeterminate {
+  background: repeating-linear-gradient(-60deg, var(--holo-blue) 0 12px, var(--holo-blue-dark) 12px 24px);
+  background-size: 200% 100%;
+  animation: holo-activity 1.2s linear infinite;
+}
+.holo-progress:indeterminate::-webkit-progress-bar { background: transparent; }
+.holo-progress:indeterminate::-moz-progress-bar { background: transparent; }
+@keyframes holo-activity { to { background-position: -48px 0; } }
+@media (prefers-reduced-motion: reduce) { .holo-progress:indeterminate { animation: none; } }
+
+/* ---------- Lists ---------- */
+.holo-list { margin: 0; padding: 0; list-style: none; }
+.holo-list > li + li { border-top: 1px solid var(--holo-divider); }
+.holo-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--holo-margin);
+  min-height: var(--holo-row-h);
+  padding: 6px var(--holo-gap);
+  color: inherit;
+  text-decoration: none;
+}
+a.holo-list__item:active,
+button.holo-list__item:active { background: var(--holo-pressed); color: var(--holo-pressed-text); }
+/* Activated (selected / current) row: the half-strength blue of the state recipe */
+.holo-list__item[aria-current],
+.holo-list__item[aria-selected="true"] { background: var(--holo-focused-fill); }
+a.holo-list__item:focus-visible { outline-offset: -2px; background: var(--holo-focused-fill); }
+.holo-list__primary { display: block; font-size: var(--holo-text-medium); line-height: 1.3; }
+.holo-list__secondary { display: block; font-size: var(--holo-text-small); color: var(--holo-text-secondary); }
+.holo-list__meta { margin-left: auto; font-size: var(--holo-text-micro); color: var(--holo-text-secondary); white-space: nowrap; }
+
+/* ---------- Content patterns (web) ---------- */
+/* Key-value rows: 48px list rows, key left (primary), value right (secondary). */
+.holo-kv { margin: 0; }
+.holo-kv > div {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--holo-margin);
+  min-height: var(--holo-row-h); padding: 0 var(--holo-gap);
+}
+.holo-kv > div + div { border-top: 1px solid var(--holo-divider); }
+.holo-kv dt { font-size: var(--holo-text-body); }
+.holo-kv dd { margin: 0; font-size: var(--holo-text-body); color: var(--holo-text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Price list: list rows with primary name, secondary description, and the
+   price at the primary size on the right (not micro like list meta). */
+.holo-pricelist { margin: 0; padding: 0; list-style: none; }
+.holo-pricelist > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--holo-margin); align-items: baseline;
+  min-height: var(--holo-row-h); padding: 8px var(--holo-gap);
+}
+.holo-pricelist > li + li { border-top: 1px solid var(--holo-divider); }
+.holo-pricelist__name, .holo-pricelist__price { margin: 0; font-size: var(--holo-text-medium); font-weight: var(--holo-weight-regular); line-height: 1.3; }
+.holo-pricelist__price { grid-column: 2; grid-row: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.holo-pricelist__desc { grid-column: 1; margin: 0; font-size: var(--holo-text-small); color: var(--holo-text-secondary); }
+
+/* ---------- Grid list with label panels ---------- */
+.holo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.holo-grid__item {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--holo-surface-raised);
+}
+.holo-grid__item > img,
+.holo-grid__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.holo-grid__label {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 6px var(--holo-gap) 8px;
+  background: var(--holo-label-panel);
+  color: #ffffff;
+}
+.holo-grid__label strong { display: block; font-size: var(--holo-text-medium); font-weight: var(--holo-weight-regular); }
+.holo-grid__label span { font-size: var(--holo-text-small); color: #e0e0e0; }
+.holo-grid__item:focus-visible { outline-offset: -3px; }
+.holo-grid__item:focus-visible::after,
+.holo-grid__item:active::after { content: ""; position: absolute; inset: 0; background: var(--holo-focused-fill); }
+.holo-grid__item:active::after { background: rgba(51, 181, 229, 0.6); }
+
+/* ---------- Dialog (<dialog class="holo-dialog">) ---------- */
+.holo-dialog {
+  width: min(92vw, 420px);
+  padding: 0;
+  border: 0;
+  background: var(--holo-surface);
+  color: var(--holo-text-primary);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+.holo-dialog--inline { position: static; display: block; margin: 0; max-width: 100%; }   /* <dialog open> drawn in flow (docs/specimens) */
+.holo-dialog::backdrop { background: var(--holo-scrim); }
+.holo-dialog__title {
+  display: flex;
+  align-items: center;
+  gap: var(--holo-margin);
+  min-height: 64px;
+  margin: 0;
+  padding: 0 var(--holo-margin);
+  font-size: var(--holo-text-large);
+  font-weight: var(--holo-weight-regular);
+  color: var(--holo-accent-text);
+  border-bottom: var(--holo-title-rule) solid var(--holo-blue);
+}
+.holo-dialog__body { padding: var(--holo-margin); font-size: var(--holo-text-medium); }
+
+/* ---------- Toast ---------- */
+.holo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 2 * var(--holo-margin));
+  padding: 8px var(--holo-margin);
+  border-radius: var(--holo-radius);
+  background: var(--holo-toast-bg);
+  color: #ffffff;
+  font-size: var(--holo-text-small);
+  box-shadow: var(--holo-shadow);
+  z-index: 50;
+}
+.holo-toast[hidden] { display: none; }
+
+/* ---------- Icons ---------- */
+.holo-icon { width: var(--holo-icon-optical); height: var(--holo-icon-optical); fill: var(--holo-icon-color); flex: none; }
+.holo-icon--small { width: 12px; height: 12px; }
+.holo-icon[aria-disabled="true"] { opacity: var(--holo-disabled-opacity); }

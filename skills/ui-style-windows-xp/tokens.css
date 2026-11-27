@@ -1,0 +1,220 @@
+/*
+ * Windows XP "Luna" (default Blue colour scheme) design tokens
+ * Built from the "Windows XP Visual Guidelines" (Microsoft, 2001) and
+ * "User Experience – Official Guidelines for User Interface Developers and Designers" (Microsoft, 2001).
+ * See SOURCES.md for where every value came from (stated / observed / convention / derived / web addition).
+ *
+ * Prefix: --xp-
+ */
+
+:root {
+  /* ---------------------------------------------------------------
+   * 1. Surfaces and text
+   * ------------------------------------------------------------- */
+  --xp-face: #ece9d8;             /* observed: dialog / window body / menu bar / status bar */
+  --xp-window: #ffffff;           /* field, list and document interiors */
+  --xp-text: #000000;             /* enabled text (stated for menus) */
+  --xp-text-disabled: #a1a192;    /* stated: disabled text on buttons, checks, radios, fields */
+  --xp-select: #316ac5;           /* stated: menu highlight background; also list selection */
+  --xp-select-text: #ffffff;      /* stated */
+  --xp-link: #0b5fd4;             /* web addition: 4.8:1 on face; brightened toward the guide's #0046d5 / #215dc6 family */
+  --xp-link-visited: #6a3fb0;     /* web addition */
+  --xp-group-title: #0046d5;      /* stated: group box title text */
+  --xp-separator-dark: #c7c5b2;   /* stated: status bar separator left line */
+  --xp-separator-light: #ffffff;  /* stated: status bar separator right line */
+  --xp-gripper: #b8b4a3;          /* stated: status bar gripper squares */
+  --xp-menu-border: #808080;      /* stated: menu border + separator */
+  --xp-tooltip: #ffffe1;          /* convention: tooltip background */
+
+  /* ---------------------------------------------------------------
+   * 2. Luna blue: title bar and window frame
+   *    Title bar gradient read from the guide's 30px-tall title bar figures.
+   * ------------------------------------------------------------- */
+  --xp-title: linear-gradient(180deg,
+      #0058ee 0%, #3e97ff 4%, #2c90ff 8%, #0372ff 12%, #0465f0 16%,
+      #0054e3 26%, #0055e5 52%, #005bf2 64%, #026aff 76%, #0265fd 88%,
+      #004de3 94%, #0043cf 100%);
+  --xp-title-inactive: linear-gradient(180deg,
+      #9db9eb 0%, #8aade7 10%, #7a96df 26%, #7a96df 45%, #80a6e7 70%,
+      #83a9ea 80%, #7993de 100%);
+  --xp-title-text: #ffffff;
+  --xp-title-text-shadow: 1px 1px 0 #0a1883;   /* observed: dark navy drop under title text */
+  --xp-title-inactive-text: #d8e4f8;           /* observed */
+
+  --xp-frame: #0055e5;            /* observed: 3px side/bottom frame body */
+  --xp-frame-light: #166af0;      /* observed: inner lit line, left */
+  --xp-frame-outer: #0831d9;      /* observed: outermost line, left/top */
+  --xp-frame-dark: #00138c;       /* observed: outermost line, right/bottom */
+  --xp-frame-inactive: #7b97e0;   /* observed approx. */
+
+  /* Caption buttons: 21px rounded squares, white 1px rim. */
+  --xp-caption-blue: linear-gradient(180deg, #6590f6 0%, #4e7bf8 25%, #477ef3 60%, #316df1 85%, #1445bb 100%);
+  --xp-caption-red: linear-gradient(180deg, #e87a5f 0%, #e45a35 30%, #e3502b 60%, #d6441b 88%, #af310b 100%);
+  --xp-caption-red-hot: linear-gradient(180deg, #ff9b7f 0%, #f9734f 35%, #ea5a31 75%, #c03a12 100%);
+  --xp-caption-red-pressed: linear-gradient(180deg, #b73a17 0%, #c94a25 50%, #e06a46 100%);
+
+  /* ---------------------------------------------------------------
+   * 3. Brand palette (stated in the guide's Colors page)
+   * ------------------------------------------------------------- */
+  --xp-blue-deep: #003399;        /* base colour; letterbox strips */
+  --xp-blue-rich: #5a7edc;        /* welcome / letterbox background */
+  --xp-blue-mid: #6487dc;
+  --xp-blue-soft: #8caae6;
+  --xp-blue-pale: #d6dff5;        /* folder colour */
+  --xp-green: #31a431;            /* Start-button green (colour only) */
+  --xp-green-light: #5edb5e;
+  --xp-green-dark: #008d00;
+  --xp-orange: #ff9933;
+  --xp-amber: #ffcc00;
+  --xp-red: #de5c2f;              /* stated hex for R227 G92 B47 */
+  --xp-cream: #e6ead8;
+
+  /* Icon palette (stated, "main colours used in our icons") */
+  --xp-icon-palette: #996600 #cc9900 #ffcc00 #ffff00 #ffff99 #ffdb9d #ffcc66 #ff9933 #ff794b #ff3300
+                     #990000 #ffccff #ccccff #9999ff #6666cc #9999cc #666699 #333366 #003399 #0066cc
+                     #0083d7 #3e9ade #0099ff #99ccff #b4e2ff #deffff #006600 #009900 #66cc33 #99ff66 #ccffcc;
+
+  /* ---------------------------------------------------------------
+   * 4. Controls
+   * ------------------------------------------------------------- */
+  /* Command button */
+  --xp-btn-border: #003c74;       /* observed */
+  --xp-btn-fill: linear-gradient(180deg, #ffffff 0%, #f7f7f4 30%, #f1f1ed 60%, #ecebe6 88%, #d6d0c5 100%);
+  --xp-btn-fill-pressed: linear-gradient(180deg, #cdcac3 0%, #e3e2da 10%, #e3e2da 88%, #f2f1ea 100%);
+  --xp-btn-disabled-border: #c9c7ba;  /* observed (also a stated control colour) */
+  --xp-btn-disabled-fill: #f5f4ea;    /* observed */
+  /* Hover rim: orange, lighter at the top (stated control colours #f2c977 / #e68b2c) */
+  --xp-rim-hot:
+    inset 0 2px #fde2a6, inset 0 -2px #e68b2c,
+    inset 2px 0 #f2c977, inset -2px 0 #f2c977;
+  /* Default / focused rim: blue, lighter at the top (observed) */
+  --xp-rim-default:
+    inset 0 1px #cee7ff, inset 0 2px #bcd4f6,
+    inset 0 -1px #6982ee, inset 0 -2px #89ade4,
+    inset 2px 0 #9dbceb, inset -2px 0 #9dbceb;
+
+  /* Text box / drop-down */
+  --xp-field-border: #7f9db9;      /* stated (2.3:1 on face, below WCAG 1.4.11) */
+  --xp-field-border-web: #6a87a8;  /* web addition: same hue, 3:1 on face, 3.7:1 on white */
+  --xp-field-disabled: #ebebe4;    /* stated: disabled and read-only fill */
+  --xp-combo-disabled: #c9c7ba;    /* stated: disabled combo fill */
+  --xp-combo-button: linear-gradient(180deg, #d0deff 0%, #c4d4fc 45%, #b7cdfc 100%);  /* observed */
+  --xp-combo-button-hot: linear-gradient(180deg, #e2ebff 0%, #d4e2ff 45%, #c6d8ff 100%);
+  --xp-combo-glyph: #4d6185;       /* observed */
+
+  /* Check box / option button */
+  --xp-check-border: #1c5180;      /* convention (shipping theme); the figure renders darker */
+  --xp-check-fill: linear-gradient(135deg, #dcdcd7 0%, #f6f6f4 60%, #ffffff 100%);
+  --xp-check-fill-pressed: #cdcdc1; /* observed */
+  --xp-check-hot: #f8c181;         /* observed: peach inner rim */
+  --xp-check-mark: #21a121;        /* observed (figure ~#008a00) */
+
+  /* Tabs */
+  --xp-tab-border: #919b9c;        /* observed */
+  --xp-tab-fill: linear-gradient(180deg, #ffffff 0%, #f6f6f2 40%, #f1f1ed 75%, #ebeae4 100%);
+  --xp-tab-hot-line: #e68b2c;      /* observed top line on hover / selected */
+  --xp-tab-hot-line-2: #ffc83d;    /* observed */
+  --xp-tab-panel: linear-gradient(180deg, #fcfcfe 0%, #fcfcfe 60%, #f4f3ee 100%);
+
+  /* Group box */
+  --xp-group-border: #d0d0bf;      /* observed */
+
+  /* Scroll bar (observed) */
+  --xp-scroll-track: linear-gradient(90deg, #f3f1ec 0%, #fefefa 100%);
+  --xp-scroll-thumb: linear-gradient(90deg, #c8d6fb 0%, #c2d3fd 50%, #b8cdf9 100%);
+  --xp-scroll-thumb-border: #a0b5d3;
+
+  /* Progress (stated control greens) */
+  --xp-progress-block: linear-gradient(180deg, #9bea9c 0%, #22c020 45%, #22c020 60%, #9bea9c 100%);
+  --xp-progress-border: #686868;   /* observed approx. */
+
+  /* Column header */
+  --xp-colhead-fill: linear-gradient(180deg, #ffffff 0%, #f8f8f3 60%, #ebeadb 100%);
+  --xp-colhead-line: #e2decd;      /* observed: 3px bottom edge */
+  --xp-colhead-hot: #f9b119;       /* observed: orange hover line (stated "orange highlight") */
+  --xp-colsort: #f7f7f7;           /* observed: grey wash under the sorted column */
+
+  /* ---------------------------------------------------------------
+   * 5. Task pane ("webview" left panel) and task boxes
+   * ------------------------------------------------------------- */
+  --xp-taskpane: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);  /* observed */
+  --xp-taskbox-header: linear-gradient(90deg, #ffffff 0%, #c5d2f0 100%); /* stated: white -> R197 G210 B240 */
+  --xp-taskbox-fill: #d7def8;      /* stated: R215 G222 B248 */
+  --xp-taskbox-text: #215dc6;      /* stated: R33 G93 B198 */
+  --xp-taskbox-text-hot: #428eff;  /* convention: XP hover link colour; 2.4:1 on the box fill, so components underline instead */
+  --xp-taskbox-special-header: linear-gradient(90deg, #0148b2 0%, #285bc5 100%); /* stated */
+  --xp-taskbox-special-fill: #eff3ff; /* stated: R239 G243 B255 */
+
+  /* Letterbox backdrop (stated letterbox / welcome colours) */
+  --xp-backdrop: radial-gradient(120% 70% at 85% 0%, #8caae6 0%, #6487dc 30%, #5a7edc 55%, #3e62cc 100%) fixed, #5a7edc;
+  --xp-band: #003399;
+  --xp-accent-white: linear-gradient(90deg, #003399 0%, #8caae6 50%, #003399 100%);  /* stated */
+  --xp-accent-orange: linear-gradient(90deg, #003399 0%, #ff9933 50%, #003399 100%); /* derived: the guide's stated stops are garbled */
+
+  /* Navigation buttons (stated meaning: blue neutral, green start/go, red high impact, yellow caution) */
+  --xp-nav-blue: linear-gradient(180deg, #6fa2ff 0%, #2c6ef0 55%, #1a4fc5 100%);
+  --xp-nav-green: linear-gradient(180deg, #8ae28a 0%, #31a431 55%, #1e7f1e 100%);
+  --xp-nav-red: var(--xp-caption-red);
+  --xp-nav-yellow: linear-gradient(180deg, #ffe58a 0%, #ffcc00 55%, #d99a00 100%);
+
+  /* ---------------------------------------------------------------
+   * 6. Typography
+   *    Tahoma 8/9/11pt for UI; Trebuchet MS Bold 10pt for title bars;
+   *    Franklin Gothic Medium for text over 14pt; Verdana Bold 8pt for palette
+   *    and task-box titles. Proprietary faces are listed first for people who
+   *    have them installed; free web fonts follow. Never embed the originals.
+   * ------------------------------------------------------------- */
+  --xp-font-ui: Tahoma, "Noto Sans", "DejaVu Sans", Verdana, Geneva, sans-serif;
+  --xp-font-title: "Trebuchet MS", "Fira Sans", "Noto Sans", sans-serif;
+  --xp-font-display: "Franklin Gothic Medium", "Libre Franklin", "Arial Narrow", sans-serif;
+  --xp-font-mono: "Lucida Console", "Cousine", "Courier New", monospace;
+
+  --xp-text-ui: 11px;          /* 8pt: faithful chrome size */
+  --xp-text-ui-web: 13px;      /* web addition: controls, labels, menus */
+  --xp-text-body: 15px;        /* 11pt: reading copy */
+  --xp-text-title: 13px;       /* 10pt Trebuchet bold: faithful title bar */
+  --xp-text-title-web: 15px;   /* web addition: title bars that hold real headings */
+  --xp-text-heading: 19px;     /* 14pt: smallest Franklin Gothic size */
+  --xp-text-display: 28px;     /* 21pt Franklin Gothic Medium, as in Control Panel */
+  --xp-weight-regular: 400;
+  --xp-weight-medium: 500;     /* Franklin Gothic Medium */
+  --xp-weight-bold: 700;
+  --xp-leading-ui: 1.3;
+  --xp-leading-body: 1.55;
+
+  /* ---------------------------------------------------------------
+   * 7. Layout (dialog units -> px for Tahoma 8pt, base units 6 x 13)
+   * ------------------------------------------------------------- */
+  --xp-space-margin: 11px;     /* 7 DLU: window edge, between paragraphs, unrelated controls */
+  --xp-space-related: 6px;     /* 4 DLU: related controls, stacked buttons */
+  --xp-space-label: 5px;       /* 3 DLU: label to its control */
+  --xp-space-min: 3px;         /* 2 DLU: smallest gap */
+  --xp-space-groupbox-top: 18px; /* 11 DLU: first control below a group box top */
+  --xp-space-groupbox-left: 14px;/* 9 DLU */
+  --xp-space-group: 16px;      /* web addition: between groups */
+  --xp-space-section: 28px;    /* web addition: between page sections */
+
+  --xp-control-height: 23px;   /* 14 DLU: buttons, text boxes */
+  --xp-button-width: 75px;     /* stated: 75 x 23 px (50 x 14 DLU) */
+  --xp-check-size: 13px;       /* stated: 13 / 16 / 25 px by DPI */
+  --xp-titlebar-height: 30px;  /* observed */
+  --xp-caption-button: 21px;   /* observed */
+  --xp-frame-width: 3px;       /* observed */
+  --xp-scrollbar: 17px;        /* observed */
+  --xp-taskpane-width: 210px;  /* observed approx. (My Music figure: ~200px + margins) */
+  --xp-taskbox-gap: 12px;      /* observed */
+  --xp-toolbar-icon: 24px;     /* stated: 24 or 16 */
+
+  /* ---------------------------------------------------------------
+   * 8. Shape, depth, focus, motion
+   * ------------------------------------------------------------- */
+  --xp-radius-window: 8px 8px 0 0;  /* observed: top corners only */
+  --xp-radius-control: 3px;         /* observed; stated "1 pixel indent" curve on buttons */
+  --xp-radius-taskbox: 4px 4px 0 0; /* observed */
+  --xp-menu-shadow: 2px 2px 3px rgb(0 0 0 / .3);   /* convention: menus and tooltips cast a soft shadow */
+  --xp-icon-shadow: drop-shadow(1.4px 1.4px 1px rgb(0 0 0 / .6)); /* derived from stated 135deg / 2 / 2 / 75% */
+
+  --xp-focus-color: #000000;
+  --xp-focus-ring: #316ac5;    /* web addition: outline for text fields and links */
+  --xp-transition: 0s;         /* state changes are instant; hover lights up immediately */
+}

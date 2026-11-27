@@ -1,0 +1,1657 @@
+/* ==========================================================================
+   IBM SAA Common User Access / CUA '91 (IBM, 1993) — components
+   Built exclusively on custom properties from tokens.css.
+   No vh/dvh/svh viewport height units on html, body, or layout wrappers.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---- Root surface ---- */
+.cua {
+  margin: 0;
+  padding: 0;
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-base);
+  line-height: var(--cua-line);
+  color: var(--cua-ink);
+  background-color: var(--cua-desktop);
+  background-image: radial-gradient(var(--cua-desktop-grid) 1px, transparent 1px);
+  background-size: 6px 6px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scope bare links so component buttons/tabs/menu items are unaffected */
+.cua a:not([class]) {
+  color: var(--cua-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cua a:not([class]):visited {
+  color: var(--cua-link-visited);
+}
+
+.cua a:not([class]):hover {
+  background-color: var(--cua-select-bg);
+  color: var(--cua-select-ink);
+  text-decoration: none;
+}
+
+.cua a:not([class]):focus-visible,
+.cua button:focus-visible,
+.cua input:focus-visible,
+.cua select:focus-visible,
+.cua textarea:focus-visible,
+.cua [tabindex]:focus-visible {
+  outline: 2px dotted var(--cua-border);
+  outline-offset: 1px;
+}
+
+/* Underlined mnemonic accelerator (CUA Ch. 8 Mnemonics) */
+.cua-mnem {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ==========================================================================
+   Workplace container & desktop object icons (Fig. 1, Fig. 19)
+   ========================================================================== */
+.cua-workplace {
+  max-width: var(--cua-max-w);
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+}
+
+.cua-desktop-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.cua-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  min-width: 82px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-xs);
+  color: var(--cua-title-ink);
+  text-align: center;
+  cursor: pointer;
+}
+
+.cua-icon__glyph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 34px;
+  padding: 3px;
+}
+
+/* In-use emphasis: diagonal hatching behind an open object (Fig. 1 / CUA p. 199) */
+.cua-icon--in-use .cua-icon__glyph {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--cua-hatch) 0px,
+    var(--cua-hatch) 1.5px,
+    rgba(255, 255, 255, 0.72) 1.5px,
+    rgba(255, 255, 255, 0.72) 5px
+  );
+  border: 1px solid var(--cua-border);
+}
+
+.cua-icon__label {
+  display: inline-block;
+  padding: 1px 4px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--cua-title-ink);
+  line-height: 1.25;
+}
+
+.cua-icon:hover .cua-icon__label,
+.cua-icon[aria-pressed="true"] .cua-icon__label,
+.cua-icon.is-selected .cua-icon__label {
+  background: var(--cua-select-bg);
+  color: var(--cua-select-ink);
+  outline: 1px dotted var(--cua-bevel-light);
+}
+
+/* Icons inside white container client area */
+.cua-iconview .cua-icon {
+  color: var(--cua-ink);
+}
+
+.cua-iconview .cua-icon__label {
+  background: transparent;
+  color: var(--cua-ink);
+}
+
+.cua-iconview .cua-icon:hover .cua-icon__label,
+.cua-iconview .cua-icon.is-selected .cua-icon__label {
+  background: var(--cua-select-bg);
+  color: var(--cua-select-ink);
+}
+
+/* ==========================================================================
+   Primary & Secondary Windows (Fig. 142, Fig. 143)
+   ========================================================================== */
+.cua-window {
+  background: var(--cua-surface);
+  border: 1px solid var(--cua-border);
+  padding: var(--cua-frame-w);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow),
+    3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.cua-window__inner {
+  border: 1px solid var(--cua-border);
+  background: var(--cua-surface);
+}
+
+/* ---- Title Bar ---- */
+.cua-titlebar {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--cua-title-h);
+  background: var(--cua-title-active);
+  color: var(--cua-title-ink);
+  border-bottom: 1px solid var(--cua-border);
+}
+
+.cua-titlebar--inactive {
+  background: var(--cua-title-inactive);
+  color: var(--cua-title-inactive-ink);
+}
+
+/* System menu button [▾_] on top-left */
+.cua-sysmenu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  min-height: 26px;
+  flex: 0 0 auto;
+  padding: 0;
+  background: var(--cua-surface);
+  color: var(--cua-ink);
+  border: 0;
+  border-right: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow);
+  cursor: pointer;
+}
+
+.cua-sysmenu:active,
+.cua-sysmenu[aria-expanded="true"] {
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+}
+
+.cua-sysmenu__glyph {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cua-sysmenu__glyph::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid var(--cua-ink);
+}
+
+.cua-sysmenu__glyph::after {
+  content: "";
+  width: 10px;
+  height: 2px;
+  background: var(--cua-ink);
+}
+
+.cua-titlebar__main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 3px 8px;
+}
+
+.cua-titlebar__icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cua-titlebar__title {
+  margin: 0;
+  font-size: var(--cua-text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Window sizing buttons (Minimize / Maximize) */
+.cua-winbtns {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+
+.cua-winbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  min-height: 26px;
+  padding: 0;
+  background: var(--cua-surface);
+  color: var(--cua-ink);
+  border: 0;
+  border-left: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow);
+  cursor: pointer;
+}
+
+.cua-winbtn:active {
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+}
+
+.cua-winbtn--min::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--cua-ink);
+}
+
+.cua-winbtn--max::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--cua-ink);
+}
+
+/* ==========================================================================
+   Action Bar / Menu Bar & Pull-Down Menus (Fig. 39, Fig. 142, p. 334)
+   ========================================================================== */
+.cua-menubar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  background: var(--cua-surface);
+  border-bottom: 1px solid var(--cua-border);
+}
+
+.cua-menubar__group {
+  position: relative;
+}
+
+.cua-menubar__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 9px;
+  background: transparent;
+  color: var(--cua-ink);
+  border: 1px solid transparent;
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cua-menubar__item:hover,
+.cua-menubar__item[aria-expanded="true"] {
+  background: var(--cua-select-bg);
+  color: var(--cua-select-ink);
+}
+
+.cua-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 40;
+  min-width: 210px;
+  margin: 0;
+  padding: 3px 2px;
+  list-style: none;
+  background: var(--cua-surface);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow),
+    2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cua-menu[hidden] {
+  display: none;
+}
+
+.cua-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--cua-ink);
+  border: 0;
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-sm);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cua-menu__item:hover:not(:disabled),
+.cua-menu__item:focus-visible:not(:disabled) {
+  background: var(--cua-select-bg);
+  color: var(--cua-select-ink);
+}
+
+.cua-menu__item:disabled,
+.cua-menu__item.is-disabled {
+  color: var(--cua-ink-disabled);
+  cursor: not-allowed;
+}
+
+.cua-menu__shortcut {
+  font-family: var(--cua-mono);
+  font-size: var(--cua-text-xs);
+  opacity: 0.85;
+}
+
+.cua-menu__sep {
+  height: 0;
+  margin: 3px 4px;
+  border: 0;
+  border-top: 1px solid var(--cua-bevel-shadow);
+  border-bottom: 1px solid var(--cua-bevel-light);
+}
+
+/* Cascade indicator: a choice that opens a cascaded menu (right-pointing triangle) */
+.cua-menu__arrow {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid currentColor;
+}
+
+/* ==========================================================================
+   Status Area & Information Area (Fig. 142, Window Layout p. 501)
+   ========================================================================== */
+.cua-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 5px 10px;
+  background: var(--cua-page);
+  border-bottom: 1px solid var(--cua-bevel-shadow);
+  font-size: var(--cua-text-xs);
+  color: var(--cua-ink-muted);
+}
+
+.cua-client {
+  padding: 14px;
+  background: var(--cua-surface);
+}
+
+.cua-infoarea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 5px 10px;
+  background: var(--cua-surface);
+  border-top: 1px solid var(--cua-border);
+  box-shadow: inset 0 1px 0 var(--cua-bevel-light);
+  font-size: var(--cua-text-xs);
+  color: var(--cua-ink);
+}
+
+/* ==========================================================================
+   Hero / Site Header with Side Facts (Pattern c)
+   ========================================================================== */
+.cua-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--cua-page);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+}
+
+.cua-hero__eyebrow {
+  margin: 0 0 3px;
+  font-family: var(--cua-mono);
+  font-size: var(--cua-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cua-info);
+}
+
+.cua-hero__title {
+  margin: 0 0 6px;
+  font-size: var(--cua-text-hero);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--cua-ink);
+}
+
+.cua-hero__lead {
+  margin: 0;
+  font-size: var(--cua-text-base);
+  color: var(--cua-ink-muted);
+}
+
+.cua-hero__facts {
+  padding: 9px 11px;
+  background: var(--cua-surface-hi);
+  border: 1px solid var(--cua-bevel-shadow);
+  box-shadow: inset 1px 1px 0 var(--cua-bevel-light);
+}
+
+.cua-hero__facts-title {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--cua-bevel-shadow);
+  font-size: var(--cua-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cua-ink);
+}
+
+/* ==========================================================================
+   CUA Notebook Control (Fig. 34, Fig. 58, Ref. pp. 363–364)
+   Spiral-bound left spine + stacked page edges + right-side protruding tabs
+   + bottom-right Page N of M turn arrows.
+   ========================================================================== */
+.cua-notebook {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 152px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
+/* Spiral-bound spine on left edge */
+.cua-notebook__spine {
+  background: var(--cua-spine);
+  border: 1px solid var(--cua-border);
+  border-right: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 10px,
+    var(--cua-border) 10px,
+    var(--cua-border) 12px,
+    var(--cua-spine-ring) 12px,
+    var(--cua-spine-ring) 16px,
+    var(--cua-border) 16px,
+    var(--cua-border) 18px,
+    transparent 18px,
+    transparent 26px
+  );
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Stacked page block with visible right & bottom fanned paper edges */
+.cua-notebook__sheet {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--cua-page);
+  border: 1px solid var(--cua-border);
+  /* Layered paper edges on right and bottom (Fig. 58 / OS/2 2.x) */
+  box-shadow:
+    3px 3px 0 -1px var(--cua-page),
+    3px 3px 0 0 var(--cua-paper-edge),
+    6px 6px 0 -1px var(--cua-page),
+    6px 6px 0 0 var(--cua-bevel-shadow),
+    9px 9px 0 -1px var(--cua-page),
+    9px 9px 0 0 var(--cua-border);
+  margin-right: 9px;
+  margin-bottom: 9px;
+}
+
+.cua-notebook__page {
+  flex: 1 1 auto;
+  padding: 16px 18px 12px;
+}
+
+.cua-notebook__page[hidden] {
+  display: none;
+}
+
+.cua-notebook__heading {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--cua-bevel-shadow);
+  font-size: var(--cua-text-md);
+  font-weight: 700;
+  color: var(--cua-ink);
+}
+
+.cua-notebook__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 18px 10px;
+  border-top: 1px solid var(--cua-surface-hi);
+}
+
+.cua-notebook__section-note {
+  font-size: var(--cua-text-xs);
+  color: var(--cua-ink-muted);
+}
+
+.cua-notebook__pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: var(--cua-text-sm);
+  color: var(--cua-ink);
+}
+
+.cua-notebook__arrows {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.cua-notebook__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  background: var(--cua-surface);
+  color: var(--cua-ink);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.cua-notebook__arrow:active:not(:disabled) {
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+}
+
+.cua-notebook__arrow:disabled {
+  color: var(--cua-ink-disabled);
+  cursor: not-allowed;
+}
+
+/* Right-side protruding notebook tabs (OS/2 2.x Workplace Shell) */
+.cua-notebook__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0 12px 0;
+}
+
+.cua-notebook__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  background: var(--cua-surface-lo);
+  color: var(--cua-ink);
+  border: 1px solid var(--cua-border);
+  border-left: 0;
+  box-shadow:
+    inset -1px 1px 0 var(--cua-bevel-light),
+    inset 0 -1px 0 var(--cua-bevel-shadow),
+    2px 2px 0 rgba(0, 0, 0, 0.16);
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cua-notebook__tab:hover:not([aria-selected="true"]) {
+  background: var(--cua-surface-hi);
+}
+
+.cua-notebook__tab[aria-selected="true"] {
+  width: calc(100% + 10px);
+  margin-left: -10px;
+  padding-left: 16px;
+  background: var(--cua-select-bg);
+  color: var(--cua-select-ink);
+  font-weight: 600;
+  border-left: 1px solid var(--cua-border);
+  box-shadow:
+    inset 0 0 0 2px var(--cua-select-bg),
+    inset 0 0 0 3px var(--cua-select-ink),
+    2px 2px 0 rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Push Buttons (Fig. 50, Fig. 143, Ref. pp. 401–405)
+   CUA p. 402: Window-level buttons are left-aligned at bottom of window.
+   ========================================================================== */
+.cua-btnrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.cua-btnrow--end {
+  justify-content: flex-end;
+}
+
+.cua-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: var(--cua-btn-min-w);
+  min-height: 30px;
+  padding: 4px 14px;
+  background: var(--cua-surface);
+  color: var(--cua-ink);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow),
+    inset 2px 2px 0 var(--cua-surface-hi),
+    inset -2px -2px 0 var(--cua-bevel-shadow);
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cua-btn:hover:not(:disabled) {
+  background: var(--cua-surface-hi);
+}
+
+.cua-btn:active:not(:disabled) {
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-deep),
+    inset -1px -1px 0 var(--cua-bevel-light);
+  padding: 5px 13px 3px 15px;
+}
+
+/* Pressed (selected-state) push button drawn statically, for docs and specimens */
+.cua-btn.is-pressed {
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-deep),
+    inset -1px -1px 0 var(--cua-bevel-light);
+  padding: 5px 13px 3px 15px;
+}
+
+.cua-btn:disabled {
+  color: var(--cua-ink-disabled);
+  cursor: not-allowed;
+}
+
+/* Default push button: unmistakable thick dark outer border (Fig. 145–146) */
+.cua-btn--default {
+  border: 2px solid var(--cua-border);
+  font-weight: 600;
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-deep),
+    inset 2px 2px 0 var(--cua-surface-hi),
+    inset -2px -2px 0 var(--cua-bevel-shadow);
+}
+
+.cua-btn--sm {
+  min-width: auto;
+  min-height: 26px;
+  padding: 2px 10px;
+  font-size: var(--cua-text-xs);
+}
+
+/* ==========================================================================
+   Form Controls: Entry Fields, Spin Button, Drop-Down Combo, Check/Radio,
+   Value Set, Slider, Option Groups & Validation (Figs. 44–55)
+   ========================================================================== */
+.cua-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cua-req-legend {
+  margin: 0 0 4px;
+  font-size: var(--cua-text-xs);
+  color: var(--cua-ink-muted);
+}
+
+.cua-req {
+  color: var(--cua-error);
+  font-weight: 700;
+}
+
+.cua-field-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: start;
+}
+
+.cua-label {
+  display: block;
+  padding-top: 5px;
+  font-size: var(--cua-text-sm);
+  font-weight: 500;
+  color: var(--cua-ink);
+}
+
+.cua-control-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Entry field + select + date/time inputs */
+.cua-field,
+.cua-form input[type="text"],
+.cua-form input[type="email"],
+.cua-form input[type="tel"],
+.cua-form input[type="number"],
+.cua-form input[type="date"],
+.cua-form input[type="time"],
+.cua-form input[type="datetime-local"],
+.cua-form select,
+.cua-form textarea {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  background: var(--cua-field-bg);
+  color: var(--cua-ink);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-base);
+  line-height: 1.3;
+  border-radius: var(--cua-radius);
+}
+
+/* Shaded entry field on white notebook pages (Fig. 58) */
+.cua-field--on-page {
+  background: var(--cua-field-on-page) !important;
+}
+
+.cua-field:focus,
+.cua-form input:focus,
+.cua-form select:focus,
+.cua-form textarea:focus {
+  background: var(--cua-page) !important;
+  outline: 2px solid var(--cua-select-bg);
+  outline-offset: -1px;
+}
+
+.cua-field[aria-invalid="true"],
+.cua-form [aria-invalid="true"] {
+  border-color: var(--cua-error);
+  background: var(--cua-error-bg) !important;
+}
+
+.cua-field:disabled,
+.cua-form input:disabled,
+.cua-form textarea:disabled {
+  background: var(--cua-surface) !important;
+  color: var(--cua-ink-disabled);
+  cursor: not-allowed;
+}
+
+.cua-error {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 4px 8px;
+  background: var(--cua-error-bg);
+  border: 1px solid var(--cua-error);
+  border-left-width: 3px;
+  color: var(--cua-error);
+  font-size: var(--cua-text-xs);
+  font-weight: 600;
+}
+
+.cua-error[hidden] {
+  display: none;
+}
+
+/* ---- Spin Button (Fig. 49) ---- */
+.cua-spin {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 180px;
+}
+
+.cua-spin__input {
+  width: 110px !important;
+  font-family: var(--cua-mono) !important;
+  text-align: right;
+  border-right: 0 !important;
+}
+
+.cua-spin__btns {
+  display: flex;
+  flex-direction: column;
+  width: 24px;
+  flex: 0 0 24px;
+}
+
+.cua-spin__btn {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--cua-surface);
+  color: var(--cua-ink);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow);
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cua-spin__btn + .cua-spin__btn {
+  border-top: 0;
+}
+
+.cua-spin__btn:active {
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+}
+
+/* ---- Drop-Down Combination Box (Fig. 48) ---- */
+.cua-combo {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 320px;
+}
+
+.cua-combo__select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 34px 4px 8px;
+  background: var(--cua-field-bg);
+  color: var(--cua-ink);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-base);
+  cursor: pointer;
+}
+
+.cua-combo__btn {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 26px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--cua-surface);
+  border-left: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow);
+  pointer-events: none;
+}
+
+.cua-combo__btn::before {
+  content: "";
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--cua-ink);
+}
+
+.cua-combo__btn::after {
+  content: "";
+  width: 9px;
+  height: 1.5px;
+  background: var(--cua-ink);
+}
+
+/* ---- Option Groups (Pattern f — enforced bottom gap, never zero) ---- */
+.cua-optgroup {
+  margin: 0 0 var(--cua-space-group) 0;
+  padding: 10px 12px;
+  border: 1px solid var(--cua-bevel-shadow);
+  box-shadow: inset 1px 1px 0 var(--cua-bevel-light);
+  background: var(--cua-surface-hi);
+}
+
+.cua-optgroup__legend {
+  padding: 0 6px;
+  font-size: var(--cua-text-sm);
+  font-weight: 600;
+  color: var(--cua-ink);
+}
+
+.cua-optgroup__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ---- Check Box & Radio Button (Figs. 52, 54) ---- */
+.cua-check,
+.cua-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--cua-text-sm);
+  color: var(--cua-ink);
+  cursor: pointer;
+}
+
+.cua-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background: var(--cua-page);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.cua-check input[type="checkbox"]:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--cua-ink);
+  border-bottom: 2px solid var(--cua-ink);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.cua-radio input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--cua-page);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.cua-radio input[type="radio"]:checked::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cua-ink);
+}
+
+/* Unavailable-state emphasis: dimmed label and control */
+.cua-check:has(input:disabled),
+.cua-radio:has(input:disabled) {
+  color: var(--cua-ink-disabled);
+  cursor: not-allowed;
+}
+
+.cua-check input:disabled,
+.cua-radio input:disabled {
+  border-color: var(--cua-ink-disabled);
+  background: var(--cua-surface-hi);
+  cursor: not-allowed;
+}
+
+/* Three-state check box, mixed: shaded square inside the box */
+.cua-check input[type="checkbox"]:indeterminate::before,
+.cua-check input[type="checkbox"][aria-checked="mixed"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--cua-bevel-shadow);
+  border: 0;
+  transform: none;
+}
+
+/* ---- Value Set (Fig. 53) ---- */
+.cua-valueset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 4px;
+  padding: 5px;
+  background: var(--cua-surface-lo);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+}
+
+.cua-valueset__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 62px;
+  padding: 8px 6px;
+  background: var(--cua-surface);
+  color: var(--cua-ink);
+  border: 1px solid var(--cua-bevel-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow);
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-xs);
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cua-valueset__cell:hover {
+  background: var(--cua-surface-hi);
+}
+
+.cua-valueset__cell[aria-pressed="true"] {
+  border: 2px solid var(--cua-border);
+  background: var(--cua-page);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--cua-select-bg);
+}
+
+.cua-valueset__code {
+  font-family: var(--cua-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cua-info);
+}
+
+/* ---- CUA Slider Control (Fig. 55) ---- */
+.cua-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--cua-surface-hi);
+  border: 1px solid var(--cua-bevel-shadow);
+}
+
+.cua-slider__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cua-slider__input {
+  flex: 1 1 auto;
+  height: 18px;
+  accent-color: var(--cua-select-bg);
+  cursor: pointer;
+}
+
+.cua-slider__ticks {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 56px;
+  font-family: var(--cua-mono);
+  font-size: var(--cua-text-xs);
+  color: var(--cua-ink-muted);
+}
+
+/* ---- Progress indicator (read-only slider: recessed shaft, navy fill) ---- */
+.cua-progress {
+  position: relative;
+  height: 20px;
+  background: var(--cua-page);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+  overflow: hidden;
+}
+
+.cua-progress__fill {
+  position: absolute;
+  inset: 1px auto 1px 1px;
+  width: var(--cua-progress, 0%);
+  max-width: calc(100% - 2px);
+  background: var(--cua-select-bg);
+}
+
+/* ---- List box (Fig. 47): recessed white list, selected choice in navy ---- */
+.cua-listbox {
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: var(--cua-page);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-shadow),
+    inset -1px -1px 0 var(--cua-bevel-light);
+  font-size: var(--cua-text-sm);
+}
+
+.cua-listbox__opt {
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.cua-listbox__opt:hover {
+  background: var(--cua-surface-hi);
+}
+
+.cua-listbox__opt[aria-selected="true"] {
+  background: var(--cua-select-bg);
+  color: var(--cua-select-ink);
+}
+
+.cua-listbox__opt[aria-disabled="true"] {
+  color: var(--cua-ink-disabled);
+}
+
+/* Drop-down list drawn open: the list box hangs flush under its combo */
+.cua-combo + .cua-listbox {
+  max-width: 320px;
+  margin-top: -1px;
+}
+
+/* ==========================================================================
+   Container Views: Details Table, Tree View, Icon View & Scrollbar
+   (Figs. 1, 33, 142)
+   ========================================================================== */
+.cua-viewbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cua-scrollpane {
+  overflow: auto;
+  border: 1px solid var(--cua-border);
+  background: var(--cua-page);
+  box-shadow: inset 1px 1px 0 var(--cua-bevel-shadow);
+  scrollbar-color: var(--cua-surface) var(--cua-shaft);
+  scrollbar-width: auto;
+}
+
+.cua-scrollpane::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.cua-scrollpane::-webkit-scrollbar-track {
+  background: var(--cua-shaft);
+  border-left: 1px solid var(--cua-border);
+}
+
+.cua-scrollpane::-webkit-scrollbar-thumb {
+  background: var(--cua-surface);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow);
+}
+
+.cua-details {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cua-text-sm);
+}
+
+.cua-details th {
+  padding: 6px 10px;
+  background: var(--cua-surface);
+  color: var(--cua-ink);
+  border-bottom: 1px solid var(--cua-border);
+  border-right: 1px solid var(--cua-bevel-shadow);
+  box-shadow: inset 1px 1px 0 var(--cua-bevel-light);
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cua-details td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--cua-surface-hi);
+  vertical-align: middle;
+}
+
+.cua-details__row {
+  cursor: pointer;
+}
+
+.cua-details__row:hover {
+  background: var(--cua-surface-hi);
+}
+
+.cua-details__row.is-selected {
+  background: var(--cua-select-bg);
+  color: var(--cua-select-ink);
+}
+
+.cua-details__num {
+  font-family: var(--cua-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Tree view */
+.cua-tree {
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: var(--cua-text-sm);
+}
+
+.cua-tree__branch {
+  margin: 4px 0;
+}
+
+.cua-tree__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  background: transparent;
+  border: 0;
+  font-family: var(--cua-font);
+  font-size: var(--cua-text-sm);
+  font-weight: 600;
+  color: var(--cua-ink);
+  cursor: pointer;
+}
+
+.cua-tree__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  background: var(--cua-page);
+  border: 1px solid var(--cua-border);
+  font-family: var(--cua-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.cua-tree__children {
+  list-style: none;
+  margin: 4px 0 6px 18px;
+  padding-left: 12px;
+  border-left: 1px dotted var(--cua-border);
+}
+
+.cua-tree__leaf {
+  padding: 3px 4px;
+  color: var(--cua-ink-muted);
+}
+
+/* Icon view */
+.cua-iconview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  padding: 14px;
+  background: var(--cua-page);
+}
+
+/* ==========================================================================
+   Content Patterns: Key-Value Rows (a), Price List (b), Address (d), Footer
+   ========================================================================== */
+.cua-kv {
+  margin: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.cua-kv__row {
+  display: grid;
+  grid-template-columns: minmax(90px, 112px) minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--cua-bevel-shadow);
+  font-size: var(--cua-text-sm);
+}
+
+.cua-kv__row:last-child {
+  border-bottom: 0;
+}
+
+.cua-kv__key {
+  font-weight: 600;
+  color: var(--cua-ink);
+}
+
+.cua-kv__val {
+  margin: 0;
+  color: var(--cua-ink-muted);
+}
+
+/* Price list: price is body-size (14px), bold, tabular — never caption size */
+.cua-pricelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cua-border);
+}
+
+.cua-pricelist__item {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--cua-bevel-shadow);
+}
+
+.cua-pricelist__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.cua-pricelist__name {
+  font-size: var(--cua-text-base);
+  font-weight: 600;
+  color: var(--cua-ink);
+}
+
+.cua-pricelist__price {
+  font-family: var(--cua-mono);
+  font-size: var(--cua-text-base);
+  font-weight: 700;
+  color: var(--cua-ink);
+  white-space: nowrap;
+}
+
+.cua-pricelist__desc {
+  margin: 4px 0 0;
+  font-size: var(--cua-text-sm);
+  color: var(--cua-ink-muted);
+}
+
+/* Semantic address / contact block (Pattern d) */
+.cua-address {
+  font-style: normal;
+  padding: 10px 12px;
+  background: var(--cua-surface-hi);
+  border: 1px solid var(--cua-bevel-shadow);
+  box-shadow: inset 1px 1px 0 var(--cua-bevel-light);
+  font-size: var(--cua-text-sm);
+  line-height: 1.5;
+}
+
+.cua-address__line {
+  display: block;
+}
+
+/* Footer strip inside workplace */
+.cua-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--cua-surface);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow);
+  font-size: var(--cua-text-xs);
+  color: var(--cua-ink-muted);
+}
+
+/* ==========================================================================
+   Message Box / Secondary Dialog (<dialog>, Figs. 145–148)
+   ========================================================================== */
+.cua-dialog {
+  width: min(460px, calc(100% - 24px));
+  padding: var(--cua-frame-w);
+  background: var(--cua-surface);
+  color: var(--cua-ink);
+  border: 1px solid var(--cua-border);
+  box-shadow:
+    inset 1px 1px 0 var(--cua-bevel-light),
+    inset -1px -1px 0 var(--cua-bevel-shadow),
+    5px 5px 0 rgba(0, 0, 0, 0.35);
+}
+
+.cua-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.cua-dialog__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 14px;
+  background: var(--cua-page);
+}
+
+.cua-dialog__actions {
+  padding: 10px 14px 12px;
+  background: var(--cua-page);
+  border-top: 1px solid var(--cua-surface-hi);
+}
+
+.cua-msgicon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cua-msgicon--info {
+  border-radius: 50%;
+  background: var(--cua-info);
+  color: var(--cua-title-ink);
+  font-family: Georgia, serif;
+}
+
+.cua-msgicon--warn {
+  background: var(--cua-warn);
+  color: var(--cua-title-ink);
+  clip-path: polygon(50% 4%, 98% 94%, 2% 94%);
+  padding-top: 8px;
+  font-size: 16px;
+}
+
+.cua-msgicon--action {
+  border-radius: 50%;
+  background: var(--cua-border);
+  color: var(--cua-title-ink);
+}
+
+.cua-dialog__text {
+  margin: 0;
+  font-size: var(--cua-text-base);
+  color: var(--cua-ink);
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+@media (max-width: 760px) {
+  .cua-workplace {
+    padding: 8px 6px 18px;
+  }
+
+  .cua-client {
+    padding: 10px;
+  }
+
+  .cua-hero {
+    grid-template-columns: 1fr;
+  }
+
+  /* Notebook converts cleanly: top spine + horizontal tab strip above page */
+  .cua-notebook {
+    grid-template-columns: 1fr;
+  }
+
+  .cua-notebook__spine {
+    height: 14px;
+    border: 1px solid var(--cua-border);
+    border-bottom: 0;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 10px,
+      var(--cua-border) 10px,
+      var(--cua-border) 12px,
+      var(--cua-spine-ring) 12px,
+      var(--cua-spine-ring) 16px,
+      var(--cua-border) 16px,
+      var(--cua-border) 18px,
+      transparent 18px,
+      transparent 26px
+    );
+  }
+
+  .cua-notebook__tabs {
+    order: -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 0 8px 0;
+  }
+
+  .cua-notebook__tab {
+    width: auto;
+    flex: 1 1 auto;
+    min-height: 36px;
+    border-left: 1px solid var(--cua-border);
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cua-notebook__tab[aria-selected="true"] {
+    width: auto;
+    margin-left: 0;
+    padding-left: 10px;
+  }
+
+  .cua-notebook__sheet {
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  .cua-notebook__page {
+    padding: 12px;
+  }
+
+  .cua-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cua-label {
+    padding-top: 0;
+  }
+
+  .cua-kv__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .cua-btn {
+    min-height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

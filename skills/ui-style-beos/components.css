@@ -1,0 +1,1476 @@
+/* ==========================================================================
+   BeOS R4 (Be Inc., 1999) — component library
+   Built strictly on tokens.css (--beos-*).
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Workspace Backdrop & Base Typography ---------- */
+.beos {
+  margin: 0;
+  padding: 0;
+  background-color: var(--beos-desktop);
+  background-image: linear-gradient(180deg, var(--beos-desktop-deep) 0%, var(--beos-desktop) 120px);
+  color: var(--beos-ink);
+  font-family: var(--beos-font);
+  font-size: var(--beos-text-m);
+  line-height: var(--beos-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+.beos a:not([class]) {
+  color: var(--beos-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.beos a:not([class]):hover {
+  color: var(--beos-accent-hover);
+}
+
+.beos a:not([class]):focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: 1px;
+}
+
+.beos-skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 900;
+  background: var(--beos-tab-bg);
+  color: var(--beos-ink);
+  font-weight: 700;
+  padding: 6px 12px;
+  border: 2px solid var(--beos-focus);
+  text-decoration: none;
+}
+
+.beos-skip:focus {
+  left: 8px;
+}
+
+/* ---------- Deskbar (Pinned Top-Right System Panel) ---------- */
+.beos-deskbar {
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-deep);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-light),
+    inset -1px -1px 0 var(--beos-bevel-gray),
+    2px 2px 0 rgba(0, 0, 0, 0.28);
+  font-size: var(--beos-text-s);
+  color: var(--beos-ink);
+  min-width: 176px;
+}
+
+.beos-deskbar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 7px;
+  background: var(--beos-panel-alt);
+  border-bottom: 1px solid var(--beos-bevel-gray);
+  box-shadow: inset 0 -1px 0 var(--beos-bevel-light);
+}
+
+.beos-deskbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: var(--beos-text-xs);
+  letter-spacing: 0.01em;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 5px;
+  color: var(--beos-ink);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.beos-deskbar__brand:hover {
+  background: var(--beos-control);
+  border-color: var(--beos-bevel-gray);
+}
+
+.beos-deskbar__brand:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: -1px;
+}
+
+/* Abstract tri-tone geometric tile inspired by Deskbar leaf badge (non-trademarked) */
+.beos-deskbar__mark {
+  display: inline-grid;
+  grid-template-columns: 5px 5px;
+  grid-template-rows: 5px 5px;
+  gap: 1px;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.beos-deskbar__mark i {
+  display: block;
+  font-style: normal;
+}
+
+.beos-deskbar__mark i:nth-child(1) { background: #2660c4; }
+.beos-deskbar__mark i:nth-child(2) { background: #d4382c; }
+.beos-deskbar__mark i:nth-child(3) { background: var(--beos-tab-bg); }
+.beos-deskbar__mark i:nth-child(4) { background: #2b8a3e; }
+
+.beos-deskbar__clock {
+  font-family: var(--beos-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--beos-ink);
+  background: var(--beos-panel);
+  padding: 1px 5px;
+  border: 1px solid var(--beos-bevel-gray);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-mid), inset -1px -1px 0 var(--beos-bevel-light);
+}
+
+.beos-deskbar__list {
+  list-style: none;
+  margin: 0;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.beos-deskbar__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 4px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--beos-ink);
+  font-family: inherit;
+  font-size: var(--beos-text-xs);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.beos-deskbar__item:hover {
+  background: var(--beos-selection-bg);
+}
+
+.beos-deskbar__item.is-active,
+.beos-deskbar__item[aria-current="true"] {
+  background: var(--beos-control-pressed);
+  border-color: var(--beos-bevel-gray);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-dark), inset -1px -1px 0 var(--beos-bevel-light);
+  font-weight: 700;
+}
+
+.beos-deskbar__item:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: -1px;
+}
+
+.beos-deskbar__swatch {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--beos-bevel-deep);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+}
+
+/* ---------- Mobile Navigation Bar (Compact Deskbar Strip) ---------- */
+.beos-mobilenav {
+  display: none;
+  background: var(--beos-panel);
+  border-bottom: 2px solid var(--beos-bevel-deep);
+  box-shadow: inset 0 1px 0 var(--beos-bevel-light), inset 0 -1px 0 var(--beos-bevel-gray);
+  padding: 6px 10px;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.beos-mobilenav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.beos-mobilenav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: var(--beos-text-xs);
+  font-weight: 600;
+  color: var(--beos-ink);
+  text-decoration: none;
+  background: var(--beos-control);
+  border: 1px solid var(--beos-bevel-deep);
+  border-radius: var(--beos-radius-btn);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light), inset -1px -1px 0 var(--beos-bevel-mid);
+}
+
+.beos-mobilenav__link:focus-visible {
+  outline: 2px solid var(--beos-focus);
+}
+
+/* ---------- BeOS Window Shell (Document, Titled, Floating, Bordered) ---------- */
+.beos-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Iconic partial-width yellow title tab sitting ABOVE the window frame */
+.beos-window__tabrow {
+  display: flex;
+  align-items: flex-end;
+  padding-left: 0;
+  min-height: var(--beos-tab-h-lg);
+}
+
+.beos-window--floating .beos-window__tabrow {
+  min-height: var(--beos-tab-h-sm);
+}
+
+.beos-window--tab-shifted .beos-window__tabrow {
+  padding-left: 28px;
+}
+
+.beos-tab {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--beos-tab-h-lg);
+  max-width: 100%;
+  padding: 2px 8px 2px 5px;
+  margin-bottom: -1px;
+  background: var(--beos-tab-bg);
+  color: var(--beos-ink);
+  border-top: 1px solid var(--beos-bevel-gray);
+  border-left: 1px solid var(--beos-bevel-gray);
+  border-right: 1px solid var(--beos-bevel-deep);
+  border-bottom: 1px solid var(--beos-tab-bg);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-tab-hi),
+    inset -1px 0 0 var(--beos-tab-lo);
+  user-select: none;
+  cursor: pointer;
+}
+
+.beos-window--floating .beos-tab {
+  min-height: var(--beos-tab-h-sm);
+  padding: 1px 7px 1px 4px;
+  gap: 6px;
+}
+
+/* Inactive grey window tab (sampled from FloaterSubOn.png) */
+.beos-window--inactive .beos-tab {
+  background: var(--beos-tab-inactive-bg);
+  color: var(--beos-tab-inactive-ink);
+  border-bottom-color: var(--beos-tab-inactive-bg);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-light),
+    inset -1px 0 0 var(--beos-bevel-mid);
+}
+
+.beos-tab__title {
+  margin: 0;
+  font-size: var(--beos-text-s);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.beos-window--floating .beos-tab__title {
+  font-size: var(--beos-text-xs);
+  font-weight: 400;
+}
+
+/* Close box (square yellow/grey bevel widget on left of tab) */
+.beos-tab__close {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--beos-tab-box-line);
+  background: linear-gradient(135deg, var(--beos-tab-hi) 0%, var(--beos-tab-bg) 52%, var(--beos-tab-mid) 100%);
+  box-shadow: inset 1px 1px 0 var(--beos-tab-hi), 1px 1px 0 var(--beos-tab-hi);
+  cursor: pointer;
+}
+
+.beos-window--floating .beos-tab__close {
+  width: 11px;
+  height: 11px;
+}
+
+.beos-tab__close:active {
+  background: linear-gradient(135deg, var(--beos-tab-lo) 0%, var(--beos-tab-bg) 100%);
+}
+
+.beos-tab__close:focus-visible,
+.beos-tab__zoom:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: 1px;
+}
+
+/* Zoom box (iconic two overlapping squares on right of tab) */
+.beos-tab__zoom {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.beos-tab__zoom::before,
+.beos-tab__zoom::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--beos-tab-box-line);
+  background: linear-gradient(135deg, var(--beos-tab-hi) 0%, var(--beos-tab-bg) 55%, var(--beos-tab-mid) 100%);
+  box-shadow: inset 1px 1px 0 var(--beos-tab-hi);
+}
+
+/* Larger bottom-right square */
+.beos-tab__zoom::before {
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+}
+
+/* Smaller overlapping top-left square */
+.beos-tab__zoom::after {
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+}
+
+/* Inactive tab close & zoom greyscale treatment */
+.beos-window--inactive .beos-tab__close,
+.beos-window--inactive .beos-tab__zoom::before,
+.beos-window--inactive .beos-tab__zoom::after {
+  border-color: var(--beos-bevel-gray);
+  background: linear-gradient(135deg, var(--beos-bevel-light) 0%, var(--beos-control) 55%, var(--beos-bevel-mid) 100%);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light);
+}
+
+/* Thick 5px BeOS window frame (Document & Titled looks) */
+.beos-window__frame {
+  position: relative;
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-gray);
+  border-right-color: var(--beos-bevel-deep);
+  border-bottom-color: var(--beos-bevel-deep);
+  padding: 4px;
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-light),
+    inset -1px -1px 0 var(--beos-bevel-dark),
+    2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Thin 3px frame (Floating tool palettes) */
+.beos-window--floating .beos-window__frame {
+  padding: 2px;
+}
+
+/* Line border (Bordered status flash) */
+.beos-window--bordered .beos-window__frame {
+  padding: 0;
+  border: 1px solid var(--beos-bevel-deep);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.beos-window__inner {
+  position: relative;
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-gray);
+  border-right-color: var(--beos-bevel-light);
+  border-bottom-color: var(--beos-bevel-light);
+}
+
+.beos-window__body {
+  padding: var(--beos-pad);
+}
+
+.beos-window__body--flush {
+  padding: 0;
+}
+
+/* Document resize box with triangular dot stipple */
+.beos-resize-box {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 15px;
+  height: 15px;
+  background-color: var(--beos-panel);
+  border-top: 1px solid var(--beos-bevel-gray);
+  border-left: 1px solid var(--beos-bevel-gray);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Crect x='10' y='4' width='1.5' height='1.5' fill='%23606060'/%3E%3Crect x='7' y='7' width='1.5' height='1.5' fill='%23606060'/%3E%3Crect x='10' y='7' width='1.5' height='1.5' fill='%23606060'/%3E%3Crect x='4' y='10' width='1.5' height='1.5' fill='%23606060'/%3E%3Crect x='7' y='10' width='1.5' height='1.5' fill='%23606060'/%3E%3Crect x='10' y='10' width='1.5' height='1.5' fill='%23606060'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Menu Bar & Pop-up Menu ---------- */
+.beos-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  background: var(--beos-panel);
+  border-bottom: 1px solid var(--beos-bevel-gray);
+  box-shadow: inset 0 1px 0 var(--beos-bevel-light), 0 1px 0 var(--beos-bevel-light);
+}
+
+.beos-menuwrap {
+  position: relative;
+}
+
+.beos-menubar__item {
+  padding: 3px 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--beos-ink);
+  font-family: inherit;
+  font-size: var(--beos-text-s);
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.beos-menubar__item:hover,
+.beos-menubar__item[aria-expanded="true"] {
+  background: var(--beos-selection-bg);
+  border-color: var(--beos-bevel-gray);
+}
+
+.beos-menubar__item:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: -1px;
+}
+
+.beos-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  min-width: 196px;
+  margin: 2px 0 0;
+  padding: 3px;
+  list-style: none;
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-deep);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-light),
+    inset -1px -1px 0 var(--beos-bevel-gray),
+    2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.beos-menu[hidden] {
+  display: none;
+}
+
+.beos-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 5px 10px;
+  background: transparent;
+  border: 0;
+  color: var(--beos-ink);
+  font-family: inherit;
+  font-size: var(--beos-text-s);
+  text-align: left;
+  cursor: pointer;
+}
+
+.beos-menu__item:hover,
+.beos-menu__item:focus-visible {
+  background: var(--beos-selection-bg);
+  outline: none;
+}
+
+.beos-menu__item:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--beos-focus);
+}
+
+.beos-menu__shortcut {
+  font-size: 11px;
+  color: var(--beos-ink-muted);
+  font-family: var(--beos-mono);
+}
+
+.beos-menu__sep {
+  height: 2px;
+  margin: 4px 4px;
+  border-top: 1px solid var(--beos-bevel-gray);
+  border-bottom: 1px solid var(--beos-bevel-light);
+}
+
+/* ---------- Buttons & Recessed Double-Frame Default Button ---------- */
+.beos-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.beos-buttons--start {
+  justify-content: flex-start;
+}
+
+.beos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 78px;
+  min-height: 29px;
+  padding: 4px 14px;
+  background: var(--beos-control);
+  color: var(--beos-ink);
+  font-family: inherit;
+  font-size: var(--beos-text-s);
+  font-weight: 400;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px solid var(--beos-bevel-deep);
+  border-radius: var(--beos-radius-btn);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-light),
+    inset -1px -1px 0 var(--beos-bevel-mid),
+    inset -2px -2px 0 var(--beos-panel);
+  cursor: pointer;
+}
+
+.beos-btn:hover:not(:disabled) {
+  background: var(--beos-surface-soft);
+}
+
+.beos-btn:active:not(:disabled) {
+  background: var(--beos-control-pressed);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-dark),
+    inset -1px -1px 0 var(--beos-bevel-light);
+  padding-top: 5px;
+  padding-bottom: 3px;
+}
+
+.beos-btn:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: 2px;
+}
+
+.beos-btn:disabled {
+  background: var(--beos-control-disabled);
+  color: var(--beos-ink-disabled);
+  border-color: var(--beos-bevel-gray);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-soft);
+  cursor: not-allowed;
+}
+
+/* Iconic BeOS recessed double-frame default button (sampled from 1.png & FilePanelParts.png) */
+.beos-btn-default-wrap {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-dark);
+  border-right-color: var(--beos-bevel-light);
+  border-bottom-color: var(--beos-bevel-light);
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-mid), inset -1px -1px 0 var(--beos-bevel-gray);
+}
+
+.beos-btn--default {
+  font-weight: 600;
+}
+
+/* Standalone default button without wrapper (via outer ring) */
+.beos-btn--default-solo {
+  font-weight: 600;
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-light),
+    inset -1px -1px 0 var(--beos-bevel-mid),
+    0 0 0 2px var(--beos-panel),
+    0 0 0 3px var(--beos-bevel-deep);
+}
+
+/* ---------- Group Box (BBox — etched bevel with bold legend) ---------- */
+.beos-groupbox {
+  margin: 0 0 14px;
+  padding: 12px 12px 12px;
+  border: 1px solid var(--beos-bevel-gray);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light), 1px 1px 0 var(--beos-bevel-light);
+}
+
+.beos-groupbox__legend {
+  padding: 0 6px;
+  font-size: var(--beos-text-s);
+  font-weight: 700;
+  color: var(--beos-ink);
+}
+
+.beos-rule {
+  border: 0;
+  height: 2px;
+  margin: 12px 0;
+  border-top: 1px solid var(--beos-bevel-gray);
+  border-bottom: 1px solid var(--beos-bevel-light);
+}
+
+/* ---------- Form Controls, Text Fields, Select, Checkboxes, Radios ---------- */
+.beos-legend-note {
+  margin: 0 0 10px;
+  font-size: var(--beos-text-xs);
+  color: var(--beos-ink-muted);
+}
+
+.beos-req {
+  color: var(--beos-error);
+  font-weight: 700;
+}
+
+.beos-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.beos-label {
+  font-size: var(--beos-text-s);
+  font-weight: 600;
+  color: var(--beos-ink);
+}
+
+.beos-field,
+input[type="text"].beos-field,
+input[type="email"].beos-field,
+input[type="tel"].beos-field,
+input[type="date"].beos-field,
+input[type="time"].beos-field,
+input[type="datetime-local"].beos-field,
+textarea.beos-field,
+select.beos-select {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  background: var(--beos-surface);
+  color: var(--beos-ink);
+  font-family: inherit;
+  font-size: var(--beos-text-m);
+  border: 1px solid var(--beos-bevel-dark);
+  border-right-color: var(--beos-bevel-light);
+  border-bottom-color: var(--beos-bevel-light);
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-mid);
+}
+
+textarea.beos-field {
+  min-height: 70px;
+  resize: vertical;
+}
+
+select.beos-select {
+  background-color: var(--beos-control);
+  border-color: var(--beos-bevel-deep);
+  border-radius: var(--beos-radius-btn);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-light),
+    inset -1px -1px 0 var(--beos-bevel-mid);
+  cursor: pointer;
+}
+
+/* Iconic BeOS electric cobalt blue focus ring (sampled #0000e0 / #0000e5) */
+.beos-field:focus,
+select.beos-select:focus {
+  outline: none;
+  border-color: var(--beos-focus);
+  box-shadow: inset 0 0 0 1px var(--beos-focus);
+}
+
+.beos-field[aria-invalid="true"],
+select.beos-select[aria-invalid="true"] {
+  border-color: var(--beos-error);
+  background-color: var(--beos-error-bg);
+  box-shadow: inset 0 0 0 1px var(--beos-error);
+}
+
+.beos-field:disabled,
+select.beos-select:disabled {
+  background: var(--beos-control-disabled);
+  color: var(--beos-ink-disabled);
+  cursor: not-allowed;
+}
+
+.beos-error {
+  margin: 2px 0 0;
+  font-size: var(--beos-text-xs);
+  font-weight: 600;
+  color: var(--beos-error);
+}
+
+.beos-error:empty {
+  display: none;
+}
+
+/* Option groups (checkboxes & radios) with enforced spacing before next field */
+.beos-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 var(--beos-option-gap);
+}
+
+.beos-options--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.beos-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--beos-text-s);
+  color: var(--beos-ink);
+  cursor: pointer;
+}
+
+.beos-check,
+.beos-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex-shrink: 0;
+  background: var(--beos-surface);
+  border: 1px solid var(--beos-bevel-deep);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-mid), 1px 1px 0 var(--beos-bevel-light);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.beos-radio {
+  border-radius: 50%;
+}
+
+/* BeOS crisp blue checkmark */
+.beos-check:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2.2px solid var(--beos-accent);
+  border-bottom: 2.2px solid var(--beos-accent);
+  transform: rotate(-45deg) translate(0.5px, -1px);
+}
+
+/* BeOS crisp blue radio dot */
+.beos-radio:checked::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--beos-accent);
+}
+
+.beos-check:focus-visible,
+.beos-radio:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: 2px;
+}
+
+.beos-check:disabled,
+.beos-radio:disabled {
+  background: var(--beos-control-disabled);
+  border-color: var(--beos-bevel-gray);
+  cursor: not-allowed;
+}
+
+/* ---------- BeOS Slider (BSlider — dark groove, tick marks, 3-dot thumb) ---------- */
+.beos-slider-group {
+  margin-bottom: 14px;
+}
+
+.beos-slider-group__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+  font-size: var(--beos-text-s);
+}
+
+.beos-slider-group__val {
+  font-family: var(--beos-mono);
+  font-size: var(--beos-text-xs);
+  color: var(--beos-ink-muted);
+}
+
+.beos-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.beos-slider::-webkit-slider-runnable-track {
+  height: 7px;
+  background: var(--beos-slider-groove);
+  border: 1px solid var(--beos-bevel-deep);
+  border-bottom-color: var(--beos-bevel-light);
+  border-right-color: var(--beos-bevel-light);
+}
+
+.beos-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 14px;
+  margin-top: -4px;
+  background-color: var(--beos-control);
+  background-image:
+    radial-gradient(circle, var(--beos-bevel-deep) 0.9px, transparent 1px),
+    radial-gradient(circle, var(--beos-bevel-deep) 0.9px, transparent 1px),
+    radial-gradient(circle, var(--beos-bevel-deep) 0.9px, transparent 1px);
+  background-size: 18px 14px;
+  background-position: 0 -3px, 0 0, 0 3px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--beos-bevel-deep);
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light), inset -1px -1px 0 var(--beos-bevel-mid);
+}
+
+.beos-slider::-moz-range-track {
+  height: 7px;
+  background: var(--beos-slider-groove);
+  border: 1px solid var(--beos-bevel-deep);
+  border-bottom-color: var(--beos-bevel-light);
+  border-right-color: var(--beos-bevel-light);
+}
+
+.beos-slider::-moz-range-thumb {
+  width: 18px;
+  height: 14px;
+  background-color: var(--beos-control);
+  border: 1px solid var(--beos-bevel-deep);
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light), inset -1px -1px 0 var(--beos-bevel-mid);
+}
+
+.beos-slider:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: 2px;
+}
+
+.beos-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  margin-top: 1px;
+}
+
+.beos-slider-ticks span {
+  width: 2px;
+  height: 5px;
+  border-left: 1px solid var(--beos-bevel-gray);
+  border-right: 1px solid var(--beos-bevel-light);
+}
+
+.beos-slider-limits {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--beos-text-xs);
+  color: var(--beos-ink-muted);
+  margin-top: 2px;
+}
+
+/* ---------- BTabView (Folder-style beveled tabs) ---------- */
+.beos-tabs {
+  display: block;
+}
+
+.beos-tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding-left: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.beos-tabs__tab {
+  position: relative;
+  padding: 5px 14px;
+  margin-bottom: -1px;
+  background: var(--beos-track);
+  color: var(--beos-ink);
+  font-family: inherit;
+  font-size: var(--beos-text-s);
+  font-weight: 400;
+  border: 1px solid var(--beos-bevel-gray);
+  border-bottom: 1px solid var(--beos-bevel-gray);
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-soft);
+  cursor: pointer;
+}
+
+.beos-tabs__tab[aria-selected="true"] {
+  background: var(--beos-panel);
+  font-weight: 700;
+  border-color: var(--beos-bevel-deep);
+  border-bottom-color: var(--beos-panel);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light);
+  z-index: 3;
+}
+
+.beos-tabs__tab:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: -2px;
+}
+
+.beos-tabs__panel {
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-deep);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light), inset -1px -1px 0 var(--beos-bevel-mid);
+  padding: 14px;
+}
+
+.beos-tabs__panel[hidden] {
+  display: none;
+}
+
+/* ---------- Tracker-style Table / List + Double-Arrow Scrollbar ---------- */
+.beos-scrollpane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17px;
+  border: 1px solid var(--beos-bevel-dark);
+  border-right-color: var(--beos-bevel-light);
+  border-bottom-color: var(--beos-bevel-light);
+  background: var(--beos-surface);
+}
+
+.beos-scrollpane__viewport {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.beos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--beos-text-s);
+}
+
+.beos-table th {
+  background: var(--beos-panel);
+  color: var(--beos-ink);
+  font-weight: 600;
+  text-align: left;
+  padding: 5px 10px;
+  border-right: 1px solid var(--beos-bevel-gray);
+  border-bottom: 1px solid var(--beos-bevel-dark);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light);
+  white-space: nowrap;
+}
+
+.beos-table th.is-sorted {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.beos-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #ececec;
+  color: var(--beos-ink);
+}
+
+.beos-table tbody tr:hover {
+  background: #edf3fa;
+}
+
+.beos-table tbody tr.is-selected {
+  background: var(--beos-selection-bg);
+}
+
+/* Iconic BeOS double-arrow scrollbar (paired ▲▼ at top and bottom, 3-dot thumb) */
+.beos-scrollbar {
+  display: flex;
+  flex-direction: column;
+  background: var(--beos-track);
+  border-left: 1px solid var(--beos-bevel-gray);
+}
+
+.beos-scrollbar__btn {
+  display: grid;
+  place-content: center;
+  height: 15px;
+  font-size: 8px;
+  line-height: 1;
+  color: var(--beos-bevel-deep);
+  background: var(--beos-panel);
+  border-bottom: 1px solid var(--beos-bevel-gray);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light);
+}
+
+.beos-scrollbar__track {
+  flex: 1;
+  padding: 2px 1px;
+  display: flex;
+  flex-direction: column;
+}
+
+.beos-scrollbar__thumb {
+  height: 46%;
+  min-height: 28px;
+  background-color: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-dark);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.beos-scrollbar__thumb i {
+  display: block;
+  width: 5px;
+  height: 3px;
+  border: 1px solid var(--beos-bevel-gray);
+  background: var(--beos-bevel-light);
+}
+
+.beos-scrollpane__footer {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 8px;
+  font-size: var(--beos-text-xs);
+  color: var(--beos-ink-muted);
+  background: var(--beos-panel);
+  border-top: 1px solid var(--beos-bevel-gray);
+  box-shadow: inset 0 1px 0 var(--beos-bevel-light);
+}
+
+/* WebKit custom scrollbar fallback for overflowing regions */
+.beos ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.beos ::-webkit-scrollbar-track {
+  background: var(--beos-track);
+  border-left: 1px solid var(--beos-bevel-gray);
+}
+
+.beos ::-webkit-scrollbar-thumb {
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-dark);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light);
+}
+
+/* ---------- BAlert Modal Dialog (No tab, thick border, #b8b8b8 left strip) ---------- */
+.beos-alert {
+  padding: 4px;
+  max-width: min(460px, calc(100% - 24px));
+  width: 100%;
+  background: var(--beos-panel);
+  color: var(--beos-ink);
+  border: 1px solid var(--beos-bevel-deep);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-light),
+    inset -1px -1px 0 var(--beos-bevel-dark),
+    4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.beos-alert::backdrop {
+  background: rgba(20, 40, 62, 0.45);
+}
+
+.beos-alert__inner {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  border: 1px solid var(--beos-bevel-gray);
+  border-right-color: var(--beos-bevel-light);
+  border-bottom-color: var(--beos-bevel-light);
+  background: var(--beos-panel);
+}
+
+.beos-alert__strip {
+  position: relative;
+  background: var(--beos-alert-strip);
+  min-height: 112px;
+}
+
+/* Isometric golden warning badge straddling the seam between #b8b8b8 strip and #d8d8d8 body */
+.beos-alert__icon {
+  position: absolute;
+  top: 16px;
+  right: -13px;
+  width: 26px;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35));
+}
+
+.beos-alert__icon-bar {
+  width: 14px;
+  height: 22px;
+  background: linear-gradient(135deg, var(--beos-tab-hi) 0%, var(--beos-tab-bg) 50%, #e09600 100%);
+  border: 1.5px solid #000000;
+  box-shadow: inset 2px 2px 0 var(--beos-tab-hi);
+}
+
+.beos-alert__icon-dot {
+  width: 14px;
+  height: 10px;
+  background: linear-gradient(135deg, var(--beos-tab-hi) 0%, var(--beos-tab-bg) 55%, #e09600 100%);
+  border: 1.5px solid #000000;
+  box-shadow: inset 2px 1px 0 var(--beos-tab-hi);
+}
+
+.beos-alert__content {
+  padding: 16px 16px 14px 24px;
+}
+
+.beos-alert__title {
+  margin: 0 0 6px;
+  font-size: var(--beos-text-m);
+  font-weight: 700;
+}
+
+.beos-alert__msg {
+  margin: 0;
+  font-size: var(--beos-text-m);
+  color: var(--beos-ink);
+}
+
+/* ---------- Content Patterns (a–f) ---------- */
+
+/* (c) Hero / Site Header with side facts */
+.beos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 16px;
+  background: var(--beos-surface);
+  border: 1px solid var(--beos-bevel-dark);
+  border-right-color: var(--beos-bevel-light);
+  border-bottom-color: var(--beos-bevel-light);
+  margin-bottom: 14px;
+}
+
+.beos-hero__kicker {
+  margin: 0 0 4px;
+  font-size: var(--beos-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--beos-accent);
+}
+
+.beos-hero__title {
+  margin: 0 0 8px;
+  font-size: var(--beos-text-hero);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--beos-ink);
+}
+
+.beos-hero__lead {
+  margin: 0 0 12px;
+  font-size: var(--beos-text-m);
+  color: var(--beos-ink-muted);
+}
+
+.beos-hero__facts {
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-gray);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light);
+  padding: 10px 12px;
+}
+
+.beos-hero__facts-title {
+  margin: 0 0 8px;
+  font-size: var(--beos-text-s);
+  font-weight: 700;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--beos-bevel-gray);
+  box-shadow: 0 1px 0 var(--beos-bevel-light);
+}
+
+/* (a) Key-Value Rows */
+.beos-kv {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(90px, auto) minmax(0, 1fr);
+  gap: 5px 12px;
+  font-size: var(--beos-text-s);
+}
+
+.beos-kv dt {
+  font-weight: 700;
+  color: var(--beos-ink);
+}
+
+.beos-kv dd {
+  margin: 0;
+  color: var(--beos-ink-muted);
+}
+
+/* (b) Price List (price ALWAYS at body size 14px, never caption size) */
+.beos-pricelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--beos-surface);
+  border: 1px solid var(--beos-bevel-dark);
+  border-right-color: var(--beos-bevel-light);
+  border-bottom-color: var(--beos-bevel-light);
+}
+
+.beos-pricelist__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+.beos-pricelist__row:last-child {
+  border-bottom: 0;
+}
+
+.beos-pricelist__name {
+  font-size: var(--beos-text-m);
+  font-weight: 700;
+  color: var(--beos-ink);
+}
+
+.beos-pricelist__desc {
+  grid-column: 1;
+  font-size: var(--beos-text-s);
+  color: var(--beos-ink-muted);
+}
+
+.beos-pricelist__price {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: var(--beos-text-m);
+  font-weight: 700;
+  font-family: var(--beos-mono);
+  color: var(--beos-ink);
+  white-space: nowrap;
+}
+
+/* (d) Semantic Address / Contact Block */
+.beos-address {
+  font-style: normal;
+  font-size: var(--beos-text-s);
+  line-height: 1.55;
+  background: var(--beos-surface);
+  border: 1px solid var(--beos-bevel-dark);
+  border-right-color: var(--beos-bevel-light);
+  border-bottom-color: var(--beos-bevel-light);
+  padding: 10px 12px;
+}
+
+.beos-address__line {
+  display: block;
+}
+
+.beos-address__link {
+  color: var(--beos-accent);
+  font-family: var(--beos-mono);
+  font-size: var(--beos-text-xs);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.beos-address__link:hover {
+  color: var(--beos-accent-hover);
+}
+
+.beos-address__link:focus-visible {
+  outline: 2px solid var(--beos-focus);
+  outline-offset: 1px;
+}
+
+/* Status Badge / Icon Chip */
+.beos-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  font-size: var(--beos-text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--beos-tab-bg);
+  color: var(--beos-ink);
+  border: 1px solid var(--beos-tab-box-line);
+  box-shadow: inset 1px 1px 0 var(--beos-tab-hi);
+}
+
+.beos-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--beos-success);
+  border: 1px solid #0c3d1e;
+  display: inline-block;
+}
+
+/* Footer (Tracker status-strip style) */
+.beos-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 7px 12px;
+  background: var(--beos-panel);
+  border: 1px solid var(--beos-bevel-deep);
+  box-shadow: inset 1px 1px 0 var(--beos-bevel-light), inset -1px -1px 0 var(--beos-bevel-gray);
+  font-size: var(--beos-text-xs);
+  color: var(--beos-ink-muted);
+}
+
+/* ---------- Specimen additions: static states, menu marks, icons ---------- */
+
+/* Static pressed button (same as :active) */
+.beos-btn.is-pressed {
+  background: var(--beos-control-pressed);
+  box-shadow:
+    inset 1px 1px 0 var(--beos-bevel-dark),
+    inset -1px -1px 0 var(--beos-bevel-light);
+  padding-top: 5px;
+  padding-bottom: 3px;
+}
+
+/* Static highlighted menu row (menu drawn open) */
+.beos-menu__item.is-highlighted {
+  background: var(--beos-selection-bg);
+}
+
+/* Disabled menu item */
+.beos-menu__item:disabled,
+.beos-menu__item[aria-disabled="true"] {
+  color: var(--beos-ink-disabled);
+  background: transparent;
+  cursor: default;
+}
+
+/* Marked item (current choice in a pop-up menu field): check mark in the left margin */
+.beos-menu__item[aria-checked] {
+  position: relative;
+  padding-left: 22px;
+}
+
+.beos-menu__item[aria-checked="true"]::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--beos-ink);
+  border-bottom: 2px solid var(--beos-ink);
+  transform: translateY(-70%) rotate(-45deg);
+}
+
+/* Submenu arrow at the right edge of a menu row */
+.beos-menu__arrow {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 5px;
+  border-color: transparent transparent transparent var(--beos-ink);
+}
+
+/* Tracker / Deskbar icon: 32px (or 16px mini) inline SVG, isometric drawing,
+   black outline, soft hard-edged drop shadow to the lower right */
+.beos-icon {
+  display: inline-block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.3));
+}
+
+.beos-icon--mini {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.3));
+}
+
+/* ---------- Responsive & Accessibility ---------- */
+@media (max-width: 760px) {
+  .beos-mobilenav {
+    display: flex;
+  }
+
+  .beos-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .beos-window--tab-shifted .beos-window__tabrow {
+    padding-left: 0;
+  }
+
+  .beos-field,
+  select.beos-select {
+    font-size: 16px;
+  }
+
+  .beos-btn {
+    min-height: 36px;
+  }
+
+  .beos-tabs__tab {
+    padding: 5px 9px;
+    font-size: var(--beos-text-xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

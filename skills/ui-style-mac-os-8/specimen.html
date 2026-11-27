@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en" class="mac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac OS 8 Platinum — Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Style-specific specimen layout */
+  .spec-head, .spec-label, .spec-note { color: var(--plat-white); }
+  .spec-label { font-family: var(--font-system); opacity: 1; text-shadow: 1px 1px 0 var(--plat-black); }
+  .spec-note { opacity: .9; }
+  .spec-head h1 { margin: 0 0 4px; font-size: var(--size-h1); color: var(--plat-white); text-shadow: 1px 1px 0 var(--plat-black); }
+  .spec-head p { margin: 0; }
+  .spec-stage { background: var(--surface); border: var(--border); box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--plat-700); }
+  .spec-stage--desktop { background: transparent; border-color: transparent; box-shadow: none; }
+  .spec-center { align-items: center; }
+  .spec-col { flex: 1 1 100%; min-width: 0; max-width: 560px; }
+  .spec-w-sm { width: 280px; max-width: 100%; }
+  .spec-w-md { width: 400px; max-width: 100%; }
+  .spec-menu-room { min-height: 320px; }
+  .spec-p { margin: 0; }
+  .spec-scrollbox { height: 150px; width: 280px; max-width: 100%; overflow: auto; }
+  .spec-scrollbox-wide { width: 520px; }
+  .spec-icon { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 76px; font-size: var(--size-small); text-align: center; }
+  .spec-icon span:last-child { background: var(--plat-white); padding: 0 3px; }
+</style>
+</head>
+<body>
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Mac OS 8 Platinum</h1>
+    <p>Apple Macintosh, 1997. Light platinum greys, 1px bevels, pinstriped active title bars, one lavender accent.</p>
+  </header>
+
+  <!-- WINDOW -->
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <article class="mac-window spec-w-md">
+        <div class="mac-titlebar">
+          <span class="mac-box mac-box--close" aria-hidden="true"></span>
+          <h3 class="mac-titlebar__title">Untitled Document</h3>
+          <span class="mac-box mac-box--zoom" aria-hidden="true"></span>
+          <span class="mac-box mac-box--collapse" aria-hidden="true"></span>
+        </div>
+        <div class="mac-window__body">
+          <p class="spec-p">Active document window: pinstriped title bar, close box left, zoom and collapse boxes right.</p>
+        </div>
+      </article>
+      <article class="mac-window mac-window--inactive spec-w-sm">
+        <div class="mac-titlebar">
+          <h3 class="mac-titlebar__title">Notes</h3>
+        </div>
+        <div class="mac-window__body">
+          <p class="spec-p">Inactive: flat frame, no stripes, dim title.</p>
+        </div>
+      </article>
+      <article class="mac-window mac-window--utility">
+        <div class="mac-titlebar">
+          <span class="mac-box mac-box--close" aria-hidden="true"></span>
+          <h3 class="mac-titlebar__title">Tools</h3>
+        </div>
+        <div class="mac-window__body mac-window__body--platinum">
+          <p class="spec-p mac-small">Utility window</p>
+        </div>
+      </article>
+    </div>
+    <p class="spec-note">.mac-window, --inactive, --utility, .mac-titlebar, __title, .mac-box--close/--zoom/--collapse, .mac-window__body, --platinum</p>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage spec-center">
+      <button type="button" class="mac-btn">Cancel</button>
+      <button type="button" class="mac-btn mac-btn--default">OK</button>
+      <button type="button" class="mac-btn" disabled>Revert</button>
+      <button type="button" class="mac-btn is-pressed">Save</button>
+      <button type="button" class="mac-bevel" aria-label="Print">
+        <svg class="mac-icon mac-icon--small" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="5" fill="#fff" stroke="#000"/><rect x="1.5" y="6.5" width="13" height="6" fill="#ccc" stroke="#000"/><rect x="4" y="10.5" width="8" height="4" fill="#fff" stroke="#000"/></svg>
+      </button>
+      <button type="button" class="mac-bevel" aria-pressed="true">Bold</button>
+      <button type="button" class="mac-bevel" disabled>Italic</button>
+    </div>
+    <p class="spec-note">.mac-btn · .mac-btn--default (3px ring) · :disabled · .is-pressed · .mac-bevel (icon / toggle [aria-pressed] / disabled)</p>
+  </section>
+
+  <!-- FIELDS -->
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <p class="mac-small spec-p">* Required</p>
+        <div class="mac-formrow mac-formrow--inline">
+          <label for="f-name">Name:</label>
+          <input class="mac-field" id="f-name" placeholder="Your name">
+        </div>
+        <div class="mac-formrow mac-formrow--inline">
+          <label for="f-city">City:</label>
+          <input class="mac-field" id="f-city" value="Cupertino">
+        </div>
+        <div class="mac-formrow mac-formrow--inline">
+          <label for="f-email">Email:<span class="mac-required" aria-hidden="true">*</span></label>
+          <input class="mac-field" id="f-email" type="email" required value="jane@" aria-invalid="true" aria-describedby="f-email-err">
+          <p class="mac-error" id="f-email-err">Type an address like name@example.com.</p>
+        </div>
+        <div class="mac-formrow mac-formrow--inline">
+          <label for="f-serial">Serial:</label>
+          <input class="mac-field" id="f-serial" value="F7-1997" disabled>
+        </div>
+        <div class="mac-formrow mac-formrow--inline">
+          <label for="f-date">Deadline:</label>
+          <input class="mac-field" id="f-date" type="date" value="1997-07-26">
+        </div>
+        <div class="mac-formrow">
+          <label for="f-msg">Tell me about it:</label>
+          <textarea class="mac-field" id="f-msg" rows="3">A poster for the spring fair.</textarea>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.mac-formrow, --inline, .mac-field (text, date, textarea), .mac-required, .mac-error, [aria-invalid]</p>
+  </section>
+
+  <!-- CHECKBOXES -->
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <label class="mac-check"><input type="checkbox"> Show Grid</label>
+      <label class="mac-check"><input type="checkbox" checked> Snap to Grid</label>
+      <label class="mac-check"><input type="checkbox" class="is-mixed"> All Pages</label>
+      <label class="mac-check"><input type="checkbox" disabled> Print Rulers</label>
+      <label class="mac-check"><input type="checkbox" checked disabled> Keep Backup</label>
+    </div>
+    <p class="spec-note">.mac-check · checked · mixed (.is-mixed / :indeterminate) · disabled</p>
+  </section>
+
+  <!-- RADIOS -->
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <div class="mac-choices mac-choices--column" role="radiogroup" aria-label="Timeline">
+          <label class="mac-radio"><input type="radio" name="r-when" checked> Within a Month</label>
+          <label class="mac-radio"><input type="radio" name="r-when"> Later This Year</label>
+          <label class="mac-radio"><input type="radio" name="r-when" disabled> Next Year</label>
+        </div>
+        <div class="mac-formrow mac-formrow--inline">
+          <label for="r-budget">Budget:</label>
+          <input class="mac-field" id="r-budget" value="€900">
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.mac-choices, --column, .mac-radio · 16px (×1.25) below the group before the next field</p>
+  </section>
+
+  <!-- SELECT -->
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <select class="mac-select" aria-label="Project">
+        <option>Editorial</option><option>Picture Book</option><option>Poster</option>
+      </select>
+      <ul class="mac-menu" role="menu" aria-label="Project (open)">
+        <li><a role="menuitemradio" aria-checked="false">Editorial</a></li>
+        <li><a role="menuitemradio" aria-checked="true" class="is-highlighted">Picture Book</a></li>
+        <li><a role="menuitemradio" aria-checked="false">Poster</a></li>
+        <li><a role="menuitemradio" aria-checked="false">Something Else</a></li>
+      </ul>
+      <select class="mac-select" aria-label="Disabled pop-up" disabled><option>Unavailable</option></select>
+    </div>
+    <p class="spec-note">.mac-select (pop-up with double triangle) · open: .mac-menu with [aria-checked] check mark, .is-highlighted</p>
+  </section>
+
+  <!-- MENU -->
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--desktop spec-menu-room">
+      <nav class="mac-menubar spec-col" aria-label="Menu bar">
+        <a class="mac-menubar__brand" href="#menu" aria-label="Home">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14l2-5 7-7 3 3-7 7z" fill="#cc6633" stroke="#000"/><path d="M2 14l2-5 3 3z" fill="#ffcc66" stroke="#000"/></svg>
+        </a>
+        <div class="mac-menubar__menu">
+          <button type="button" class="mac-menubar__title" aria-haspopup="true" aria-expanded="true">File</button>
+          <ul class="mac-menu" role="menu">
+            <li><a role="menuitem" href="#menu">New <kbd>⌘N</kbd></a></li>
+            <li><a role="menuitem" href="#menu">Open… <kbd>⌘O</kbd></a></li>
+            <li><a role="menuitem" href="#menu" class="is-highlighted">Open Recent <span class="mac-menu__arrow" aria-hidden="true"></span></a></li>
+            <li><a role="menuitem" aria-disabled="true">Save <kbd>⌘S</kbd></a></li>
+            <li><hr class="mac-menu__sep"></li>
+            <li><a role="menuitem" href="#menu">Page Setup…</a></li>
+            <li><a role="menuitem" href="#menu">Print… <kbd>⌘P</kbd></a></li>
+            <li><hr class="mac-menu__sep"></li>
+            <li><a role="menuitem" href="#menu">Quit <kbd>⌘Q</kbd></a></li>
+          </ul>
+        </div>
+        <button type="button" class="mac-menubar__title" aria-haspopup="true" aria-expanded="false">Edit</button>
+        <button type="button" class="mac-menubar__title" aria-haspopup="true" aria-expanded="false">View</button>
+        <span class="mac-menubar__spacer"></span>
+        <span class="mac-menubar__text">Finder</span>
+      </nav>
+    </div>
+    <p class="spec-note">.mac-menubar, __menu, __title [aria-expanded], .mac-menu, .is-highlighted, kbd, .mac-menu__sep, __arrow, [aria-disabled]</p>
+  </section>
+
+  <!-- TABS -->
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <ul class="mac-tabs" role="tablist" aria-label="Appearance">
+          <li class="mac-tab" role="presentation"><button type="button" role="tab" aria-selected="true">Themes</button></li>
+          <li class="mac-tab" role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1">Fonts</button></li>
+          <li class="mac-tab" role="presentation"><button type="button" role="tab" aria-selected="false" tabindex="-1">Desktop</button></li>
+        </ul>
+        <div class="mac-tabpanel" role="tabpanel">
+          <p class="spec-p">Platinum is the current appearance. Choose an accent color for highlights and the scroll box.</p>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.mac-tabs, .mac-tab, [aria-selected], .mac-tabpanel</p>
+  </section>
+
+  <!-- LIST -->
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <table class="mac-table">
+          <thead><tr><th aria-sort="ascending">Name</th><th>Size</th><th>Kind</th></tr></thead>
+          <tbody>
+            <tr><td>Fair Poster</td><td>2.1 MB</td><td>document</td></tr>
+            <tr class="is-selected" aria-selected="true"><td>Lighthouse Cat</td><td>840 K</td><td>document</td></tr>
+            <tr><td>Night Market</td><td>1.4 MB</td><td>document</td></tr>
+            <tr><td>Sketches</td><td>—</td><td>folder</td></tr>
+            <tr><td>Studio Invoice</td><td>12 K</td><td>document</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="mac-list spec-w-sm" role="listbox" aria-label="Printers">
+        <li role="option" aria-selected="false">LaserWriter 8</li>
+        <li role="option" aria-selected="true">Color StyleWriter</li>
+        <li role="option" aria-selected="false">Desktop Printer</li>
+        <li role="option" aria-selected="false">ImageWriter II</li>
+      </ul>
+    </div>
+    <p class="spec-note">.mac-table (th[aria-sort] darker), tr.is-selected · .mac-list li[aria-selected] · no zebra</p>
+  </section>
+
+  <!-- SCROLLBAR -->
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <ul class="mac-list mac-scroll spec-scrollbox" role="listbox" aria-label="Fonts" tabindex="0">
+        <li role="option">Capitals</li><li role="option">Charcoal</li><li role="option" aria-selected="true">Chicago</li>
+        <li role="option">Courier</li><li role="option">Gadget</li><li role="option">Geneva</li><li role="option">Helvetica</li>
+        <li role="option">Monaco</li><li role="option">New York</li><li role="option">Palatino</li><li role="option">Sand</li>
+        <li role="option">Symbol</li><li role="option">Techno</li><li role="option">Textile</li><li role="option">Times</li>
+      </ul>
+      <div class="mac-well mac-scroll spec-scrollbox" tabindex="0" aria-label="Scrolling picture">
+        <div class="spec-scrollbox-wide"><svg viewBox="0 0 520 220" aria-hidden="true"><rect width="520" height="220" fill="#ccccff"/><circle cx="120" cy="110" r="70" fill="#ffcc66" stroke="#000"/><rect x="260" y="40" width="200" height="140" fill="#cc6633" stroke="#000"/></svg></div>
+      </div>
+      <span class="mac-placard">100%</span>
+    </div>
+    <p class="spec-note">.mac-scroll (16px bar, beveled arrows, lavender scroll box; WebKit/Blink) · .mac-placard</p>
+  </section>
+
+  <!-- RANGE -->
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <p class="mac-small spec-p">Copying “Fair Poster”…</p>
+        <progress class="mac-progress" max="100" value="70" aria-label="Copy progress">70%</progress>
+      </div>
+      <div class="spec-col">
+        <p class="mac-small spec-p">Emptying the Trash…</p>
+        <progress class="mac-progress" max="100" value="25" aria-label="Trash progress">25%</progress>
+      </div>
+    </div>
+    <p class="spec-note">.mac-progress (12px, lavender cylinder) · the skill ships no slider; Platinum sliders appear only in control panels</p>
+  </section>
+
+  <!-- DIALOG -->
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <div class="mac-dialog spec-w-md" role="alertdialog" aria-labelledby="d-msg" aria-describedby="d-detail">
+        <div class="mac-alert">
+          <svg class="mac-alert__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3L30 28H2z" fill="#ffcc00" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><rect x="14.5" y="11" width="3" height="10" fill="#000"/><rect x="14.5" y="23" width="3" height="3" fill="#000"/></svg>
+          <div>
+            <p class="mac-alert__message" id="d-msg">Save changes to “Fair Poster” before closing?</p>
+            <p class="mac-alert__detail" id="d-detail">If you don’t save, your changes since the last save will be lost.</p>
+          </div>
+          <div class="mac-buttons">
+            <button type="button" class="mac-btn">Don’t Save</button>
+            <button type="button" class="mac-btn">Cancel</button>
+            <button type="button" class="mac-btn mac-btn--default">Save</button>
+          </div>
+        </div>
+      </div>
+      <article class="mac-window mac-window--alert spec-w-md" role="alertdialog" aria-labelledby="d2-title">
+        <div class="mac-titlebar">
+          <h3 class="mac-titlebar__title" id="d2-title">Disk Full</h3>
+        </div>
+        <div class="mac-window__body mac-window__body--platinum">
+          <div class="mac-alert">
+            <svg class="mac-alert__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#ff6666" stroke="#000" stroke-width="1.5"/><rect x="8" y="14" width="16" height="4" fill="#fff" stroke="#000"/></svg>
+            <div>
+              <p class="mac-alert__message">The document could not be saved.</p>
+              <p class="mac-alert__detail">The disk is full. Move some items to the Trash, then try again.</p>
+            </div>
+            <div class="mac-buttons"><button type="button" class="mac-btn mac-btn--default">OK</button></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="spec-note">Modal: .mac-dialog › .mac-alert, __icon, __message, __detail, .mac-buttons (default far right) · Movable: .mac-window--alert</p>
+  </section>
+
+  <!-- TOOLBAR -->
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--desktop">
+      <nav class="mac-menubar spec-col" aria-label="Site">
+        <a class="mac-menubar__brand" href="#toolbar">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14l2-5 7-7 3 3-7 7z" fill="#cc6633" stroke="#000"/><path d="M2 14l2-5 3 3z" fill="#ffcc66" stroke="#000"/></svg>
+          Studio
+        </a>
+        <a href="#toolbar" aria-current="page">Work</a>
+        <a href="#toolbar">About</a>
+        <a href="#toolbar">Contact</a>
+        <span class="mac-menubar__spacer"></span>
+        <span class="mac-menubar__text">Open Today</span>
+      </nav>
+      <article class="mac-window mac-window--utility">
+        <div class="mac-titlebar">
+          <span class="mac-box mac-box--close" aria-hidden="true"></span>
+          <h3 class="mac-titlebar__title">Tools</h3>
+        </div>
+        <div class="mac-window__body mac-window__body--platinum mac-window__body--flush" role="toolbar" aria-label="Drawing tools">
+          <button type="button" class="mac-bevel" aria-pressed="true" aria-label="Select"><svg class="mac-icon mac-icon--small" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v11l3-3 2 4 2-1-2-4h4z" fill="#000"/></svg></button><button type="button" class="mac-bevel" aria-pressed="false" aria-label="Pencil"><svg class="mac-icon mac-icon--small" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14l1-4 8-8 3 3-8 8z" fill="#ffcc66" stroke="#000"/></svg></button><button type="button" class="mac-bevel" aria-pressed="false" aria-label="Rectangle"><svg class="mac-icon mac-icon--small" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="#000"/></svg></button><button type="button" class="mac-bevel" aria-pressed="false" aria-label="Text"><svg class="mac-icon mac-icon--small" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v2h-1l-.5-1H9v9h1.5v1h-5v-1H7V4H4.5L4 5H3z" fill="#000"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <p class="spec-note">Primary navigation: .mac-menubar, __brand, a[aria-current], __spacer, __text · tool palette: .mac-window--utility + .mac-bevel (22×22)</p>
+  </section>
+
+  <!-- ICONS -->
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="spec-icon"><svg class="mac-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h11l2 3h15v17H2z" fill="#9999ff" stroke="#000"/><path d="M2 12h28" stroke="#ccccff"/></svg><span>Folder</span></div>
+      <div class="spec-icon"><svg class="mac-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 2h14l6 6v22H6z" fill="#fff" stroke="#000"/><path d="M20 2v6h6" fill="#ddd" stroke="#000"/><path d="M9 13h14M9 17h14M9 21h10" stroke="#888"/></svg><span>Document</span></div>
+      <div class="spec-icon"><svg class="mac-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="2" fill="#ddd" stroke="#000"/><rect x="6" y="9" width="20" height="10" fill="#fff" stroke="#000"/><rect x="20" y="21" width="6" height="2" fill="#666"/></svg><span>Hard Disk</span></div>
+      <div class="spec-icon"><svg class="mac-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 8h18l-2 21H9z" fill="#ccc" stroke="#000"/><rect x="5" y="5" width="22" height="3" fill="#ddd" stroke="#000"/><path d="M12 12v14M16 12v14M20 12v14" stroke="#777"/></svg><span>Trash</span></div>
+      <div class="spec-icon"><svg class="mac-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="9" fill="#fff" stroke="#000"/><rect x="2" y="12" width="28" height="11" fill="#ddd" stroke="#000"/><rect x="7" y="19" width="18" height="10" fill="#fff" stroke="#000"/><circle cx="26" cy="16" r="1.5" fill="#33cc33"/></svg><span>Printer</span></div>
+      <div class="spec-icon"><svg class="mac-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26l3-9 14-14 6 6-14 14z" fill="#cc6633" stroke="#000"/><path d="M4 26l3-9 6 6z" fill="#ffcc66" stroke="#000"/></svg><span>Application</span></div>
+    </div>
+    <p class="spec-note">.mac-icon (32px), .mac-icon--small (16px) · full colour, black outline, flat top-left light</p>
+  </section>
+
+  <!-- PATTERNS -->
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <fieldset class="mac-groupbox spec-w-sm">
+        <legend>Studio Hours</legend>
+        <dl class="mac-kv">
+          <div><dt>Mon–Thu:</dt><dd>9:00–17:00</dd></div>
+          <div><dt>Friday:</dt><dd>9:00–13:00</dd></div>
+          <div><dt>Weekend:</dt><dd>Closed</dd></div>
+        </dl>
+      </fieldset>
+      <ul class="mac-pricelist spec-w-sm">
+        <li><h3 class="mac-pricelist__name">Spot Illustration</h3><span class="mac-pricelist__price">€250</span><p class="mac-pricelist__desc">One small drawing for an article.</p></li>
+        <li><h3 class="mac-pricelist__name">Editorial Spread</h3><span class="mac-pricelist__price">€900</span><p class="mac-pricelist__desc">Full page, two rounds of sketches.</p></li>
+      </ul>
+      <article class="mac-window spec-w-sm">
+        <div class="mac-titlebar">
+          <span class="mac-box mac-box--close" aria-hidden="true"></span>
+          <h3 class="mac-titlebar__title">Visit Us</h3>
+        </div>
+        <div class="mac-window__body">
+          <address class="mac-address">Jane Doe Studio<br>Witte de Withstraat 1<br>3012 BL Rotterdam<br><a href="tel:+31101234567">+31 10 123 4567</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+        </div>
+      </article>
+    </div>
+    <p class="spec-note">.mac-kv (in .mac-groupbox) · .mac-pricelist, __name, __price, __desc · .mac-address in its own window</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

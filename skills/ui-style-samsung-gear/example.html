@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewater Running Club — Busan (Gear round UI demo)</title>
+<meta name="description" content="Tidewater Running Club, a small running club in Busan, shown as an app on a 2015-style round Gear watch.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page layout only (unprefixed): the desk around the watch + the hint card. */
+  .desk {
+    display: flex; flex-direction: column; align-items: center; gap: 56px;
+    max-width: 1120px; margin: 0 auto;
+    padding: 64px 16px 40px;
+  }
+  @media (min-width: 900px) {
+    .desk { flex-direction: row-reverse; justify-content: center; gap: 72px; padding: 110px 32px 90px; }
+  }
+  .hints { position: relative; z-index: 3; max-width: 340px; width: 100%; color: var(--gear-caption); font-size: 16px; line-height: 1.45; }
+  .hints h2 { margin: 0 0 4px; color: #fff; font-weight: 400; font-size: 22px; }
+  .hints p { margin: 0 0 14px; }
+  .hints dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; }
+  .hints dt { color: var(--gear-point); font-weight: 500; }
+  .hints dd { margin: 0; }
+  .hints kbd { font: inherit; padding: 0 5px; border: 1px solid #3a4248; border-radius: 4px; color: #dfe6ea; }
+  .page-foot { text-align: center; color: #8d969c; font-size: 13px; padding: 0 16px 28px; }
+  /* route thumbnails */
+  .route svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body class="gear">
+<a class="gear-skip" href="#watch-screen">Skip to watch</a>
+
+<div class="desk">
+  <main class="gear-watch" id="watch" aria-label="Tidewater Running Club watch app">
+    <!-- Rotating bezel: 24 detents of 15° (guide p. 22). Focus it and use arrow keys. -->
+    <div class="gear-bezel" id="bezel" tabindex="0" role="slider" aria-label="Rotating bezel" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0" aria-valuetext="Turn with arrow keys">
+      <span class="gear-bezel__ring" aria-hidden="true"></span>
+    </div>
+    <button class="gear-hw gear-hw--back" id="hw-back" type="button" aria-label="Back key"></button>
+    <button class="gear-hw gear-hw--home" id="hw-home" type="button" aria-label="Home key"></button>
+
+    <div class="gear-screen" id="watch-screen" tabindex="-1">
+
+      <!-- ============ Watch face = hero (h1 lives here) ============ -->
+      <section class="gear-view gear-face" id="v-face" data-rotary="face" aria-labelledby="face-h">
+        <span class="gear-face__marks" aria-hidden="true"></span>
+        <h1 class="gear-face__brand" id="face-h">Tidewater Running Club</h1>
+        <time class="gear-face__time" id="face-time" datetime="06:30">06:30</time>
+        <span class="gear-face__date" id="face-date">Sat 30 Nov · Busan</span>
+        <ul class="gear-face__facts" aria-label="Club runs">
+          <li class="gear-complication"><span class="gear-complication__value">19:30</span><span class="gear-complication__label">Tue Thu</span></li>
+          <li class="gear-complication"><span class="gear-complication__value">06:30</span><span class="gear-complication__label">Sat</span></li>
+        </ul>
+        <button class="gear-cue gear-cue--bottom" type="button" data-go="v-menu" aria-label="Open club app"><span></span></button>
+      </section>
+
+      <!-- ============ Main list (vertical view, list type) ============ -->
+      <section class="gear-view" id="v-menu" data-rotary="list" aria-labelledby="menu-h" hidden>
+        <div class="gear-view__scroll gear-view__scroll--snap">
+          <h2 class="gear-title" id="menu-h">Tidewater RC</h2>
+          <ul class="gear-list">
+            <li><button class="gear-list__item" type="button" data-go="v-next"><span class="gear-list__main">Next run</span><span class="gear-list__sub">Sat 06:30 Gwangalli</span></button></li>
+            <li><button class="gear-list__item" type="button" data-go="v-schedule"><span class="gear-list__main">Run schedule</span></button></li>
+            <li><button class="gear-list__item" type="button" data-go="v-membership"><span class="gear-list__main">Membership</span></button></li>
+            <li><button class="gear-list__item" type="button" data-go="v-routes"><span class="gear-list__main">Routes</span><span class="gear-list__sub">4 routes</span></button></li>
+            <li><button class="gear-list__item" type="button" data-go="v-join"><span class="gear-list__main">Join a run</span></button></li>
+            <li><button class="gear-list__item" type="button" data-go="v-contact"><span class="gear-list__main">Contact</span></button></li>
+            <li><button class="gear-list__item" type="button" data-go="v-settings"><span class="gear-list__main">Settings</span></button></li>
+          </ul>
+        </div>
+        <button class="gear-cue" type="button" data-go="v-more" aria-label="More options"><span></span></button>
+      </section>
+
+      <!-- ============ Next run (body text type + one bottom button) ============ -->
+      <section class="gear-view gear-view--has-bottom" id="v-next" data-rotary="scroll" aria-labelledby="next-h" hidden>
+        <div class="gear-view__scroll">
+          <h2 class="gear-title gear-title--body" id="next-h">Next run</h2>
+          <div class="gear-body">
+            <p><strong style="font-weight:400">Sat 30 Nov 06:30</strong><br>Gwangalli loop 8km</p>
+            <p>Meet at Millak waterfront stage. Easy group 6:00/km. Fast group 4:45/km.</p>
+            <p>Bring a light. Sunrise 07:14.</p>
+          </div>
+        </div>
+        <button class="gear-bottom-btn" type="button" data-go="v-confirm">I'm in</button>
+      </section>
+
+      <!-- ============ (a) Key–value rows: run schedule ============ -->
+      <section class="gear-view" id="v-schedule" data-rotary="list" aria-labelledby="sched-h" hidden>
+        <div class="gear-view__scroll gear-view__scroll--snap">
+          <h2 class="gear-title" id="sched-h">Run schedule</h2>
+          <div class="gear-list">
+            <h3 class="gear-group-index">Weekdays</h3>
+            <dl class="gear-kv">
+              <div class="gear-list__item"><dt class="gear-list__main">Tue 19:30</dt><dd class="gear-list__sub">Gwangalli loop · 7km</dd></div>
+              <div class="gear-list__item"><dt class="gear-list__main">Thu 19:30</dt><dd class="gear-list__sub">Track night · 10x400m</dd></div>
+            </dl>
+            <h3 class="gear-group-index">Weekend</h3>
+            <dl class="gear-kv">
+              <div class="gear-list__item"><dt class="gear-list__main">Sat 06:30</dt><dd class="gear-list__sub">Haeundae-Dalmaji · 12km</dd></div>
+              <div class="gear-list__item"><dt class="gear-list__main">Sun 08:00</dt><dd class="gear-list__sub">Recovery jog · 5km</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ (b) Price list: membership ============ -->
+      <section class="gear-view" id="v-membership" data-rotary="list" aria-labelledby="mem-h" hidden>
+        <div class="gear-view__scroll gear-view__scroll--snap">
+          <h2 class="gear-title" id="mem-h">Membership</h2>
+          <ul class="gear-list gear-price">
+            <li class="gear-list__item"><span class="gear-list__main">Drop-in run</span><span class="gear-price__amount">KRW 5000</span><span class="gear-list__sub">Any club run</span></li>
+            <li class="gear-list__item"><span class="gear-list__main">Monthly</span><span class="gear-price__amount">KRW 30000</span><span class="gear-list__sub">All runs &amp; track night</span></li>
+            <li class="gear-list__item"><span class="gear-list__main">Student</span><span class="gear-price__amount">KRW 15000</span><span class="gear-list__sub">Monthly w/ student ID</span></li>
+            <li class="gear-list__item"><span class="gear-list__main">Season pass</span><span class="gear-price__amount">KRW 150000</span><span class="gear-list__sub">6 months &amp; club shirt</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Routes (horizontal view, pages + circular page indicator) ============ -->
+      <section class="gear-view" id="v-routes" data-rotary="pages" aria-labelledby="routes-h" hidden>
+        <h2 class="gear-sr" id="routes-h">Routes</h2>
+        <ol class="gear-page-indicator" aria-hidden="true" style="--n:4">
+          <li class="gear-page-indicator__dot is-current" style="--i:0"></li>
+          <li class="gear-page-indicator__dot" style="--i:1"></li>
+          <li class="gear-page-indicator__dot" style="--i:2"></li>
+          <li class="gear-page-indicator__dot" style="--i:3"></li>
+        </ol>
+        <div class="gear-pages" id="route-pages" tabindex="0" aria-label="Routes, 4 pages">
+          <article class="gear-page" aria-label="Route 1 of 4">
+            <div class="gear-thumb route"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#0b4f7a"/><path d="M0 62 Q30 52 48 60 T100 50 V100 H0Z" fill="#c9b28a"/><path d="M12 70 Q34 56 52 64 T90 56" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M20 40 H82" stroke="#9fd4ff" stroke-width="1.5"/><path d="M20 40 V30 M40 40 V26 M60 40 V26 M82 40 V30" stroke="#9fd4ff" stroke-width="1.5"/><circle cx="12" cy="70" r="4" fill="#74be10"/></svg></div>
+            <p class="gear-page__name">Gwangalli loop</p>
+            <p class="gear-page__meta">7km · flat · bridge view</p>
+          </article>
+          <article class="gear-page" aria-label="Route 2 of 4">
+            <div class="gear-thumb route"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#0a3d5e"/><path d="M0 70 C20 40 40 30 60 36 S90 20 100 24 V100 H0Z" fill="#2f5a3a"/><path d="M10 78 C26 56 44 44 62 48 S84 34 92 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="10" cy="78" r="4" fill="#74be10"/></svg></div>
+            <p class="gear-page__name">Dalmaji Hill</p>
+            <p class="gear-page__meta">12km · 140m climb</p>
+          </article>
+          <article class="gear-page" aria-label="Route 3 of 4">
+            <div class="gear-thumb route"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#35473a"/><path d="M-5 20 C30 30 40 60 105 76" fill="none" stroke="#2a83c4" stroke-width="12"/><path d="M8 30 C34 40 44 64 92 76" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="8" cy="30" r="4" fill="#74be10"/></svg></div>
+            <p class="gear-page__name">Oncheoncheon</p>
+            <p class="gear-page__meta">10km · riverside</p>
+          </article>
+          <article class="gear-page" aria-label="Route 4 of 4">
+            <div class="gear-thumb route"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#0b4f7a"/><path d="M0 30 C20 34 30 50 26 70 S40 100 60 100 H0Z" fill="#2f5a3a"/><path d="M8 34 C24 40 30 54 28 68 S38 88 50 92" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="8" cy="34" r="4" fill="#74be10"/></svg></div>
+            <p class="gear-page__name">Igidae trail</p>
+            <p class="gear-page__meta">9km · cliff path</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ Join a run: (e) required + validation, (f) option groups ============ -->
+      <section class="gear-view gear-view--has-bottom" id="v-join" data-rotary="scroll" aria-labelledby="join-h" hidden>
+        <form class="gear-view__scroll" id="join-form" novalidate>
+          <h2 class="gear-title gear-title--body" id="join-h">Join a run</h2>
+          <div class="gear-body">
+            <p class="gear-legend"><span class="gear-req" aria-hidden="true">*</span> Required</p>
+
+            <div class="gear-field">
+              <label class="gear-field__label" for="f-name">Name<span class="gear-req" aria-hidden="true">*</span></label>
+              <input class="gear-field__input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Tap to enter text" required aria-describedby="f-name-err">
+              <p class="gear-error" id="f-name-err" hidden>Enter your name.</p>
+            </div>
+            <div class="gear-field">
+              <label class="gear-field__label" for="f-email">Email<span class="gear-req" aria-hidden="true">*</span></label>
+              <input class="gear-field__input" id="f-email" name="email" type="email" autocomplete="email" placeholder="Tap to enter text" required aria-describedby="f-email-err">
+              <p class="gear-error" id="f-email-err" hidden>Check email format.</p>
+            </div>
+            <div class="gear-field">
+              <label class="gear-field__label" for="f-date">Run date<span class="gear-req" aria-hidden="true">*</span></label>
+              <input class="gear-field__input" id="f-date" name="date" type="date" required aria-describedby="f-date-err">
+              <p class="gear-error" id="f-date-err" hidden>Pick a run date.</p>
+            </div>
+            <div class="gear-field">
+              <label class="gear-field__label" for="f-run">Run</label>
+              <select class="gear-select" id="f-run" name="run">
+                <option>Sat 06:30 Gwangalli</option>
+                <option>Tue 19:30 Gwangalli</option>
+                <option>Thu 19:30 Track</option>
+                <option>Sun 08:00 Recovery</option>
+              </select>
+            </div>
+
+            <fieldset class="gear-options">
+              <legend class="gear-options__legend">Pace group</legend>
+              <label class="gear-option"><span>Easy 6:00</span><input class="gear-radio" type="radio" name="pace" value="easy" checked></label>
+              <label class="gear-option"><span>Steady 5:15</span><input class="gear-radio" type="radio" name="pace" value="steady"></label>
+              <label class="gear-option"><span>Fast 4:45</span><input class="gear-radio" type="radio" name="pace" value="fast"></label>
+            </fieldset>
+
+            <fieldset class="gear-options">
+              <legend class="gear-options__legend">Extras</legend>
+              <label class="gear-option"><span>First run</span><input class="gear-check" type="checkbox" name="first"></label>
+              <label class="gear-option"><span>Need locker</span><input class="gear-check" type="checkbox" name="locker"></label>
+            </fieldset>
+
+            <div class="gear-field">
+              <span class="gear-field__label" id="dist-label">Distance</span>
+              <button class="gear-field__input" type="button" id="dist-btn" data-go="v-picker" aria-describedby="dist-label"><span id="dist-out">8</span>km</button>
+            </div>
+
+            <label class="gear-check-row"><input class="gear-check gear-check--small" type="checkbox" name="remind" checked> Remind me</label>
+          </div>
+        </form>
+        <button class="gear-bottom-btn" type="submit" form="join-form">Send</button>
+      </section>
+
+      <!-- ============ Number picker (temporary view) ============ -->
+      <section class="gear-view gear-picker" id="v-picker" data-rotary="picker" aria-labelledby="pick-h" hidden>
+        <span class="gear-picker__ticks" aria-hidden="true"></span>
+        <span class="gear-picker__marker" id="pick-marker" aria-hidden="true"></span>
+        <div class="gear-picker__body">
+          <h2 class="gear-picker__title" id="pick-h">Distance</h2>
+          <span class="gear-picker__unit">km</span>
+          <output class="gear-picker__value" id="pick-val" aria-live="polite">8</output>
+        </div>
+        <button class="gear-bottom-btn" type="button" id="pick-set">Set</button>
+      </section>
+
+      <!-- ============ (d) Contact: address + footer ============ -->
+      <section class="gear-view gear-view--has-bottom" id="v-contact" data-rotary="scroll" aria-labelledby="contact-h" hidden>
+        <div class="gear-view__scroll">
+          <h2 class="gear-title gear-title--body" id="contact-h">Contact</h2>
+          <div class="gear-body">
+            <address class="gear-address">
+              Tidewater Running Club<br>
+              Millak waterfront stage<br>
+              Millak-dong, Suyeong-gu<br>
+              Busan 48272<br><br>
+              <a href="tel:+82515550142">+82 51 555 0142</a><br>
+              <a href="mailto:run@tidewater-rc.example">run@tidewater-rc.example</a>
+            </address>
+            <h3>Clubhouse</h3>
+            <p style="font-size:var(--gear-fs-small)">Tue &amp; Thu 18:30-21:00<br>Sat 06:00-09:00</p>
+            <footer class="gear-footer">© 2026 Tidewater RC<br>Run w/ the tide.</footer>
+          </div>
+        </div>
+        <a class="gear-bottom-btn" href="tel:+82515550142">Call</a>
+      </section>
+
+      <!-- ============ Settings: switches in list rows ============ -->
+      <section class="gear-view" id="v-settings" data-rotary="list" aria-labelledby="set-h" hidden>
+        <div class="gear-view__scroll gear-view__scroll--snap">
+          <h2 class="gear-title" id="set-h">Settings</h2>
+          <ul class="gear-list">
+            <li><label class="gear-list__item gear-list__item--control"><span class="gear-list__text"><span class="gear-list__main">Reminders</span><span class="gear-list__sub" data-state>On</span></span><input class="gear-switch" type="checkbox" checked></label></li>
+            <li><label class="gear-list__item gear-list__item--control"><span class="gear-list__text"><span class="gear-list__main">Rain alerts</span><span class="gear-list__sub" data-state>Off</span></span><input class="gear-switch" type="checkbox"></label></li>
+            <li><label class="gear-list__item gear-list__item--control"><span class="gear-list__text"><span class="gear-list__main">Light theme</span><span class="gear-list__sub" data-state>Off</span></span><input class="gear-switch" type="checkbox" id="theme-switch"></label></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Circular More Menu (via visual cue) ============ -->
+      <section class="gear-view gear-more" id="v-more" data-rotary="more" aria-labelledby="more-h" hidden>
+        <h2 class="gear-sr" id="more-h">More options</h2>
+        <div class="gear-more__slots">
+          <button class="gear-more__opt gear-more__opt--left" type="button" data-more="share" aria-label="Share">
+            <svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="20" r="4"/><circle cx="28" cy="11" r="4"/><circle cx="28" cy="29" r="4"/><path d="M15.5 18l9-5M15.5 22l9 5"/></svg>
+          </button>
+          <button class="gear-more__opt gear-more__opt--centre is-focus" type="button" data-more="join" aria-label="Join a run">
+            <svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="22" rx="3"/><path d="M8 17h24M14 6v6M26 6v6M20 21v8M16 25h8"/></svg>
+          </button>
+          <button class="gear-more__opt gear-more__opt--right" type="button" data-more="call" aria-label="Call club">
+            <svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8h5l2 7-3 2.5a16 16 0 0 0 8.5 8.5L28 23l7 2v5a3 3 0 0 1-3 3C19 33 7 21 7 11a3 3 0 0 1 3-3z"/></svg>
+          </button>
+          <span class="gear-more__side-label" style="left:calc(12 * var(--gear-u))" aria-hidden="true">Share</span>
+          <span class="gear-more__side-label" style="right:calc(12 * var(--gear-u))" aria-hidden="true">Call</span>
+        </div>
+        <svg class="gear-more__label" viewBox="0 0 360 360" aria-hidden="true">
+          <path id="more-arc" d="M70 250 A130 130 0 0 0 290 250" fill="none"/>
+          <text text-anchor="middle"><textPath href="#more-arc" startOffset="50%" id="more-label">Join a run</textPath></text>
+        </svg>
+      </section>
+
+      <!-- ============ Confirmation pop-up: lens buttons left/right ============ -->
+      <section class="gear-view gear-popup" id="v-confirm" data-rotary="scroll" role="dialog" aria-modal="true" aria-labelledby="conf-h" aria-describedby="conf-t" hidden>
+        <div class="gear-popup__body">
+          <h2 class="gear-popup__title" id="conf-h">Join run?</h2>
+          <p class="gear-popup__text" id="conf-t">Sat 06:30 Gwangalli loop. Meet at Millak stage.</p>
+        </div>
+        <button class="gear-popup__side gear-popup__side--cancel" type="button" data-back aria-label="Cancel">
+          <svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 11l18 18M29 11L11 29"/></svg>
+        </button>
+        <button class="gear-popup__side gear-popup__side--ok" type="button" id="conf-ok" aria-label="Join">
+          <svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l8 8L33 12"/></svg>
+        </button>
+      </section>
+
+      <!-- ============ Information pop-up: one bottom button ============ -->
+      <section class="gear-view gear-popup gear-popup--info" id="v-info" data-rotary="scroll" role="dialog" aria-modal="true" aria-labelledby="info-t" hidden>
+        <div class="gear-popup__body">
+          <p class="gear-popup__text" id="info-t">Link copied. Paste it in any chat.</p>
+        </div>
+        <button class="gear-bottom-btn" type="button" data-back aria-label="OK">
+          <svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l8 8L33 12"/></svg>
+        </button>
+      </section>
+
+      <!-- ============ Process pop-up: rim progress ============ -->
+      <section class="gear-view gear-popup" id="v-progress" role="dialog" aria-modal="true" aria-labelledby="prog-t" hidden>
+        <svg class="gear-rim" viewBox="0 0 360 360" aria-hidden="true">
+          <circle class="gear-rim__track" cx="180" cy="180" r="176"/>
+          <circle class="gear-rim__value" id="prog-arc" cx="180" cy="180" r="176" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+        </svg>
+        <span class="gear-rim-label" id="prog-pct">0%</span>
+        <div class="gear-popup__body" style="align-items:center">
+          <p class="gear-popup__text" id="prog-t">Sending request…</p>
+        </div>
+        <button class="gear-bottom-btn" type="button" id="prog-cancel">Cancel</button>
+      </section>
+
+      <!-- Shared overlays -->
+      <svg class="gear-scrollbar" id="scrollbar" viewBox="0 0 360 360" aria-hidden="true">
+        <path class="gear-scrollbar__track" d="M318.8 80.9 A171 171 0 0 1 318.8 279.1" pathLength="100"/>
+        <path class="gear-scrollbar__thumb" id="scroll-thumb" d="M318.8 80.9 A171 171 0 0 1 318.8 279.1" pathLength="100" stroke-dasharray="20 100"/>
+      </svg>
+      <div class="gear-toast" id="toast" role="status" hidden></div>
+      <div class="gear-toast gear-toast--graphic" id="gtoast" role="status" hidden>
+        <span class="gear-toast__badge"><svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l8 8L33 12"/></svg></span>
+        <span id="gtoast-t">Request sent</span>
+      </div>
+    </div>
+  </main>
+
+  <aside class="hints" aria-labelledby="hints-h">
+    <h2 id="hints-h">Tidewater Running Club</h2>
+    <p>A small running club on the Busan waterfront. Three runs a week, all paces welcome. Tap the watch face to open the club app.</p>
+    <dl>
+      <dt>Turn</dt><dd>Drag the bezel ring, use the scroll wheel, or focus the bezel and press <kbd>←</kbd> <kbd>→</kbd>.</dd>
+      <dt>Back</dt><dd>Upper side key, <kbd>Esc</kbd>, swipe down from the top edge, or turn left at the top of a page.</dd>
+      <dt>More</dt><dd>Drag or tap the ⋮ cue on the right edge.</dd>
+      <dt>Home</dt><dd>Lower side key returns to the watch face.</dd>
+    </dl>
+  </aside>
+</div>
+<p class="page-foot">Inspired by the 2015 Gear round-screen UI guidelines. Not affiliated with Samsung.</p>
+
+<script>
+(() => {
+  const screen = document.getElementById('watch-screen');
+  const bezel = document.getElementById('bezel');
+  const ring = bezel.querySelector('.gear-bezel__ring');
+  const thumb = document.getElementById('scroll-thumb');
+  const bar = document.getElementById('scrollbar');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const views = [...screen.querySelectorAll('.gear-view')];
+  const stack = ['v-face'];
+  let rot = 0, barTimer, target = {};
+
+  const $ = (id) => document.getElementById(id);
+  const cur = () => $(stack[stack.length - 1]);
+  const scroller = (v) => v.querySelector('.gear-view__scroll, .gear-popup__body');
+
+  /* ---------- navigation stack ---------- */
+  function show(id, mode) {
+    views.forEach(v => { v.hidden = v.id !== id; v.classList.remove('is-entering', 'is-leaving'); });
+    const v = $(id);
+    if (!reduce) { void v.offsetWidth; v.classList.add(mode === 'back' ? 'is-leaving' : 'is-entering'); }
+    const sc = scroller(v);
+    if (sc && mode !== 'back') sc.scrollTop = 0;
+    requestAnimationFrame(() => { updateList(); updateBar(false); });
+    if (mode !== 'init') {
+      const f = v.querySelector('.gear-list__item.is-focus, .gear-more__opt.is-focus, .gear-popup__side--ok, .gear-bottom-btn, .gear-pages, h2, h1');
+      if (f) { if (!f.hasAttribute('tabindex') && /^H\d$/.test(f.tagName)) f.tabIndex = -1; f.focus({ preventScroll: true }); }
+    }
+  }
+  function go(id) { if (stack[stack.length - 1] === id) return; stack.push(id); show(id, 'go'); }
+  function back() { if (stack.length > 1) { stack.pop(); show(stack[stack.length - 1], 'back'); } }
+  function home() { stack.length = 1; show('v-face', 'back'); }
+
+  screen.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]');
+    if (g) { e.preventDefault(); go(g.dataset.go); return; }
+    if (e.target.closest('[data-back]')) { back(); return; }
+    if (cur().id === 'v-face' && e.target.closest('#v-face')) go('v-menu');
+  });
+  $('hw-back').addEventListener('click', back);
+  $('hw-home').addEventListener('click', home);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !e.target.matches('select')) { e.preventDefault(); back(); }
+  });
+
+  /* ---------- bezel-swipe-down from the top edge = back [guide p. 17] ---------- */
+  let swipe = null;
+  screen.addEventListener('pointerdown', (e) => {
+    const r = screen.getBoundingClientRect();
+    if (e.clientY - r.top < r.height * 0.16) swipe = { y: e.clientY, h: r.height };
+  });
+  screen.addEventListener('pointerup', (e) => {
+    if (swipe && e.clientY - swipe.y > swipe.h * 0.2) back();
+    swipe = null;
+  });
+
+  /* ---------- circular list: centre item enlarged, edges shrink/fade ---------- */
+  function listItems(v) { return [...v.querySelectorAll('.gear-list__item')]; }
+  function updateList() {
+    const v = cur(); const items = listItems(v);
+    if (!items.length) return;
+    const r = screen.getBoundingClientRect(); const cy = r.top + r.height / 2;
+    let best = null, bd = 1e9;
+    items.forEach(it => {
+      const ir = it.getBoundingClientRect();
+      const d = Math.abs(ir.top + ir.height / 2 - cy);
+      it.style.setProperty('--gear-dist', Math.min(1, d / (r.height * 0.5)).toFixed(3));
+      if (d < bd) { bd = d; best = it; }
+    });
+    items.forEach(it => it.classList.toggle('is-focus', it === best));
+  }
+  function centre(it) {
+    const sc = it.closest('.gear-view__scroll');
+    const r = sc.getBoundingClientRect(), ir = it.getBoundingClientRect();
+    sc.scrollBy({ top: ir.top + ir.height / 2 - (r.top + r.height / 2), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  /* ---------- arc scroll bar on the right rim [guide p. 43] ---------- */
+  function updateBar(show = true) {
+    const sc = scroller(cur());
+    if (!sc || sc.scrollHeight <= sc.clientHeight + 2) { bar.classList.remove('is-visible'); return; }
+    const len = Math.max(14, 100 * sc.clientHeight / sc.scrollHeight);
+    const off = (100 - len) * sc.scrollTop / (sc.scrollHeight - sc.clientHeight);
+    thumb.setAttribute('stroke-dasharray', `${len} 100`);
+    thumb.setAttribute('stroke-dashoffset', `${-off}`);
+    if (!show) return;
+    bar.classList.add('is-visible');
+    clearTimeout(barTimer); barTimer = setTimeout(() => bar.classList.remove('is-visible'), 1400);
+  }
+  views.forEach(v => {
+    const sc = scroller(v);
+    if (sc) sc.addEventListener('scroll', () => requestAnimationFrame(() => { updateList(); updateBar(); }), { passive: true });
+  });
+
+  /* ---------- rotary input ---------- */
+  function rotate(dir) {
+    rot += dir * 15;
+    ring.style.setProperty('--gear-rot', rot + 'deg');
+    bezel.setAttribute('aria-valuenow', ((rot / 15) % 24 + 24) % 24);
+    const v = cur(); const kind = v.dataset.rotary;
+    if (kind === 'face') { if (dir > 0) go('v-menu'); return; }
+    if (kind === 'list') {
+      const items = listItems(v);
+      let i = items.findIndex(x => x.classList.contains('is-focus'));
+      if (target.v === v && performance.now() - target.t < 450) i = target.i; // mid-animation
+      const n = i + dir;
+      target = { v, i: Math.max(0, Math.min(items.length - 1, n)), t: performance.now() };
+      if (n < 0) { back(); return; }
+      if (n < items.length) { centre(items[n]); if (screen.contains(document.activeElement) && document.activeElement !== screen) items[n].focus({ preventScroll: true }); }
+      return;
+    }
+    if (kind === 'scroll') {
+      const sc = scroller(v);
+      if (dir < 0 && sc.scrollTop <= 0 && !v.matches('.gear-popup')) { back(); return; }
+      sc.scrollBy({ top: dir * sc.clientHeight * 0.22, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    if (kind === 'pages') {
+      const p = $('route-pages'); const i = Math.round(p.scrollLeft / p.clientWidth) + dir;
+      if (i < 0) { back(); return; }
+      p.scrollTo({ left: Math.min(i, 3) * p.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    if (kind === 'picker') { setPick(pick + dir); return; }
+    if (kind === 'more') {
+      const opts = [...v.querySelectorAll('.gear-more__opt')];
+      const order = [0, 1, 2]; let i = opts.findIndex(o => o.classList.contains('is-focus'));
+      i = (i + dir + 3) % 3; focusMore(opts[order[i]]);
+    }
+  }
+  // scroll wheel / trackpad over the watch
+  let acc = 0, lastWheel = 0;
+  $('watch').addEventListener('wheel', (e) => {
+    if (e.target.closest('select')) return;
+    e.preventDefault();
+    const now = performance.now();
+    acc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(acc) >= 40 && now - lastWheel > 70) { rotate(acc > 0 ? 1 : -1); acc = 0; lastWheel = now; }
+  }, { passive: false });
+  // dragging the bezel ring
+  let drag = null;
+  const angle = (e) => { const r = bezel.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+  bezel.addEventListener('pointerdown', (e) => { drag = { a: angle(e), acc: 0 }; bezel.setPointerCapture(e.pointerId); });
+  bezel.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    let a = angle(e), d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+    drag.a = a; drag.acc += d;
+    while (Math.abs(drag.acc) >= 15) { const s = Math.sign(drag.acc); rotate(s); drag.acc -= s * 15; }
+  });
+  bezel.addEventListener('pointerup', () => { drag = null; });
+  // keyboard
+  bezel.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); rotate(1); }
+    if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); rotate(-1); }
+    if (e.key === 'Enter') { const f = cur().querySelector('.gear-list__item.is-focus, .gear-more__opt.is-focus'); if (f) f.click(); else if (cur().id === 'v-face') go('v-menu'); }
+  });
+  screen.addEventListener('keydown', (e) => {
+    if (!e.target.matches('.gear-list__item, .gear-more__opt')) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); rotate(1); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); rotate(-1); }
+  });
+
+  /* ---------- pages + circular page indicator ---------- */
+  const pages = $('route-pages'); const dots = [...document.querySelectorAll('.gear-page-indicator__dot')];
+  pages.addEventListener('scroll', () => {
+    const i = Math.round(pages.scrollLeft / pages.clientWidth);
+    dots.forEach((d, k) => d.classList.toggle('is-current', k === i));
+  }, { passive: true });
+
+  /* ---------- picker ---------- */
+  let pick = 8; const PMIN = 3, PMAX = 21;
+  function setPick(v) {
+    pick = Math.max(PMIN, Math.min(PMAX, v));
+    $('pick-val').textContent = pick;
+    $('v-picker').style.setProperty('--gear-pick-angle', (pick - PMIN) * 15 + 'deg');
+  }
+  setPick(8);
+  $('pick-set').addEventListener('click', () => { $('dist-out').textContent = pick; back(); });
+
+  /* ---------- circular more menu ---------- */
+  function focusMore(o) {
+    document.querySelectorAll('.gear-more__opt').forEach(x => x.classList.toggle('is-focus', x === o));
+    $('more-label').textContent = o.getAttribute('aria-label');
+    if (screen.contains(document.activeElement)) o.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('.gear-more__opt').forEach(o => {
+    o.addEventListener('focus', () => focusMore(o));
+    o.addEventListener('click', () => {
+      const a = o.dataset.more;
+      if (a === 'join') { stack.pop(); go('v-join'); }
+      if (a === 'call') { location.href = 'tel:+82515550142'; }
+      if (a === 'share') { try { navigator.clipboard && navigator.clipboard.writeText(location.href); } catch (_) {} stack.pop(); go('v-info'); }
+    });
+  });
+  // drag the visual cue leftwards to pull the More Menu out
+  screen.querySelectorAll('.gear-cue:not(.gear-cue--bottom)').forEach(c => {
+    let x0 = null;
+    c.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    c.addEventListener('pointermove', (e) => { if (x0 !== null && x0 - e.clientX > 24) { x0 = null; go('v-more'); } });
+    c.addEventListener('pointerup', () => { x0 = null; });
+  });
+
+  /* ---------- toasts ---------- */
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 2000);
+  }
+  function gtoast(msg) {
+    const t = $('gtoast'); $('gtoast-t').textContent = msg; t.hidden = false;
+    clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 2000);
+  }
+  $('conf-ok').addEventListener('click', () => { back(); gtoast('Joined'); });
+
+  /* ---------- form validation + process pop-up ---------- */
+  const form = $('join-form');
+  const checks = [
+    ['f-name', v => v.trim().length > 0],
+    ['f-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())],
+    ['f-date', v => v !== ''],
+  ];
+  function validate(el, rule) {
+    const ok = rule(el.value);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    $(el.id + '-err').hidden = ok;
+    return ok;
+  }
+  checks.forEach(([id, rule]) => $(id).addEventListener('blur', () => { if ($(id).getAttribute('aria-invalid') === 'true') validate($(id), rule); }));
+  let progTimer = null;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = checks.filter(([id, rule]) => !validate($(id), rule));
+    if (bad.length) {
+      toast(bad.length === 1 ? 'Check 1 field.' : `Check ${bad.length} fields.`);
+      $(bad[0][0]).focus();
+      return;
+    }
+    go('v-progress');
+    let p = 0; const arc = $('prog-arc'), pct = $('prog-pct');
+    progTimer = setInterval(() => {
+      p = Math.min(100, p + 7);
+      arc.setAttribute('stroke-dashoffset', 100 - p); pct.textContent = p + '%';
+      if (p >= 100) {
+        clearInterval(progTimer); back(); form.reset();
+        checks.forEach(([id]) => $(id).removeAttribute('aria-invalid'));
+        $('dist-out').textContent = pick;
+        gtoast('Request sent');
+      }
+    }, 110);
+  });
+  $('prog-cancel').addEventListener('click', () => { clearInterval(progTimer); $('prog-arc').setAttribute('stroke-dashoffset', 100); back(); toast('Sending stopped.'); });
+
+  /* ---------- switches: On/Off sub-text + light theme ---------- */
+  document.querySelectorAll('.gear-switch').forEach(s => s.addEventListener('change', () => {
+    s.closest('label').querySelector('[data-state]').textContent = s.checked ? 'On' : 'Off';
+  }));
+  $('theme-switch').addEventListener('change', (e) => {
+    if (e.target.checked) screen.dataset.theme = 'light'; else delete screen.dataset.theme;
+  });
+
+  /* ---------- live clock (Busan time) ---------- */
+  function tick() {
+    const now = new Date();
+    const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+    const d = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', weekday: 'short', day: 'numeric', month: 'short' }).formatToParts(now);
+    const g = k => (d.find(p => p.type === k) || {}).value;
+    $('face-time').textContent = t; $('face-time').setAttribute('datetime', t);
+    $('face-date').textContent = `${g('weekday')} ${g('day')} ${g('month')} · Busan`;
+  }
+  tick(); setInterval(tick, 15000);
+
+  show('v-face', 'init');
+  // deep link: example.html?view=v-membership opens that view (Back returns via the list)
+  const h = new URLSearchParams(location.search).get('view');
+  if (h && h !== 'v-face' && $(h) && $(h).classList.contains('gear-view')) { if (h !== 'v-menu') stack.push('v-menu'); stack.push(h); show(h, 'init'); }
+})();
+</script>
+</body>
+</html>

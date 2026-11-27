@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GO PenPoint — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  .spec { min-width: 0; }
+  .spec-stage { background: var(--pen-paper); border: 1px dotted var(--pen-ink); }
+  .spec-stage--desk { background-color: var(--pen-desk); background-image: var(--pen-stipple-12); border: 0; }
+  .spec-head h1 { margin: 0 0 4px; font-size: var(--pen-text-xl); }
+  .spec-head p { margin: 0; }
+  .spec-nb { width: 620px; max-width: 100%; }
+  .spec-nb--sm { width: 440px; }
+  .spec-w { width: 380px; max-width: 100%; }
+  .spec-col { display: grid; gap: 8px; justify-items: start; }
+  .spec-room { min-height: 250px; }
+  .spec-pane { width: 260px; max-width: 100%; }
+  .spec-full { flex-basis: 100%; }
+  .spec-pane--tall { height: 170px; }
+</style>
+</head>
+<body class="pen">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>GO PenPoint</h1>
+    <p>GO Corporation, 1991. A paper Notebook with right-edge tabs, dotted hairlines, 1-bit stipples and hard black shadows.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage spec-stage--desk">
+      <div class="pen-shell spec-nb">
+        <div class="pen-notebook">
+          <header class="pen-titleline">
+            <div class="pen-titleline__left"><span>Page 2 of 4</span></div>
+            <div class="pen-titleline__title">Field Notes</div>
+            <nav class="pen-titleline__turn" aria-label="Turn pages">
+              <button type="button" class="pen-titleline__arrow" aria-label="Previous page">&lt;</button>
+              <span class="pen-titleline__num">2</span>
+              <button type="button" class="pen-titleline__arrow" aria-label="Next page">&gt;</button>
+            </nav>
+          </header>
+          <nav class="pen-menubar" aria-label="Document menus">
+            <div class="pen-menubar__wrap"><button type="button" class="pen-menubar__btn" aria-expanded="false">Document</button></div>
+            <div class="pen-menubar__wrap"><button type="button" class="pen-menubar__btn" aria-expanded="false">Edit</button></div>
+            <div class="pen-menubar__wrap"><button type="button" class="pen-menubar__btn" aria-expanded="false">Options</button></div>
+          </nav>
+          <div class="pen-workarea">
+            <div class="pen-page">
+              <p>One document per page. The Title Line names the page; the &lt; 2 &gt; arrows turn it. There are no overlapping or inactive windows.</p>
+            </div>
+            <aside class="pen-scrollmargin" aria-label="Scroll margin">
+              <button type="button" class="pen-scrollmargin__arrow" aria-label="Scroll up">▲</button>
+              <div class="pen-scrollmargin__track" aria-hidden="true"><span class="pen-scrollmargin__thumb"></span></div>
+              <button type="button" class="pen-scrollmargin__arrow" aria-label="Scroll down">▼</button>
+            </aside>
+          </div>
+          <div class="pen-cork">
+            <span class="pen-cork__label">Cork Margin:</span>
+            <button type="button" class="pen-cork__chip">Plot FC-04</button>
+          </div>
+          <footer class="pen-footer"><span>Fieldnote Survey</span><span>Inspired by GO PenPoint (1991)</span></footer>
+          <span class="pen-notebook__grip" aria-hidden="true"></span>
+        </div>
+        <div class="pen-tabs" role="tablist" aria-label="Sections">
+          <button type="button" class="pen-tab" role="tab" aria-selected="false" tabindex="-1">Contents</button>
+          <button type="button" class="pen-tab" role="tab" aria-selected="true">Notes</button>
+          <button type="button" class="pen-tab" role="tab" aria-selected="false" tabindex="-1">Contact</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.pen-shell, .pen-notebook, __grip, .pen-titleline (__left, __title, __turn, __arrow, __num), .pen-menubar, .pen-workarea, .pen-page, .pen-scrollmargin, .pen-cork, .pen-footer, .pen-tabs. No inactive state: one page is shown at a time.</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="pen-cmdbar pen-cmdbar--start spec-full">
+        <button type="button" class="pen-btn">Apply</button>
+        <button type="button" class="pen-btn pen-btn--default">Apply&amp;Close</button>
+        <button type="button" class="pen-btn" disabled>Revert</button>
+        <button type="button" class="pen-btn is-pressed">Close</button>
+      </div>
+      <button type="button" class="pen-btn pen-btn--outline">Open Intake</button>
+      <button type="button" class="pen-btn pen-btn--square">Clear Form…</button>
+      <p class="spec-full">Tap <button type="button" class="pen-link-btn">Services &amp; Rates</button> to see this season's prices.</p>
+    </div>
+    <p class="spec-note">.pen-cmdbar, .pen-btn, .pen-btn--default, :disabled, .is-pressed (raised pills only on the stippled command line); on paper: .pen-btn--outline, .pen-btn--square, .pen-link-btn</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <form class="pen-form spec-w" novalidate>
+        <p class="pen-form__legend"><span class="pen-req" aria-hidden="true">*</span> Required field</p>
+        <div class="pen-field-row">
+          <label class="pen-label" for="f-plot">Plot Name:</label>
+          <div class="pen-field-col"><input type="text" class="pen-field" id="f-plot"></div>
+        </div>
+        <div class="pen-field-row">
+          <label class="pen-label" for="f-lead">Investigator:</label>
+          <div class="pen-field-col"><input type="text" class="pen-field" id="f-lead" value="Dr. Clara Reyes"></div>
+        </div>
+        <div class="pen-field-row">
+          <label class="pen-label" for="f-mail">Email:<span class="pen-req" aria-hidden="true">*</span></label>
+          <div class="pen-field-col">
+            <input type="email" class="pen-field" id="f-mail" value="clara@" required aria-invalid="true" aria-describedby="f-mail-err">
+            <p class="pen-error" id="f-mail-err">Write a full address, such as name@agency.org.</p>
+          </div>
+        </div>
+        <div class="pen-field-row">
+          <label class="pen-label" for="f-base">Base:</label>
+          <div class="pen-field-col"><input type="text" class="pen-field" id="f-base" value="Foster City" disabled></div>
+        </div>
+        <div class="pen-field-row">
+          <label class="pen-label" for="f-date">Target Date:</label>
+          <div class="pen-field-col"><input type="date" class="pen-field" id="f-date" value="1991-05-14"></div>
+        </div>
+        <div class="pen-field-row">
+          <span class="pen-label" id="f-code">Plot Code:</span>
+          <div class="pen-comb" role="group" aria-labelledby="f-code">
+            <input type="text" class="pen-comb__cell" maxlength="1" value="F" aria-label="Letter 1">
+            <input type="text" class="pen-comb__cell" maxlength="1" value="C" aria-label="Letter 2">
+            <span class="pen-comb__sep" aria-hidden="true">-</span>
+            <input type="text" class="pen-comb__cell" maxlength="1" value="0" aria-label="Digit 1">
+            <input type="text" class="pen-comb__cell" maxlength="1" value="4" aria-label="Digit 2">
+          </div>
+        </div>
+        <div class="pen-field-row pen-field-row--top">
+          <label class="pen-label" for="f-notes">Site Notes:</label>
+          <textarea class="pen-field" id="f-notes" rows="3">Gate code at the trailhead.</textarea>
+        </div>
+      </form>
+    </div>
+    <p class="spec-note">.pen-form, __legend, .pen-field-row, --top, .pen-label, .pen-req, .pen-field-col, .pen-field (dotted baseline; textarea boxed), [aria-invalid], .pen-error, .pen-comb (overwrite field)</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="spec-col">
+        <label class="pen-checkbox"><input type="checkbox"><span>Needs access permit</span></label>
+        <label class="pen-checkbox"><input type="checkbox" checked><span>Send field schedule</span></label>
+        <label class="pen-checkbox"><input type="checkbox" disabled><span>Night survey</span></label>
+      </div>
+      <fieldset class="pen-checklist pen-checklist--multi" aria-label="Deliverables">
+        <label class="pen-checklist__opt"><input type="checkbox" checked><span class="pen-checklist__mark" aria-hidden="true">✓</span><span class="pen-checklist__bar" aria-hidden="true"></span><span class="pen-checklist__text">Pressed Vouchers</span></label>
+        <label class="pen-checklist__opt"><input type="checkbox"><span class="pen-checklist__mark" aria-hidden="true">✓</span><span class="pen-checklist__bar" aria-hidden="true"></span><span class="pen-checklist__text">Cover Ledger</span></label>
+        <label class="pen-checklist__opt"><input type="checkbox" disabled><span class="pen-checklist__mark" aria-hidden="true">✓</span><span class="pen-checklist__bar" aria-hidden="true"></span><span class="pen-checklist__text">Ink Sketch Plate</span></label>
+      </fieldset>
+    </div>
+    <p class="spec-note">.pen-checkbox (dotted square, bold ✓); many-of checklist: .pen-checklist--multi (double dotted bar). No mixed state.</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="pen-form spec-w">
+        <div class="pen-field-row pen-field-row--top">
+          <span class="pen-label" id="r-zone">Habitat Zone:</span>
+          <fieldset class="pen-checklist" aria-labelledby="r-zone">
+            <label class="pen-checklist__opt"><input type="radio" name="r-zone" checked><span class="pen-checklist__mark" aria-hidden="true">✓</span><span class="pen-checklist__bar" aria-hidden="true"></span><span class="pen-checklist__text">Tidal Salt Marsh</span></label>
+            <label class="pen-checklist__opt"><input type="radio" name="r-zone"><span class="pen-checklist__mark" aria-hidden="true">✓</span><span class="pen-checklist__bar" aria-hidden="true"></span><span class="pen-checklist__text">Coastal Dune Scrub</span></label>
+            <label class="pen-checklist__opt"><input type="radio" name="r-zone" disabled><span class="pen-checklist__mark" aria-hidden="true">✓</span><span class="pen-checklist__bar" aria-hidden="true"></span><span class="pen-checklist__text">Marine Terrace Bluff</span></label>
+          </fieldset>
+        </div>
+        <div class="pen-field-row">
+          <label class="pen-label" for="r-crew">Crew Size:</label>
+          <div class="pen-field-col"><input type="text" class="pen-field" id="r-crew" value="3"></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.pen-checklist (one-of: single dotted bar, ✓ outside the bar); 20px --pen-group-gap before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="pen-form spec-w">
+        <div class="pen-field-row">
+          <label class="pen-label" for="s-pkg">Package:</label>
+          <span class="pen-popup-select">
+            <select id="s-pkg"><option>Quadrat Transect</option><option>Voucher Mounting</option></select>
+          </span>
+        </div>
+      </div>
+      <div>
+        <span class="pen-popup-select">
+          <select aria-label="Fill"><option>Salt Marsh</option></select>
+        </span>
+        <div class="pen-menu pen-menu--inline">
+          <ul class="pen-menu__group" role="group" aria-label="Fill">
+            <li><button type="button" class="pen-menu__check" aria-pressed="false"><span class="pen-menu__mark" aria-hidden="true"></span><span class="pen-menu__bar" aria-hidden="true"></span><span>Open Sand</span></button></li>
+            <li><button type="button" class="pen-menu__check" aria-pressed="true"><span class="pen-menu__mark" aria-hidden="true">✓</span><span class="pen-menu__bar" aria-hidden="true"></span><span>Salt Marsh</span></button></li>
+            <li><button type="button" class="pen-menu__check" aria-pressed="false"><span class="pen-menu__mark" aria-hidden="true"></span><span class="pen-menu__bar" aria-hidden="true"></span><span>Coastal Scrub</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.pen-popup-select (▸ + value on a dotted baseline); open: .pen-menu.pen-menu--inline holding a .pen-menu__group checklist</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--desk">
+      <div class="pen-notebook spec-nb spec-nb--sm">
+        <header class="pen-titleline">
+          <div class="pen-titleline__left"><span>Page 3</span></div>
+          <div class="pen-titleline__title">Intake</div>
+          <nav class="pen-titleline__turn" aria-label="Turn pages">
+            <button type="button" class="pen-titleline__arrow" aria-label="Previous page">&lt;</button>
+            <span class="pen-titleline__num">3</span>
+            <button type="button" class="pen-titleline__arrow" aria-label="Next page">&gt;</button>
+          </nav>
+        </header>
+        <nav class="pen-menubar" aria-label="Document menus">
+          <div class="pen-menubar__wrap"><button type="button" class="pen-menubar__btn" aria-expanded="false">Document</button></div>
+          <div class="pen-menubar__wrap">
+            <button type="button" class="pen-menubar__btn" aria-expanded="true" aria-controls="m-edit">Edit</button>
+            <ul class="pen-menu" id="m-edit">
+              <li><button type="button" class="pen-menu__item" disabled>Undo</button></li>
+              <li><button type="button" class="pen-menu__item">Move</button></li>
+              <li><button type="button" class="pen-menu__item">Copy</button></li>
+              <li><hr class="pen-menu__sep"></li>
+              <li><button type="button" class="pen-menu__item">Options…</button></li>
+              <li><button type="button" class="pen-menu__item" aria-haspopup="menu">Insert<span aria-hidden="true">▸</span></button></li>
+              <li><hr class="pen-menu__sep"></li>
+              <li>
+                <ul class="pen-menu__group pen-menu__group--multi" role="group" aria-label="Margins">
+                  <li><button type="button" class="pen-menu__check" aria-pressed="true"><span class="pen-menu__mark" aria-hidden="true">✓</span><span class="pen-menu__bar" aria-hidden="true"></span><span>Cork Margin</span></button></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="pen-menubar__wrap"><button type="button" class="pen-menubar__btn" aria-expanded="false">View</button></div>
+        </nav>
+        <div class="pen-page spec-room"></div>
+        <span class="pen-notebook__grip" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="spec-note">.pen-menubar, __wrap, __btn[aria-expanded="true"] (50% stipple), .pen-menu, __item, :disabled, __sep, __group(--multi), __check. Pen OS: no keyboard shortcuts (gestures instead); ▸ marks a submenu.</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage spec-stage--desk">
+      <div class="pen-shell spec-nb spec-nb--sm">
+        <div class="pen-notebook">
+          <header class="pen-titleline">
+            <div class="pen-titleline__left"></div>
+            <div class="pen-titleline__title">Services</div>
+            <nav class="pen-titleline__turn" aria-label="Turn pages">
+              <button type="button" class="pen-titleline__arrow" aria-label="Previous page">&lt;</button>
+              <span class="pen-titleline__num">2</span>
+              <button type="button" class="pen-titleline__arrow" aria-label="Next page">&gt;</button>
+            </nav>
+          </header>
+          <section class="pen-page spec-room" id="tb-p2" role="tabpanel" aria-labelledby="tb-2">
+            <p>The selected tab turns bold and merges into the stacked page edge.</p>
+          </section>
+          <span class="pen-notebook__grip" aria-hidden="true"></span>
+        </div>
+        <div class="pen-tabs" role="tablist" aria-label="Sections">
+          <button type="button" class="pen-tab" role="tab" aria-selected="false" tabindex="-1">Contents</button>
+          <button type="button" class="pen-tab" role="tab" id="tb-2" aria-selected="true" aria-controls="tb-p2">Services</button>
+          <button type="button" class="pen-tab" role="tab" aria-selected="false" tabindex="-1">Intake</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.pen-tabs, .pen-tab[aria-selected="true"] (right-edge Notebook Tabs; a top strip below 720px)</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <ol class="pen-toc spec-w">
+        <li class="pen-toc__item pen-toc__item--section"><button type="button" class="pen-toc__btn"><svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z"/></svg><span class="pen-toc__name">Overview</span><span class="pen-toc__leader" aria-hidden="true"></span><span class="pen-toc__page">1</span></button></li>
+        <li class="pen-toc__item pen-toc__item--section"><button type="button" class="pen-toc__btn"><svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z"/></svg><span class="pen-toc__name">Services</span><span class="pen-toc__leader" aria-hidden="true"></span><span class="pen-toc__page">2</span></button></li>
+        <li class="pen-toc__item pen-toc__item--doc"><button type="button" class="pen-toc__btn"><svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5 8h6M5 11h4"/></svg><span class="pen-toc__name">Rate Card</span><span class="pen-toc__leader" aria-hidden="true"></span><span class="pen-toc__page">3</span></button></li>
+        <li class="pen-toc__item pen-toc__item--doc"><button type="button" class="pen-toc__btn"><svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5 8h6M5 11h4"/></svg><span class="pen-toc__name">Intake Sheet</span><span class="pen-toc__leader" aria-hidden="true"></span><span class="pen-toc__page">4</span></button></li>
+        <li class="pen-toc__item pen-toc__item--section"><button type="button" class="pen-toc__btn"><svg class="pen-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z"/></svg><span class="pen-toc__name">Contact</span><span class="pen-toc__leader" aria-hidden="true"></span><span class="pen-toc__page">5</span></button></li>
+      </ol>
+      <div class="spec-w">
+        <table class="pen-table">
+          <thead><tr><th scope="col">Plot</th><th scope="col">Site</th><th scope="col">Taxa</th></tr></thead>
+          <tbody>
+            <tr><td>FC-01</td><td>Lagoon Edge</td><td>18</td></tr>
+            <tr><td>FC-02</td><td>Dune Crest</td><td>11</td></tr>
+            <tr><td>FC-03</td><td>Marsh Channel</td><td>24</td></tr>
+            <tr><td>FC-04</td><td>Bluff Path</td><td>9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pen-boxed-list spec-full" role="group" aria-label="Fill pattern">
+        <button type="button" class="pen-boxed-opt" aria-pressed="false"><span class="pen-swatch pen-swatch--0"></span><span>Open Sand</span></button>
+        <button type="button" class="pen-boxed-opt" aria-pressed="true"><span class="pen-swatch pen-swatch--25"></span><span>Salt Marsh</span></button>
+        <button type="button" class="pen-boxed-opt" aria-pressed="false"><span class="pen-swatch pen-swatch--50"></span><span>Scrub</span></button>
+        <button type="button" class="pen-boxed-opt" aria-pressed="false"><span class="pen-swatch pen-swatch--100"></span><span>Canopy</span></button>
+      </div>
+    </div>
+    <p class="spec-note">.pen-toc (__item--section / --doc, __btn, __name, __leader, __page), .pen-table, .pen-boxed-list + .pen-boxed-opt[aria-pressed="true"] (selected = solid 2px frame; TOC rows invert on hover)</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="pen-workarea spec-pane spec-pane--tall">
+        <div><p>The Scroll Margin sits borderless at the page's right edge: arrows, a stippled track and a dark thumb.</p></div>
+        <aside class="pen-scrollmargin" aria-label="Scroll margin">
+          <button type="button" class="pen-scrollmargin__arrow" aria-label="Scroll up">▲</button>
+          <div class="pen-scrollmargin__track" aria-hidden="true"><span class="pen-scrollmargin__thumb"></span></div>
+          <button type="button" class="pen-scrollmargin__arrow" aria-label="Scroll down">▼</button>
+        </aside>
+      </div>
+      <div class="pen-scrollpane spec-pane" tabindex="0" aria-label="Survey log">
+        <p>05/02 Lagoon edge, 18 taxa recorded.</p>
+        <p>05/03 Dune crest, low tide at 07:40.</p>
+        <p>05/06 Marsh channel, pickleweed dense.</p>
+        <p>05/07 Bluff path, iceplant spreading.</p>
+        <p>05/09 Lagoon edge, second pass.</p>
+        <p>05/10 Herbarium mounting, 10 sheets.</p>
+        <p>05/13 Permit dossier filed.</p>
+        <p>05/14 Quadrat FC-04 complete.</p>
+      </div>
+    </div>
+    <p class="spec-note">.pen-workarea + .pen-scrollmargin (__arrow, __track, __thumb); native overflow: .pen-scrollpane</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-full">No slider or progress gauge in the 1991 guide: amounts are written into fill-in or overwrite fields, or picked from a boxed list.</p>
+      <div class="pen-comb" role="group" aria-label="Quadrat size in metres">
+        <input type="text" class="pen-comb__cell" maxlength="1" value="0" aria-label="Digit 1">
+        <input type="text" class="pen-comb__cell" maxlength="1" value="5" aria-label="Digit 2">
+        <input type="text" class="pen-comb__cell" maxlength="1" value="0" aria-label="Digit 3">
+      </div>
+    </div>
+    <p class="spec-note">equivalent: .pen-comb overwrite field</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-stage--desk">
+      <div class="pen-note" role="alertdialog" aria-labelledby="d-hdr" aria-describedby="d-msg">
+        <div class="pen-note__frame">
+          <header class="pen-note__hdr" id="d-hdr">Note from Fieldnote…</header>
+          <p class="pen-note__msg" id="d-msg">Confirm clearing all entries on the Field Intake Sheet.</p>
+          <div class="pen-cmdbar pen-cmdbar--center">
+            <button type="button" class="pen-btn pen-btn--default">Clear</button>
+            <button type="button" class="pen-btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="pen-sheet" role="dialog" aria-labelledby="d-sheet">
+        <div class="pen-sheet__frame">
+          <button type="button" class="pen-peel" aria-label="Close option sheet"></button>
+          <header class="pen-sheet__hdr"><span id="d-sheet">Survey</span><span aria-hidden="true">▸</span><button type="button" class="pen-sheet__cat">Display</button></header>
+          <div class="pen-sheet__body">
+            <div class="pen-form">
+              <div class="pen-field-row pen-field-row--top">
+                <span class="pen-label" id="d-surf">Surface:</span>
+                <fieldset class="pen-checklist" aria-labelledby="d-surf">
+                  <label class="pen-checklist__opt"><input type="radio" name="d-surf" checked><span class="pen-checklist__mark" aria-hidden="true">✓</span><span class="pen-checklist__bar" aria-hidden="true"></span><span class="pen-checklist__text">White Paper</span></label>
+                  <label class="pen-checklist__opt"><input type="radio" name="d-surf"><span class="pen-checklist__mark" aria-hidden="true">✓</span><span class="pen-checklist__bar" aria-hidden="true"></span><span class="pen-checklist__text">Reflective LCD</span></label>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+          <div class="pen-cmdbar pen-cmdbar--start">
+            <button type="button" class="pen-btn">Apply</button>
+            <button type="button" class="pen-btn pen-btn--default">Apply&amp;Close</button>
+            <button type="button" class="pen-btn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.pen-note (__frame, __hdr italic "Note from …", __msg bold; verb + Cancel on the right, no icon), .pen-sheet (__frame, .pen-peel, __hdr, __cat, __body; Apply, Apply&amp;Close, Close)</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage spec-stage--desk">
+      <nav class="pen-bookshelf spec-full" aria-label="Bookshelf">
+        <button type="button" class="pen-bookshelf__item"><span class="pen-bookshelf__icon" aria-hidden="true"><svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2.4M12 17h.01"/></svg></span><span class="pen-bookshelf__label">Help</span></button>
+        <button type="button" class="pen-bookshelf__item" aria-pressed="true"><span class="pen-bookshelf__icon" aria-hidden="true"><svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><path d="M4 13l4 4L15 7M18 5v14M21 5v14"/></svg></span><span class="pen-bookshelf__label">Preferences</span></button>
+        <button type="button" class="pen-bookshelf__item"><span class="pen-bookshelf__icon" aria-hidden="true"><svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="pen-bookshelf__label">Stationery</span></button>
+        <button type="button" class="pen-bookshelf__item"><span class="pen-bookshelf__icon" aria-hidden="true"><svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M7 9h10M7 13h6M16 14h2"/></svg></span><span class="pen-bookshelf__label">Disks</span></button>
+        <button type="button" class="pen-bookshelf__item"><span class="pen-bookshelf__icon" aria-hidden="true"><svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M4 18h16v2H4z"/></svg></span><span class="pen-bookshelf__label">In</span></button>
+        <button type="button" class="pen-bookshelf__item"><span class="pen-bookshelf__icon" aria-hidden="true"><svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M4 18h16v2H4z"/></svg></span><span class="pen-bookshelf__label">Out</span></button>
+      </nav>
+    </div>
+    <p class="spec-note">.pen-bookshelf, __item ([aria-pressed="true"] inverts), __icon, __label (the Bookshelf below the notebook; also mobile nav)</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <svg class="pen-icon" viewBox="0 0 16 16" role="img" aria-label="Section"><path d="M2 3h4l2 2h6v8H2z"/></svg>
+      <svg class="pen-icon" viewBox="0 0 16 16" role="img" aria-label="Document"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5 8h6M5 11h4"/></svg>
+      <svg class="pen-icon" viewBox="0 0 16 16" role="img" aria-label="Pen"><path d="M2 14l1-3 8-8 2 2-8 8zM10 4l2 2"/></svg>
+      <svg class="pen-icon" viewBox="0 0 16 16" role="img" aria-label="Checkmark gesture"><path d="M2 9l4 4 8-10"/></svg>
+      <svg class="pen-icon" viewBox="0 0 16 16" role="img" aria-label="Delete gesture"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24" role="img" aria-label="Notebook"><rect x="4" y="3" width="15" height="18"/><path d="M19 6h2v4h-2M19 12h2v4h-2M7 8h8M7 12h8"/></svg>
+      <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24" role="img" aria-label="Inbox"><path d="M12 4v11M8 11l4 4 4-4M4 18h16v2H4z"/></svg>
+      <svg class="pen-icon pen-icon--lg" viewBox="0 0 24 24" role="img" aria-label="Disk"><rect x="3" y="5" width="18" height="14"/><path d="M7 9h10M7 13h6M16 14h2"/></svg>
+    </div>
+    <p class="spec-note">.pen-icon (16px 1-bit line glyphs, currentColor), .pen-icon--lg (Bookshelf size)</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <dl class="pen-kv spec-w">
+        <div class="pen-kv__row"><dt class="pen-kv__key">Mon–Fri:</dt><dd class="pen-kv__val">07:30 – 16:30</dd></div>
+        <div class="pen-kv__row"><dt class="pen-kv__key">Saturday:</dt><dd class="pen-kv__val">08:00 – 12:00</dd></div>
+        <div class="pen-kv__row"><dt class="pen-kv__key">Sunday:</dt><dd class="pen-kv__val">Closed</dd></div>
+      </dl>
+      <ul class="pen-pricelist spec-w">
+        <li class="pen-pricelist__item"><div class="pen-pricelist__head"><span class="pen-pricelist__name">Quadrat Transect</span><span class="pen-pricelist__leader" aria-hidden="true"></span><span class="pen-pricelist__price">$480</span></div><p class="pen-pricelist__desc">Half-day 50 m shoreline transect with cover table.</p></li>
+        <li class="pen-pricelist__item"><div class="pen-pricelist__head"><span class="pen-pricelist__name">Voucher Mounting</span><span class="pen-pricelist__leader" aria-hidden="true"></span><span class="pen-pricelist__price">$220</span></div><p class="pen-pricelist__desc">Ten acid-free sheets with accession labels.</p></li>
+        <li class="pen-pricelist__item"><div class="pen-pricelist__head"><span class="pen-pricelist__name">Canopy Audit</span><span class="pen-pricelist__leader" aria-hidden="true"></span><span class="pen-pricelist__price">$640</span></div><p class="pen-pricelist__desc">Plot-by-plot mapping of invasive cover.</p></li>
+      </ul>
+      <address class="pen-address">
+        <span class="pen-address__name">Fieldnote Botanical Survey</span>
+        <span>950 Lagoon Drive, Suite 210</span>
+        <span>Foster City, CA 94404</span>
+        <a class="pen-address__link" href="tel:+16505550194">+1 (650) 555-0194</a>
+        <a class="pen-address__link" href="mailto:survey@fieldnote.example">survey@fieldnote.example</a>
+      </address>
+    </div>
+    <p class="spec-note">.pen-kv (__row, __key, __val), .pen-pricelist (__item, __head, __name, __leader, __price, __desc), .pen-address (__name, __link)</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

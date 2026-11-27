@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Windows 3.1 — Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  .spec { min-width: 0; }
+  .spec-stage { background: var(--w31-desktop); }
+  .spec-head h1 { margin: 0 0 4px; font-size: var(--w31-text-heading); }
+  .spec-head p { margin: 0; font-weight: 400; }
+  .spec-w { width: 300px; max-width: 100%; }
+  .spec-w--wide { width: 420px; max-width: 100%; }
+  .spec-col { display: grid; gap: 12px; align-content: start; }
+  .spec-tight { display: grid; gap: 0; }
+  .spec-scroll { width: 220px; height: 120px; overflow: auto; }
+  .spec-menu-frame { width: 340px; max-width: 100%; min-height: 250px; }
+  .spec-na-row { flex-basis: 100%; }
+</style>
+</head>
+<body class="w31 w31-scroll">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>Windows 3.1</h1>
+    <p>Microsoft, 1992. White windows framed by single black lines, navy title bars, grey rounded push buttons, bold System type.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <div class="w31-window spec-w">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <h3>Notepad - NOTES.TXT</h3>
+          <div class="w31-titlebar-controls">
+            <button class="w31-caption-btn w31-caption-btn--min" type="button" aria-label="Minimize">Minimize</button>
+            <button class="w31-caption-btn w31-caption-btn--max" type="button" aria-label="Maximize">Maximize</button>
+          </div>
+        </div>
+        <div class="w31-window-body">Active window: navy title bar, sizing border between two black lines.</div>
+      </div>
+      <div class="w31-window is-inactive spec-w">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <h3>Clock</h3>
+          <div class="w31-titlebar-controls">
+            <button class="w31-caption-btn w31-caption-btn--min" type="button" aria-label="Minimize">Minimize</button>
+            <button class="w31-caption-btn w31-caption-btn--restore" type="button" aria-label="Restore">Restore</button>
+          </div>
+        </div>
+        <div class="w31-window-body">Inactive window: white title bar, black text.</div>
+      </div>
+      <div class="w31-window w31-window--dialog spec-w">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <h3>Print Setup</h3>
+        </div>
+        <div class="w31-window-body">Modal dialog frame: thick border in the title colour.</div>
+      </div>
+      <div class="w31-window w31-window--plain spec-w">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <h3>Find</h3>
+        </div>
+        <div class="w31-window-body">Modeless dialog: single 1px black line.</div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-window, .w31-window--dialog, .w31-window--plain, .is-inactive, .w31-titlebar, .w31-control-box, .w31-titlebar-controls, .w31-caption-btn--min/--max/--restore, .w31-window-body</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <button class="w31-btn" type="button">Cancel</button>
+      <button class="w31-btn w31-btn--default" type="button">OK</button>
+      <button class="w31-btn" type="button" disabled>Options...</button>
+      <button class="w31-btn is-pressed" type="button">Pressed</button>
+      <button class="w31-btn" type="button" aria-pressed="true">Bold</button>
+      <div class="w31-buttons w31-buttons--stack">
+        <button class="w31-btn w31-btn--default" type="button">OK</button>
+        <button class="w31-btn" type="button">Cancel</button>
+        <span class="w31-buttons-gap" aria-hidden="true"></span>
+        <button class="w31-btn" type="button">Help</button>
+      </div>
+      <div class="w31-window w31-window--plain">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <span class="w31-titlebar-text">Caption</span>
+          <div class="w31-titlebar-controls">
+            <button class="w31-caption-btn w31-caption-btn--min" type="button" aria-label="Minimize">Minimize</button>
+            <button class="w31-caption-btn w31-caption-btn--max" type="button" aria-label="Maximize">Maximize</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-btn, .w31-btn--default, :disabled, .is-pressed, [aria-pressed="true"], .w31-buttons--stack, .w31-buttons-gap, .w31-caption-btn</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--plain spec-w--wide">
+        <div class="w31-window-body spec-col">
+          <div>
+            <label class="w31-label" for="f-name">File Name:</label>
+            <input type="text" id="f-name">
+          </div>
+          <div>
+            <label class="w31-label" for="f-dir">Directory:</label>
+            <input type="text" id="f-dir" value="C:\WINDOWS">
+          </div>
+          <div>
+            <label class="w31-label" for="f-mail">Email Address:<span class="w31-required" aria-hidden="true">*</span></label>
+            <input type="email" id="f-mail" value="jane@" required aria-invalid="true" aria-describedby="f-mail-err">
+            <p class="w31-error" id="f-mail-err">Type an address like name@example.com.</p>
+          </div>
+          <div>
+            <label class="w31-label" for="f-dis">Printer Port:</label>
+            <input type="text" id="f-dis" value="LPT1:" disabled>
+          </div>
+          <div>
+            <label class="w31-label" for="f-date">Start Date:</label>
+            <input type="date" id="f-date" value="1992-04-06">
+          </div>
+          <div>
+            <label class="w31-label" for="f-msg">Message:</label>
+            <textarea id="f-msg" rows="3">Type a note here.</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-label, input / textarea inside .w31, .w31-required, .w31-error, [aria-invalid="true"]</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--plain">
+        <div class="w31-window-body">
+          <div class="w31-choices">
+            <label class="w31-choice"><input type="checkbox"><span>Match Case</span></label>
+            <label class="w31-choice"><input type="checkbox" checked><span>Whole Word Only</span></label>
+            <label class="w31-choice"><input type="checkbox" disabled><span>Wrap Around</span></label>
+            <label class="w31-choice"><input type="checkbox" aria-checked="mixed"><span>Bold (Mixed Selection)</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-choices, .w31-choice, input[type=checkbox] (:checked = X, aria-checked="mixed" = grey pattern)</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--plain spec-w">
+        <div class="w31-window-body">
+          <fieldset class="w31-group">
+            <legend>Orientation</legend>
+            <div class="w31-choices">
+              <label class="w31-choice"><input type="radio" name="r-or" checked><span>Portrait</span></label>
+              <label class="w31-choice"><input type="radio" name="r-or"><span>Landscape</span></label>
+              <label class="w31-choice"><input type="radio" name="r-or" disabled><span>Banner</span></label>
+            </div>
+          </fieldset>
+          <label class="w31-label" for="r-copies">Copies:</label>
+          <input type="text" id="r-copies" value="1">
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-group, .w31-choices, .w31-choice, input[type=radio]; 16px (--w31-space-group) before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--plain">
+        <div class="w31-window-body spec-col">
+          <div>
+            <label class="w31-label" for="s-type">List Files of Type:</label>
+            <span class="w31-select-wrap">
+              <select id="s-type">
+                <option>Text Files (*.TXT)</option>
+                <option>All Files (*.*)</option>
+              </select>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="w31-window w31-window--plain">
+        <div class="w31-window-body">
+          <span class="w31-label" id="s-open-l">Drives:</span>
+          <div class="spec-tight">
+            <span class="w31-select-wrap">
+              <select aria-labelledby="s-open-l"><option>c: [MS-DOS_5]</option></select>
+            </span>
+            <ul class="w31-list" role="listbox" aria-labelledby="s-open-l">
+              <li role="option">a:</li>
+              <li role="option">b:</li>
+              <li role="option" aria-selected="true">c: [MS-DOS_5]</li>
+              <li role="option">d: [NETWORK]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-select-wrap &gt; select (arrow button abuts the box); open list = .w31-list drawn under it</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <div class="w31-window spec-menu-frame">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <span class="w31-titlebar-text">Write - LETTER.WRI</span>
+        </div>
+        <nav aria-label="Menu bar">
+          <ul class="w31-menubar">
+            <li><button type="button"><span class="w31-key">F</span>ile</button></li>
+            <li>
+              <button type="button" aria-expanded="true" aria-controls="m-edit"><span class="w31-key">E</span>dit</button>
+              <ul class="w31-menu" id="m-edit" role="menu">
+                <li><button type="button" role="menuitem" aria-disabled="true"><span><span class="w31-key">U</span>ndo</span><span class="w31-menu-shortcut">Ctrl+Z</span></button></li>
+                <li class="w31-menu-separator" role="separator"></li>
+                <li><button type="button" role="menuitem"><span>Cu<span class="w31-key">t</span></span><span class="w31-menu-shortcut">Ctrl+X</span></button></li>
+                <li><button type="button" role="menuitem"><span><span class="w31-key">C</span>opy</span><span class="w31-menu-shortcut">Ctrl+C</span></button></li>
+                <li><button type="button" role="menuitem"><span><span class="w31-key">P</span>aste</span><span class="w31-menu-shortcut">Ctrl+V</span></button></li>
+                <li class="w31-menu-separator" role="separator"></li>
+                <li><button type="button" role="menuitem"><span><span class="w31-key">F</span>ind...</span></button></li>
+                <li><button type="button" role="menuitem" aria-haspopup="menu"><span><span class="w31-key">I</span>nsert Object</span><span class="w31-menu-arrow" aria-hidden="true"></span></button></li>
+              </ul>
+            </li>
+            <li><button type="button"><span class="w31-key">S</span>earch</button></li>
+            <li><button type="button"><span class="w31-key">H</span>elp</button></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <p class="spec-note">.w31-menubar, .w31-key, [aria-expanded="true"], .w31-menu, .w31-menu-separator, .w31-menu-shortcut, .w31-menu-arrow, [aria-disabled="true"]</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--plain spec-w">
+        <div class="w31-window-body">
+          <div class="w31-tabs" role="tablist" aria-label="View">
+            <button class="w31-tab" role="tab" type="button" aria-selected="true" aria-controls="t-p1">General</button>
+            <button class="w31-tab" role="tab" type="button" aria-selected="false" tabindex="-1">Fonts</button>
+            <button class="w31-tab" role="tab" type="button" aria-selected="false" tabindex="-1">Colors</button>
+          </div>
+          <div class="w31-tabpanel" role="tabpanel" id="t-p1">
+            <dl class="w31-kv">
+              <div><dt>Version:</dt><dd>3.1</dd></div>
+              <div><dt>Mode:</dt><dd>386 Enhanced</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-tabs, .w31-tab, .w31-tabpanel. 3.1 had no tab control: a value set of touching buttons, the selected one pressed</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--plain spec-w--wide">
+        <div class="w31-window-body">
+          <div class="w31-table-wrap">
+            <table class="w31-table">
+              <thead><tr><th>Name</th><th>Size</th><th>Modified</th></tr></thead>
+              <tbody>
+                <tr><td>AUTOEXEC.BAT</td><td>1,024</td><td>4/6/92</td></tr>
+                <tr aria-selected="true"><td>CONFIG.SYS</td><td>512</td><td>4/6/92</td></tr>
+                <tr><td>WIN.INI</td><td>8,192</td><td>4/7/92</td></tr>
+                <tr><td>SYSTEM.INI</td><td>2,048</td><td>4/7/92</td></tr>
+                <tr><td>README.TXT</td><td>40,960</td><td>3/10/92</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="w31-window w31-window--plain">
+        <div class="w31-window-body">
+          <span class="w31-label" id="l-fonts">Fonts:</span>
+          <ul class="w31-list" role="listbox" aria-labelledby="l-fonts">
+            <li role="option">Arial</li>
+            <li role="option">Courier New</li>
+            <li role="option" aria-selected="true">MS Sans Serif</li>
+            <li role="option">Symbol</li>
+            <li role="option">Times New Roman</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-table-wrap, .w31-table, tr[aria-selected="true"], .w31-list, li[aria-selected="true"]</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--plain">
+        <div class="w31-window-body">
+          <span class="w31-label" id="sc-l">Directories:</span>
+          <ul class="w31-list spec-scroll" role="listbox" aria-labelledby="sc-l" tabindex="0">
+            <li role="option">c:\</li>
+            <li role="option" aria-selected="true">windows</li>
+            <li role="option">msapps</li>
+            <li role="option">system</li>
+            <li role="option">temp</li>
+            <li role="option">dos</li>
+            <li role="option">games</li>
+            <li role="option">utils</li>
+            <li role="option">word</li>
+            <li role="option">excel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-scroll on body or a container: grey shaft, bevelled arrow buttons and thumb</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--dialog spec-w">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <h3>Copying Files</h3>
+        </div>
+        <div class="w31-window-body spec-col">
+          <span id="rg-l">Copying C:\WINDOWS\WIN.COM</span>
+          <div class="w31-progress" role="progressbar" aria-labelledby="rg-l" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--w31-progress: 62%" data-label="62%"></div>
+          <div class="w31-buttons"><button class="w31-btn" type="button">Cancel</button></div>
+        </div>
+      </div>
+      <p class="spec-na spec-na-row">No slider control: 3.1 used a scroll bar (Control Panel, Desktop) to pick a value.</p>
+    </div>
+    <p class="spec-note">.w31-progress (gas gauge, --w31-progress + data-label)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="w31-dialog" role="dialog" aria-labelledby="d-title" aria-describedby="d-text">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <h3 id="d-title">Notepad</h3>
+        </div>
+        <div class="w31-dialog-body">
+          <div class="w31-message">
+            <svg class="w31-message-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+              <circle cx="16" cy="16" r="14" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+              <path d="M11 9h10v2h2v5h-2v2h-3v3h-4v-4h2v-2h3v-4h-4v2h-4v-2h2z" fill="#000080"/>
+              <rect x="14" y="23" width="4" height="3" fill="#000080"/>
+            </svg>
+            <div id="d-text">
+              <p>The text in NOTES.TXT has changed.</p>
+              <p>Do you want to save the changes?</p>
+            </div>
+          </div>
+          <div class="w31-buttons">
+            <button class="w31-btn w31-btn--default" type="button">Yes</button>
+            <button class="w31-btn" type="button">No</button>
+            <button class="w31-btn" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-dialog, .w31-titlebar, .w31-dialog-body, .w31-message, .w31-message-icon, .w31-buttons (default first, centred)</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-na-row">No toolbar control in the 1992 guide: the menu bar is the primary navigation, with a status bar along the bottom.</p>
+      <div class="w31-window spec-w--wide">
+        <div class="w31-titlebar">
+          <span class="w31-control-box" aria-hidden="true"></span>
+          <span class="w31-titlebar-text">File Manager</span>
+        </div>
+        <nav aria-label="Main">
+          <ul class="w31-menubar">
+            <li><a href="#toolbar"><span class="w31-key">F</span>ile</a></li>
+            <li><a href="#toolbar"><span class="w31-key">D</span>isk</a></li>
+            <li><a href="#toolbar"><span class="w31-key">T</span>ree</a></li>
+            <li><a href="#toolbar"><span class="w31-key">V</span>iew</a></li>
+            <li><a href="#toolbar"><span class="w31-key">O</span>ptions</a></li>
+            <li><a href="#toolbar"><span class="w31-key">W</span>indow</a></li>
+            <li><a href="#toolbar"><span class="w31-key">H</span>elp</a></li>
+          </ul>
+        </nav>
+        <div class="w31-statusbar">
+          <p>C: 12,288KB free, 40,960KB total</p>
+          <p class="w31-status-fixed">Total 42 file(s)</p>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-menubar, .w31-key, .w31-statusbar, .w31-status-fixed</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <svg class="w31-icon" viewBox="0 0 32 32" role="img" aria-label="Folder">
+        <path d="M2 7h10l2 3h16v17H2z" fill="#ffff00" stroke="#000" stroke-width="1"/>
+        <rect x="2" y="12" width="28" height="1" fill="#808000"/>
+      </svg>
+      <svg class="w31-icon" viewBox="0 0 32 32" role="img" aria-label="Document">
+        <path d="M7 2h13l6 6v22H7z" fill="#fff" stroke="#000"/>
+        <path d="M20 2v6h6" fill="#c0c0c0" stroke="#000"/>
+        <rect x="10" y="12" width="12" height="1" fill="#000080"/><rect x="10" y="15" width="12" height="1" fill="#000080"/>
+        <rect x="10" y="18" width="12" height="1" fill="#000080"/><rect x="10" y="21" width="8" height="1" fill="#000080"/>
+      </svg>
+      <svg class="w31-icon" viewBox="0 0 32 32" role="img" aria-label="Disk">
+        <rect x="4" y="4" width="24" height="24" fill="#000080" stroke="#000"/>
+        <rect x="9" y="4" width="14" height="9" fill="#c0c0c0" stroke="#000"/><rect x="18" y="6" width="3" height="5" fill="#000"/>
+        <rect x="8" y="17" width="16" height="11" fill="#fff" stroke="#000"/>
+      </svg>
+      <svg class="w31-icon" viewBox="0 0 32 32" role="img" aria-label="Clock">
+        <circle cx="16" cy="16" r="13" fill="#fff" stroke="#000" stroke-width="2"/>
+        <rect x="15" y="7" width="2" height="10" fill="#000"/><rect x="15" y="15" width="8" height="2" fill="#000"/>
+        <rect x="15" y="4" width="2" height="2" fill="#ff0000"/>
+      </svg>
+      <svg class="w31-icon" viewBox="0 0 32 32" role="img" aria-label="Printer">
+        <rect x="8" y="3" width="16" height="10" fill="#fff" stroke="#000"/>
+        <rect x="3" y="12" width="26" height="12" fill="#c0c0c0" stroke="#000"/>
+        <rect x="7" y="21" width="18" height="8" fill="#fff" stroke="#000"/>
+        <rect x="24" y="15" width="3" height="2" fill="#00ff00"/>
+      </svg>
+      <svg class="w31-icon" viewBox="0 0 32 32" role="img" aria-label="Monitor">
+        <rect x="3" y="3" width="26" height="20" fill="#c0c0c0" stroke="#000"/>
+        <rect x="6" y="6" width="20" height="14" fill="#008080" stroke="#000"/>
+        <rect x="8" y="8" width="8" height="2" fill="#000080"/>
+        <rect x="11" y="23" width="10" height="3" fill="#808080"/><rect x="7" y="26" width="18" height="3" fill="#c0c0c0" stroke="#000"/>
+      </svg>
+      <svg class="w31-icon w31-icon--sm" viewBox="0 0 16 16" role="img" aria-label="Small folder">
+        <path d="M1 3h5l1 2h8v9H1z" fill="#ffff00" stroke="#000"/>
+      </svg>
+    </div>
+    <p class="spec-note">.w31-icon (32px), .w31-icon--sm (16px): crisp pixel drawings in the 16-colour palette</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="w31-window w31-window--plain spec-w">
+        <div class="w31-titlebar"><span class="w31-control-box" aria-hidden="true"></span><h3>Opening Hours</h3></div>
+        <div class="w31-window-body">
+          <dl class="w31-kv">
+            <div><dt>Mon–Fri:</dt><dd>7:00–18:00</dd></div>
+            <div><dt>Saturday:</dt><dd>8:00–16:00</dd></div>
+            <div><dt>Sunday:</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="w31-window w31-window--plain spec-w--wide">
+        <div class="w31-titlebar"><span class="w31-control-box" aria-hidden="true"></span><h3>Prices</h3></div>
+        <div class="w31-window-body">
+          <ul class="w31-pricelist">
+            <li><h4 class="w31-pricelist__name">Sourdough Loaf</h4><span class="w31-pricelist__price">€4.50</span><p class="w31-pricelist__desc">Wild yeast, baked every morning.</p></li>
+            <li><h4 class="w31-pricelist__name">Rye Bread</h4><span class="w31-pricelist__price">€3.80</span><p class="w31-pricelist__desc">Dark rye with seeds, sliced on request.</p></li>
+            <li><h4 class="w31-pricelist__name">Butter Croissant</h4><span class="w31-pricelist__price">€2.10</span><p class="w31-pricelist__desc">Laminated by hand.</p></li>
+          </ul>
+        </div>
+      </div>
+      <div class="w31-window spec-w">
+        <div class="w31-titlebar"><span class="w31-control-box" aria-hidden="true"></span><h3>Address</h3></div>
+        <div class="w31-window-body">
+          <address class="w31-address">Rye &amp; Butter Bakery<br>Main Street 1<br>1234 AB Town<br>Phone: <a href="tel:+31101234567">+31 10 123 4567</a><br>Email: <a href="mailto:hello@bakery.example">hello@bakery.example</a></address>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.w31-kv, .w31-pricelist (__name, __price, __desc), .w31-address</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1287 @@
+/* ==========================================================================
+   RISC OS 3 (Acorn, 1993) — Component Stylesheet
+   Built strictly on tokens.css (--riscos-*).
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ── Desktop root ── */
+.riscos {
+  margin: 0;
+  padding: 0;
+  font-family: var(--riscos-font-ui);
+  font-size: var(--riscos-text-base);
+  line-height: var(--riscos-leading);
+  color: var(--riscos-ink);
+  background-color: var(--riscos-desktop);
+  /* Subtle Wimp 4 desktop pinboard feel */
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 0);
+  background-size: 4px 4px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scope bare links only — never affect classed buttons/tabs/menu items */
+.riscos a:not([class]) {
+  color: var(--riscos-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.riscos a:not([class]):visited {
+  color: var(--riscos-link-visited);
+}
+
+.riscos a:not([class]):hover {
+  background-color: var(--riscos-title-active);
+  color: var(--riscos-ink);
+}
+
+.riscos :focus-visible {
+  outline: 2px solid var(--riscos-focus);
+  outline-offset: 1px;
+}
+
+/* ── Desktop shell & workspace ── */
+.riscos-desktop {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.riscos-workspace {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--riscos-gap-4) var(--riscos-gap-4) var(--riscos-gap-5);
+}
+
+/* ── Pinboard icon (iconised window or pinned app on desktop backdrop) ── */
+.riscos-pinboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--riscos-gap-4);
+  margin-bottom: var(--riscos-gap-3);
+}
+
+.riscos-pin-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--riscos-wimp-0);
+  font-family: var(--riscos-font-ui);
+  font-size: var(--riscos-text-xs);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.riscos-pin-icon:hover,
+.riscos-pin-icon:focus-visible {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: var(--riscos-wimp-0);
+}
+
+.riscos-pin-icon__label {
+  background: var(--riscos-wimp-4);
+  color: var(--riscos-wimp-0);
+  padding: 1px 4px;
+}
+
+/* ── Standard Wimp Window ── */
+.riscos-window {
+  position: relative;
+  background: var(--riscos-surface);
+  border: 1px solid var(--riscos-border);
+  border-radius: var(--riscos-radius);
+  z-index: var(--riscos-z-window);
+}
+
+.riscos-window--active {
+  z-index: var(--riscos-z-window-active);
+}
+
+.riscos-window--white .riscos-window__body {
+  background: var(--riscos-surface-alt);
+}
+
+/* Window Title Bar (Back | Close | Title | Toggle size) */
+.riscos-window__bar {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--riscos-titlebar-h);
+  border-bottom: 1px solid var(--riscos-border);
+  background: var(--riscos-title-inactive);
+  user-select: none;
+}
+
+.riscos-window--active > .riscos-window__bar {
+  background: var(--riscos-title-active);
+}
+
+.riscos-window__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px var(--riscos-gap-2);
+  margin: 0;
+  font-size: var(--riscos-text-base);
+  font-weight: 600;
+  line-height: var(--riscos-leading-tight);
+  color: var(--riscos-ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: var(--riscos-title-inactive);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 0);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+  box-shadow: var(--riscos-slab-out);
+}
+
+.riscos-window--active > .riscos-window__bar > .riscos-window__title {
+  background-color: var(--riscos-title-active);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 0),
+    radial-gradient(rgba(120, 110, 40, 0.06) 1px, transparent 0);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+/* Title bar gadgets: Back, Close, Toggle size */
+.riscos-window__gadget {
+  flex: 0 0 var(--riscos-gadget-size);
+  width: var(--riscos-gadget-size);
+  min-height: var(--riscos-gadget-size);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--riscos-surface);
+  color: var(--riscos-ink);
+  border: 0;
+  border-right: 1px solid var(--riscos-border);
+  box-shadow: var(--riscos-slab-out);
+  cursor: pointer;
+}
+
+.riscos-window__gadget--right {
+  border-right: 0;
+  border-left: 1px solid var(--riscos-border);
+}
+
+.riscos-window__gadget:active {
+  box-shadow: var(--riscos-slab-in);
+  background: var(--riscos-surface-sunk);
+}
+
+.riscos-window__gadget svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* Window frame with optional right-hand Wimp scroll bar */
+.riscos-window__frame {
+  display: flex;
+  align-items: stretch;
+}
+
+.riscos-window__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--riscos-gap-4);
+  background: var(--riscos-surface);
+}
+
+/* Classic RISC OS vertical scroll bar chrome (Ch. 7 p. 27 & Ch. 16 p. 95) */
+.riscos-scrollbar {
+  flex: 0 0 var(--riscos-scrollbar-w);
+  width: var(--riscos-scrollbar-w);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--riscos-border);
+  background: var(--riscos-wimp-3);
+  user-select: none;
+}
+
+.riscos-scrollbar__arrow,
+.riscos-scrollbar__resize {
+  flex: 0 0 var(--riscos-scrollbar-w);
+  width: var(--riscos-scrollbar-w);
+  height: var(--riscos-scrollbar-w);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--riscos-surface);
+  color: var(--riscos-ink);
+  border: 0;
+  box-shadow: var(--riscos-slab-out);
+  cursor: pointer;
+}
+
+.riscos-scrollbar__arrow:first-child {
+  border-bottom: 1px solid var(--riscos-border);
+}
+
+.riscos-scrollbar__arrow:active,
+.riscos-scrollbar__resize:active {
+  box-shadow: var(--riscos-slab-in);
+}
+
+.riscos-scrollbar__well {
+  flex: 1 1 auto;
+  position: relative;
+  background: var(--riscos-wimp-3);
+  box-shadow: inset 1px 1px 0 var(--riscos-wimp-5), inset -1px -1px 0 var(--riscos-wimp-2);
+  padding: 2px;
+  min-height: 48px;
+}
+
+.riscos-scrollbar__slider {
+  display: block;
+  width: 100%;
+  height: 42%;
+  min-height: 28px;
+  background: var(--riscos-wimp-2);
+  border: 1px solid var(--riscos-border);
+  box-shadow: var(--riscos-slab-out);
+}
+
+.riscos-scrollbar__resize {
+  border-top: 1px solid var(--riscos-border);
+}
+
+/* Native overflow containers styled in RISC OS greyscale */
+.riscos-scrollpane {
+  background: var(--riscos-surface-alt);
+  border: 1px solid var(--riscos-border);
+  box-shadow: var(--riscos-slab-in-thin);
+  overflow-y: auto;
+  max-height: 240px;
+  scrollbar-width: auto;
+  scrollbar-color: var(--riscos-wimp-2) var(--riscos-wimp-3);
+}
+
+.riscos-scrollpane::-webkit-scrollbar {
+  width: 18px;
+  height: 18px;
+}
+
+.riscos-scrollpane::-webkit-scrollbar-track {
+  background: var(--riscos-wimp-3);
+  border-left: 1px solid var(--riscos-border);
+}
+
+.riscos-scrollpane::-webkit-scrollbar-thumb {
+  background: var(--riscos-wimp-2);
+  border: 1px solid var(--riscos-border);
+  box-shadow: var(--riscos-slab-out);
+}
+
+/* ── Attached Toolpane (Ch. 9, pp. 64–65 — NOT a menu bar) ── */
+.riscos-toolpane {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--riscos-gap-2);
+  padding: 6px var(--riscos-gap-3);
+  background: var(--riscos-surface);
+  border-bottom: 1px solid var(--riscos-border);
+  box-shadow: inset 0 1px 0 var(--riscos-bevel-light);
+}
+
+.riscos-toolpane__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--riscos-gap-1);
+}
+
+/* ── Action Buttons & Recessed Cream Default Action Button (Ch. 9 p. 52, Ch. 16 pp. 97–98) ── */
+.riscos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--riscos-btn-h);
+  min-width: 72px;
+  padding: 4px 12px;
+  font-family: var(--riscos-font-ui);
+  font-size: var(--riscos-text-base);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--riscos-ink);
+  text-decoration: none;
+  background: var(--riscos-surface);
+  border: 0;
+  border-radius: var(--riscos-radius);
+  box-shadow: var(--riscos-slab-out);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.riscos-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: #e4e4e4;
+}
+
+.riscos-btn:active:not(:disabled):not([aria-disabled="true"]),
+.riscos-btn[aria-pressed="true"],
+.riscos-btn.is-pressed {
+  background: var(--riscos-surface-sunk);
+  box-shadow: var(--riscos-slab-in);
+  padding-top: 5px;
+  padding-bottom: 3px;
+}
+
+.riscos-btn:disabled,
+.riscos-btn[aria-disabled="true"] {
+  color: var(--riscos-ink-disabled);
+  cursor: not-allowed;
+}
+
+.riscos-btn--compact {
+  min-height: 26px;
+  min-width: auto;
+  padding: 2px 10px;
+  font-size: var(--riscos-text-sm);
+}
+
+/* Iconic RISC OS Default Action Button (R6,3): raised slab recessed inside a cream trough */
+.riscos-btn-default {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--riscos-trough);
+  box-shadow: var(--riscos-slab-in);
+  border-radius: var(--riscos-radius);
+}
+
+.riscos-btn-default > .riscos-btn {
+  font-weight: 600;
+  min-width: 80px;
+}
+
+/* Shorthand single-element default button using layered inset bevels */
+.riscos-btn--default {
+  font-weight: 600;
+  min-height: calc(var(--riscos-btn-h) + 6px);
+  padding: 7px 15px;
+  border: 3px solid var(--riscos-trough);
+  outline: 0;
+  box-shadow:
+    inset 2px 2px 0 var(--riscos-bevel-light),
+    inset -2px -2px 0 var(--riscos-bevel-dark),
+    0 0 0 1px var(--riscos-trough),
+    -2px -2px 0 0 var(--riscos-bevel-dark),
+    2px 2px 0 0 var(--riscos-bevel-light);
+}
+
+/* Button row: right-aligned by default (default action sits bottom-right per p. 52) */
+.riscos-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--riscos-gap-2);
+  margin-top: var(--riscos-gap-4);
+}
+
+.riscos-buttons--start {
+  justify-content: flex-start;
+}
+
+/* ── View Tabs (Ch. 9 p. 61: radio/slab switcher for multi-pane dialogues) ── */
+.riscos-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--riscos-gap-1);
+}
+
+.riscos-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 12px;
+  font-family: var(--riscos-font-ui);
+  font-size: var(--riscos-text-sm);
+  font-weight: 400;
+  color: var(--riscos-ink);
+  background: var(--riscos-surface);
+  border: 0;
+  box-shadow: var(--riscos-slab-out);
+  cursor: pointer;
+}
+
+.riscos-tabs__tab:hover {
+  background: #e4e4e4;
+}
+
+.riscos-tabs__tab[aria-selected="true"] {
+  background: var(--riscos-title-active);
+  box-shadow: var(--riscos-slab-in);
+  font-weight: 600;
+}
+
+/* ── Group Box (R4 chiseled etched groove, label overlays top-left at 16px, p. 101) ── */
+.riscos-group {
+  position: relative;
+  margin: var(--riscos-gap-3) 0;
+  padding: var(--riscos-gap-3) var(--riscos-gap-3) var(--riscos-gap-3);
+  border: 1px solid var(--riscos-bevel-dark);
+  box-shadow: var(--riscos-groove);
+  background: var(--riscos-surface);
+}
+
+.riscos-group__legend {
+  padding: 0 6px;
+  margin-left: 10px;
+  font-size: var(--riscos-text-sm);
+  font-weight: 600;
+  color: var(--riscos-ink);
+  background: var(--riscos-surface);
+}
+
+/* ── Writable Fields, Display Fields, Adjuster Arrows, Pop-up Select (Ch. 16 pp. 98–100) ── */
+.riscos-field-row {
+  display: grid;
+  grid-template-columns: minmax(112px, 148px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--riscos-gap-2);
+  margin-bottom: var(--riscos-gap-2);
+}
+
+.riscos-label {
+  display: block;
+  padding-top: 6px;
+  font-size: var(--riscos-text-base);
+  font-weight: 400;
+  color: var(--riscos-ink);
+  text-align: right;
+  line-height: 1.25;
+}
+
+.riscos-label--start {
+  text-align: left;
+  padding-top: 0;
+  margin-bottom: 4px;
+}
+
+.riscos-required {
+  color: var(--riscos-error);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.riscos-legend {
+  margin: 0 0 var(--riscos-gap-3);
+  font-size: var(--riscos-text-xs);
+  color: var(--riscos-ink-muted);
+}
+
+.riscos-field,
+input[type="text"].riscos-field,
+input[type="email"].riscos-field,
+input[type="tel"].riscos-field,
+input[type="number"].riscos-field,
+input[type="date"].riscos-field,
+input[type="time"].riscos-field,
+input[type="datetime-local"].riscos-field,
+textarea.riscos-field,
+select.riscos-field {
+  width: 100%;
+  min-height: var(--riscos-field-h);
+  padding: 4px 8px;
+  font-family: var(--riscos-font-ui);
+  font-size: var(--riscos-text-md);
+  line-height: 1.3;
+  color: var(--riscos-ink);
+  background: var(--riscos-surface-alt);
+  border: 1px solid var(--riscos-border);
+  border-radius: var(--riscos-radius);
+  caret-color: var(--riscos-caret);
+}
+
+textarea.riscos-field {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.riscos-field:focus {
+  outline: 2px solid var(--riscos-focus);
+  outline-offset: 0;
+}
+
+.riscos-field[aria-invalid="true"] {
+  border: 2px solid var(--riscos-error);
+  background: var(--riscos-error-bg);
+}
+
+.riscos-field:disabled {
+  background: var(--riscos-surface);
+  color: var(--riscos-ink-disabled);
+  border-color: var(--riscos-bevel-dark);
+}
+
+/* Validation inline error message */
+.riscos-error {
+  display: block;
+  margin-top: 4px;
+  padding: 3px 6px;
+  font-size: var(--riscos-text-xs);
+  font-weight: 600;
+  color: var(--riscos-error);
+  background: var(--riscos-error-bg);
+  border-left: 3px solid var(--riscos-error);
+}
+
+.riscos-error:empty {
+  display: none;
+}
+
+/* Slabbed-in Display Field (R2 — read-only value shown in grey well, p. 98) */
+.riscos-display {
+  display: flex;
+  align-items: center;
+  min-height: var(--riscos-field-h);
+  padding: 4px 10px;
+  font-size: var(--riscos-text-base);
+  color: var(--riscos-ink);
+  background: var(--riscos-surface);
+  box-shadow: var(--riscos-slab-in);
+}
+
+/* Pop-up menu selector: slabbed-in Display Field + blue-arrow Menu button (p. 55, p. 100) */
+.riscos-popup {
+  display: flex;
+  align-items: stretch;
+  gap: var(--riscos-gap-1);
+}
+
+.riscos-popup__value {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.riscos-popup__btn {
+  flex: 0 0 32px;
+  width: 32px;
+  min-height: var(--riscos-field-h);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--riscos-surface);
+  border: 0;
+  box-shadow: var(--riscos-slab-out);
+  cursor: pointer;
+}
+
+.riscos-popup__btn:active {
+  box-shadow: var(--riscos-slab-in);
+}
+
+/* Adjuster Arrows (Ch. 9 p. 53, Ch. 16 p. 99: down on left, up on right, 0px between them) */
+.riscos-adjust {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--riscos-gap-1);
+}
+
+.riscos-adjust__field {
+  width: 84px !important;
+  text-align: right;
+  font-family: var(--riscos-font-mono);
+}
+
+.riscos-adjust__pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.riscos-adjust__btn {
+  width: 24px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--riscos-surface);
+  color: var(--riscos-ink);
+  border: 0;
+  box-shadow: var(--riscos-slab-out);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.riscos-adjust__btn:active {
+  box-shadow: var(--riscos-slab-in);
+}
+
+.riscos-adjust__unit {
+  font-size: var(--riscos-text-sm);
+  color: var(--riscos-ink);
+  margin-left: 2px;
+}
+
+/* ── Option Buttons (Checkboxes) & Radio Buttons (Ch. 9 p. 53, Ch. 16 p. 99) ── */
+.riscos-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--riscos-gap-1);
+  margin: 0 0 var(--riscos-group-gap);
+  padding: 0;
+  border: 0;
+}
+
+.riscos-option-group--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--riscos-gap-3);
+}
+
+.riscos-option-group__legend {
+  margin-bottom: var(--riscos-gap-1);
+  font-size: var(--riscos-text-sm);
+  font-weight: 600;
+  color: var(--riscos-ink);
+}
+
+.riscos-option,
+.riscos-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--riscos-gap-2);
+  min-height: 26px;
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--riscos-text-base);
+}
+
+.riscos-option input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background: var(--riscos-surface);
+  border: 0;
+  box-shadow: var(--riscos-slab-out);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.riscos-option input[type="checkbox"]:checked {
+  background: var(--riscos-surface-sunk);
+  box-shadow: var(--riscos-slab-in);
+}
+
+.riscos-option input[type="checkbox"]:checked::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2.5px solid var(--riscos-ink);
+  border-bottom: 2.5px solid var(--riscos-ink);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.riscos-radio input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background: var(--riscos-surface);
+  border: 1px solid var(--riscos-bevel-dark);
+  border-radius: 50%;
+  box-shadow:
+    inset 2px 2px 0 var(--riscos-bevel-light),
+    inset -2px -2px 0 var(--riscos-bevel-dark);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.riscos-radio input[type="radio"]:checked {
+  background: var(--riscos-surface-sunk);
+  box-shadow:
+    inset 2px 2px 0 var(--riscos-bevel-dark),
+    inset -2px -2px 0 var(--riscos-bevel-light);
+}
+
+.riscos-radio input[type="radio"]:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--riscos-ink);
+}
+
+/* Unavailable option or radio: shaded label and control (p. 44) */
+.riscos-option:has(input:disabled),
+.riscos-radio:has(input:disabled) {
+  color: var(--riscos-ink-disabled);
+  cursor: not-allowed;
+}
+
+.riscos-option input:disabled,
+.riscos-radio input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Classic RISC OS Slider (3-part: R2 recessed well, white track, Wimp 5 grey value bar, p. 100) ── */
+.riscos-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--riscos-gap-2);
+}
+
+.riscos-slider__well {
+  flex: 1 1 auto;
+  height: 20px;
+  padding: 5px;
+  background: var(--riscos-surface);
+  box-shadow: var(--riscos-slab-in);
+  display: flex;
+  align-items: center;
+}
+
+.riscos-slider__track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: var(--riscos-surface-alt);
+}
+
+.riscos-slider__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: var(--riscos-wimp-5);
+}
+
+.riscos-slider__input {
+  /* Fixed-width drag control beside the well (100% squeezed the well to nothing) */
+  flex: 0 1 auto;
+  width: 96px;
+  margin: 0;
+  accent-color: var(--riscos-wimp-5);
+  cursor: pointer;
+}
+
+/* ── Floating Menu (Ch. 8 pp. 35–45 & Ch. 16 pp. 95–96: grey title, white body, NO drop shadow) ── */
+.riscos-menu {
+  position: fixed;
+  min-width: 196px;
+  background: var(--riscos-surface-alt);
+  border: 1px solid var(--riscos-border);
+  z-index: var(--riscos-z-menu);
+  padding: 0;
+  margin: 0;
+}
+
+.riscos-menu[hidden] {
+  display: none;
+}
+
+/* In-flow menu: a menu or submenu drawn open where it sits (docs, specimens),
+   instead of floating at the pointer */
+.riscos-menu--inline {
+  position: relative;
+  z-index: auto;
+}
+
+.riscos-menu__title {
+  padding: 4px 10px;
+  font-size: var(--riscos-text-base);
+  font-weight: 600;
+  text-align: center;
+  color: var(--riscos-ink);
+  background: var(--riscos-title-inactive);
+  border-bottom: 1px solid var(--riscos-border);
+  box-shadow: var(--riscos-slab-out);
+}
+
+.riscos-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+}
+
+.riscos-menu__item {
+  width: 100%;
+  min-height: var(--riscos-menuitem-h);
+  padding: 3px 10px 3px 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--riscos-gap-3);
+  background: var(--riscos-surface-alt);
+  color: var(--riscos-ink);
+  border: 0;
+  font-family: var(--riscos-font-ui);
+  font-size: var(--riscos-text-base);
+  text-align: left;
+  cursor: pointer;
+}
+
+.riscos-menu__item:hover:not(:disabled),
+.riscos-menu__item:focus-visible:not(:disabled) {
+  background: var(--riscos-ink);
+  color: var(--riscos-surface-alt);
+  outline: none;
+}
+
+.riscos-menu__item--ticked::before {
+  content: "✓";
+  position: absolute;
+  left: 7px;
+  font-weight: 700;
+}
+
+.riscos-menu__item:disabled {
+  color: var(--riscos-ink-menu-shaded);
+  cursor: not-allowed;
+}
+
+.riscos-menu__shortcut {
+  font-family: var(--riscos-font-mono);
+  font-size: var(--riscos-text-xs);
+  color: inherit;
+  opacity: 0.85;
+}
+
+.riscos-menu__arrow {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.riscos-menu__sep {
+  border: 0;
+  border-top: 1px dotted var(--riscos-bevel-dark);
+  margin: 3px 6px;
+}
+
+/* ── Modal Dialogue Box & Error/Warning Box (Ch. 9 pp. 56–63) ── */
+.riscos-dialog,
+.riscos-alert {
+  padding: 0;
+  border: 1px solid var(--riscos-border);
+  border-radius: var(--riscos-radius);
+  background: var(--riscos-surface);
+  color: var(--riscos-ink);
+  width: min(420px, calc(100% - 24px));
+  z-index: var(--riscos-z-dialog);
+}
+
+/* A dialogue or error box has the input focus, so its title bar is the active cream */
+.riscos-dialog > .riscos-window__bar > .riscos-window__title,
+.riscos-alert > .riscos-window__bar > .riscos-window__title {
+  background-color: var(--riscos-title-active);
+}
+
+.riscos-dialog::backdrop,
+.riscos-alert::backdrop {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.riscos-dialog__body,
+.riscos-alert__body {
+  padding: var(--riscos-gap-4);
+}
+
+.riscos-alert__msg {
+  margin: 0 0 var(--riscos-gap-3);
+  text-align: center;
+  font-size: var(--riscos-text-base);
+  line-height: var(--riscos-leading);
+}
+
+/* ── Lists & Tables ── */
+.riscos-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.riscos-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--riscos-gap-2);
+  padding: 6px 10px;
+  border-bottom: 1px dotted var(--riscos-wimp-2);
+  background: var(--riscos-surface-alt);
+  color: var(--riscos-ink);
+}
+
+.riscos-list__item:last-child {
+  border-bottom: 0;
+}
+
+.riscos-list__item--selected {
+  background: var(--riscos-ink);
+  color: var(--riscos-surface-alt);
+}
+
+.riscos-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--riscos-surface-alt);
+  border: 1px solid var(--riscos-border);
+  font-size: var(--riscos-text-base);
+}
+
+.riscos-table th {
+  padding: 6px 10px;
+  text-align: left;
+  font-weight: 600;
+  background: var(--riscos-surface);
+  border-bottom: 1px solid var(--riscos-border);
+  box-shadow: var(--riscos-slab-out-thin);
+}
+
+.riscos-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--riscos-wimp-1);
+}
+
+.riscos-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ── Content Patterns (a)–(d) ── */
+
+/* (a) Key–Value Rows (modeled on RISC OS Info box, p. 44: right-aligned label + recessed R2 display field) */
+.riscos-kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px var(--riscos-gap-2);
+  margin: 0;
+  align-items: center;
+}
+
+.riscos-kv__key {
+  font-size: var(--riscos-text-sm);
+  font-weight: 600;
+  color: var(--riscos-ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.riscos-kv__val {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: var(--riscos-text-base);
+  color: var(--riscos-ink);
+  background: var(--riscos-surface);
+  box-shadow: var(--riscos-slab-in);
+}
+
+/* (b) Price List (body-size prices, tabular numerals, never caption size) */
+.riscos-pricelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--riscos-border);
+  background: var(--riscos-surface-alt);
+}
+
+.riscos-pricelist__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--riscos-gap-3);
+  align-items: baseline;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--riscos-wimp-1);
+}
+
+.riscos-pricelist__item:last-child {
+  border-bottom: 0;
+}
+
+.riscos-pricelist__name {
+  font-size: var(--riscos-text-base);
+  font-weight: 700;
+  color: var(--riscos-ink);
+}
+
+.riscos-pricelist__desc {
+  grid-column: 1;
+  font-size: var(--riscos-text-sm);
+  color: var(--riscos-ink-muted);
+}
+
+.riscos-pricelist__price {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--riscos-font-mono);
+  font-size: var(--riscos-text-base);   /* Explicitly body-size (14px), never caption size */
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--riscos-ink);
+  padding: 4px 10px;
+  background: var(--riscos-surface);
+  box-shadow: var(--riscos-slab-in);
+  white-space: nowrap;
+}
+
+/* (c) Hero / Site Header with side facts */
+.riscos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+  gap: var(--riscos-gap-4);
+  align-items: start;
+  padding-bottom: var(--riscos-gap-4);
+  border-bottom: 1px solid var(--riscos-bevel-dark);
+  box-shadow: 0 1px 0 var(--riscos-bevel-light);
+  margin-bottom: var(--riscos-gap-4);
+}
+
+.riscos-hero__main h1 {
+  margin: 0 0 var(--riscos-gap-2);
+  font-size: var(--riscos-text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--riscos-ink);
+}
+
+.riscos-hero__lead {
+  margin: 0 0 var(--riscos-gap-3);
+  font-size: var(--riscos-text-base);
+  color: var(--riscos-ink);
+}
+
+.riscos-hero__facts {
+  padding: var(--riscos-gap-3);
+  background: var(--riscos-surface);
+  border: 1px solid var(--riscos-bevel-dark);
+  box-shadow: var(--riscos-groove);
+}
+
+.riscos-hero__facts-title {
+  margin: 0 0 var(--riscos-gap-2);
+  font-size: var(--riscos-text-sm);
+  font-weight: 700;
+  color: var(--riscos-ink);
+}
+
+/* (d) Semantic Address / Contact Block */
+.riscos-address {
+  font-style: normal;
+  padding: var(--riscos-gap-3);
+  background: var(--riscos-surface-alt);
+  border: 1px solid var(--riscos-border);
+  box-shadow: var(--riscos-slab-in-thin);
+  display: grid;
+  gap: 4px;
+}
+
+.riscos-address__line {
+  margin: 0;
+  font-size: var(--riscos-text-base);
+}
+
+.riscos-address__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--riscos-gap-2) var(--riscos-gap-4);
+  margin-top: 4px;
+  font-family: var(--riscos-font-mono);
+  font-size: var(--riscos-text-sm);
+}
+
+/* ── File & Application Icon Treatment (Ch. 5 p. 17 & Ch. 16 p. 93) ── */
+.riscos-file-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--riscos-surface-alt);
+  border: 2px solid var(--riscos-border);
+}
+
+.riscos-sprite {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  image-rendering: pixelated;
+}
+
+/* ── Bottom Icon Bar (Ch. 3 p. 10 & Ch. 16 p. 94: drives left, apps right) ── */
+.riscos-iconbar {
+  position: relative;
+  z-index: var(--riscos-z-iconbar);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--riscos-gap-3);
+  min-height: var(--riscos-iconbar-h);
+  padding: 6px var(--riscos-gap-3);
+  background: var(--riscos-surface);
+  border-top: 1px solid var(--riscos-border);
+  box-shadow: inset 0 2px 0 var(--riscos-bevel-light);
+}
+
+.riscos-iconbar--sticky {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.riscos-iconbar__left,
+.riscos-iconbar__right {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--riscos-gap-3);
+  overflow-x: auto;
+}
+
+.riscos-iconbar__slot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--riscos-ink);
+  font-family: var(--riscos-font-ui);
+  font-size: var(--riscos-text-xs);
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.riscos-iconbar__slot:hover,
+.riscos-iconbar__slot[aria-expanded="true"] {
+  background: var(--riscos-title-active);
+  border-color: var(--riscos-border);
+}
+
+/* ── Desktop Footer strip inside window ── */
+.riscos-footer {
+  margin-top: var(--riscos-gap-4);
+  padding-top: var(--riscos-gap-2);
+  border-top: 1px solid var(--riscos-bevel-dark);
+  box-shadow: inset 0 1px 0 var(--riscos-bevel-light);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--riscos-gap-2);
+  font-size: var(--riscos-text-xs);
+  color: var(--riscos-ink-muted);
+}
+
+/* ── Section Heading helper inside window body ── */
+.riscos-heading {
+  margin: 0 0 var(--riscos-gap-2);
+  font-size: var(--riscos-text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--riscos-ink);
+}
+
+/* ── Status strip / inline feedback ── */
+.riscos-status {
+  margin-top: var(--riscos-gap-2);
+  padding: 6px 10px;
+  font-size: var(--riscos-text-sm);
+  background: var(--riscos-title-active);
+  border: 1px solid var(--riscos-border);
+  color: var(--riscos-ink);
+}
+
+.riscos-status:empty {
+  display: none;
+}
+
+/* ── Responsive behaviour (Mobile <= 720px) ── */
+@media (max-width: 720px) {
+  .riscos-workspace {
+    padding: var(--riscos-gap-2) var(--riscos-gap-2) var(--riscos-gap-4);
+  }
+
+  .riscos-window__body {
+    padding: var(--riscos-gap-3);
+  }
+
+  .riscos-scrollbar {
+    display: none;
+  }
+
+  /* Hero stacks main headline first, then side facts immediately below, before other sections */
+  .riscos-hero {
+    grid-template-columns: 1fr;
+    gap: var(--riscos-gap-3);
+  }
+
+  .riscos-field-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .riscos-label {
+    text-align: left;
+    padding-top: 0;
+  }
+
+  .riscos-kv {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .riscos-kv__key {
+    text-align: left;
+    margin-top: 6px;
+  }
+
+  .riscos-kv__key:first-child {
+    margin-top: 0;
+  }
+
+  .riscos-btn {
+    min-height: 38px;
+  }
+
+  .riscos-iconbar {
+    gap: var(--riscos-gap-2);
+    padding: 4px var(--riscos-gap-2);
+  }
+
+  .riscos-iconbar__left,
+  .riscos-iconbar__right {
+    gap: var(--riscos-gap-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

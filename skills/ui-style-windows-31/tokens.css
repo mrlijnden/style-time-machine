@@ -1,0 +1,180 @@
+/*
+ * Windows 3.1 design tokens
+ * Built from "The Windows Interface: An Application Design Guide" (Microsoft, 1992).
+ * See SOURCES.md for where every value came from (stated / observed / convention / derived).
+ *
+ * The 1992 guide names system colours ("default color black", "default color blue")
+ * but prints no numbers. The hex values below are the Windows 3.1 default colour
+ * scheme, marked as convention in SOURCES.md.
+ *
+ * Big differences from Windows 95: work areas and dialogs are WHITE, frames are
+ * single 1px black lines, sizable windows have a thick border between two black
+ * lines, buttons are grey with a rounded black outline, and almost all UI text
+ * is the bold System font.
+ */
+
+:root {
+  /* ---------------------------------------------------------------
+   * 1. System colours (Windows 3.1 default scheme)
+   * ------------------------------------------------------------- */
+  --w31-window: #ffffff;           /* window and dialog background, fields, lists */
+  --w31-window-text: #000000;      /* all ordinary text */
+  --w31-frame: #000000;            /* window frame: every 1px outline and separator */
+
+  --w31-menu: #ffffff;             /* menu bar and drop-down menus */
+  --w31-menu-text: #000000;
+
+  --w31-title: #000080;            /* active title bar; also the modal dialog's thick frame */
+  --w31-title-text: #ffffff;
+  --w31-title-inactive: #ffffff;   /* inactive title bar is white ... */
+  --w31-title-inactive-text: #000000; /* ... with black text */
+
+  --w31-border: #c0c0c0;           /* active/inactive sizing border between the two black lines */
+
+  --w31-face: #c0c0c0;             /* button face: buttons, caption buttons, scroll arrows, status bar */
+  --w31-btn-highlight: #ffffff;    /* lit (top-left) edge of a button */
+  --w31-btn-shadow: #808080;       /* shaded (bottom-right) edge of a button */
+  --w31-btn-text: #000000;
+  --w31-gray-text: #808080;        /* dimmed (unavailable) labels */
+
+  --w31-select: #000080;           /* highlight: selected text, list rows, open menu titles */
+  --w31-select-text: #ffffff;
+
+  --w31-scrollbar: #c0c0c0;        /* scroll bar shaft */
+  --w31-desktop: #c0c0c0;          /* default desktop; use as the page backdrop */
+
+  --w31-link: #000080;             /* web addition: underlined navy links in body copy */
+  --w31-link-visited: #800080;     /* web addition: 16-colour purple */
+
+  /* The eight standard colours the guide lists for colour pickers, plus the
+     rest of the 16-colour VGA set. Use sparingly: icons, thumbnails, charts. */
+  --w31-black: #000000;
+  --w31-white: #ffffff;
+  --w31-red: #ff0000;
+  --w31-green: #00ff00;
+  --w31-blue: #0000ff;
+  --w31-yellow: #ffff00;
+  --w31-cyan: #00ffff;
+  --w31-magenta: #ff00ff;
+  --w31-maroon: #800000;
+  --w31-dark-green: #008000;
+  --w31-olive: #808000;
+  --w31-navy: #000080;
+  --w31-purple: #800080;
+  --w31-teal: #008080;
+  --w31-gray: #808080;
+  --w31-silver: #c0c0c0;
+
+  /* Grey pattern: a 1px checkerboard of black and white, used for the
+     "mixed" check box state (the guide asks for a gray pattern). */
+  --w31-gray-pattern: conic-gradient(
+      var(--w31-frame) 0 25%, var(--w31-window) 0 50%,
+      var(--w31-frame) 0 75%, var(--w31-window) 0) 0 0 / 2px 2px;
+
+  /* ---------------------------------------------------------------
+   * 2. Edges
+   *    Windows 3.1 is mostly FLAT: 1px black lines. Only push buttons,
+   *    caption buttons, scroll arrows and scroll boxes are 3D.
+   * ------------------------------------------------------------- */
+  --w31-line: 1px solid var(--w31-frame);
+
+  /* Push button: grey face, rounded black outline (drawn with `border`),
+     1px white highlight top-left, 2px grey shadow bottom-right. */
+  --w31-btn-radius: 2px;
+  --w31-bevel-button:
+    inset 1px 1px var(--w31-btn-highlight),
+    inset -1px -1px var(--w31-btn-shadow),
+    inset -2px -2px var(--w31-btn-shadow);
+  /* Pressed: highlight disappears, a 1px shadow line runs along the top-left.
+     Pair with a 1px down-right label shift. */
+  --w31-bevel-button-pressed:
+    inset 1px 1px var(--w31-btn-shadow);
+  /* Default button: same bevel, outline thickened to 2px ("heavy border"). */
+  --w31-default-border: 2px;
+
+  /* Small square 3D buttons (caption buttons, scroll arrows, drop-down arrow):
+     same lighting, no rounded outline, separated from neighbours by 1px black. */
+  --w31-bevel-small:
+    inset 1px 1px var(--w31-btn-highlight),
+    inset -1px -1px var(--w31-btn-shadow),
+    inset -2px -2px var(--w31-btn-shadow);
+
+  /* Status / message bar pane: shallow sunken field (shadow top-left, white bottom-right). */
+  --w31-bevel-status:
+    inset 1px 1px var(--w31-btn-shadow),
+    inset -1px -1px var(--w31-btn-highlight);
+
+  /* Sizable window frame: 1px black, thick border, 1px black.
+     Built as inset shadows inside a 1px black `border`. */
+  --w31-border-width: 3px;         /* Control Panel default border width */
+  --w31-frame-sizable:
+    inset 0 0 0 var(--w31-border-width) var(--w31-border),
+    inset 0 0 0 calc(var(--w31-border-width) + 1px) var(--w31-frame);
+  --w31-frame-sizable-pad: calc(var(--w31-border-width) + 1px);
+
+  /* Modal dialog frame: 1px black, then a thick border in the title-bar colour. */
+  --w31-dialog-border-width: 4px;
+  --w31-frame-modal: inset 0 0 0 var(--w31-dialog-border-width) var(--w31-title);
+
+  /* ---------------------------------------------------------------
+   * 3. Typography
+   *    Original: the bold, proportional System font for title bars, menus,
+   *    dialog text and control labels (the guide's own measurements assume
+   *    "8-point MS Sans Serif Bold"). Substitutes are freely licensed.
+   * ------------------------------------------------------------- */
+  --w31-font-ui: "Arimo", Arial, "Liberation Sans", "Helvetica Neue", Helvetica, sans-serif;
+  --w31-font-mono: "Cousine", "Courier New", "Liberation Mono", monospace;
+
+  --w31-text-ui: 14px;        /* chrome, menus, labels, buttons (bold) */
+  --w31-text-small: 13px;     /* status/message bar, table cells */
+  --w31-text-body: 16px;      /* long-form reading copy on websites (regular weight) */
+  --w31-text-heading: 20px;   /* in-page headings */
+  --w31-text-display: 30px;   /* one hero line at most */
+  --w31-weight-regular: 400;
+  --w31-weight-ui: 700;       /* the System font is bold: use 700 for all UI chrome */
+  --w31-leading-ui: 1.25;
+  --w31-leading-body: 1.55;
+
+  /* ---------------------------------------------------------------
+   * 4. Dialog units -> pixels
+   *    1 horizontal DU = 1/4 average char width, 1 vertical DU = 1/8 char height.
+   *    For 8pt MS Sans Serif at 96 dpi the base units are about 6 x 13 px,
+   *    so 1 hDU = 1.5px and 1 vDU = 1.625px.
+   * ------------------------------------------------------------- */
+  --w31-du-x: 1.5px;
+  --w31-du-y: 1.625px;
+
+  --w31-space-edge: 10px;         /* 6 DU: dialog edge to buttons/content */
+  --w31-space-btn-v: 5px;         /* 3 DU: between stacked buttons in a group */
+  --w31-space-btn-h: 6px;         /* 4 DU: between buttons in a row */
+  --w31-space-btn-group-v: 13px;  /* 8 DU: between stacked button groups */
+  --w31-space-btn-group-h: 14px;  /* 9 DU: between button groups in a row */
+  --w31-space-control: 6px;       /* web: minimum gap between controls (4 DU) */
+  --w31-space-group: 16px;        /* web addition: between groups */
+  --w31-space-section: 32px;      /* web addition: between page sections */
+
+  --w31-control-height: 23px;     /* 14 vDU: push buttons, text boxes, drop-downs */
+  --w31-button-width: 60px;       /* 40 hDU: minimum OK / Cancel width */
+  --w31-button-pad: 8px;          /* "about the width of a lowercase n" on each side */
+
+  --w31-titlebar-height: 22px;    /* convention 20px; 22px fits 14px web type */
+  --w31-caption-button: 18px;     /* minimise / maximise and control-menu box */
+  --w31-menubar-height: 22px;
+  --w31-menu-item-pad: 3px 20px 3px 20px; /* room for a check mark left, a triangle right */
+  --w31-scrollbar-size: 17px;     /* convention (VGA system metric) */
+  --w31-check-size: 13px;         /* check box square / option button circle */
+  --w31-dialog-max-w: 480px;      /* 320 DU wide (1987 guide formula for an 80-column screen) */
+
+  /* ---------------------------------------------------------------
+   * 5. Focus: a dotted box around the label (buttons, check boxes,
+   *    option buttons, list items); caret + highlight for text boxes.
+   * ------------------------------------------------------------- */
+  --w31-focus: 1px dotted var(--w31-frame);
+  --w31-focus-inset: -5px;        /* inside a push button, hugging the label */
+
+  /* ---------------------------------------------------------------
+   * 6. Shape and motion
+   * ------------------------------------------------------------- */
+  --w31-radius: 0;                /* everything square except push-button corners */
+  --w31-transition: 0s;           /* state changes are instant */
+}

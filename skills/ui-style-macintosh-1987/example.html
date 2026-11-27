@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alder Press — Letterpress &amp; Desktop Publishing, Portland OR</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Unprefixed classes are page-layout only; all UI components use .mac87-* */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 18px;
+      align-items: start;
+    }
+    .workspace-grid.is-zoomed {
+      grid-template-columns: 1fr;
+    }
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .proof-strip {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--mac87-border);
+      font-family: var(--mac87-font-sys);
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .proof-strip__badge {
+      padding: 2px 8px;
+      background: var(--mac87-white);
+      border: 1px solid var(--mac87-border);
+      font-family: var(--mac87-font-mono);
+      font-size: 12px;
+    }
+    .swatch-box {
+      width: 28px;
+      height: 18px;
+      border: 1px solid currentColor;
+      display: block;
+    }
+    .form-banner {
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border: 2px solid var(--mac87-border);
+      background: var(--mac87-white);
+      font-size: var(--mac87-text-s);
+      font-weight: 600;
+    }
+    .form-banner[hidden] {
+      display: none;
+    }
+    .closed-notice {
+      padding: 18px;
+      background: var(--mac87-white);
+      border: 1px solid var(--mac87-border);
+      box-shadow: 2px 2px 0 var(--mac87-shadow);
+      margin-bottom: 18px;
+    }
+    .closed-notice[hidden] {
+      display: none;
+    }
+    @media (max-width: 820px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="mac87">
+  <a class="mac87-skip" href="#main-window">Skip to Alder Press window</a>
+
+  <!-- Global Macintosh Menu Bar -->
+  <header class="mac87-menubar" role="banner">
+    <nav aria-label="Application menu bar">
+      <ul class="mac87-menubar__list" role="menubar">
+        <li class="mac87-menubar__item" role="none">
+          <button type="button" class="mac87-menubar__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-shop" aria-label="Alder Press desk accessories menu">❖</button>
+          <ul id="menu-shop" class="mac87-menu" role="menu" hidden>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="about"><span>About Alder Press…</span></button></li>
+            <li class="mac87-menu__sep" role="separator"></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="focus-notepad"><span>Note Pad</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="tab" data-tab="specimens"><span>Pattern Palette</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="policy"><span>Proofing Policy…</span></button></li>
+          </ul>
+        </li>
+        <li class="mac87-menubar__item" role="none">
+          <button type="button" class="mac87-menubar__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-file">File</button>
+          <ul id="menu-file" class="mac87-menu" role="menu" hidden>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="tab" data-tab="quote"><span>New Estimate…</span><span class="mac87-menu__key">⌘N</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="open-main"><span>Open Shop Window</span><span class="mac87-menu__key">⌘O</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="close-main"><span>Close Window</span><span class="mac87-menu__key">⌘W</span></button></li>
+            <li class="mac87-menu__sep" role="separator"></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="print"><span>Print Price Sheet…</span><span class="mac87-menu__key">⌘P</span></button></li>
+          </ul>
+        </li>
+        <li class="mac87-menubar__item" role="none">
+          <button type="button" class="mac87-menubar__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-edit">Edit</button>
+          <ul id="menu-edit" class="mac87-menu" role="menu" hidden>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" disabled><span>Can't Undo</span><span class="mac87-menu__key">⌘Z</span></button></li>
+            <li class="mac87-menu__sep" role="separator"></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" disabled><span>Cut</span><span class="mac87-menu__key">⌘X</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="copy-address"><span>Copy Studio Address</span><span class="mac87-menu__key">⌘C</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="clear-confirm"><span>Clear Estimate Form</span></button></li>
+          </ul>
+        </li>
+        <li class="mac87-menubar__item" role="none">
+          <button type="button" class="mac87-menubar__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-view">View</button>
+          <ul id="menu-view" class="mac87-menu" role="menu" hidden>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitemradio" aria-checked="true" data-action="tab" data-tab="overview"><span>Overview &amp; Prices</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitemradio" aria-checked="false" data-action="tab" data-tab="specimens"><span>Type Specimens</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitemradio" aria-checked="false" data-action="tab" data-tab="quote"><span>Request a Quote</span></button></li>
+          </ul>
+        </li>
+        <li class="mac87-menubar__item" role="none">
+          <button type="button" class="mac87-menubar__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-special">Special</button>
+          <ul id="menu-special" class="mac87-menu" role="menu" hidden>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="zoom-main"><span>Zoom Shop Window</span></button></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="swap-focus"><span>Switch Active Window</span></button></li>
+            <li class="mac87-menu__sep" role="separator"></li>
+            <li role="none"><button type="button" class="mac87-menu__cmd" role="menuitem" data-action="trash-alert"><span>Empty Trash…</span></button></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="mac87-menubar__status" aria-live="polite" id="menubar-status">Portland, OR · Press Ready</div>
+  </header>
+
+  <main class="mac87-desktop">
+    <div class="workspace-grid" id="workspace-grid">
+      <!-- Primary Document Window (Active by default) -->
+      <div>
+        <div class="closed-notice" id="closed-notice" hidden>
+          <p style="margin:0 0 10px;"><strong>Alder Press — Job Shop</strong> window is closed. Click the <strong>Alder HD</strong> desktop icon or choose <strong>Open Shop Window</strong> below.</p>
+          <div class="mac87-buttons mac87-buttons--start">
+            <button type="button" class="mac87-btn mac87-btn--default" data-action="open-main">Open Shop Window</button>
+          </div>
+        </div>
+
+        <section class="mac87-window" id="main-window" aria-label="Alder Press shop window">
+          <div class="mac87-window__titlebar" data-activate="main-window">
+            <button type="button" class="mac87-closebox" aria-label="Close Alder Press window" title="Close window" data-action="close-main"></button>
+            <span class="mac87-window__title">Alder Press — Job Shop</span>
+            <button type="button" class="mac87-zoombox" aria-label="Zoom Alder Press window" title="Toggle zoomed width" data-action="zoom-main"></button>
+          </div>
+
+          <div class="mac87-infobar">
+            <span>3 sections</span>
+            <span>Vandercook SP-15 &amp; Linotronic 300</span>
+            <span id="active-section-label">Overview &amp; Prices</span>
+          </div>
+
+          <div class="mac87-tabs" role="tablist" aria-label="Alder Press sections">
+            <button type="button" class="mac87-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview &amp; Prices</button>
+            <button type="button" class="mac87-tab" role="tab" id="tab-specimens" aria-selected="false" aria-controls="panel-specimens" data-tab="specimens">Type Specimens</button>
+            <button type="button" class="mac87-tab" role="tab" id="tab-quote" aria-selected="false" aria-controls="panel-quote" data-tab="quote">Request a Quote</button>
+          </div>
+
+          <div class="mac87-scrollframe">
+            <div class="mac87-window__body">
+              <!-- Panel 1: Overview, Hours, Price List, Address -->
+              <div class="mac87-tabpanel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+                <!-- (c) Hero with Side Facts -->
+                <div class="mac87-hero">
+                  <div>
+                    <p class="mac87-hero__kicker">Portland, Oregon · Est. 1987</p>
+                    <h1 class="mac87-hero__title">Alder Press</h1>
+                    <p class="mac87-hero__lead">Small-run letterpress printing and PostScript desktop publishing. Bring a 3.5-inch floppy disk, camera-ready mechanicals, or an electronic file for crisp 1,270 dpi film and cotton-rag impression.</p>
+                    <div class="mac87-buttons mac87-buttons--start">
+                      <button type="button" class="mac87-btn mac87-btn--default" data-action="tab" data-tab="quote">Request a Quote…</button>
+                      <button type="button" class="mac87-btn" data-action="policy">Proofing Policy…</button>
+                    </div>
+                  </div>
+
+                  <!-- (a) Key–Value Rows inside Hero Side Facts (stacks before next sections on mobile) -->
+                  <aside class="mac87-hero__facts" aria-label="Shop hours and press specifications">
+                    <h2 class="mac87-hero__facts-title">Shop Hours &amp; Press Specs</h2>
+                    <dl class="mac87-kv">
+                      <div><dt>Mon – Fri</dt><dd>8:30 AM – 5:30 PM</dd></div>
+                      <div><dt>Saturday</dt><dd>10:00 AM – 3:00 PM</dd></div>
+                      <div><dt>Sunday</dt><dd>Closed</dd></div>
+                      <div><dt>Cylinder Press</dt><dd>Vandercook SP-15</dd></div>
+                      <div><dt>Imagesetter</dt><dd>Linotronic 300</dd></div>
+                      <div><dt>Resolution</dt><dd>1,270 / 2,540 dpi</dd></div>
+                    </dl>
+                  </aside>
+                </div>
+
+                <!-- (b) Price List (prices strictly at body size 14px) -->
+                <h2 class="mac87-section-title">Standard Press &amp; Output Rates</h2>
+                <ul class="mac87-pricelist">
+                  <li>
+                    <div class="mac87-pricelist__row">
+                      <h3 class="mac87-pricelist__name">Letterpress Business Cards (250 qty)</h3>
+                      <span class="mac87-pricelist__price">$95.00</span>
+                    </div>
+                    <p class="mac87-pricelist__desc">One-color black or custom Pantone ink on 110lb Crane Lettra cotton stock, polymer or foundry metal plate included.</p>
+                  </li>
+                  <li>
+                    <div class="mac87-pricelist__row">
+                      <h3 class="mac87-pricelist__name">Stationery &amp; Letterhead Set (500 sheets)</h3>
+                      <span class="mac87-pricelist__price">$180.00</span>
+                    </div>
+                    <p class="mac87-pricelist__desc">Crisp impression on 80lb Mohawk Superfine Eggshell with matching #10 envelopes available.</p>
+                  </li>
+                  <li>
+                    <div class="mac87-pricelist__row">
+                      <h3 class="mac87-pricelist__name">Linotronic 300 RC Paper or Film Output</h3>
+                      <span class="mac87-pricelist__price">$14.00 / page</span>
+                    </div>
+                    <p class="mac87-pricelist__desc">High-contrast PostScript typesetting output at 1,270 dpi from PageMaker, ReadySetGo, or MacWrite disks.</p>
+                  </li>
+                  <li>
+                    <div class="mac87-pricelist__row">
+                      <h3 class="mac87-pricelist__name">LaserWriter Plus Proofing</h3>
+                      <span class="mac87-pricelist__price">$1.50 / sheet</span>
+                    </div>
+                    <p class="mac87-pricelist__desc">300 dpi plain-paper proof to verify margins, kerning, and line breaks before film or press lockup.</p>
+                  </li>
+                  <li>
+                    <div class="mac87-pricelist__row">
+                      <h3 class="mac87-pricelist__name">Small-Run Broadside Poster (100 qty, 11×17)</h3>
+                      <span class="mac87-pricelist__price">$240.00</span>
+                    </div>
+                    <p class="mac87-pricelist__desc">Hand-fed two-pass impression using wood type or photo-engraved magnesium plates.</p>
+                  </li>
+                </ul>
+
+                <!-- (d) Semantic Address / Contact Block -->
+                <h2 class="mac87-section-title">Studio Location &amp; Dispatch</h2>
+                <address class="mac87-address" id="studio-address">
+                  Alder Press — Letterpress &amp; Desktop Publishing<br>
+                  418 NW 11th Ave, Suite 2B, Portland, OR 97209<br>
+                  Telephone: <a href="tel:+15035550194">(503) 555-0194</a><br>
+                  Electronic Mail: <a href="mailto:press@alderpress.example">press@alderpress.example</a>
+                </address>
+              </div>
+
+              <!-- Panel 2: Type Specimens Table + 1-Bit Pattern Palette -->
+              <div class="mac87-tabpanel" id="panel-specimens" role="tabpanel" aria-labelledby="tab-specimens" hidden>
+                <h2 class="mac87-section-title">House Typeface Inventory</h2>
+                <p style="margin:0 0 10px;">Select any row to inspect cast metal availability and PostScript font metrics.</p>
+                <div class="mac87-table-wrap">
+                  <table class="mac87-table" aria-label="Alder Press house typefaces">
+                    <thead>
+                      <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Format</th>
+                        <th scope="col">Sizes</th>
+                        <th scope="col">Best Use</th>
+                      </tr>
+                    </thead>
+                    <tbody id="specimen-rows">
+                      <tr tabindex="0" aria-selected="true" data-face="Caslon Old Face (14–36 pt foundry metal)">
+                        <td><strong>Caslon Old Face</strong></td>
+                        <td>Foundry Metal</td>
+                        <td>14, 18, 24, 36 pt</td>
+                        <td>Book titles, broadsides</td>
+                      </tr>
+                      <tr tabindex="0" aria-selected="false" data-face="Garamond No. 3 (PostScript Type 1, Linotronic 300)">
+                        <td><strong>Garamond No. 3</strong></td>
+                        <td>PostScript Type 1</td>
+                        <td>8 – 72 pt</td>
+                        <td>Long-form newsletters, essays</td>
+                      </tr>
+                      <tr tabindex="0" aria-selected="false" data-face="Franklin Gothic (12–48 pt metal &amp; wood)">
+                        <td><strong>Franklin Gothic</strong></td>
+                        <td>Metal &amp; Wood</td>
+                        <td>12 – 48 pt</td>
+                        <td>Posters, bold headers</td>
+                      </tr>
+                      <tr tabindex="0" aria-selected="false" data-face="Courier 10 Pitch (PostScript Type 1, tabular)">
+                        <td><strong>Courier 10 Pitch</strong></td>
+                        <td>PostScript Type 1</td>
+                        <td>9, 10, 12 pt</td>
+                        <td>Spec sheets, invoices, code</td>
+                      </tr>
+                      <tr tabindex="0" aria-selected="false" data-face="Univers 55 &amp; 65 (PostScript Type 1)">
+                        <td><strong>Univers 55 &amp; 65</strong></td>
+                        <td>PostScript Type 1</td>
+                        <td>6 – 48 pt</td>
+                        <td>Business cards, catalogs</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin:8px 0 16px;font-family:var(--mac87-font-mono);font-size:12px;" id="specimen-status">Selected: Caslon Old Face (14–36 pt foundry metal)</p>
+
+                <h2 class="mac87-section-title">1-Bit Halftone &amp; Border Pattern Palette</h2>
+                <p style="margin:0 0 10px;">Choose a classic screen tint or rule pattern to preview it on our proof strip below.</p>
+                <div class="mac87-palette" role="group" aria-label="Halftone pattern palette" id="pattern-palette">
+                  <button type="button" class="mac87-palette__cell" aria-pressed="true" data-pattern="solid" data-label="Solid Paper White">
+                    <span class="swatch-box" style="background:#ffffff;"></span>
+                    <span>White</span>
+                  </button>
+                  <button type="button" class="mac87-palette__cell" aria-pressed="false" data-pattern="stipple25" data-label="25% Stipple Screen">
+                    <span class="swatch-box" style="background:radial-gradient(#000 1px, #fff 1px) 0 0 / 4px 4px;"></span>
+                    <span>25% Dot</span>
+                  </button>
+                  <button type="button" class="mac87-palette__cell" aria-pressed="false" data-pattern="stipple50" data-label="50% Desktop Checker">
+                    <span class="swatch-box" style="background:repeating-conic-gradient(#777 0% 25%, #fff 0% 50%) 0 0 / 4px 4px;"></span>
+                    <span>50% Gray</span>
+                  </button>
+                  <button type="button" class="mac87-palette__cell" aria-pressed="false" data-pattern="stripes" data-label="Horizontal Pinstripe">
+                    <span class="swatch-box" style="background:repeating-linear-gradient(to bottom, #000 0 1px, #fff 1px 3px);"></span>
+                    <span>Pinstripe</span>
+                  </button>
+                  <button type="button" class="mac87-palette__cell" aria-pressed="false" data-pattern="diag" data-label="45° Engraving Hatch">
+                    <span class="swatch-box" style="background:repeating-linear-gradient(45deg, #000 0 1px, #fff 1px 4px);"></span>
+                    <span>Hatch</span>
+                  </button>
+                  <button type="button" class="mac87-palette__cell" aria-pressed="false" data-pattern="grid" data-label="8-pt Layout Grid">
+                    <span class="swatch-box" style="background:linear-gradient(#000 1px, transparent 1px) 0 0 / 6px 6px, linear-gradient(90deg, #000 1px, transparent 1px) 0 0 / 6px 6px, #fff;"></span>
+                    <span>Grid</span>
+                  </button>
+                </div>
+                <div class="proof-strip" id="proof-strip" style="background:#ffffff;">
+                  <span class="proof-strip__badge" id="proof-label">Active Swatch: Solid Paper White</span>
+                  <span class="proof-strip__badge">1,270 dpi · 1-bit</span>
+                </div>
+              </div>
+
+              <!-- Panel 3: Request a Quote Form (All form patterns & validation) -->
+              <div class="mac87-tabpanel" id="panel-quote" role="tabpanel" aria-labelledby="tab-quote" hidden>
+                <h2 class="mac87-section-title">Request a Press Estimate</h2>
+                <p class="mac87-legend"><span class="mac87-req" aria-hidden="true">*</span> Required fields. Standard estimates are answered within one business day.</p>
+                <div class="form-banner" id="quote-banner" role="status" aria-live="polite" hidden></div>
+
+                <form id="quote-form" novalidate>
+                  <div class="form-grid-2">
+                    <div class="mac87-field-row">
+                      <label class="mac87-label" for="q-name">Your Name<span class="mac87-req" aria-hidden="true">*</span></label>
+                      <input class="mac87-field" id="q-name" name="name" type="text" required autocomplete="name" aria-describedby="q-name-err" placeholder="e.g. Clara Bennett">
+                      <p class="mac87-error" id="q-name-err" hidden>Enter your name so we can label the proof ticket.</p>
+                    </div>
+
+                    <div class="mac87-field-row">
+                      <label class="mac87-label" for="q-email">Email Address<span class="mac87-req" aria-hidden="true">*</span></label>
+                      <input class="mac87-field" id="q-email" name="email" type="email" required autocomplete="email" aria-describedby="q-email-err" placeholder="name@studio.example">
+                      <p class="mac87-error" id="q-email-err" hidden>Enter a valid email address (for example, clara@example.com).</p>
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="mac87-field-row">
+                      <label class="mac87-label" for="q-date">Target Pick-Up Date</label>
+                      <input class="mac87-field" id="q-date" name="pickup" type="date">
+                    </div>
+
+                    <div class="mac87-field-row">
+                      <label class="mac87-label" for="q-qty">Print Quantity<span class="mac87-req" aria-hidden="true">*</span></label>
+                      <input class="mac87-field" id="q-qty" name="qty" type="number" min="25" max="10000" step="25" value="250" required aria-describedby="q-qty-err">
+                      <p class="mac87-error" id="q-qty-err" hidden>Enter a quantity between 25 and 10,000 copies.</p>
+                    </div>
+                  </div>
+
+                  <!-- Classic 1987 Shadowed Pop-up Menu (title inverts when focused) -->
+                  <div class="mac87-popup-row">
+                    <label class="mac87-label" for="q-press">Press Method:</label>
+                    <select class="mac87-select" id="q-press" name="press">
+                      <option value="letterpress">Vandercook SP-15 Letterpress</option>
+                      <option value="linotronic">Linotronic 300 Film Output</option>
+                      <option value="laser">LaserWriter Plus Proofing</option>
+                      <option value="broadside">Wood Type Broadside</option>
+                    </select>
+                  </div>
+
+                  <!-- (f) Option Group 1: Radio buttons with enforced gap -->
+                  <fieldset class="mac87-optgroup">
+                    <legend>Paper Stock</legend>
+                    <div class="mac87-optgroup__list">
+                      <label class="mac87-option"><input class="mac87-radio" type="radio" name="stock" value="lettra" checked><span>Crane Lettra 110lb Pearl White (100% cotton)</span></label>
+                      <label class="mac87-option"><input class="mac87-radio" type="radio" name="stock" value="superfine"><span>Mohawk Superfine 80lb Eggshell</span></label>
+                      <label class="mac87-option"><input class="mac87-radio" type="radio" name="stock" value="rc"><span>Resin-Coated Photographic Proof Paper</span></label>
+                    </div>
+                  </fieldset>
+
+                  <!-- (f) Option Group 2: Check boxes with classic 1987 X marks -->
+                  <fieldset class="mac87-optgroup">
+                    <legend>Finishing Options</legend>
+                    <div class="mac87-optgroup__list">
+                      <label class="mac87-option"><input class="mac87-check" type="checkbox" name="finish" value="deboss" checked><span>Deep blind deboss impression</span></label>
+                      <label class="mac87-option"><input class="mac87-check" type="checkbox" name="finish" value="corners"><span>Round-corner die cutting</span></label>
+                      <label class="mac87-option"><input class="mac87-check" type="checkbox" name="finish" value="proof"><span>Same-day LaserWriter press proof</span></label>
+                    </div>
+                  </fieldset>
+
+                  <div class="mac87-field-row">
+                    <label class="mac87-label" for="q-notes">Job Notes &amp; Ink Colors</label>
+                    <textarea class="mac87-field" id="q-notes" name="notes" placeholder="Trim size, ink colors, floppy format, or binding notes…"></textarea>
+                  </div>
+
+                  <div class="mac87-buttons">
+                    <button type="button" class="mac87-btn" data-action="clear-confirm">Clear Form</button>
+                    <button type="submit" class="mac87-btn mac87-btn--default">Submit Estimate</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Classic 16px Vertical Scrollbar -->
+            <div class="mac87-scrollbar" aria-hidden="true">
+              <button type="button" class="mac87-scrollbar__arrow" tabindex="-1" data-scroll="-120">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <path d="M6 2L1.5 6.5H4V10H8V6.5H10.5L6 2Z"/>
+                </svg>
+              </button>
+              <div class="mac87-scrollbar__track">
+                <div class="mac87-scrollbar__thumb" id="v-thumb"></div>
+              </div>
+              <button type="button" class="mac87-scrollbar__arrow" tabindex="-1" data-scroll="120">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <path d="M6 10L10.5 5.5H8V2H4V5.5H1.5L6 10Z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Classic Bottom Horizontal Scrollbar + Overlapping-Squares Size Box -->
+          <div class="mac87-hscroll" aria-hidden="true">
+            <div class="mac87-hscroll__arrow">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M2 6L6.5 1.5V4H10V8H6.5V10.5L2 6Z"/>
+              </svg>
+            </div>
+            <div class="mac87-hscroll__track"><div class="mac87-hscroll__thumb"></div></div>
+            <div class="mac87-hscroll__arrow mac87-hscroll__arrow--right">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M10 6L5.5 10.5V8H2V4H5.5V1.5L10 6Z"/>
+              </svg>
+            </div>
+            <div class="mac87-sizebox"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Side Column: Note Pad Desk Accessory + Desktop Finder Icons -->
+      <aside class="side-column" aria-label="Desk accessories and desktop items">
+        <!-- Note Pad Desk Accessory (Starts Inactive per Fig. 3-4 & Fig. 3-17) -->
+        <section class="mac87-window mac87-window--inactive" id="notepad-window" aria-label="Note Pad desk accessory">
+          <div class="mac87-window__titlebar" data-activate="notepad-window">
+            <button type="button" class="mac87-closebox" aria-label="Close Note Pad" title="Hide Note Pad" data-action="toggle-notepad"></button>
+            <h2 class="mac87-window__title">Note Pad</h2>
+          </div>
+          <div class="mac87-notepad__body" id="notepad-content">
+            <p class="mac87-notepad__heading">Press-Room Notes</p>
+            <p style="margin:0 0 8px;">Bring 3.5" 800K disks formatted HFS with screen fonts included in your folder.</p>
+            <p style="margin:0;">Turn the folded corner below for paper stock notes and rush schedule.</p>
+          </div>
+          <div class="mac87-notepad__foot">
+            <button type="button" class="mac87-notepad__dogear" id="notepad-turn" aria-label="Turn Note Pad page" title="Turn to next note page"></button>
+            <span class="mac87-notepad__page" id="notepad-page">1</span>
+          </div>
+        </section>
+
+        <!-- Desktop Finder Icons on 50% Stipple -->
+        <div class="mac87-icons" role="group" aria-label="Desktop items">
+          <button type="button" class="mac87-icon" aria-pressed="false" data-icon="disk">
+            <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="4" y="3" width="26" height="30" rx="1" fill="#fff" stroke="#000" stroke-width="1.5"/>
+              <path d="M26 3L30 7" stroke="#000" stroke-width="1.5"/>
+              <rect x="9" y="3" width="14" height="10" fill="#000"/>
+              <rect x="17" y="5" width="4" height="6" fill="#fff"/>
+              <rect x="8" y="19" width="18" height="14" fill="#fff" stroke="#000" stroke-width="1.5"/>
+              <line x1="11" y1="23" x2="23" y2="23" stroke="#000" stroke-width="1"/>
+              <line x1="11" y1="27" x2="23" y2="27" stroke="#000" stroke-width="1"/>
+            </svg>
+            <span class="mac87-icon__label">Alder HD</span>
+          </button>
+
+          <button type="button" class="mac87-icon" aria-pressed="false" data-icon="sheet">
+            <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M7 3H23L29 9V33H7V3Z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+              <path d="M23 3V9H29" stroke="#000" stroke-width="1.5"/>
+              <line x1="11" y1="14" x2="25" y2="14" stroke="#000" stroke-width="1.5"/>
+              <line x1="11" y1="19" x2="25" y2="19" stroke="#000" stroke-width="1.5"/>
+              <line x1="11" y1="24" x2="21" y2="24" stroke="#000" stroke-width="1.5"/>
+            </svg>
+            <span class="mac87-icon__label">Price Sheet</span>
+          </button>
+
+          <button type="button" class="mac87-icon" aria-pressed="false" data-icon="trash">
+            <svg class="mac87-icon__glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="13" y="4" width="10" height="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+              <rect x="8" y="7" width="20" height="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+              <path d="M10 10H26L25 32H11L10 10Z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+              <line x1="14" y1="14" x2="14.5" y2="28" stroke="#000" stroke-width="1.5"/>
+              <line x1="18" y1="14" x2="18" y2="28" stroke="#000" stroke-width="1.5"/>
+              <line x1="22" y1="14" x2="21.5" y2="28" stroke="#000" stroke-width="1.5"/>
+            </svg>
+            <span class="mac87-icon__label">Trash</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="mac87-footer">
+      <span>Alder Press · 418 NW 11th Ave, Portland, OR</span>
+      <span>Inspired by the Apple Desktop Interface (1987) · Demo site</span>
+    </footer>
+  </main>
+
+  <!-- Modal Caution Alert Dialog (Double-line frame + safest default lower-right, Fig. 3-15) -->
+  <dialog class="mac87-alert" id="alert-dialog" aria-labelledby="alert-title" aria-describedby="alert-msg">
+    <div class="mac87-alert__inner">
+      <div class="mac87-alert__grid">
+        <svg class="mac87-alert__icon" id="alert-icon-caution" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <path d="M19 3L35 33H3L19 3Z" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linejoin="miter"/>
+          <rect x="17.5" y="13" width="3" height="11" fill="#000"/>
+          <rect x="17.5" y="26.5" width="3" height="3" fill="#000"/>
+        </svg>
+        <svg class="mac87-alert__icon" id="alert-icon-note" viewBox="0 0 38 38" fill="none" aria-hidden="true" hidden>
+          <rect x="3" y="4" width="32" height="24" rx="2" fill="#fff" stroke="#000" stroke-width="2"/>
+          <path d="M12 28L8 34V28" fill="#fff" stroke="#000" stroke-width="2"/>
+          <rect x="17.5" y="10" width="3" height="3" fill="#000"/>
+          <rect x="17.5" y="15" width="3" height="9" fill="#000"/>
+        </svg>
+        <div>
+          <h2 class="mac87-alert__title" id="alert-title">Caution</h2>
+          <p class="mac87-alert__msg" id="alert-msg"></p>
+        </div>
+      </div>
+      <form method="dialog" class="mac87-buttons" id="alert-actions">
+        <button type="submit" class="mac87-btn" value="confirm" id="alert-secondary">Clear</button>
+        <button type="submit" class="mac87-btn mac87-btn--default" value="cancel" id="alert-default">Don't Clear</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const statusEl = document.getElementById("menubar-status");
+      const mainWin = document.getElementById("main-window");
+      const noteWin = document.getElementById("notepad-window");
+      const closedNotice = document.getElementById("closed-notice");
+      const grid = document.getElementById("workspace-grid");
+      const activeSectionLabel = document.getElementById("active-section-label");
+
+      function setStatus(msg) {
+        statusEl.textContent = msg;
+      }
+
+      // ---- Menu Bar Pull-Downs ----
+      const triggers = Array.from(document.querySelectorAll(".mac87-menubar__trigger"));
+      function closeMenus() {
+        triggers.forEach((btn) => {
+          btn.setAttribute("aria-expanded", "false");
+          const menu = document.getElementById(btn.getAttribute("aria-controls"));
+          if (menu) menu.hidden = true;
+        });
+      }
+
+      triggers.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wasOpen = btn.getAttribute("aria-expanded") === "true";
+          closeMenus();
+          if (!wasOpen) {
+            btn.setAttribute("aria-expanded", "true");
+            const menu = document.getElementById(btn.getAttribute("aria-controls"));
+            if (menu) menu.hidden = false;
+          }
+        });
+      });
+
+      document.addEventListener("click", () => closeMenus());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenus();
+      });
+
+      // ---- Active / Inactive Window Focus ----
+      function activateWindow(winId) {
+        [mainWin, noteWin].forEach((win) => {
+          if (!win) return;
+          if (win.id === winId) {
+            win.classList.remove("mac87-window--inactive");
+          } else {
+            win.classList.add("mac87-window--inactive");
+          }
+        });
+      }
+
+      mainWin.addEventListener("mousedown", () => activateWindow("main-window"));
+      noteWin.addEventListener("mousedown", () => activateWindow("notepad-window"));
+
+      // ---- Tabs & View Menu Synchronization ----
+      const tabs = Array.from(document.querySelectorAll(".mac87-tab"));
+      const panels = Array.from(document.querySelectorAll(".mac87-tabpanel"));
+      const viewItems = Array.from(document.querySelectorAll('#menu-view [role="menuitemradio"]'));
+      const tabLabels = {
+        overview: "Overview & Prices",
+        specimens: "Type Specimens",
+        quote: "Request a Quote"
+      };
+
+      function selectTab(tabKey) {
+        mainWin.hidden = false;
+        closedNotice.hidden = true;
+        activateWindow("main-window");
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tabKey)));
+        panels.forEach((p) => { p.hidden = p.id !== "panel-" + tabKey; });
+        viewItems.forEach((item) => item.setAttribute("aria-checked", String(item.dataset.tab === tabKey)));
+        activeSectionLabel.textContent = tabLabels[tabKey] || "Overview & Prices";
+        setStatus("Viewing " + (tabLabels[tabKey] || "Alder Press"));
+      }
+
+      tabs.forEach((tab) => tab.addEventListener("click", () => selectTab(tab.dataset.tab)));
+
+      // ---- Modal Alert Box ----
+      const dialog = document.getElementById("alert-dialog");
+      const alertTitle = document.getElementById("alert-title");
+      const alertMsg = document.getElementById("alert-msg");
+      const alertSecondary = document.getElementById("alert-secondary");
+      const alertDefault = document.getElementById("alert-default");
+      const iconCaution = document.getElementById("alert-icon-caution");
+      const iconNote = document.getElementById("alert-icon-note");
+      let pendingConfirm = null;
+
+      function openAlert({ kind, title, message, secondaryLabel, defaultLabel, onConfirm }) {
+        iconCaution.hidden = kind !== "caution";
+        iconNote.hidden = kind !== "note";
+        alertTitle.textContent = title;
+        alertMsg.textContent = message;
+        if (secondaryLabel) {
+          alertSecondary.hidden = false;
+          alertSecondary.textContent = secondaryLabel;
+        } else {
+          alertSecondary.hidden = true;
+        }
+        alertDefault.textContent = defaultLabel || "OK";
+        pendingConfirm = onConfirm || null;
+        dialog.showModal();
+      }
+
+      dialog.addEventListener("close", () => {
+        if (dialog.returnValue === "confirm" && typeof pendingConfirm === "function") {
+          pendingConfirm();
+        }
+        pendingConfirm = null;
+      });
+
+      // ---- Note Pad Page Turning ----
+      const notePages = [
+        {
+          heading: "Press-Room Notes",
+          lines: [
+            "Bring 3.5\" 800K disks formatted HFS with screen fonts included in your folder.",
+            "Turn the folded corner below for paper stock notes and rush schedule."
+          ]
+        },
+        {
+          heading: "Stock & Ink Notes",
+          lines: [
+            "Crane Lettra 110lb and Mohawk Superfine 80lb are stocked in house.",
+            "Custom Pantone mixes add $35 wash-up per press run."
+          ]
+        },
+        {
+          heading: "Rush Turnaround",
+          lines: [
+            "Linotronic 300 film submitted before 1:00 PM is ready by 4:30 PM same day.",
+            "Letterpress runs ship in 4 business days after signed proof."
+          ]
+        }
+      ];
+      let noteIndex = 0;
+      const noteContent = document.getElementById("notepad-content");
+      const notePageNum = document.getElementById("notepad-page");
+      document.getElementById("notepad-turn").addEventListener("click", () => {
+        activateWindow("notepad-window");
+        noteIndex = (noteIndex + 1) % notePages.length;
+        const page = notePages[noteIndex];
+        noteContent.innerHTML =
+          '<p class="mac87-notepad__heading">' + page.heading + "</p>" +
+          '<p style="margin:0 0 8px;">' + page.lines[0] + "</p>" +
+          '<p style="margin:0;">' + page.lines[1] + "</p>";
+        notePageNum.textContent = String(noteIndex + 1);
+        setStatus("Note Pad — Page " + (noteIndex + 1) + " of " + notePages.length);
+      });
+
+      // ---- Type Specimen Table Selection ----
+      const specRows = Array.from(document.querySelectorAll("#specimen-rows tr"));
+      const specStatus = document.getElementById("specimen-status");
+      function selectRow(row) {
+        specRows.forEach((r) => r.setAttribute("aria-selected", String(r === row)));
+        specStatus.textContent = "Selected: " + row.dataset.face;
+      }
+      specRows.forEach((row) => {
+        row.addEventListener("click", () => selectRow(row));
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectRow(row);
+          }
+        });
+      });
+
+      // ---- 1-Bit Pattern Palette ----
+      const patternCells = Array.from(document.querySelectorAll("#pattern-palette .mac87-palette__cell"));
+      const proofStrip = document.getElementById("proof-strip");
+      const proofLabel = document.getElementById("proof-label");
+      const patternStyles = {
+        solid: "#ffffff",
+        stipple25: "radial-gradient(#000 1px, #fff 1px) 0 0 / 4px 4px",
+        stipple50: "repeating-conic-gradient(#888 0% 25%, #fff 0% 50%) 0 0 / 4px 4px",
+        stripes: "repeating-linear-gradient(to bottom, #000 0 1px, #fff 1px 4px)",
+        diag: "repeating-linear-gradient(45deg, #000 0 1px, #fff 1px 5px)",
+        grid: "linear-gradient(#000 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, #000 1px, transparent 1px) 0 0 / 8px 8px, #fff"
+      };
+      patternCells.forEach((cell) => {
+        cell.addEventListener("click", () => {
+          patternCells.forEach((c) => c.setAttribute("aria-pressed", String(c === cell)));
+          proofStrip.style.background = patternStyles[cell.dataset.pattern] || "#ffffff";
+          proofLabel.textContent = "Active Swatch: " + cell.dataset.label;
+        });
+      });
+
+      // ---- Desktop Icons ----
+      const icons = Array.from(document.querySelectorAll(".mac87-icon"));
+      icons.forEach((icon) => {
+        icon.addEventListener("click", () => {
+          icons.forEach((i) => i.setAttribute("aria-pressed", String(i === icon)));
+          if (icon.dataset.icon === "disk") {
+            mainWin.hidden = false;
+            closedNotice.hidden = true;
+            activateWindow("main-window");
+            setStatus("Opened Alder HD");
+          } else if (icon.dataset.icon === "sheet") {
+            selectTab("overview");
+          } else if (icon.dataset.icon === "trash") {
+            openAlert({
+              kind: "note",
+              title: "Trash",
+              message: "The Trash is currently empty. Dragging unwanted proofs here does not discard saved shop orders.",
+              defaultLabel: "OK"
+            });
+          }
+        });
+      });
+
+      // ---- Estimate Form Validation ----
+      const form = document.getElementById("quote-form");
+      const banner = document.getElementById("quote-banner");
+      const fName = document.getElementById("q-name");
+      const fEmail = document.getElementById("q-email");
+      const fQty = document.getElementById("q-qty");
+
+      function setFieldError(input, errId, isBad) {
+        const err = document.getElementById(errId);
+        if (isBad) {
+          input.setAttribute("aria-invalid", "true");
+          err.hidden = false;
+        } else {
+          input.removeAttribute("aria-invalid");
+          err.hidden = true;
+        }
+      }
+
+      function clearFormState() {
+        form.reset();
+        setFieldError(fName, "q-name-err", false);
+        setFieldError(fEmail, "q-email-err", false);
+        setFieldError(fQty, "q-qty-err", false);
+        banner.hidden = true;
+        setStatus("Estimate form cleared");
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const badName = !fName.value.trim();
+        const badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim());
+        const qtyVal = Number(fQty.value);
+        const badQty = !Number.isFinite(qtyVal) || qtyVal < 25 || qtyVal > 10000;
+
+        setFieldError(fName, "q-name-err", badName);
+        setFieldError(fEmail, "q-email-err", badEmail);
+        setFieldError(fQty, "q-qty-err", badQty);
+
+        if (badName || badEmail || badQty) {
+          banner.hidden = false;
+          banner.textContent = "Please correct the highlighted fields before submitting your estimate.";
+          const firstBad = badName ? fName : badEmail ? fEmail : fQty;
+          firstBad.focus();
+          setStatus("Estimate needs attention");
+          return;
+        }
+
+        banner.hidden = false;
+        banner.textContent = "Estimate ticket queued for " + fName.value.trim() + " (" + qtyVal + " copies). We will reply to " + fEmail.value.trim() + " within one business day.";
+        setStatus("Estimate queued");
+      });
+
+      [fName, fEmail, fQty].forEach((input) => {
+        input.addEventListener("input", () => {
+          if (input.getAttribute("aria-invalid") === "true") {
+            input.removeAttribute("aria-invalid");
+            const err = document.getElementById(input.id + "-err");
+            if (err) err.hidden = true;
+          }
+        });
+      });
+
+      // ---- Unified Action Dispatcher ----
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-action]");
+        if (!trigger) return;
+        const action = trigger.dataset.action;
+        closeMenus();
+
+        if (action === "tab") {
+          selectTab(trigger.dataset.tab);
+        } else if (action === "about") {
+          openAlert({
+            kind: "note",
+            title: "About Alder Press",
+            message: "Alder Press — Letterpress & PostScript Job Shop, Portland, Oregon. Version 1.0 (1987). Vandercook SP-15 & Linotronic 300 ready.",
+            defaultLabel: "OK"
+          });
+        } else if (action === "policy") {
+          openAlert({
+            kind: "note",
+            title: "Proofing Policy",
+            message: "Every letterpress and film order receives a LaserWriter proof prior to plate making. Signed proofs lock in ink, paper stock, and trim dimensions.",
+            defaultLabel: "OK"
+          });
+        } else if (action === "clear-confirm") {
+          openAlert({
+            kind: "caution",
+            title: "Clear Estimate Form",
+            message: "Are you sure you want to erase all entries in the estimate form?",
+            secondaryLabel: "Clear",
+            defaultLabel: "Don't Clear",
+            onConfirm: () => {
+              selectTab("quote");
+              clearFormState();
+            }
+          });
+        } else if (action === "close-main") {
+          mainWin.hidden = true;
+          closedNotice.hidden = false;
+          setStatus("Shop window closed");
+        } else if (action === "open-main") {
+          mainWin.hidden = false;
+          closedNotice.hidden = true;
+          activateWindow("main-window");
+          setStatus("Shop window opened");
+        } else if (action === "zoom-main") {
+          grid.classList.toggle("is-zoomed");
+          setStatus(grid.classList.contains("is-zoomed") ? "Window zoomed" : "Window restored");
+        } else if (action === "focus-notepad") {
+          noteWin.hidden = false;
+          activateWindow("notepad-window");
+          setStatus("Note Pad active");
+        } else if (action === "toggle-notepad") {
+          noteWin.hidden = true;
+          activateWindow("main-window");
+          setStatus("Note Pad closed (reopen from ❖ menu)");
+        } else if (action === "swap-focus") {
+          const isMainActive = !mainWin.classList.contains("mac87-window--inactive");
+          activateWindow(isMainActive ? "notepad-window" : "main-window");
+        } else if (action === "copy-address") {
+          setStatus("Address ready: 418 NW 11th Ave, Portland, OR");
+          openAlert({
+            kind: "note",
+            title: "Studio Address",
+            message: "Alder Press, 418 NW 11th Ave, Suite 2B, Portland, OR 97209 · (503) 555-0194 · press@alderpress.example",
+            defaultLabel: "OK"
+          });
+        } else if (action === "print") {
+          openAlert({
+            kind: "note",
+            title: "Print Price Sheet",
+            message: "LaserWriter Plus selected. Use your browser's Print command to print the Alder Press rate schedule.",
+            defaultLabel: "OK"
+          });
+        } else if (action === "trash-alert") {
+          openAlert({
+            kind: "caution",
+            title: "Empty Trash",
+            message: "The Trash contains 0 items. Nothing will be removed.",
+            defaultLabel: "OK"
+          });
+        }
+      });
+
+      // Decorative scroll arrows gently scroll the page and nudge the scroll box
+      const vThumb = document.getElementById("v-thumb");
+      let thumbPct = 14;
+      document.querySelectorAll("[data-scroll]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = Number(btn.dataset.scroll);
+          window.scrollBy({ top: delta, behavior: "smooth" });
+          thumbPct = Math.max(4, Math.min(78, thumbPct + (delta > 0 ? 12 : -12)));
+          if (vThumb) vThumb.style.top = thumbPct + "%";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

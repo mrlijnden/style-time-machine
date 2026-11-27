@@ -1,0 +1,1421 @@
+/* ==========================================================================
+   Amiga Workbench 2.0 (Commodore, 1991) — components. Requires tokens.css.
+   3-D upper-left bevels, active blue window frames, screen title & menu bar,
+   cycle gadgets, chunky check boxes, chamfered radio buttons, proportional
+   scroll gadgets, sliders, double-grooved text gadgets, stipple ghosting,
+   and ASL-style requesters.
+   ========================================================================== */
+
+/* ---------- Screen Canvas & Base Reset ---------- */
+.amiga {
+  margin: 0;
+  padding: 0;
+  background-color: var(--amiga-bg);
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-body);
+  font-size: var(--amiga-text-m);
+  line-height: var(--amiga-line);
+}
+
+.amiga *,
+.amiga *::before,
+.amiga *::after {
+  box-sizing: border-box;
+}
+
+/* Bare links scoped strictly to unclassed anchors */
+.amiga a:not([class]) {
+  color: var(--amiga-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.amiga a:not([class]):hover {
+  background-color: var(--amiga-active-bg);
+  color: var(--amiga-active-ink);
+  text-decoration: none;
+}
+
+.amiga :focus-visible {
+  outline: 2px solid var(--amiga-focus);
+  outline-offset: 2px;
+}
+
+.amiga-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.amiga-skip:focus {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  z-index: 200;
+  padding: 4px 10px;
+  background: var(--amiga-invert-bg);
+  color: var(--amiga-invert-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: var(--amiga-text-m);
+  text-decoration: none;
+}
+
+.amiga-screen {
+  max-width: var(--amiga-max-w);
+  margin: 0 auto;
+  padding: 16px 14px 32px;
+}
+
+/* ---------- Screen Title Bar & Pull-Down Menus (Ch. 3 Fig. 3.1, Ch. 6) ---------- */
+.amiga-menubar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--amiga-bar-h);
+  padding: 0 0 0 8px;
+  background: var(--amiga-bar-bg);
+  color: var(--amiga-bar-ink);
+  border-bottom: 2px solid var(--amiga-shadow);
+  font-family: var(--amiga-font-ui);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.amiga-menubar__left {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-width: 0;
+}
+
+.amiga-menubar__brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px 0 2px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.amiga-menubar__nav {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.amiga-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.amiga-menubar__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--amiga-bar-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.amiga-menubar__btn:hover,
+.amiga-menubar__btn[aria-expanded="true"] {
+  background: var(--amiga-invert-bg);
+  color: var(--amiga-invert-ink);
+}
+
+.amiga-menubar__right {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.amiga-menubar__mem {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--amiga-font-body);
+  font-size: var(--amiga-text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.amiga-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 100;
+  min-width: 220px;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+  background: var(--amiga-menu-bg);
+  color: var(--amiga-menu-ink);
+  border-top: 1px solid var(--amiga-shadow);
+  border-left: 2px solid var(--amiga-shadow);
+  border-right: 2px solid var(--amiga-shadow);
+  border-bottom: 2px solid var(--amiga-shadow);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+}
+
+.amiga-menu[hidden] {
+  display: none;
+}
+
+.amiga-menu__sep {
+  height: 0;
+  margin: 3px 4px;
+  border-top: 1px solid var(--amiga-shadow);
+}
+
+.amiga-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--amiga-menu-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.amiga-menu__item:hover:not(:disabled),
+.amiga-menu__item:focus-visible:not(:disabled) {
+  background: var(--amiga-invert-bg);
+  color: var(--amiga-invert-ink);
+  outline: none;
+}
+
+.amiga-menu__item--toggle {
+  padding-left: 24px;
+}
+
+.amiga-menu__item--toggle[aria-checked="true"]::before {
+  content: "✓";
+  position: absolute;
+  left: 8px;
+  font-family: var(--amiga-font-body);
+  font-weight: 700;
+}
+
+/* Right-Amiga shortcut badge [A] + key (Fig. 6.3, 4.png) */
+.amiga-menu__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-family: var(--amiga-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.amiga-menu__amiga {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 15px;
+  padding: 0 3px;
+  border: 1px solid currentColor;
+  font-style: italic;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* Submenu indicator » (Ch. 6 p. 77 Fig. 6.5) */
+.amiga-menu__sub {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+/* Authentic 50% dot-grid ghosting on disabled controls (Ch. 2 p. 22 Fig. 2.4) */
+.amiga-ghosted,
+.amiga-btn:disabled,
+.amiga-menu__item:disabled,
+.amiga-option:has(> :disabled),
+.amiga-field-row:has(.amiga-field:disabled),
+.amiga-slider-row:has(.amiga-slider:disabled) {
+  position: relative;
+  cursor: not-allowed;
+  color: var(--amiga-ink);
+}
+
+.amiga-ghosted::after,
+.amiga-btn:disabled::after,
+.amiga-menu__item:disabled::after,
+.amiga-option:has(> :disabled)::after,
+.amiga-field-row:has(.amiga-field:disabled)::after,
+.amiga-slider-row:has(.amiga-slider:disabled)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(45deg, var(--amiga-bg) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--amiga-bg) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--amiga-bg) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--amiga-bg) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+
+.amiga-menu__item:disabled::after {
+  background-image:
+    linear-gradient(45deg, var(--amiga-menu-bg) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--amiga-menu-bg) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--amiga-menu-bg) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--amiga-menu-bg) 75%);
+}
+
+/* ---------- Mobile Navigation Strip ---------- */
+.amiga-mobnav {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--amiga-surface);
+  border-bottom: 2px solid var(--amiga-shadow);
+}
+
+.amiga-mobnav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  background: var(--amiga-surface);
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+}
+
+.amiga-mobnav__link:active {
+  background: var(--amiga-active-bg);
+  color: var(--amiga-active-ink);
+  border-top-color: var(--amiga-shadow);
+  border-left-color: var(--amiga-shadow);
+  border-right-color: var(--amiga-shine);
+  border-bottom-color: var(--amiga-shine);
+}
+
+@media (max-width: 700px) {
+  .amiga-menubar__mem {
+    display: none;
+  }
+  .amiga-menubar__nav {
+    display: none;
+  }
+  .amiga-mobnav {
+    display: flex;
+  }
+}
+
+/* ---------- Workbench Icons Strip (Ch. 2 Fig. 2.3, Ch. 7 Figs. 7.1, 12.1) ---------- */
+.amiga-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.amiga-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.amiga-icon__box {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 44px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+}
+
+.amiga-icon[aria-pressed="true"] .amiga-icon__box {
+  background: var(--amiga-active-bg);
+  border-top-color: var(--amiga-shadow);
+  border-left-color: var(--amiga-shadow);
+  border-right-color: var(--amiga-shine);
+  border-bottom-color: var(--amiga-shine);
+}
+
+.amiga-icon[aria-pressed="true"] .amiga-icon__label {
+  background: var(--amiga-invert-bg);
+  color: var(--amiga-invert-ink);
+  padding: 0 4px;
+}
+
+/* ---------- Workbench 2.0 Window (Ch. 4 Figs. 4.1, 4.2, Ch. 5 p. 53) ---------- */
+.amiga-window {
+  display: flex;
+  flex-direction: column;
+  background: var(--amiga-active-bg);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  margin-bottom: 18px;
+}
+
+.amiga-window--inactive {
+  background: var(--amiga-inactive-bg);
+}
+
+.amiga-window__bar {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--amiga-title-h);
+  color: var(--amiga-active-ink);
+  border-bottom: 1px solid var(--amiga-shadow);
+}
+
+.amiga-window--inactive .amiga-window__bar {
+  color: var(--amiga-inactive-ink);
+}
+
+/* System gadgets: Close, Zoom, Depth, Screen Depth */
+.amiga-sysbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  min-height: 26px;
+  padding: 0;
+  border: 0;
+  background: inherit;
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.amiga-sysbtn--close {
+  border-right: 2px solid var(--amiga-shadow);
+  box-shadow: inset -1px 0 0 var(--amiga-shine);
+}
+
+.amiga-sysbtn--zoom,
+.amiga-sysbtn--depth {
+  border-left: 2px solid var(--amiga-shine);
+  box-shadow: inset 1px 0 0 var(--amiga-shadow);
+}
+
+.amiga-sysbtn--screen {
+  width: 30px;
+  background: var(--amiga-bar-bg);
+  color: var(--amiga-bar-ink);
+  border-left: 2px solid var(--amiga-shadow);
+}
+
+.amiga-sysbtn:active {
+  background: var(--amiga-invert-bg);
+  color: var(--amiga-invert-ink);
+}
+
+.amiga-sysbtn svg {
+  width: 18px;
+  height: 16px;
+  display: block;
+}
+
+.amiga-window__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 10px;
+  font-family: var(--amiga-font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Subtle horizontal drag-bar rules to the right of title text */
+.amiga-window__title::after {
+  content: "";
+  flex: 1;
+  min-width: 12px;
+  height: 5px;
+  border-top: 1px solid var(--amiga-shine);
+  border-bottom: 1px solid var(--amiga-shadow);
+  opacity: 0.7;
+}
+
+.amiga-window__frame {
+  display: flex;
+  flex-direction: column;
+  margin: 0 var(--amiga-frame-w) var(--amiga-frame-w);
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-window--zipped .amiga-window__frame,
+.amiga-window--zipped .amiga-window__foot {
+  display: none;
+}
+
+.amiga-window__body {
+  padding: var(--amiga-pad);
+}
+
+/* Bottom status / sizing strip */
+.amiga-window__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+  padding: 0 0 0 8px;
+  border-top: 1px solid var(--amiga-shadow);
+  background: var(--amiga-surface);
+  font-size: var(--amiga-text-xs);
+}
+
+.amiga-window__size {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  border-left: 2px solid var(--amiga-shadow);
+  background: var(--amiga-active-bg);
+  flex-shrink: 0;
+}
+
+.amiga-window--inactive .amiga-window__size {
+  background: var(--amiga-inactive-bg);
+}
+
+/* ---------- Action Gadgets / Buttons (Ch. 5 pp. 58–59, Figs. 5.6, 5.7) ---------- */
+/* Amiga placement rule: positive choice on lower-left, negative/Cancel on lower-right */
+.amiga-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--amiga-shadow);
+  box-shadow: inset 0 1px 0 var(--amiga-shine);
+}
+
+.amiga-actions--start {
+  justify-content: flex-start;
+}
+
+.amiga-actions__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amiga-btn {
+  display: inline-block;
+  min-height: 30px;
+  min-width: 84px;
+  padding: 5px 14px;
+  background: var(--amiga-surface);
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  cursor: pointer;
+}
+
+.amiga-btn:hover:not(:disabled) {
+  background: var(--amiga-panel);
+}
+
+.amiga-btn:active:not(:disabled),
+.amiga-btn[aria-pressed="true"] {
+  background: var(--amiga-active-bg);
+  color: var(--amiga-active-ink);
+  border-top-color: var(--amiga-shadow);
+  border-left-color: var(--amiga-shadow);
+  border-right-color: var(--amiga-shine);
+  border-bottom-color: var(--amiga-shine);
+}
+
+/* Primary / default button: crisp inner double-bevel accent */
+.amiga-btn--primary {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--amiga-shadow), inset 0 0 0 2px var(--amiga-shine);
+}
+
+.amiga-btn u {
+  text-underline-offset: 2px;
+}
+
+/* ---------- Cycle Gadget & Native Select (Ch. 5 p. 64 Fig. 5.12) ---------- */
+.amiga-cycle {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 30px;
+  min-width: 220px;
+  max-width: 100%;
+  padding: 0;
+  background: var(--amiga-surface);
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  cursor: pointer;
+}
+
+.amiga-cycle:hover {
+  background: var(--amiga-panel);
+}
+
+.amiga-cycle:active {
+  background: var(--amiga-active-bg);
+  color: var(--amiga-active-ink);
+  border-top-color: var(--amiga-shadow);
+  border-left-color: var(--amiga-shadow);
+  border-right-color: var(--amiga-shine);
+  border-bottom-color: var(--amiga-shine);
+}
+
+.amiga-cycle__glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  border-right: 1px solid var(--amiga-shadow);
+  box-shadow: 1px 0 0 var(--amiga-shine);
+  flex-shrink: 0;
+}
+
+.amiga-cycle__glyph svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.amiga-cycle__val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 3px 12px;
+  text-align: center;
+}
+
+/* Native <select> styled in Cycle Gadget idiom */
+.amiga-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 12px 4px 36px;
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  background:
+    var(--amiga-surface)
+    no-repeat left 0 center / 28px 100%
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M18 11v-3H9v12h9v-4m0 2l-3-3m3 3l3-3' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='square'/%3E%3Cline x1='26' y1='2' x2='26' y2='26' stroke='%23000000' stroke-width='1'/%3E%3Cline x1='27' y1='2' x2='27' y2='26' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
+  cursor: pointer;
+}
+
+/* ---------- Check Boxes & Radio Buttons (Ch. 5 Figs. 5.8, 5.11) ---------- */
+/* Documented option-group spacing: 16px below group before next field */
+.amiga-optgroup {
+  border: 0;
+  margin: 0 0 var(--amiga-group-gap);
+  padding: 0;
+}
+
+.amiga-optgroup__legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.amiga-optgroup__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amiga-optgroup__items--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.amiga-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 24px;
+  cursor: pointer;
+  font-size: var(--amiga-text-m);
+}
+
+/* Chunky slightly-wide raised 3-D Check Box (Fig. 5.8) */
+.amiga-check {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 22px;
+  height: 19px;
+  margin: 0;
+  flex-shrink: 0;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  cursor: pointer;
+}
+
+.amiga-check:checked::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-top: -2px;
+  border-left: 3px solid var(--amiga-ink);
+  border-bottom: 3px solid var(--amiga-ink);
+  transform: rotate(-45deg);
+}
+
+/* Chamfered Workbench 2.0 Radio Button (Fig. 5.11) */
+.amiga-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 20px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  cursor: pointer;
+}
+
+.amiga-radio:checked {
+  border-top-color: var(--amiga-shadow);
+  border-left-color: var(--amiga-shadow);
+  border-right-color: var(--amiga-shine);
+  border-bottom-color: var(--amiga-shine);
+}
+
+.amiga-radio:checked::before {
+  content: "";
+  width: 10px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--amiga-active-bg);
+  border: 1px solid var(--amiga-shadow);
+}
+
+/* ---------- Text Gadgets, Date/Time Inputs & Validation (Ch. 5 Fig. 5.15) ---------- */
+.amiga-legend {
+  margin: 0 0 12px;
+  font-size: var(--amiga-text-xs);
+  color: var(--amiga-ink-muted);
+}
+
+.amiga-req {
+  font-weight: 700;
+  color: var(--amiga-error);
+}
+
+.amiga-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.amiga-label {
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Double-grooved Amiga 2.0 string gadget border (Fig. 5.15) */
+.amiga-field,
+.amiga input[type="date"],
+.amiga input[type="time"],
+.amiga input[type="datetime-local"] {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  background: var(--amiga-field-bg);
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-body);
+  font-size: 14px;
+  border-top: 2px solid var(--amiga-shadow);
+  border-left: 2px solid var(--amiga-shadow);
+  border-right: 2px solid var(--amiga-shine);
+  border-bottom: 2px solid var(--amiga-shine);
+  box-shadow: inset 1px 1px 0 var(--amiga-shine), inset -1px -1px 0 var(--amiga-shadow);
+  border-radius: 0;
+}
+
+textarea.amiga-field {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.amiga-field:focus,
+.amiga input[type="date"]:focus,
+.amiga input[type="time"]:focus,
+.amiga input[type="datetime-local"]:focus {
+  outline: 2px solid var(--amiga-active-bg);
+  outline-offset: 1px;
+}
+
+.amiga-field[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--amiga-error);
+}
+
+.amiga-error {
+  margin: 2px 0 0;
+  padding: 3px 8px;
+  background: var(--amiga-error-bg);
+  color: var(--amiga-error);
+  font-size: var(--amiga-text-xs);
+  font-weight: 700;
+  border-top: 1px solid var(--amiga-shadow);
+  border-left: 2px solid var(--amiga-shadow);
+  border-right: 2px solid var(--amiga-shine);
+  border-bottom: 1px solid var(--amiga-shine);
+}
+
+.amiga-error[hidden] {
+  display: none;
+}
+
+/* ---------- Display Box (Read-Only Recessed Box, Ch. 5 p. 68 Fig. 5.16) ---------- */
+.amiga-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--amiga-surface);
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-body);
+  font-size: var(--amiga-text-s);
+  font-weight: 600;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-display[hidden] {
+  display: none;
+}
+
+/* ---------- Recessed Group Well ---------- */
+.amiga-well {
+  padding: 12px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+/* ---------- Sliders & Palette Gadget (Ch. 5 Figs. 5.13, 5.14) ---------- */
+.amiga-slider-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.amiga-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 20px;
+  padding: 2px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+  cursor: pointer;
+}
+
+.amiga-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 14px;
+  background: var(--amiga-active-bg);
+  border-top: 1px solid var(--amiga-shine);
+  border-left: 2px solid var(--amiga-shine);
+  border-right: 2px solid var(--amiga-shadow);
+  border-bottom: 1px solid var(--amiga-shadow);
+}
+
+.amiga-slider::-moz-range-thumb {
+  width: 24px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--amiga-active-bg);
+  border-top: 1px solid var(--amiga-shine);
+  border-left: 2px solid var(--amiga-shine);
+  border-right: 2px solid var(--amiga-shadow);
+  border-bottom: 1px solid var(--amiga-shadow);
+}
+
+.amiga-palette {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 38px);
+  gap: 2px;
+  padding: 3px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-palette__swatch {
+  height: 28px;
+  padding: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.amiga-palette__swatch[aria-pressed="true"] {
+  border-color: var(--amiga-shine);
+  outline: 2px solid var(--amiga-shadow);
+  outline-offset: -2px;
+}
+
+/* ---------- Scrolling List + Iconic Amiga Scroll Gadget (Ch. 5 Figs. 5.9, 5.10) ---------- */
+.amiga-scrollpane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: 2px;
+  align-items: stretch;
+}
+
+.amiga-list {
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-list__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-body);
+  font-size: var(--amiga-text-s);
+  text-align: left;
+  cursor: pointer;
+}
+
+.amiga-list__item:hover {
+  background: var(--amiga-panel);
+}
+
+.amiga-list__item[aria-selected="true"] {
+  background: var(--amiga-active-bg);
+  color: var(--amiga-active-ink);
+  font-weight: 700;
+}
+
+/* Scroll Gadget: recessed scroll box + proportional thumb + bottom-stacked arrows */
+.amiga-scrollbar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  user-select: none;
+}
+
+.amiga-scrollbar__box {
+  position: relative;
+  flex: 1;
+  min-height: 80px;
+  padding: 2px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-scrollbar__thumb {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 2px;
+  height: 36%;
+  background: var(--amiga-active-bg);
+  border-top: 1px solid var(--amiga-shine);
+  border-left: 1px solid var(--amiga-shine);
+  border-right: 1px solid var(--amiga-shadow);
+  border-bottom: 1px solid var(--amiga-shadow);
+}
+
+.amiga-scrollbar__arrow {
+  display: grid;
+  place-items: center;
+  height: 20px;
+  padding: 0;
+  background: var(--amiga-surface);
+  color: var(--amiga-ink);
+  font-size: 10px;
+  line-height: 1;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  cursor: pointer;
+}
+
+.amiga-scrollbar__arrow:active {
+  background: var(--amiga-active-bg);
+  color: var(--amiga-active-ink);
+  border-top-color: var(--amiga-shadow);
+  border-left-color: var(--amiga-shadow);
+  border-right-color: var(--amiga-shine);
+  border-bottom-color: var(--amiga-shine);
+}
+
+/* Native overflow scrollbar styling where browsers allow */
+.amiga ::-webkit-scrollbar {
+  width: 18px;
+  height: 18px;
+}
+.amiga ::-webkit-scrollbar-track {
+  background: var(--amiga-surface);
+  border: 1px solid var(--amiga-shadow);
+}
+.amiga ::-webkit-scrollbar-thumb {
+  background: var(--amiga-active-bg);
+  border-top: 1px solid var(--amiga-shine);
+  border-left: 2px solid var(--amiga-shine);
+  border-right: 2px solid var(--amiga-shadow);
+  border-bottom: 1px solid var(--amiga-shadow);
+}
+
+/* ---------- Tabs (Web Adaptation in Workbench 2.0 3-D Idiom) ---------- */
+.amiga-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.amiga-tabs__tab {
+  min-height: 30px;
+  padding: 4px 14px;
+  background: var(--amiga-surface);
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: 1px solid var(--amiga-shadow);
+  cursor: pointer;
+}
+
+.amiga-tabs__tab[aria-selected="true"] {
+  background: var(--amiga-active-bg);
+  color: var(--amiga-active-ink);
+  font-weight: 700;
+  border-bottom-color: var(--amiga-active-bg);
+}
+
+@media (max-width: 520px) {
+  .amiga-tabs__list {
+    margin-bottom: 4px;
+  }
+  .amiga-tabs__tab {
+    flex: 1 1 auto;
+    padding: 4px 8px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  }
+  .amiga-tabs__tab[aria-selected="true"] {
+    border-bottom-color: var(--amiga-shadow);
+  }
+}
+
+.amiga-tabs__panel {
+  position: relative;
+  z-index: 1;
+  padding: 14px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+}
+
+.amiga-tabs__panel[hidden] {
+  display: none;
+}
+
+/* ---------- Data Table ---------- */
+.amiga-table-wrap {
+  overflow-x: auto;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--amiga-surface);
+  font-size: var(--amiga-text-s);
+}
+
+.amiga-table th,
+.amiga-table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--amiga-shadow);
+  border-right: 1px solid var(--amiga-shadow);
+}
+
+.amiga-table th:last-child,
+.amiga-table td:last-child {
+  border-right: 0;
+}
+
+.amiga-table thead th {
+  background: var(--amiga-active-bg);
+  color: var(--amiga-active-ink);
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Requester Dialog (Ch. 4 Figs. 4.5, 4.9, Ch. 5 Fig. 5.7) ---------- */
+.amiga-requester {
+  width: min(92vw, 420px);
+  padding: 0;
+  background: var(--amiga-active-bg);
+  color: var(--amiga-ink);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shine);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.amiga-requester::backdrop {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.amiga-requester__body {
+  margin: 0 var(--amiga-frame-w) var(--amiga-frame-w);
+  padding: 12px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-requester__msg {
+  margin: 0;
+  padding: 12px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+  font-size: var(--amiga-text-m);
+  font-weight: 600;
+}
+
+/* ---------- Content Patterns (a)–(d) ---------- */
+
+/* (c) Hero / Site Header with Side Facts */
+.amiga-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.amiga-hero__h1 {
+  margin: 0 0 8px;
+  font-family: var(--amiga-font-ui);
+  font-size: var(--amiga-text-hero);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.amiga-hero__lead {
+  margin: 0 0 12px;
+  font-size: var(--amiga-text-m);
+}
+
+.amiga-hero__facts {
+  padding: 10px 12px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-hero__facts-title {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--amiga-shadow);
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 740px) {
+  .amiga-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* (a) Key–Value Rows (specs, opening hours) */
+.amiga-kv {
+  margin: 0;
+  padding: 0;
+}
+
+.amiga-kv > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--amiga-shadow);
+  box-shadow: 0 1px 0 var(--amiga-shine);
+  font-size: var(--amiga-text-s);
+}
+
+.amiga-kv > div:last-child {
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.amiga-kv dt {
+  font-family: var(--amiga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.amiga-kv dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* (b) Price List — prices ALWAYS at body size (14px–15px), never caption size */
+.amiga-pricelist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.amiga-pricelist > li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--amiga-shadow);
+  box-shadow: 0 1px 0 var(--amiga-shine);
+}
+
+.amiga-pricelist > li:last-child {
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.amiga-pricelist__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.amiga-pricelist__name {
+  margin: 0;
+  font-family: var(--amiga-font-ui);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.amiga-pricelist__price {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  background: var(--amiga-surface);
+  color: var(--amiga-ink);
+  font-family: var(--amiga-font-body);
+  font-size: var(--amiga-text-m);
+  font-weight: 700;
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-pricelist__desc {
+  margin: 5px 0 0;
+  font-size: var(--amiga-text-s);
+  color: var(--amiga-ink-muted);
+}
+
+/* (d) Semantic Address / Contact Block */
+.amiga-address {
+  font-style: normal;
+  font-size: var(--amiga-text-m);
+  line-height: 1.65;
+}
+
+.amiga-address p {
+  margin: 0 0 4px;
+}
+
+/* Workbench Status Footer */
+.amiga-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+  font-size: var(--amiga-text-xs);
+}
+
+/* ---------- Static States & Fuel Gauge ---------- */
+/* Disabled gadgets keep their geometry; the ghosting stipple above covers them */
+.amiga-check:disabled,
+.amiga-radio:disabled,
+.amiga-field:disabled,
+.amiga-slider:disabled {
+  cursor: not-allowed;
+}
+
+/* Requester drawn in place for documentation (non-modal <dialog open>) */
+.amiga-requester--static {
+  position: static;
+  display: block;
+  margin: 0;
+  box-shadow: none;
+}
+
+/* Fuel gauge (Workbench disk windows): recessed trough filled with the active pen */
+.amiga-gauge {
+  display: block;
+  height: 18px;
+  padding: 2px;
+  background: var(--amiga-surface);
+  border-top: var(--amiga-bevel-h) solid var(--amiga-shadow);
+  border-left: var(--amiga-bevel-v) solid var(--amiga-shadow);
+  border-right: var(--amiga-bevel-v) solid var(--amiga-shine);
+  border-bottom: var(--amiga-bevel-h) solid var(--amiga-shine);
+}
+
+.amiga-gauge__fill {
+  height: 100%;
+  background: var(--amiga-active-bg);
+  border-right: 1px solid var(--amiga-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amiga *,
+  .amiga *::before,
+  .amiga *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

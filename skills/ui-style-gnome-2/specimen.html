@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNOME 2 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  .spec-stage { background: var(--gnome-desktop-lo) linear-gradient(180deg, var(--gnome-desktop-hi) 0%, #5c7898 45%, var(--gnome-desktop-lo) 100%); }
+  .spec-stage--bg { background: var(--gnome-bg); box-shadow: inset 1px 1px 0 var(--gnome-mid), inset -1px -1px 0 var(--gnome-light); }
+  .spec-head { display: grid; gap: 4px; }
+  .spec-head h1 { margin: 0; font-size: var(--gnome-size-h1); }
+  .spec-head p { margin: 0; }
+  .spec-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .spec-win { width: min(100%, 340px); }
+  .spec-wide { width: min(100%, 520px); }
+  .spec-alert { width: min(100%, 440px); }
+  .spec-col { display: grid; gap: 12px; align-content: start; width: min(100%, 320px); }
+  .spec-col--start { justify-items: start; }
+  .spec-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .spec-menuhost { width: 100%; min-width: 460px; min-height: 260px; }
+  .spec-scrollbox { width: min(100%, 280px); height: 140px; overflow: auto; background: var(--gnome-base); padding: 6px; }
+  .spec-scrollbox p { margin: 0 0 8px; }
+  .spec-scrollbox-h { width: min(100%, 280px); overflow: auto; background: var(--gnome-base); }
+  .spec-scrollbox-h p { width: 600px; margin: 0; padding: 6px; }
+  .spec-icons { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; color: #fff; }
+  .spec-icon { display: grid; justify-items: center; gap: 4px; width: 72px; text-align: center; }
+  .spec-icon svg { width: 48px; height: 48px; }
+  .spec-panelbox { width: 100%; min-width: 520px; display: grid; gap: 24px; }
+</style>
+</head>
+<body class="gnome">
+<svg class="spec-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5d2c8"/><stop offset=".5" stop-color="#83a67f"/><stop offset="1" stop-color="#445632"/></linearGradient>
+    <linearGradient id="g-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d0d0cc"/></linearGradient>
+    <linearGradient id="g-packet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe0cd"/><stop offset="1" stop-color="#b39169"/></linearGradient>
+    <linearGradient id="g-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c1665a"/><stop offset="1" stop-color="#884631"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9db8d2"/><stop offset="1" stop-color="#4b6983"/></linearGradient>
+    <linearGradient id="g-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset="1" stop-color="#d1940c"/></linearGradient>
+    <radialGradient id="g-bulb" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef0f8"/><stop offset="1" stop-color="#9da7c0"/></radialGradient>
+  </defs>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 22V11" stroke="#445632" stroke-width="2"/><path d="M12 12C12 6 7 3 2 4c0 5 4 9 10 8z" fill="url(#g-leaf)" stroke="#445632"/><path d="M12 10c1-5 5-7 10-6-1 5-4 7-10 6z" fill="url(#g-leaf)" stroke="#445632"/><ellipse cx="12" cy="22" rx="6" ry="1.6" fill="#826647"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11v10h16V11" fill="url(#g-paper)" stroke="#565248"/><path d="M1.5 12L12 3l10.5 9" fill="none" stroke="#663822" stroke-width="2.5"/><path d="M2 12L12 3.5 22 12z" fill="url(#g-roof)" opacity=".9"/><rect x="10" y="14" width="4.5" height="7" fill="#b39169" stroke="#565248"/><rect x="5.5" y="13" width="3.5" height="3.5" fill="#9db8d2" stroke="#565248"/></symbol>
+  <symbol id="i-seeds" viewBox="0 0 24 24"><path d="M5 3h14v18H5z" fill="url(#g-packet)" stroke="#663822"/><path d="M5 3h14v4H5z" fill="#c1665a" stroke="#663822"/><circle cx="12" cy="13" r="3.6" fill="url(#g-leaf)" stroke="#445632"/><path d="M8 18.5h8" stroke="#826647"/></symbol>
+  <symbol id="i-price" viewBox="0 0 24 24"><path d="M3 11l9-8h8v8l-9 9z" fill="url(#g-yellow)" stroke="#826647"/><circle cx="16.5" cy="6.5" r="1.6" fill="#fff" stroke="#826647"/><path d="M8 13l4 4" stroke="#826647"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" fill="url(#g-paper)" stroke="#565248"/><rect x="3" y="4" width="18" height="5" fill="#c1665a" stroke="#663822"/><g fill="#807d74"><rect x="6" y="11" width="3" height="2"/><rect x="10.5" y="11" width="3" height="2"/><rect x="15" y="11" width="3" height="2"/><rect x="6" y="15" width="3" height="2"/><rect x="10.5" y="15" width="3" height="2" fill="#4b6983"/></g></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M11 3h2v19h-2z" fill="#826647"/><path d="M4 5h13l3 2.5L17 10H4z" fill="url(#g-blue)" stroke="#314e6c"/><path d="M20 12H7l-3 2.5L7 17h13z" fill="url(#g-leaf)" stroke="#445632"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" fill="url(#g-paper)" stroke="#565248"/><path d="M2.5 5.5L12 13l9.5-7.5" fill="none" stroke="#565248"/></symbol>
+  <symbol id="i-request" viewBox="0 0 24 24"><path d="M4 2h12l4 4v16H4z" fill="url(#g-paper)" stroke="#565248"/><path d="M7 8h9M7 11h9M7 14h6" stroke="#807d74"/><path d="M13 20l1-4 7-7 3 3-7 7z" fill="url(#g-yellow)" stroke="#663822"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><ellipse cx="24" cy="46" rx="11" ry="1.6" fill="#000" opacity=".2"/><circle cx="24" cy="18" r="13" fill="url(#g-bulb)" stroke="#625b81"/><path d="M18 30h12v4H18zM18.5 34h11v3h-11zM19.5 37h9v3h-9z" fill="url(#g-yellow)" stroke="#826647"/><path d="M21 41h6l-1 3h-4z" fill="#565248"/><path d="M18 13c1-3 3-5 6-5" stroke="#fff" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="16" ry="1.8" fill="#000" opacity=".2"/><path d="M24 4l21 38H3z" fill="url(#g-yellow)" stroke="#826647" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 16h4l-1 14h-2z" fill="#000"/><circle cx="24" cy="35" r="2.2" fill="#000"/></symbol>
+  <symbol id="i-error" viewBox="0 0 48 48"><ellipse cx="24" cy="45" rx="15" ry="1.8" fill="#000" opacity=".2"/><circle cx="24" cy="23" r="19" fill="#c1665a" stroke="#663822" stroke-width="1.5"/><circle cx="24" cy="23" r="16" fill="#df421e"/><path d="M16 15l16 16M32 15L16 31" stroke="#fff" stroke-width="4.5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="url(#g-blue)" stroke="#314e6c"/><path d="M9 9.5a3 3 0 1 1 4 2.8c-1 .5-1 1-1 2.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="17.5" r="1.3" fill="#fff"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" fill="#2a2a2a" stroke="#565248"/><path d="M5 9l3 2-3 2M10 14h5" stroke="#9de09d" fill="none" stroke-width="1.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="#dbe6f0" stroke="#314e6c" stroke-width="2"/><path d="M14.5 14.5l6 6" stroke="#565248" stroke-width="3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#807d74" stroke-width="2"/><rect x="5" y="11" width="14" height="10" fill="url(#g-yellow)" stroke="#826647"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="18" fill="#b39169" stroke="#663822"/><path d="M12 12h9M18 9l3 3-3 3" stroke="#990000" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-cancel" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#990000" stroke-width="2.6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><path d="M2 9l4 4 8-10" stroke="#267726" stroke-width="2.6" fill="none"/></symbol>
+  <symbol id="i-close" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="#000" stroke-width="2.2"/></symbol>
+  <symbol id="i-min" viewBox="0 0 10 10"><rect x="1" y="6.5" width="7" height="2.5" fill="#000"/></symbol>
+  <symbol id="i-max" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" fill="none" stroke="#000" stroke-width="1"/><rect x="1" y="1" width="8" height="2.2" fill="#000"/></symbol>
+</svg>
+
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>GNOME 2</h1>
+    <p>GNOME Human Interface Guidelines 1.0, 2002. Grey GTK bevels, Crux blue window frames, 6/12/18 px spacing.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <section class="gnome-window spec-win" aria-label="Seed Library">
+        <div class="gnome-window__titlebar"><span class="gnome-window__title"><button type="button" class="gnome-window__menu-btn" aria-label="Window menu"></button><span class="gnome-window__title-text">Seed Library</span></span><span class="gnome-window__controls"><button type="button" class="gnome-window__control" aria-label="Minimize"><svg aria-hidden="true"><use href="#i-min"/></svg></button><button type="button" class="gnome-window__control" aria-label="Maximize"><svg aria-hidden="true"><use href="#i-max"/></svg></button><button type="button" class="gnome-window__control" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></span></div>
+        <div class="gnome-window__body">The focused window: navy title tab, blue frame.</div><div class="gnome-statusbar"><span class="gnome-statusbar__cell gnome-statusbar__cell--grow">Ready</span><span class="gnome-statusbar__grip"></span></div>
+      </section>
+      <section class="gnome-window is-inactive spec-win" aria-label="Unfocused Window">
+        <div class="gnome-window__titlebar"><span class="gnome-window__title"><button type="button" class="gnome-window__menu-btn" aria-label="Window menu"></button><span class="gnome-window__title-text">Unfocused Window</span></span><span class="gnome-window__controls"><button type="button" class="gnome-window__control" aria-label="Minimize"><svg aria-hidden="true"><use href="#i-min"/></svg></button><button type="button" class="gnome-window__control" aria-label="Maximize"><svg aria-hidden="true"><use href="#i-max"/></svg></button><button type="button" class="gnome-window__control" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></span></div>
+        <div class="gnome-window__body">Unfocused windows turn the frame and title grey.</div>
+      </section>
+    </div>
+    <p class="spec-note">.gnome-window, .is-inactive, __titlebar, __title, __menu-btn, __title-text, __controls, __control, __body · .gnome-statusbar, __cell--grow, __grip</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="spec-row">
+        <button type="button" class="gnome-btn"><svg aria-hidden="true"><use href="#i-cancel"/></svg>Cancel</button>
+        <button type="button" class="gnome-btn gnome-btn--default"><svg aria-hidden="true"><use href="#i-ok"/></svg>OK</button>
+        <button type="button" class="gnome-btn" disabled>Insensitive</button>
+        <button type="button" class="gnome-btn" aria-pressed="true">Pressed</button>
+        <button type="button" class="gnome-btn gnome-btn--small">Small</button>
+      </div>
+      <div class="gnome-toggles" role="group" aria-label="Alignment">
+        <button type="button" class="gnome-btn" aria-pressed="true">Left</button>
+        <button type="button" class="gnome-btn" aria-pressed="false">Center</button>
+        <button type="button" class="gnome-btn" aria-pressed="false">Right</button>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-btn (icon + label), --default (extra black ring), --small, :disabled, [aria-pressed="true"] (sunken) · .gnome-toggles</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="spec-wide">
+        <p class="gnome-legend">Fields marked <span class="gnome-req" aria-hidden="true">*</span> are required.</p>
+        <div class="gnome-form"><label class="gnome-label" for="f1"><span class="gnome-mnemonic">N</span>ame:</label><div class="gnome-field-cell"><input class="gnome-entry" id="f1" placeholder="Your name"></div>
+        <label class="gnome-label" for="f2">Street:</label><div class="gnome-field-cell"><input class="gnome-entry" id="f2" value="Groendreef 48"></div>
+        <label class="gnome-label" for="f3">Email:<span class="gnome-req" aria-hidden="true">*</span></label><div class="gnome-field-cell"><input class="gnome-entry" id="f3" type="email" required aria-invalid="true" aria-describedby="f3-err" value="an@"><p class="gnome-error" id="f3-err">Type a complete email address, such as an@example.be.</p></div>
+        <label class="gnome-label" for="f4">Member no.:</label><div class="gnome-field-cell"><input class="gnome-entry" id="f4" value="0412" disabled></div>
+        <label class="gnome-label" for="f5">Pick-up date:</label><div class="gnome-field-cell"><input class="gnome-entry" id="f5" type="date" value="2002-05-18"></div>
+        <label class="gnome-label" for="f6">Packets:</label><div class="gnome-field-cell"><span class="gnome-spin"><input class="gnome-entry" id="f6" type="number" min="1" max="6" value="3"><span class="gnome-spin__arrows"><button type="button" aria-label="More"></button><button type="button" aria-label="Fewer"></button></span></span></div>
+        <label class="gnome-label" for="f7">Notes:</label><div class="gnome-field-cell"><textarea class="gnome-entry" id="f7" rows="3">Basil if there is any left.</textarea></div></div>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-form, .gnome-label, .gnome-field-cell, .gnome-entry (text, date, textarea), .gnome-spin, .gnome-legend, .gnome-req, .gnome-error + aria-invalid</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="gnome-options">
+        <label class="gnome-check"><input type="checkbox"><span>Remind me a day before</span></label>
+        <label class="gnome-check"><input type="checkbox" checked><span>Collate copies</span></label>
+        <label class="gnome-check"><input type="checkbox" aria-checked="mixed"><span>Some varieties selected</span></label>
+        <label class="gnome-check"><input type="checkbox" disabled><span>Insensitive option</span></label>
+        <label class="gnome-check"><input type="checkbox" checked disabled><span>Insensitive and checked</span></label>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-options, .gnome-check (input:checked, [aria-checked="mixed"], :disabled)</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="spec-col">
+        <fieldset class="gnome-group">
+          <legend class="gnome-group__title">Orientation</legend>
+          <div class="gnome-group__body">
+            <div class="gnome-options" role="radiogroup" aria-label="Orientation">
+              <label class="gnome-radio"><input type="radio" name="o" checked><span>Portrait</span></label>
+              <label class="gnome-radio"><input type="radio" name="o"><span>Landscape</span></label>
+              <label class="gnome-radio"><input type="radio" name="o" disabled><span>Reverse landscape</span></label>
+            </div>
+            <div class="gnome-form"><label class="gnome-label" for="r4">Copies:</label><div class="gnome-field-cell"><input class="gnome-entry" id="r4" value="1"></div></div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-group (__title bold, __body indented 12 px), .gnome-radio · 6 px between rows, 18 px before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="spec-col">
+        <label class="gnome-label" for="s1">Paper size:</label>
+        <select class="gnome-option" id="s1"><option>A4</option><option>Letter</option></select>
+        <label class="gnome-label" for="s2">Variety:</label>
+        <div class="gnome-combo"><input class="gnome-entry" id="s2" value="Genovese basil"><button type="button" class="gnome-combo__btn" aria-label="Show list"></button></div>
+      </div>
+      <ul class="gnome-menu gnome-menu--static" role="listbox" aria-label="Paper size (open)">
+        <li role="none"><span class="gnome-menu__item" role="option" aria-selected="false"><span class="gnome-menu__label">A3</span></span></li>
+        <li role="none"><span class="gnome-menu__item" role="option" aria-selected="true"><span class="gnome-menu__label">A4</span></span></li>
+        <li role="none"><span class="gnome-menu__item" role="option" aria-selected="false"><span class="gnome-menu__label">A5</span></span></li>
+        <li role="none"><span class="gnome-menu__item" role="option" aria-disabled="true"><span class="gnome-menu__label">Legal</span></span></li>
+        <li role="none"><span class="gnome-menu__item" role="option" aria-selected="false"><span class="gnome-menu__label">Letter</span></span></li>
+      </ul>
+    </div>
+    <p class="spec-note">.gnome-option (option menu on &lt;select&gt;), .gnome-combo + __btn · open list: .gnome-menu.gnome-menu--static, current item prelit</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="spec-menuhost">
+        <ul class="gnome-menubar" role="menubar" aria-label="Main menu">
+          <li role="none">
+            <button type="button" class="gnome-menubar__item" role="menuitem" aria-haspopup="true" aria-expanded="true"><span class="gnome-mnemonic">F</span>ile</button>
+            <ul class="gnome-menu" role="menu">
+              <li role="none"><button type="button" class="gnome-menu__item" role="menuitem"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-request"/></svg></span><span class="gnome-menu__label">New Seed Request…</span><span class="gnome-menu__accel">Ctrl+N</span></button></li>
+              <li role="none"><button type="button" class="gnome-menu__item" role="menuitem" aria-expanded="true"><span class="gnome-menu__icon"></span><span class="gnome-menu__label">Recent Requests</span><span class="gnome-menu__arrow" aria-hidden="true"></span></button>
+                <ul class="gnome-menu gnome-menu--sub" role="menu">
+                  <li role="none"><button type="button" class="gnome-menu__item" role="menuitem"><span class="gnome-menu__icon"></span><span class="gnome-menu__label">Basil, 3 packets</span></button></li>
+                  <li role="none"><button type="button" class="gnome-menu__item" role="menuitem"><span class="gnome-menu__icon"></span><span class="gnome-menu__label">Runner beans</span></button></li>
+                </ul>
+              </li>
+              <li role="none"><button type="button" class="gnome-menu__item" role="menuitem"><span class="gnome-menu__icon"></span><span class="gnome-menu__label">Print…</span><span class="gnome-menu__accel">Ctrl+P</span></button></li>
+              <li role="separator" class="gnome-menu__sep"></li>
+              <li role="none"><button type="button" class="gnome-menu__item" role="menuitemcheckbox" aria-checked="true"><span class="gnome-menu__label">Show Toolbar</span></button></li>
+              <li role="none"><span class="gnome-menu__item" role="menuitem" aria-disabled="true"><span class="gnome-menu__icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="gnome-menu__label">Members’ Area</span></span></li>
+              <li role="separator" class="gnome-menu__sep"></li>
+              <li role="none"><button type="button" class="gnome-menu__item" role="menuitem"><span class="gnome-menu__icon"></span><span class="gnome-menu__label">Close</span><span class="gnome-menu__accel">Ctrl+W</span></button></li>
+            </ul>
+          </li>
+          <li role="none"><button type="button" class="gnome-menubar__item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="gnome-mnemonic">V</span>iew</button></li>
+          <li role="none"><button type="button" class="gnome-menubar__item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="gnome-mnemonic">G</span>o</button></li>
+          <li role="none"><button type="button" class="gnome-menubar__item" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="gnome-mnemonic">H</span>elp</button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-menubar, __item · .gnome-menu, __item (menuitemcheckbox, aria-disabled embossed), __icon, __label, __accel, __arrow, __sep, --sub · .gnome-mnemonic</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="gnome-notebook spec-wide">
+        <div class="gnome-tabs" role="tablist" aria-label="Sections">
+          <button type="button" class="gnome-tab" role="tab" aria-selected="true" aria-controls="tp1"><span>Seed Library</span></button>
+          <button type="button" class="gnome-tab" role="tab" aria-selected="false" tabindex="-1"><span>Plots &amp; Prices</span></button>
+          <button type="button" class="gnome-tab" role="tab" aria-selected="false" tabindex="-1"><span>Visit Us</span></button>
+        </div>
+        <div class="gnome-tabpanel" role="tabpanel" id="tp1">The selected tab is taller and joins the page; the others are darker grey.</div>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-notebook, .gnome-tabs, .gnome-tab[aria-selected], .gnome-tabpanel</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="gnome-list-wrap spec-wide">
+        <table class="gnome-list">
+          <thead><tr><th scope="col" aria-sort="ascending">Variety</th><th scope="col">Family</th><th scope="col">Sow</th><th scope="col" class="gnome-list__num">Packets</th></tr></thead>
+          <tbody>
+            <tr><td colspan="4"><button type="button" class="gnome-expander" aria-expanded="true" aria-label="Collapse herbs"></button><strong>Herbs</strong></td></tr>
+            <tr aria-selected="false"><td>Florence fennel</td><td>Apiaceae</td><td>Jun – Jul</td><td class="gnome-list__num">18</td></tr>
+            <tr aria-selected="true"><td>Common thyme</td><td>Lamiaceae</td><td>Apr – May</td><td class="gnome-list__num">24</td></tr>
+            <tr aria-selected="false"><td>Genovese basil</td><td>Lamiaceae</td><td>May</td><td class="gnome-list__num">31</td></tr>
+            <tr><td colspan="4"><button type="button" class="gnome-expander" aria-expanded="false" aria-label="Expand vegetables"></button><strong>Vegetables</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-list-wrap, .gnome-list, th[aria-sort], tr[aria-selected], .gnome-expander (group rows), .gnome-list__num</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="gnome-list-wrap spec-scrollbox" tabindex="0" aria-label="Scrolling text">
+        <p>GTK 2 scroll bars: a #c3c3c3 trough with a raised thumb and raised arrow steppers at both ends.</p><p>Line two.</p><p>Line three.</p><p>Line four.</p><p>Line five.</p><p>Line six.</p>
+      </div>
+      <div class="gnome-list-wrap spec-scrollbox-h" tabindex="0" aria-label="Horizontal scrolling"><p>The horizontal bar uses the same trough, thumb and steppers.</p></div>
+    </div>
+    <p class="spec-note">automatic under .gnome (WebKit/Blink pseudo-elements; Firefox gets colours only)</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage spec-stage--bg">
+      <div class="spec-col">
+        <label class="gnome-label" for="g1">Volume:</label>
+        <div><span class="gnome-scale__value" aria-hidden="true">40</span><input class="gnome-scale" id="g1" type="range" min="0" max="100" value="40"></div>
+      </div>
+      <div class="spec-col">
+        <span>Packets on the shelf:</span>
+        <span class="gnome-progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Library stock"><span class="gnome-progress__bar" style="width:68%"></span></span>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-scale, .gnome-scale__value · .gnome-progress, __bar (navy blocks in a sunken trough)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="gnome-window spec-alert" role="alertdialog" aria-label="Discard this seed request?">
+        <div class="gnome-window__titlebar gnome-alert__titlebar"><span class="gnome-window__title"><span class="gnome-window__menu-btn" aria-hidden="true"></span></span></div>
+        <div class="gnome-alert__body">
+          <svg class="gnome-alert__icon" aria-hidden="true" viewBox="0 0 48 48"><use href="#i-warning"/></svg>
+          <p class="gnome-alert__primary">Discard this seed request?</p>
+          <p class="gnome-alert__secondary">The varieties you picked will not be set aside. You can start a new request at any time.</p>
+          <div class="gnome-buttons"><button type="button" class="gnome-btn"><svg aria-hidden="true"><use href="#i-cancel"/></svg>Cancel</button><button type="button" class="gnome-btn gnome-btn--default">Discard</button></div>
+        </div>
+      </div>
+      <div class="gnome-window spec-alert" role="alertdialog" aria-label="Could not send your request">
+        <div class="gnome-window__titlebar gnome-alert__titlebar"><span class="gnome-window__title"><span class="gnome-window__menu-btn" aria-hidden="true"></span></span></div>
+        <div class="gnome-alert__body">
+          <svg class="gnome-alert__icon" aria-hidden="true" viewBox="0 0 48 48"><use href="#i-error"/></svg>
+          <p class="gnome-alert__primary">Could not send your request</p>
+          <p class="gnome-alert__secondary">The garden server is not answering. Check your connection, then try again.</p>
+          <div class="gnome-buttons"><button type="button" class="gnome-btn gnome-buttons__help"><svg aria-hidden="true"><use href="#i-help"/></svg>Help</button><button type="button" class="gnome-btn gnome-btn--default"><svg aria-hidden="true"><use href="#i-ok"/></svg>OK</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-window + .gnome-alert__titlebar (no title text), .gnome-alert__body, __icon (48 px), __primary, __secondary, .gnome-buttons (affirmative last, Help far left) · in a page use &lt;dialog class="gnome-alert"&gt;</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <div class="spec-panelbox">
+        <header class="gnome-panel gnome-panel--top" aria-label="Top panel">
+          <span class="gnome-panel__handle" aria-hidden="true"></span>
+          <div class="gnome-panel__menu"><button type="button" class="gnome-panel__menu-title" aria-haspopup="true" aria-expanded="false"><svg aria-hidden="true"><use href="#i-sprout"/></svg><span>Applications</span></button></div>
+          <div class="gnome-panel__menu"><button type="button" class="gnome-panel__menu-title" aria-haspopup="true" aria-expanded="false"><span>Actions</span></button></div>
+          <span class="gnome-panel__sep" aria-hidden="true"></span>
+          <a class="gnome-panel__launcher" href="#toolbar" title="Home"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
+          <a class="gnome-panel__launcher" href="#toolbar" title="Calendar"><svg aria-hidden="true"><use href="#i-calendar"/></svg></a>
+          <span class="gnome-panel__spacer"></span>
+          <span class="gnome-panel__clock">Sat 14:00</span>
+        </header>
+        <section class="gnome-window " aria-label="Fennel &amp; Thyme">
+        <div class="gnome-window__titlebar"><span class="gnome-window__title"><button type="button" class="gnome-window__menu-btn" aria-label="Window menu"></button><span class="gnome-window__title-text">Fennel &amp; Thyme</span></span><span class="gnome-window__controls"><button type="button" class="gnome-window__control" aria-label="Minimize"><svg aria-hidden="true"><use href="#i-min"/></svg></button><button type="button" class="gnome-window__control" aria-label="Maximize"><svg aria-hidden="true"><use href="#i-max"/></svg></button><button type="button" class="gnome-window__control" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></span></div>
+        <nav class="gnome-toolbar" aria-label="Sections">
+          <span class="gnome-toolbar__handle" aria-hidden="true"></span>
+          <a class="gnome-toolbar__btn" href="#toolbar" aria-current="page"><svg aria-hidden="true"><use href="#i-seeds"/></svg><span>Seeds</span></a>
+          <a class="gnome-toolbar__btn" href="#toolbar"><svg aria-hidden="true"><use href="#i-price"/></svg><span>Prices</span></a>
+          <a class="gnome-toolbar__btn" href="#toolbar"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Visit</span></a>
+          <span class="gnome-toolbar__sep" aria-hidden="true"></span>
+          <button type="button" class="gnome-toolbar__btn"><svg aria-hidden="true"><use href="#i-request"/></svg><span>Request</span></button>
+        </nav>
+        <div class="gnome-window__body">Toolbar buttons are flat until hovered; the current one is sunken.</div>
+      </section>
+        <div class="gnome-panel" aria-label="Bottom panel">
+          <span class="gnome-panel__handle" aria-hidden="true"></span>
+          <div class="gnome-tasklist">
+            <button type="button" class="gnome-task" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sprout"/></svg><span>Fennel &amp; Thyme</span></button>
+            <button type="button" class="gnome-task" aria-pressed="false"><svg aria-hidden="true"><use href="#i-request"/></svg><span>Request Seeds</span></button>
+          </div>
+          <div class="gnome-workspaces" aria-label="Workspaces"><button type="button" aria-current="true" aria-label="Workspace 1"></button><button type="button" aria-label="Workspace 2"></button><button type="button" aria-label="Workspace 3"></button><button type="button" aria-label="Workspace 4"></button></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.gnome-panel (--top sticky, --bottom fixed on a real page), __handle, __menu-title, __launcher, __sep, __spacer, __clock · .gnome-toolbar, __handle, __btn (aria-current), __sep · .gnome-tasklist, .gnome-task, .gnome-workspaces</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="spec-icons">
+        <span class="spec-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg>Home</span>
+        <span class="spec-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-seeds"/></svg>Seeds</span>
+        <span class="spec-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-calendar"/></svg>Calendar</span>
+        <span class="spec-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>Mail</span>
+        <span class="spec-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg>Help</span>
+        <span class="spec-icon"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-bulb"/></svg>Info</span>
+        <span class="spec-icon"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-warning"/></svg>Warning</span>
+        <span class="spec-icon"><svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-error"/></svg>Error</span>
+      </div>
+    </div>
+    <p class="spec-note">inline SVG, 24/48 px: soft gradients from the GNOME palette, dark outlines, light drop shadow</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <section class="gnome-window spec-wide" aria-label="Visit Us">
+        <div class="gnome-window__titlebar"><span class="gnome-window__title"><button type="button" class="gnome-window__menu-btn" aria-label="Window menu"></button><span class="gnome-window__title-text">Visit Us</span></span><span class="gnome-window__controls"><button type="button" class="gnome-window__control" aria-label="Minimize"><svg aria-hidden="true"><use href="#i-min"/></svg></button><button type="button" class="gnome-window__control" aria-label="Maximize"><svg aria-hidden="true"><use href="#i-max"/></svg></button><button type="button" class="gnome-window__control" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></span></div>
+        <div class="gnome-window__body">
+          <div class="gnome-group"><h3 class="gnome-group__title">Opening Hours</h3><div class="gnome-group__body"><dl class="gnome-kv"><dt>Wednesday</dt><dd>14:00 – 19:00</dd><dt>Saturday</dt><dd>09:00 – 13:00</dd><dt>Season</dt><dd>March – October</dd></dl></div></div>
+          <div class="gnome-group"><h3 class="gnome-group__title">Plots &amp; Prices</h3><div class="gnome-group__body">
+            <div class="gnome-list-wrap">
+              <div class="gnome-pricelist__head" aria-hidden="true"><span>Item</span><span>Description</span><span>Price</span></div>
+              <ul class="gnome-pricelist">
+                <li class="gnome-pricelist__row"><h4 class="gnome-pricelist__name">Library card</h4><p class="gnome-pricelist__desc">Six packets a season.</p><span class="gnome-pricelist__price">Free</span></li>
+                <li class="gnome-pricelist__row"><h4 class="gnome-pricelist__name">Membership</h4><p class="gnome-pricelist__desc">Tools, compost and coffee.</p><span class="gnome-pricelist__price">€ 15 / year</span></li>
+                <li class="gnome-pricelist__row"><h4 class="gnome-pricelist__name">Raised bed</h4><p class="gnome-pricelist__desc">Half a bed, shared.</p><span class="gnome-pricelist__price">€ 25 / season</span></li>
+              </ul>
+            </div>
+          </div></div>
+          <div class="gnome-group"><h3 class="gnome-group__title">Address</h3><div class="gnome-group__body">
+            <address class="gnome-address"><span>Groendreef 48</span><span>9000 Gent</span><a href="tel:+3292345678">+32 9 234 56 78</a><a href="mailto:hallo@fennelandthyme.example">hallo@fennelandthyme.example</a></address>
+          </div></div>
+          <footer class="gnome-footer">© 2026 Fennel &amp; Thyme</footer>
+        </div>
+      </section>
+    </div>
+    <p class="spec-note">.gnome-kv, .gnome-pricelist (__head, __row, __name, __desc, __price) in .gnome-list-wrap, .gnome-address, .gnome-group, .gnome-footer</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

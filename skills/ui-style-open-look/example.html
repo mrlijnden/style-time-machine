@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jane Doe — OPEN LOOK (1990) Demo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page layout grid only */
+  .ol-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (min-width: 820px) { .ol-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+  .hero-lead { margin: 0 0 8px; font-size: var(--ol-text-hero); font-weight: 700; line-height: 1.15; }
+  .doc-text { padding: 12px; font-family: var(--ol-mono); font-size: 13px; line-height: 1.55; }
+  .doc-text p { margin: 0 0 8px; }
+  .doc-text p:last-child { margin-bottom: 0; }
+  .icon-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+  @media (max-width: 520px) { .icon-row { grid-template-columns: 1fr; } }
+  .ol-file-icon {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 10px 8px; border: 1px solid transparent; background: transparent;
+    font: inherit; font-family: var(--ol-mono); font-size: 12px; cursor: pointer;
+  }
+  .ol-file-icon:hover, .ol-file-icon[aria-selected="true"] { border-color: var(--ol-border); background: #f2f2f2; font-weight: 600; }
+  .ol-doc-glyph {
+    width: 44px; height: 52px; border: 1px solid #000; background: #fff; position: relative;
+    display: grid; place-items: center; font-size: 10px; font-weight: 700;
+  }
+  .ol-doc-glyph::after {
+    content: ""; position: absolute; top: -1px; right: -1px;
+    width: 12px; height: 12px;
+    background: linear-gradient(225deg, var(--ol-surface) 45%, #000 45%, #000 55%, #fff 55%);
+  }
+</style>
+</head>
+<body class="ol">
+<a class="ol-skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ol-pushpin" viewBox="0 0 32 18">
+    <!-- Pin hole -->
+    <circle cx="5" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <!-- Pin needle + barrel (shifts left when pinned) -->
+    <g class="ol-pin__body">
+      <line x1="9" y1="8" x2="18" y2="8" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="18" y="4" width="3" height="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="21" y="5.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="26" y="3.5" width="3" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </g>
+  </symbol>
+</svg>
+
+<main class="ol-workspace" id="main">
+  <!-- Base Window 1: Main Portfolio File Manager (Guide Plate 1) -->
+  <section class="ol-window" aria-labelledby="main-title">
+    <span class="ol-window__corners" aria-hidden="true"></span>
+    <header class="ol-window__hdr">
+      <button class="ol-window__wmenu" type="button" id="ws-menu-btn" aria-haspopup="dialog" aria-controls="ws-menu" aria-label="Workspace menu">▾</button>
+      <h1 class="ol-window__title" id="main-title">File Manager — Jane Doe Studio</h1>
+      <span></span>
+    </header>
+    <div class="ol-window__controls" role="toolbar" aria-label="Window commands">
+      <button class="ol-btn ol-btn--menu" type="button" id="file-menu-btn">File <span class="ol-btn__mark" aria-hidden="true">▾</span></button>
+      <a class="ol-btn" href="#selected-work">View <span class="ol-btn__mark" aria-hidden="true">▾</span></a>
+      <a class="ol-btn" href="#rates-win">Rates <span class="ol-btn__mark" aria-hidden="true">▾</span></a>
+      <a class="ol-btn ol-btn--default" href="#props-win">Props…</a>
+      <button class="ol-btn" type="button" id="toggle-3d" aria-pressed="false">3D Grey</button>
+    </div>
+
+    <div class="ol-window__body">
+      <p class="hero-lead">Diagrams, maps &amp; editorial illustrations built with mechanical clarity.</p>
+      <div class="ol-scrollpane" id="selected-work">
+        <div class="ol-pane">
+          <div class="icon-row" role="listbox" aria-label="Portfolio documents">
+            <button class="ol-file-icon" type="button" aria-selected="true" data-doc="Long Summer (2024) — Book cover illustration and spine lettering for North Sea Press. Delivered as 2-spot CMYK print plates in 3 weeks.">
+              <span class="ol-doc-glyph" aria-hidden="true">COVER</span>
+              <span>long_summer.eps</span>
+            </button>
+            <button class="ol-file-icon" type="button" aria-selected="false" data-doc="How the Grid Works (2024) — Full-page explanatory newspaper schematic detailing national power balancing and offshore wind routing.">
+              <span class="ol-doc-glyph" aria-hidden="true">DIAG</span>
+              <span>power_grid.svg</span>
+            </button>
+            <button class="ol-file-icon" type="button" aria-selected="false" data-doc="Field Guide to Moss (2023) — Six numbered botanical plates printed in cobalt and ochre for the Utrecht Botanic Archive.">
+              <span class="ol-doc-glyph" aria-hidden="true">PLATE</span>
+              <span>moss_guide.pdf</span>
+            </button>
+          </div>
+          <div class="doc-text" style="border-top:1px solid #000" id="doc-preview" aria-live="polite">
+            <p><strong>Selected Document:</strong> Long Summer (2024) — Book cover illustration and spine lettering for North Sea Press. Delivered as 2-spot CMYK print plates in 3 weeks.</p>
+          </div>
+        </div>
+        <!-- Iconic Cable-and-Elevator Scrollbar (Guide Plate 4) -->
+        <div class="ol-scrollbar" aria-hidden="true">
+          <span class="ol-scrollbar__anchor"></span>
+          <span class="ol-scrollbar__cable">
+            <span class="ol-scrollbar__elevator"><span>▲</span><span></span><span>▼</span></span>
+          </span>
+          <span class="ol-scrollbar__anchor"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ol-grid">
+    <!-- Base Window 2: Hierarchical List + Rates (Guide Plate 4) -->
+    <section class="ol-window" id="rates-win" aria-labelledby="rates-title">
+      <span class="ol-window__corners" aria-hidden="true"></span>
+      <header class="ol-window__hdr">
+        <button class="ol-window__wmenu" type="button" aria-label="Rates window menu" data-open-ws>▾</button>
+        <h2 class="ol-window__title" id="rates-title">Studio: Rates &amp; Hours</h2>
+        <span></span>
+      </header>
+      <div class="ol-window__body">
+        <div class="ol-scrollpane" style="margin-bottom:14px">
+          <div class="ol-pane">
+            <div class="ol-list__hdr">◆ Utrecht Studio</div>
+            <ul class="ol-list">
+              <li><button class="ol-list__item" type="button" aria-selected="true"><span>• Spot Illustration</span><span>€350</span></button></li>
+              <li><button class="ol-list__item" type="button"><span>• Explainer Diagram</span><span>€900</span></button></li>
+              <li><button class="ol-list__item" type="button"><span>• Book Cover &amp; Spine</span><span>€1,600</span></button></li>
+              <li><button class="ol-list__item" type="button"><span>• Exhibition Map</span><span>On request</span></button></li>
+            </ul>
+          </div>
+          <div class="ol-scrollbar" aria-hidden="true">
+            <span class="ol-scrollbar__anchor"></span>
+            <span class="ol-scrollbar__cable">
+              <span class="ol-scrollbar__elevator"><span>▲</span><span></span><span>▼</span></span>
+            </span>
+            <span class="ol-scrollbar__anchor"></span>
+          </div>
+        </div>
+
+        <dl class="ol-kv" style="margin-bottom:14px">
+          <div><dt>Studio Hours:</dt><dd>Mon–Thu 09:00–17:00</dd></div>
+          <div><dt>Turnaround:</dt><dd>2–3 Weeks</dd></div>
+          <div><dt>Spring Slots:</dt><dd>2 of 3 Booked</dd></div>
+        </dl>
+
+        <address class="ol-address">
+          <strong>Visit:</strong> Oudegracht 1, 3511 AA Utrecht ·
+          <a href="tel:+31301234567">+31 30 123 4567</a> ·
+          <a href="mailto:hello@janedoe.example">hello@janedoe.example</a>
+        </address>
+      </div>
+    </section>
+
+    <!-- Pop-up Property Window with Interactive Pushpin (Guide Plate 1 & 5) -->
+    <aside class="ol-popup ol-halftone-shadow" id="props-win" aria-labelledby="props-title">
+      <header class="ol-popup__hdr">
+        <button class="ol-pin" type="button" id="props-pin" aria-pressed="true" aria-label="Pushpin: keep property window open" title="Click to push/unpush pin">
+          <svg aria-hidden="true"><use href="#ol-pushpin"/></svg>
+        </button>
+        <h2 class="ol-popup__title" id="props-title">Project: Commission Properties</h2>
+      </header>
+      <div class="ol-popup__body">
+        <form id="props-form" novalidate>
+          <div class="ol-field-row">
+            <label class="ol-label" for="p-format">Format:</label>
+            <div class="ol-abbrev">
+              <select class="ol-abbrev__select" id="p-format" name="format">
+                <option>Editorial Diagram</option>
+                <option>Book Cover</option>
+                <option>Spot Illustration</option>
+                <option>Poster Series</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ol-field-row">
+            <span class="ol-label" id="budget-lbl">Scale:</span>
+            <div class="ol-exclusive" role="group" aria-labelledby="budget-lbl" id="scale-group">
+              <button class="ol-exclusive__opt" type="button" aria-pressed="false">€350</button>
+              <button class="ol-exclusive__opt" type="button" aria-pressed="true">€900</button>
+              <button class="ol-exclusive__opt" type="button" aria-pressed="false">€1,600</button>
+            </div>
+          </div>
+
+          <div class="ol-field-row">
+            <span class="ol-label">Medium:</span>
+            <div class="ol-nonexclusive">
+              <label class="ol-nonexclusive__opt"><input type="checkbox" checked><span>Print</span></label>
+              <label class="ol-nonexclusive__opt"><input type="checkbox"><span>Web</span></label>
+              <label class="ol-nonexclusive__opt"><input type="checkbox"><span>Rush</span></label>
+            </div>
+          </div>
+
+          <div class="ol-field-row">
+            <label class="ol-label" for="p-name">Client Name:</label>
+            <input class="ol-field" id="p-name" name="name" required placeholder="Your full name">
+          </div>
+
+          <div class="ol-field-row">
+            <label class="ol-label" for="p-email">Email:</label>
+            <div>
+              <input class="ol-field" id="p-email" name="email" type="email" required placeholder="name@example.com" aria-describedby="p-email-err">
+              <p class="ol-error" id="p-email-err" hidden>Provide an email address such as name@example.com.</p>
+            </div>
+          </div>
+
+          <div class="ol-field-row">
+            <label class="ol-label" for="p-date">Deadline:</label>
+            <input class="ol-field" id="p-date" name="deadline" type="date">
+          </div>
+
+          <div class="ol-field-row">
+            <label class="ol-label" for="p-notes">Notes:</label>
+            <textarea class="ol-field" id="p-notes" rows="2" placeholder="Scope, dimensions, publication…"></textarea>
+          </div>
+
+          <div class="ol-buttons">
+            <button class="ol-btn ol-btn--default" type="submit">Apply</button>
+            <button class="ol-btn" type="button" id="reset-btn">Reset</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="ol-footer">
+    <span>Inspired by OPEN LOOK Application Style Guidelines (Sun Microsystems / AT&amp;T, 1990).</span>
+    <span>Not affiliated with Sun Microsystems, Oracle, or AT&amp;T.</span>
+  </footer>
+</main>
+
+<!-- Halftone Drop-Shadow Workspace Pop-up Menu (Guide Plate 2) -->
+<dialog class="ol-menu" id="ws-menu" aria-label="Workspace menu">
+  <header class="ol-menu__hdr">
+    <button class="ol-pin" type="button" aria-pressed="false" aria-label="Pin menu"><svg aria-hidden="true"><use href="#ol-pushpin"/></svg></button>
+    <span>Workspace</span>
+  </header>
+  <ul class="ol-menu__list">
+    <li><a class="ol-menu__item is-default" href="#selected-work" data-close-menu>Selected Work <span aria-hidden="true">▷</span></a></li>
+    <li><a class="ol-menu__item" href="#rates-win" data-close-menu>Rates &amp; Hours <span aria-hidden="true">▷</span></a></li>
+    <li><a class="ol-menu__item" href="#props-win" data-close-menu>Properties…</a></li>
+    <li><button class="ol-menu__item" type="button" id="menu-toggle-3d">Toggle 3D Grey</button></li>
+    <li><button class="ol-menu__item" type="button" data-close-menu>Exit Menu</button></li>
+  </ul>
+</dialog>
+
+<!-- Double-Bordered Notice Dialog (Guide Plate 5) -->
+<dialog class="ol-notice" id="reset-notice" aria-labelledby="notice-msg">
+  <div class="ol-notice__inner">
+    <p class="ol-notice__msg" id="notice-msg">You have unsaved edits in Commission Properties.<br><br>Do you want to apply them before resetting the form?</p>
+    <form method="dialog" class="ol-buttons">
+      <button class="ol-btn ol-btn--default" value="keep">Keep</button>
+      <button class="ol-btn" value="discard">Discard</button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var wsMenu = document.getElementById('ws-menu');
+  var notice = document.getElementById('reset-notice');
+  var noticeMsg = document.getElementById('notice-msg');
+
+  // Toggle 1989 monochrome vs 1990 3D grey
+  var btn3d = document.getElementById('toggle-3d');
+  function toggle3d() {
+    var on = root.getAttribute('data-theme') === '3d';
+    if (on) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', '3d');
+    btn3d.setAttribute('aria-pressed', String(!on));
+  }
+  btn3d.addEventListener('click', toggle3d);
+  document.getElementById('menu-toggle-3d').addEventListener('click', function () { toggle3d(); wsMenu.close(); });
+
+  // Workspace menu triggers
+  function openMenu() { wsMenu.showModal(); }
+  document.getElementById('ws-menu-btn').addEventListener('click', openMenu);
+  document.getElementById('file-menu-btn').addEventListener('click', openMenu);
+  document.querySelectorAll('[data-open-ws]').forEach(function (b) { b.addEventListener('click', openMenu); });
+  wsMenu.addEventListener('click', function (e) { if (e.target === wsMenu) wsMenu.close(); });
+  wsMenu.querySelectorAll('[data-close-menu]').forEach(function (el) { el.addEventListener('click', function () { wsMenu.close(); }); });
+
+  // Interactive Pushpin
+  document.querySelectorAll('.ol-pin').forEach(function (pin) {
+    pin.addEventListener('click', function () {
+      pin.setAttribute('aria-pressed', String(pin.getAttribute('aria-pressed') !== 'true'));
+    });
+  });
+
+  // File manager icon selection
+  var docPreview = document.getElementById('doc-preview');
+  var icons = document.querySelectorAll('.ol-file-icon');
+  icons.forEach(function (ic) {
+    ic.addEventListener('click', function () {
+      icons.forEach(function (x) { x.setAttribute('aria-selected', String(x === ic)); });
+      docPreview.innerHTML = '<p><strong>Selected Document:</strong> ' + ic.dataset.doc + '</p>';
+    });
+  });
+
+  // Exclusive settings group
+  var scaleOpts = document.querySelectorAll('#scale-group .ol-exclusive__opt');
+  scaleOpts.forEach(function (opt) {
+    opt.addEventListener('click', function () {
+      scaleOpts.forEach(function (x) { x.setAttribute('aria-pressed', String(x === opt)); });
+    });
+  });
+
+  // Form apply & reset Notice
+  var form = document.getElementById('props-form');
+  var email = document.getElementById('p-email'), err = document.getElementById('p-email-err');
+  document.getElementById('reset-btn').addEventListener('click', function () {
+    noticeMsg.innerHTML = 'You have unsaved edits in Commission Properties.<br><br>Do you want to keep them or discard?';
+    notice.showModal();
+  });
+  notice.addEventListener('close', function () {
+    if (notice.returnValue === 'discard') form.reset();
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = !email.checkValidity();
+    email.setAttribute('aria-invalid', String(bad));
+    err.hidden = !bad;
+    if (bad) { email.focus(); return; }
+    noticeMsg.textContent = 'Commission properties applied. Jane will reply within one business day.';
+    notice.showModal();
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

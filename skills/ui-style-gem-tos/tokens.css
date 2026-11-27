@@ -1,0 +1,75 @@
+/* ==========================================================================
+   GEM / Atari TOS (1985–1989) — Design Tokens
+   Derived from the Atari Compendium "GEM User Interface Guidelines" (Ch. 11)
+   and "The Documentation for TOS: Style Guidelines" (Sec. 10.2).
+   Not affiliated with Atari or Digital Research.
+
+   Default theme: Classic Atari ST Color Desktop (green stippled desktop,
+   crisp 1-bit white windows & pure black borders/inversions).
+   Set data-theme="mono" on <html> for Atari ST SM124 High-Res Monochrome
+   (640x400 71Hz stippled grey/white desktop, 1-bit black & white).
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Desktop & Surface Palette [O] / [S] ---- */
+  --gem-desktop-bg: #00a800;       /* Classic Atari ST TOS green desktop */
+  --gem-desktop-dot: #008400;      /* 2x2 stipple dither tone on green desktop */
+  --gem-surface: #ffffff;          /* Pure white window, menu bar & dialog face */
+  --gem-surface-alt: #f4f4f4;      /* Subtle row tint / recessed pane */
+  --gem-chrome: #c0c0c0;           /* Stippled chrome / mid-grey tone */
+  --gem-ink: #000000;              /* Pure 1-bit black text & 1px/2px/3px rules */
+  --gem-ink-muted: #444444;        /* Secondary caption / helper text (high contrast) */
+  --gem-disabled-ink: #767676;     /* Dithered/greyed unavailable items [O] */
+  --gem-invert-bg: #000000;        /* Selected menu item / pressed button / active tab */
+  --gem-invert-ink: #ffffff;       /* Inverted white text on black selection */
+  --gem-border: #000000;           /* Crisp 1px GEM AES object outline */
+  --gem-stipple-dot: #000000;      /* 50% halftone stipple pixel color */
+  --gem-stipple-bg: #ffffff;       /* 50% halftone stipple background */
+
+  /* ---- Semantic Choice Indicators [S] (Compendium Ch. 11 Colors) ---- */
+  --gem-positive: #007a00;         /* Green = positive indicator [S] */
+  --gem-negative: #b80000;         /* Red = negative / error indicator [S] */
+  --gem-focus: #000000;            /* Crisp focus ring */
+
+  /* ---- Typography [O] -> [A] (Atari ST 8x16 Monospace System Font) ---- */
+  --gem-font-display: "Pixelify Sans", "IBM Plex Mono", monospace;
+  --gem-font-ui: "IBM Plex Mono", "Courier New", monospace;
+  --gem-font-body: "IBM Plex Mono", "Courier New", monospace;
+  --gem-text-xs: 12px;             /* Icon labels, progress ticks (6x6 role) */
+  --gem-text-s: 13px;              /* Menu shortcuts, info bar metadata */
+  --gem-text-m: 14px;              /* Standard GEM body, form fields, prices */
+  --gem-text-ui: 14px;             /* Menu titles, window titles, buttons (8x16 role) */
+  --gem-text-l: 16px;              /* Section subheadings */
+  --gem-text-hero: clamp(26px, 3.6vw, 36px);
+  --gem-line: 1.48;
+
+  /* ---- Geometry & Borders [O] (Zero corner radius, crisp rules) ---- */
+  --gem-radius: 0px;               /* Sharp rectangular GEM AES boxes */
+  --gem-border-w: 1px;             /* Standard object & window border */
+  --gem-border-med: 2px;           /* Secondary exit / emphasis border */
+  --gem-border-default: 3px;       /* AES DEFAULT exit button border [O] */
+  --gem-shadow-off: 2px;           /* Hard solid black menu/window offset shadow */
+
+  /* ---- Layout & Spacing Metrics [O] / [A] ---- */
+  --gem-max-w: 1020px;
+  --gem-menubar-h: 30px;
+  --gem-titlebar-h: 28px;
+  --gem-slider-w: 22px;
+  --gem-pad: 14px;
+  --gem-gap: 10px;
+  --gem-group-gap: 14px;           /* Enforced gap after checkbox/radio option groups */
+  --gem-btn-min-w: 88px;
+  --gem-btn-h: 32px;
+}
+
+/* ---------- Atari ST SM124 Monochrome High-Res (640x400, 71Hz) ---------- */
+[data-theme="mono"] {
+  --gem-desktop-bg: #ffffff;
+  --gem-desktop-dot: #9e9e9e;      /* Iconic 50% SM124 stippled monochrome desktop */
+  --gem-positive: #000000;
+  --gem-negative: #8b0000;
+}

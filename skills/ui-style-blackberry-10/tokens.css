@@ -1,0 +1,192 @@
+/* ==========================================================================
+   BlackBerry 10 (OS 10.3 "visual refresh", 2014–2015) — design tokens
+   Inspired by the BlackBerry 10 UI Guidelines (2015). Not affiliated with or
+   endorsed by BlackBerry Limited.
+   Measurement: the guide uses design units (du). 1 du ≈ 0.69 mm and is 8–12
+   device pixels depending on the phone. Here 1 du = 4 CSS px (see SKILL.md).
+   [S] = stated in the guide text/figure labels, [O] = observed in guide images,
+   [A] = adaptation for the web (accessibility or practicality). See SOURCES.md.
+   Default theme = dark. Set data-theme="bright" on <html> for the bright theme.
+   Primary colour: data-accent="sky|red|yellow|green" on <html>, or override
+   --bb-primary / --bb-base (+ the text variants) yourself.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap");
+
+:root {
+  /* ---- Unit ---- */
+  --bb-du: 4px;                         /* 1 design unit [A] mapping, see SKILL.md */
+
+  /* ---- Published palette [S] (p.116): primary + darker "base" partner ---- */
+  --bb-sky: #0092cc;        --bb-sky-base: #087099;      /* "Sky Blue" / "Storm Blue" (default) */
+  --bb-red: #ff3333;        --bb-red-base: #cc3333;      /* "Hyper Red" / "Brick Red" */
+  --bb-yellow: #dcd427;     --bb-yellow-base: #b7b327;   /* "Sulphur Yellow" / "Sap Green" */
+  --bb-green: #779933;      --bb-green-base: #5c7829;    /* unnamed green pair */
+
+  /* ---- Icon / content colours [S] (p.142–143) ---- */
+  --bb-positive: #00b800;   /* positive, action, start */
+  --bb-attention: #e6b400;  /* attention */
+  --bb-negative: #d60000;   /* warning, stop, error */
+  --bb-info: #00a8df;       /* selection, information */
+  --bb-paused: #ffc100;     /* paused progress bar [O] (p.107) */
+
+  /* ---- Type [S] Slate Pro → Source Sans 3 [A]; weights light/regular/medium + light italic ---- */
+  --bb-font: "Source Sans 3", "Source Sans Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --bb-weight-light: 300;
+  --bb-weight-regular: 400;
+  --bb-weight-medium: 500;   /* Slate Pro Medium is the heaviest UI weight; use 600 only if 500 looks thin */
+  /* Guide scale (Z10 px ÷ 10 = du) × 4px, rounded [S]→[A] */
+  --bb-text-xxs: 12px;       /* 24px = 2.4du ≈ 9.6 → raised to 12 [A] */
+  --bb-text-xs: 12px;        /* 30px = 3du  */
+  --bb-text-s: 14px;         /* 35px = 3.5du */
+  --bb-text-m: 16px;         /* 40px = 4du  — web body text */
+  --bb-text-primary: 18px;   /* 45px = 4.5du — list primary, title bar */
+  --bb-text-l: 20px;         /* 50px = 5du  */
+  --bb-text-xl: 24px;        /* 59px ≈ 6du  */
+  --bb-text-xxl: 32px;       /* 79px ≈ 8du  */
+  --bb-text-display: clamp(36px, 7vw, 64px); /* [A] one hero line, Light weight */
+  --bb-line: 1.4;
+
+  /* ---- Metrics ---- */
+  --bb-gap: calc(2 * var(--bb-du));        /* 8px between related items [A] */
+  --bb-margin: calc(4 * var(--bb-du));     /* 16px screen-edge gutter [A] */
+  --bb-section: calc(12 * var(--bb-du));   /* 48px between page sections [A] */
+  --bb-target: 44px;                       /* touch target: guide 101px/7.2mm ≈ 10 du; 44 = WCAG [S]→[A] */
+  --bb-titlebar-h: 48px;                   /* observed ≈ 8 du + rule; raised to fit 44px buttons [O]→[A] */
+  --bb-actionbar-h: 56px;                  /* observed 12 du (10.3) / 14 du (10.2) [O]; 14 du chosen */
+  --bb-signature: 52px;                    /* signature-action circle ≈ 12 du [O], 13 du used */
+  --bb-signature-lift: 16px;               /* circle rises ≈ 4 du above the bar [O] */
+  --bb-row-h: 44px;                        /* list / menu row ≈ 9–11 du [O] */
+  --bb-sidebar-w: 280px;                   /* tab menu width [A] */
+  --bb-actionmenu-w: 280px;                /* action menu width [A] */
+  --bb-icon-l: 32px;                       /* 8 du, focal 5.5 du = 22px [S] */
+  --bb-icon-l-focal: 22px;
+  --bb-icon-m: 28px;                       /* 7 du, focal 4.5 du [S] */
+  --bb-icon-s: 24px;                       /* 6 du, focal 4.5 du [S] */
+  --bb-indicator-l: 20px;                  /* 5 × 4 du [S] */
+  --bb-indicator-s: 12px;                  /* 3 × 3 du [S] */
+  --bb-check: 24px;                        /* check box / radio ≈ 6 du [O] */
+  --bb-toggle-w: 64px;                     /* toggle ≈ 16 × 9 du [O] */
+  --bb-toggle-h: 36px;
+  --bb-content-max: 1040px;
+  --bb-wide: 1024px;                       /* ≥ this: tab menu docks on the left [A] */
+
+  /* ---- Shapes & lines [O] ---- */
+  --bb-radius: 0;                          /* bars, buttons, fields, dialogs: sharp squares */
+  --bb-radius-small: 3px;                  /* check box, toast */
+  --bb-rule: 2px;                          /* accent rule under title bar / header [O] */
+  --bb-divider-w: 1px;
+  --bb-hold-ring: 4px;                     /* touch-and-hold outline [S] */
+  --bb-hold-ring-release: 8px;             /* on release, grid items [S] */
+  --bb-slant: -18deg;                      /* the slanted rule beside Back [O] */
+
+  /* ---- Motion [A] (guide: transitions sequential, ≤2 per element) ---- */
+  --bb-dur: 200ms;
+  --bb-dur-slide: 280ms;
+  --bb-ease: cubic-bezier(.2, .7, .2, 1);
+  --bb-toast-ms: 3000;                     /* toasts vanish after 3 s [S] */
+
+  /* ---- Default primary = Sky Blue [S] ---- */
+  --bb-primary: var(--bb-sky);             /* fills, rules, signature circle (non-text) */
+  --bb-base: var(--bb-sky-base);           /* darker partner; fills that carry text */
+  --bb-on-base: #ffffff;                   /* text/icon on --bb-base and on the signature circle */
+  --bb-accent-text-dark: #1fa5dc;          /* [A] Sky Blue lifted for 4.5:1 on #282828 */
+  --bb-accent-text-bright: var(--bb-sky-base);
+}
+
+/* ---------- Dark theme (default) [S] palette p.116, text p.151 ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bb-bg: #000000;                 /* pure black canvas [S] */
+  --bb-text: #f0f0f0;               /* primary text [S] */
+  --bb-text-2: #969696;             /* secondary [S] */
+  --bb-text-3: #7d7d7d;             /* tertiary [S] */
+  --bb-neutral: #323232;            /* "primary" neutral: buttons, raised surfaces [S] */
+  --bb-neutral-base: #282828;       /* "base" neutral: title bar, action bar [S] */
+  --bb-surface: #1e1e1e;            /* menus, tab menu, dialogs [O] */
+  --bb-field: #1e1e1e;              /* text-field fill [O ≈ #151515–#1e1e1e] */
+  --bb-field-line: #646464;         /* [A] 1px base line so fields reach 3:1 on black */
+  --bb-divider: #2c2c2c;            /* list/menu dividers [O] */
+  --bb-divider-shadow: #141414;     /* the dark half of the embossed divider [O] */
+  --bb-btn-top: #3a3a3a;            /* button gradient [O, dark counterpart of bright] */
+  --bb-btn-bottom: #2c2c2c;
+  --bb-btn-pressed-top: #1e1e1e;
+  --bb-btn-pressed-bottom: #191919;
+  --bb-btn-line: #666666;           /* [A] 1px edge so buttons reach 3:1 on black */
+  --bb-error-text: #ff5c5c;         /* [A] #D60000 is 3.9:1 on black; lifted for text */
+  --bb-control-off: #4b4b4b;        /* toggle / check box off [O-derived] */
+  --bb-control-off-line: #8c8c8c;
+  --bb-knob: #f0f0f0;
+  --bb-track: #3c3c3c;              /* slider/progress empty track */
+  --bb-scrim: rgba(0, 0, 0, .7);
+  --bb-toast-bg: rgba(20, 20, 20, .94);
+  --bb-toast-line: #4a4a4a;
+  --bb-shadow: 0 2px 10px rgba(0, 0, 0, .6);
+  --bb-accent-text: var(--bb-accent-text-dark);
+  --bb-focus: var(--bb-accent-text-dark);
+  --bb-hold-fill: color-mix(in srgb, var(--bb-primary) 35%, transparent);
+  --bb-icon-color: #e3e3e3;         /* icon gradient #E3E3E3 → #D1D1D1 on dark [S] */
+  --bb-icon-color-2: #d1d1d1;
+}
+
+/* ---------- Bright theme [S] ---------- */
+[data-theme="bright"] {
+  color-scheme: light;
+  --bb-bg: #ffffff;                 /* white canvas [S] */
+  --bb-text: #323232;               /* primary [S] */
+  --bb-text-2: #646464;             /* secondary [S] */
+  --bb-text-3: #767676;             /* [A] stated #828282 is 3.8:1 → 4.5:1 */
+  --bb-neutral: #f0f0f0;            /* [S] */
+  --bb-neutral-base: #e6e6e6;       /* [S] */
+  --bb-surface: #f5f5f5;            /* title/action bar, menus [O] */
+  --bb-field: #f5f5f5;              /* flat light-grey field [O] */
+  --bb-field-line: #8c8c8c;         /* [A] 3:1 base line */
+  --bb-divider: #e6e6e6;            /* [O ≈ #f2f2f2, darkened a step] */
+  --bb-divider-shadow: #ffffff;
+  --bb-btn-top: #f0f0f0;            /* button gradient F0F0F0 → E6E6E6 [O] = primary → base neutral */
+  --bb-btn-bottom: #e6e6e6;
+  --bb-btn-pressed-top: #cdcdcd;    /* pressed [O] */
+  --bb-btn-pressed-bottom: #c4c4c4;
+  --bb-btn-line: #949494;           /* [A] 3:1 edge on white */
+  --bb-error-text: #c00000;         /* [A] close to #D60000, 6.5:1 on white */
+  --bb-control-off: #d0d0d0;        /* toggle off track [O] */
+  --bb-control-off-line: #8c8c8c;
+  --bb-knob: #ffffff;
+  --bb-track: #e5e5e5;              /* [O] */
+  --bb-scrim: rgba(0, 0, 0, .45);
+  --bb-toast-bg: rgba(30, 30, 30, .94); /* toasts stay dark in both themes [O] */
+  --bb-toast-line: #4a4a4a;
+  --bb-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+  --bb-accent-text: var(--bb-accent-text-bright);
+  --bb-focus: var(--bb-accent-text-bright);
+  --bb-hold-fill: color-mix(in srgb, var(--bb-primary) 22%, transparent);
+  --bb-icon-color: #4f4f4f;         /* icon gradient #4F4F4F → #363636 on bright [S] */
+  --bb-icon-color-2: #363636;
+}
+
+/* ---------- Primary-colour presets (OS 10.3 lets an app set one colour) [S] ---------- */
+[data-accent="red"] {
+  --bb-primary: var(--bb-red);  --bb-base: var(--bb-red-base);  --bb-on-base: #ffffff;
+  --bb-accent-text-dark: #ff5555;   /* [A] 4.7:1 on #282828 */
+  --bb-accent-text-bright: var(--bb-red-base);
+}
+[data-accent="yellow"] {
+  --bb-primary: var(--bb-yellow);  --bb-base: var(--bb-yellow-base);
+  --bb-on-base: #000000;            /* [A] white on yellow fails; black is 9.5:1 */
+  --bb-accent-text-dark: var(--bb-yellow);
+  --bb-accent-text-bright: #6b6800; /* [A] darkened for 5.3:1 on white */
+}
+[data-theme="bright"][data-accent="yellow"],
+[data-theme="bright"] [data-accent="yellow"] {
+  --bb-primary: #949000;            /* [A] Sulphur Yellow is 1.6:1 on white; fills need 3:1 */
+  --bb-base: #6b6800;  --bb-on-base: #ffffff;
+}
+[data-accent="green"] {
+  --bb-primary: var(--bb-green);  --bb-base: var(--bb-green-base);  --bb-on-base: #ffffff;
+  --bb-accent-text-dark: #8fb345;   /* [A] */
+  --bb-accent-text-bright: var(--bb-green-base);
+}
+/* Re-resolve theme aliases after an accent preset changes the text variants. */
+[data-accent], [data-theme="dark"] { --bb-accent-text: var(--bb-accent-text-dark); --bb-focus: var(--bb-accent-text-dark); }
+[data-theme="bright"], [data-theme="bright"] [data-accent] { --bb-accent-text: var(--bb-accent-text-bright); --bb-focus: var(--bb-accent-text-bright); }

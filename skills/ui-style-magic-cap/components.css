@@ -1,0 +1,1538 @@
+/* ==========================================================================
+   Magic Cap (General Magic, 1995) — component library
+   Built strictly on tokens.css (--mcap-*). Never uses vh/dvh/svh units.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body.mcap {
+  background: var(--mcap-mat);
+  color: var(--mcap-ink);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  line-height: var(--mcap-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scope bare link styles so button/tab/tile anchors are never clobbered */
+.mcap a:not([class]) {
+  color: var(--mcap-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.mcap a:not([class]):hover {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+  text-decoration: none;
+}
+
+.mcap :focus-visible {
+  outline: 2px solid var(--mcap-ink);
+  outline-offset: 2px;
+}
+
+/* ---- Skip link ---- */
+.mcap-skip {
+  position: absolute;
+  left: -9999px;
+  top: 6px;
+  z-index: 100;
+  padding: 6px 10px;
+  background: var(--mcap-ink);
+  color: var(--mcap-ink-inverse);
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mcap-skip:focus {
+  left: 8px;
+}
+
+/* ---- Communicator viewport frame (480px-inspired compact responsive frame) ---- */
+.mcap-shell {
+  padding: 16px 12px 24px;
+}
+
+.mcap-device {
+  max-width: var(--mcap-device-w);
+  margin: 0 auto;
+  background: var(--mcap-chrome);
+  border: var(--mcap-border-2);
+  box-shadow: var(--mcap-shadow-window);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Top Name Bar (Scenes.html, plates 3-5) ---- */
+.mcap-namebar {
+  min-height: var(--mcap-namebar-h);
+  padding: 4px 8px;
+  background: var(--mcap-surface);
+  border-bottom: var(--mcap-border-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mcap-namebar__left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mcap-namebar__scene {
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-l);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--mcap-ink);
+}
+
+.mcap-namebar__center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  color: var(--mcap-ink);
+}
+
+.mcap-namebar__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.mcap-scene-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: 1px solid transparent;
+  border-radius: var(--mcap-radius-btn);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.mcap-scene-link:hover {
+  border-color: var(--mcap-ink);
+  background: var(--mcap-chrome);
+}
+
+.mcap-scene-link[aria-current="page"],
+.mcap-scene-link[aria-pressed="true"] {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+  border-color: var(--mcap-ink);
+}
+
+/* Circled "?" Information Window button (Windows.html, plates 3-5) */
+.mcap-info-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: var(--mcap-border-2);
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  font-family: var(--mcap-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mcap-info-btn:hover {
+  background: var(--mcap-chrome);
+}
+
+.mcap-info-btn:active {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+}
+
+.mcap-status-icon {
+  width: 22px;
+  height: 14px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ---- Middle Scene Stage (Card area + Right vertical action strip) ---- */
+.mcap-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--mcap-actionbar-w);
+  background: var(--mcap-chrome);
+}
+
+.mcap-stage--full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mcap-scene-main {
+  padding: 12px 10px 14px 12px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Right-edge vertical Action Button Strip (plate 4 & 5: new, change, log, get info, discard) */
+.mcap-actionbar {
+  background: var(--mcap-bevel-mid);
+  border-left: var(--mcap-border-2);
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 4px;
+}
+
+.mcap-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 4px 6px;
+  min-height: 54px;
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: var(--mcap-border-1);
+  box-shadow:
+    inset 2px 2px 0 var(--mcap-bevel-light),
+    inset -2px -2px 0 var(--mcap-bevel-mid),
+    1px 1px 0 var(--mcap-ink);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mcap-tile:hover {
+  background: var(--mcap-chrome);
+}
+
+.mcap-tile:active,
+.mcap-tile[aria-pressed="true"],
+.mcap-tile[aria-current="true"] {
+  background: var(--mcap-bevel-dark);
+  color: var(--mcap-ink-inverse);
+  box-shadow: inset 2px 2px 0 var(--mcap-ink);
+}
+
+.mcap-tile:active .mcap-icon,
+.mcap-tile[aria-pressed="true"] .mcap-icon,
+.mcap-tile[aria-current="true"] .mcap-icon {
+  filter: invert(1);
+}
+
+.mcap-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ---- Rolodex Index Tabs + Rounded Name Card (Name-Cards.html, plate 5, Concepts48) ---- */
+.mcap-rolodex {
+  display: flex;
+  flex-direction: column;
+}
+
+.mcap-rolodex-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 0 10px;
+  flex-wrap: wrap;
+}
+
+.mcap-rolodex-tab {
+  position: relative;
+  padding: 3px 8px 4px;
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: var(--mcap-border-1);
+  border-bottom: none;
+  border-radius: var(--mcap-radius-tab) var(--mcap-radius-tab) 0 0;
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  cursor: pointer;
+  margin-bottom: -2px;
+  z-index: 1;
+}
+
+.mcap-rolodex-tab:hover {
+  background: var(--mcap-chrome);
+}
+
+.mcap-rolodex-tab[aria-selected="true"] {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+  border-color: var(--mcap-ink);
+  z-index: 3;
+}
+
+.mcap-card {
+  position: relative;
+  background: var(--mcap-surface);
+  border: var(--mcap-border-2);
+  border-radius: var(--mcap-radius-card);
+  box-shadow: var(--mcap-shadow-card);
+  padding: 14px 16px 20px;
+  z-index: 2;
+}
+
+/* Signature bottom Rolodex keyhole notches (plate 5 top-right, Concepts48) */
+.mcap-card--rolodex {
+  padding-bottom: 24px;
+}
+
+.mcap-card--rolodex::before,
+.mcap-card--rolodex::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  width: 14px;
+  height: 15px;
+  background: var(--mcap-chrome);
+  border: var(--mcap-border-2);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  z-index: 4;
+}
+
+.mcap-card--rolodex::before {
+  left: 28%;
+}
+
+.mcap-card--rolodex::after {
+  right: 28%;
+}
+
+/* ---- Ruled Stationery / Telecard / Note Paper ---- */
+.mcap-card--ruled {
+  background-color: var(--mcap-surface);
+  background-image: radial-gradient(var(--mcap-rule) 1px, transparent 1px);
+  background-size: 6px 28px;
+  background-position: 0 18px;
+}
+
+.mcap-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: var(--mcap-border-2);
+  background: var(--mcap-surface);
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transform: rotate(-3deg);
+  box-shadow: 2px 2px 0 var(--mcap-bevel-mid);
+}
+
+/* Diamond divider seen on Magic Cap Name Cards ("◆◆◆ work ◆◆◆", plate 5) */
+.mcap-diamond-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+  color: var(--mcap-ink);
+  margin: 4px 0 6px;
+}
+
+/* ---- Content Pattern (c): Hero / Site Header + Side Facts ---- */
+.mcap-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.mcap-hero__kicker {
+  margin: 0 0 4px;
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mcap-ink-muted);
+}
+
+.mcap-hero__title {
+  margin: 0 0 8px;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-hero);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--mcap-ink);
+}
+
+.mcap-hero__lead {
+  margin: 0 0 12px;
+  font-size: var(--mcap-text-m);
+  color: var(--mcap-ink);
+}
+
+.mcap-hero__facts {
+  background: var(--mcap-chrome);
+  border: var(--mcap-border-1);
+  box-shadow: inset 1px 1px 0 var(--mcap-bevel-light), 2px 2px 0 var(--mcap-bevel-dark);
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+
+.mcap-hero__facts-title {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: var(--mcap-border-1);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  font-weight: 700;
+}
+
+/* ---- Section Headings ---- */
+.mcap-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  border-bottom: var(--mcap-border-2);
+}
+
+.mcap-section-title {
+  margin: 0;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-l);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mcap-section-meta {
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+  color: var(--mcap-ink-muted);
+}
+
+/* ---- Stack Pagination Bar (◀ 1 of 4 ▶, plate 5 Name cards) ---- */
+.mcap-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+}
+
+.mcap-pager__btn {
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  background: var(--mcap-stipple);
+  color: var(--mcap-ink);
+  border: var(--mcap-border-1);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mcap-pager__btn:hover:not(:disabled) {
+  background: var(--mcap-chrome);
+}
+
+.mcap-pager__btn:active:not(:disabled) {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+}
+
+.mcap-pager__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---- Buttons (Buttons.html, plate 2, Concepts31/38) ---- */
+.mcap-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mcap-buttons--start {
+  justify-content: flex-start;
+}
+
+.mcap-buttons--between {
+  justify-content: space-between;
+}
+
+.mcap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  min-width: 72px;
+  padding: 5px 14px;
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: var(--mcap-border-1);
+  border-radius: var(--mcap-radius-btn);
+  box-shadow:
+    inset 2px 2px 0 var(--mcap-bevel-light),
+    inset -2px -2px 0 var(--mcap-bevel-mid),
+    var(--mcap-shadow-btn);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mcap-btn:hover:not(:disabled) {
+  background: var(--mcap-chrome);
+}
+
+.mcap-btn:active:not(:disabled) {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+  box-shadow: inset 2px 2px 0 var(--mcap-ink);
+  transform: translate(1px, 1px);
+}
+
+.mcap-btn:disabled {
+  color: var(--mcap-ink-muted);
+  background: var(--mcap-chrome);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Default button: razor-sharp double-framed outer ring (Concepts31 "done") */
+.mcap-btn--default {
+  margin: 4px;
+  box-shadow:
+    inset 2px 2px 0 var(--mcap-bevel-light),
+    inset -2px -2px 0 var(--mcap-bevel-mid),
+    0 0 0 2px var(--mcap-surface),
+    0 0 0 4px var(--mcap-ink);
+}
+
+.mcap-btn--default:focus-visible {
+  outline: 2px solid var(--mcap-ink);
+  outline-offset: 6px;
+}
+
+/* Directional "next" pentagon button (plate 2, Concepts38) */
+.mcap-btn--next {
+  padding-right: 18px;
+  border-radius: 3px 14px 14px 3px;
+}
+
+/* Iconic dark gray STOP octagon button (plate 2) */
+.mcap-btn--stop {
+  min-width: 52px;
+  min-height: 38px;
+  padding: 6px 12px;
+  background: var(--mcap-bevel-dark);
+  color: var(--mcap-ink-inverse);
+  border: var(--mcap-border-1);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--mcap-ink);
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mcap-btn--stop:hover:not(:disabled) {
+  background: var(--mcap-ink);
+}
+
+/* ---- Signature Magic Cap Controls: Meter, Choice Box, Slide Switch (plate 1, Concepts39-45) ---- */
+.mcap-control-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.mcap-control-caption {
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+  color: var(--mcap-ink);
+}
+
+/* Stippled Meter / Stepper: [ - | 65 | + ] */
+.mcap-meter {
+  display: inline-flex;
+  align-items: stretch;
+  border: var(--mcap-border-2);
+  background: var(--mcap-surface);
+  box-shadow: 2px 2px 0 var(--mcap-bevel-mid);
+}
+
+.mcap-meter__step {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: var(--mcap-stipple);
+  color: var(--mcap-ink);
+  border: none;
+  font-family: var(--mcap-font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mcap-meter__step:first-child {
+  border-right: var(--mcap-border-1);
+}
+
+.mcap-meter__step:last-child {
+  border-left: var(--mcap-border-1);
+}
+
+.mcap-meter__step:hover {
+  background: var(--mcap-chrome);
+}
+
+.mcap-meter__step:active {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+}
+
+.mcap-meter__val {
+  min-width: 52px;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mcap-font-mono);
+  font-size: var(--mcap-text-m);
+  font-weight: 600;
+  background: var(--mcap-surface);
+}
+
+/* Choice Box: [ ◄ | value | ► ] + popup Choices menu (plate 1, Concepts44-45) */
+.mcap-choicebox-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.mcap-choicebox {
+  display: inline-flex;
+  align-items: stretch;
+  border: var(--mcap-border-2);
+  background: var(--mcap-surface);
+  box-shadow: 2px 2px 0 var(--mcap-bevel-mid);
+}
+
+.mcap-choicebox__arrow {
+  width: 30px;
+  min-height: 32px;
+  padding: 0;
+  background: var(--mcap-stipple);
+  color: var(--mcap-ink);
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mcap-choicebox__arrow:first-child {
+  border-right: var(--mcap-border-1);
+}
+
+.mcap-choicebox__arrow:last-child {
+  border-left: var(--mcap-border-1);
+}
+
+.mcap-choicebox__arrow:hover {
+  background: var(--mcap-chrome);
+}
+
+.mcap-choicebox__arrow:active {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+}
+
+.mcap-choicebox__value {
+  min-width: 120px;
+  padding: 4px 12px;
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: none;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.mcap-choicebox__value:hover {
+  background: var(--mcap-chrome);
+}
+
+/* Floating Choices menu with spout (Concepts44-46) */
+.mcap-choices-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 170px;
+  background: var(--mcap-surface);
+  border: var(--mcap-border-2);
+  box-shadow: var(--mcap-shadow-window);
+  z-index: 40;
+}
+
+.mcap-choices-menu[hidden] {
+  display: none;
+}
+
+.mcap-choices-menu::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: var(--mcap-surface);
+  border-right: var(--mcap-border-2);
+  border-bottom: var(--mcap-border-2);
+}
+
+.mcap-choices-menu__hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 6px;
+  background: var(--mcap-chrome);
+  border-bottom: var(--mcap-border-1);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+}
+
+.mcap-choices-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+}
+
+.mcap-choices-menu__item {
+  width: 100%;
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--mcap-ink);
+  border: none;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mcap-choices-menu__item:hover {
+  background: var(--mcap-chrome);
+}
+
+.mcap-choices-menu__item[aria-selected="true"] {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+  font-weight: 700;
+}
+
+/* Sliding Power Switch (plate 1 "power", Concepts39/42) */
+.mcap-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+  color: var(--mcap-ink);
+}
+
+.mcap-switch__track {
+  position: relative;
+  width: 54px;
+  height: 26px;
+  background: var(--mcap-bevel-mid);
+  border: var(--mcap-border-2);
+  border-radius: 4px;
+  box-shadow: inset 2px 2px 0 var(--mcap-bevel-dark);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.mcap-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 18px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--mcap-surface) 0 4px,
+    var(--mcap-bevel-mid) 4px 6px
+  );
+  border: var(--mcap-border-1);
+  border-radius: 2px;
+  box-shadow: 1px 0 0 var(--mcap-ink);
+  transition: transform 0.12s ease;
+}
+
+.mcap-switch[aria-checked="true"] .mcap-switch__thumb {
+  transform: translateX(22px);
+}
+
+.mcap-switch[aria-checked="true"] .mcap-switch__track {
+  background: var(--mcap-bevel-dark);
+}
+
+/* ---- Content Pattern (a): Key-value rows ---- */
+.mcap-kv {
+  margin: 0;
+  padding: 0;
+}
+
+.mcap-kv > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--mcap-bevel-dark);
+  font-size: var(--mcap-text-s);
+}
+
+.mcap-kv > div:last-child {
+  border-bottom: none;
+}
+
+.mcap-kv dt {
+  font-weight: 700;
+  color: var(--mcap-ink);
+  white-space: nowrap;
+}
+
+.mcap-kv dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--mcap-font-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+  color: var(--mcap-ink);
+}
+
+/* ---- Content Pattern (b): Price list (prices strictly body-size 15px) ---- */
+.mcap-pricelist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mcap-pricelist > li {
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--mcap-bevel-dark);
+}
+
+.mcap-pricelist > li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.mcap-pricelist__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mcap-pricelist__name {
+  margin: 0;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  font-weight: 700;
+}
+
+.mcap-pricelist__price {
+  font-family: var(--mcap-font-mono);
+  font-size: var(--mcap-text-m); /* body size, never caption size */
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--mcap-ink);
+}
+
+.mcap-pricelist__desc {
+  margin: 3px 0 0;
+  font-size: var(--mcap-text-s);
+  color: var(--mcap-ink-muted);
+}
+
+/* ---- Content Pattern (d): Address / Contact Block ---- */
+.mcap-address {
+  font-style: normal;
+  font-size: var(--mcap-text-m);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.mcap-address a {
+  color: var(--mcap-ink);
+  font-family: var(--mcap-font-mono);
+  font-size: var(--mcap-text-s);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mcap-address a:hover {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+  text-decoration: none;
+}
+
+/* ---- Lists, Tables & Scrollable City/Directory Picker (Concepts31) ---- */
+.mcap-scrollbox {
+  max-height: 190px;
+  overflow-y: auto;
+  border: var(--mcap-border-1);
+  background: var(--mcap-surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--mcap-bevel-dark) var(--mcap-chrome);
+}
+
+.mcap-scrollbox::-webkit-scrollbar {
+  width: 14px;
+}
+
+.mcap-scrollbox::-webkit-scrollbar-track {
+  background: var(--mcap-stipple);
+  border-left: var(--mcap-border-1);
+}
+
+.mcap-scrollbox::-webkit-scrollbar-thumb {
+  background: var(--mcap-surface);
+  border: var(--mcap-border-1);
+  box-shadow: inset -1px -1px 0 var(--mcap-bevel-dark);
+}
+
+.mcap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mcap-list__item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: none;
+  border-bottom: 1px dotted var(--mcap-rule);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mcap-list > li:last-child .mcap-list__item {
+  border-bottom: none;
+}
+
+.mcap-list__item:hover {
+  background: var(--mcap-chrome);
+}
+
+.mcap-list__item[aria-selected="true"] {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+  font-weight: 700;
+}
+
+.mcap-table-wrap {
+  overflow-x: auto;
+  border: var(--mcap-border-1);
+  background: var(--mcap-surface);
+}
+
+.mcap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--mcap-text-s);
+}
+
+.mcap-table th {
+  background: var(--mcap-chrome);
+  border-bottom: var(--mcap-border-2);
+  padding: 6px 8px;
+  text-align: left;
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mcap-table td {
+  padding: 6px 8px;
+  border-bottom: 1px dotted var(--mcap-bevel-dark);
+}
+
+.mcap-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.mcap-table tbody tr[aria-selected="true"] {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+}
+
+/* ---- Forms, Required Markers, Validation Errors & Option Groups (Patterns e & f) ---- */
+.mcap-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mcap-field-gap);
+}
+
+.mcap-legend {
+  margin: 0 0 2px;
+  width: fit-content;
+  padding: 0 4px 0 0;
+  background: var(--mcap-surface);
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  color: var(--mcap-ink-muted);
+}
+
+.mcap-req {
+  font-family: var(--mcap-font-sans);
+  font-weight: 700;
+  color: var(--mcap-ink);
+  margin-left: 2px;
+}
+
+.mcap-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mcap-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mcap-field-gap);
+}
+
+.mcap-label {
+  width: fit-content;
+  padding-right: 4px;
+  background: var(--mcap-surface);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+  color: var(--mcap-ink);
+}
+
+.mcap-field,
+.mcap-select,
+.mcap-form input[type="date"],
+.mcap-form input[type="time"],
+.mcap-form input[type="datetime-local"] {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 9px;
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: var(--mcap-border-1);
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 var(--mcap-bevel-mid);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  line-height: 1.3;
+}
+
+.mcap-field--ruled {
+  border: none;
+  border-bottom: 1px dotted var(--mcap-ink);
+  box-shadow: none;
+  border-radius: 0;
+  padding-left: 2px;
+  background: transparent;
+}
+
+textarea.mcap-field {
+  min-height: 82px;
+  resize: vertical;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 23px,
+    var(--mcap-rule) 23px,
+    var(--mcap-rule) 24px
+  );
+  line-height: 24px;
+}
+
+.mcap-field:focus,
+.mcap-select:focus,
+.mcap-form input[type="date"]:focus,
+.mcap-form input[type="time"]:focus,
+.mcap-form input[type="datetime-local"]:focus {
+  border-color: var(--mcap-ink);
+  box-shadow: inset 0 0 0 1px var(--mcap-ink);
+  outline: none;
+}
+
+.mcap-field[aria-invalid="true"],
+.mcap-select[aria-invalid="true"] {
+  border: var(--mcap-border-2);
+  box-shadow: 2px 2px 0 var(--mcap-ink);
+}
+
+.mcap-field:disabled,
+.mcap-select:disabled {
+  background: var(--mcap-chrome);
+  color: var(--mcap-ink-muted);
+  cursor: not-allowed;
+}
+
+.mcap-error {
+  margin: 2px 0 0;
+  padding: 4px 8px;
+  background: var(--mcap-error-bg);
+  color: var(--mcap-error-ink);
+  border: var(--mcap-border-2);
+  box-shadow: 2px 2px 0 var(--mcap-bevel-dark);
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mcap-error[hidden] {
+  display: none;
+}
+
+.mcap-error::before {
+  content: "!";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--mcap-ink);
+  color: var(--mcap-ink-inverse);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+/* Content Pattern (f): Option Groups with enforced separation (--mcap-group-gap) */
+.mcap-optgroup {
+  margin: 0 0 var(--mcap-group-gap);
+  padding: 10px 12px;
+  border: var(--mcap-border-1);
+  border-radius: 4px;
+  background: var(--mcap-surface);
+}
+
+.mcap-optgroup:last-of-type {
+  margin-bottom: var(--mcap-group-gap);
+}
+
+.mcap-optgroup > legend {
+  padding: 0 6px;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+}
+
+.mcap-optgroup__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.mcap-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  cursor: pointer;
+}
+
+/* Crisp 1px Magic Cap checkbox & radio (Concepts42 "mustard") */
+.mcap-check,
+.mcap-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  background: var(--mcap-surface);
+  border: var(--mcap-border-2);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mcap-radio {
+  border-radius: 50%;
+}
+
+.mcap-check:checked::before {
+  content: "✓";
+  font-family: var(--mcap-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mcap-ink);
+}
+
+.mcap-radio:checked::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mcap-ink);
+}
+
+.mcap-check:disabled,
+.mcap-radio:disabled {
+  background: var(--mcap-chrome);
+  border-color: var(--mcap-ink-muted);
+  cursor: not-allowed;
+}
+
+/* ---- Announcement Banner (PublicAddress, Concepts35-36) ---- */
+.mcap-announce {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--mcap-surface);
+  border: var(--mcap-border-2);
+  box-shadow: var(--mcap-shadow-card);
+  font-size: var(--mcap-text-s);
+}
+
+.mcap-announce__badge {
+  width: 22px;
+  height: 22px;
+  border: var(--mcap-border-2);
+  border-radius: 50%;
+  background: var(--mcap-ink);
+  color: var(--mcap-ink-inverse);
+  font-family: var(--mcap-font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---- Floating Titled Windows, Gadget Windows & Confirmation Dialogs (Windows.html) ---- */
+.mcap-window,
+.mcap-dialog {
+  padding: 0;
+  width: min(440px, calc(100vw - 24px));
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: var(--mcap-border-2);
+  box-shadow: var(--mcap-shadow-window);
+  overflow: visible;
+}
+
+.mcap-window::backdrop,
+.mcap-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.mcap-window__titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: var(--mcap-chrome);
+  border-bottom: var(--mcap-border-2);
+}
+
+.mcap-window__titlewrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mcap-window__title {
+  margin: 0;
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-m);
+  font-weight: 700;
+}
+
+/* Boxed [×] close button (Windows.html, Concepts31-36) */
+.mcap-close-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--mcap-surface);
+  color: var(--mcap-ink);
+  border: var(--mcap-border-2);
+  font-family: var(--mcap-font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mcap-close-btn:hover {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+}
+
+.mcap-window__body {
+  padding: 14px;
+}
+
+/* Cartoon downward spout on Gadget Windows (Windows.html, Concepts32/33/47) */
+.mcap-window--gadget::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 34%;
+  width: 18px;
+  height: 18px;
+  background: var(--mcap-surface);
+  border-right: var(--mcap-border-2);
+  border-bottom: var(--mcap-border-2);
+  transform: rotate(45deg);
+}
+
+.mcap-command-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mcap-window__subhead {
+  margin: 10px 0 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mcap-bevel-mid);
+  font-family: var(--mcap-font-serif);
+  font-size: var(--mcap-text-s);
+  font-weight: 700;
+}
+
+/* ---- Bottom 7-Gadget Control Bar (plates 3-5, Concepts32/33/47) ---- */
+.mcap-controlbar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-height: var(--mcap-controlbar-h);
+  background: var(--mcap-bevel-mid);
+  border-top: var(--mcap-border-2);
+}
+
+.mcap-gadget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 2px;
+  background: var(--mcap-chrome);
+  color: var(--mcap-ink);
+  border: none;
+  border-right: var(--mcap-border-1);
+  box-shadow:
+    inset 0 2px 0 var(--mcap-bevel-light),
+    inset 0 -3px 0 var(--mcap-bevel-dark);
+  font-family: var(--mcap-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mcap-gadget:last-child {
+  border-right: none;
+}
+
+.mcap-gadget:hover {
+  background: var(--mcap-surface);
+}
+
+.mcap-gadget:active,
+.mcap-gadget[aria-expanded="true"],
+.mcap-gadget[aria-pressed="true"] {
+  background: var(--mcap-bevel-dark);
+  color: var(--mcap-ink-inverse);
+  box-shadow: inset 2px 2px 0 var(--mcap-ink);
+}
+
+.mcap-gadget:active .mcap-icon,
+.mcap-gadget[aria-expanded="true"] .mcap-icon,
+.mcap-gadget[aria-pressed="true"] .mcap-icon {
+  filter: invert(1);
+}
+
+/* ---- Footer Strip ---- */
+.mcap-footer {
+  padding: 8px 12px;
+  background: var(--mcap-surface);
+  border-top: var(--mcap-border-1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--mcap-font-sans);
+  font-size: var(--mcap-text-xs);
+  color: var(--mcap-ink-muted);
+}
+
+/* ---- Responsive Behavior ---- */
+@media (max-width: 600px) {
+  .mcap-shell {
+    padding: 0;
+  }
+
+  .mcap-device {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    box-shadow: none;
+  }
+
+  .mcap-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Action strip moves into a clean horizontal row below the Name Bar on narrow screens */
+  .mcap-actionbar {
+    order: -1;
+    border-left: none;
+    border-bottom: var(--mcap-border-2);
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 4px 6px;
+  }
+
+  .mcap-tile {
+    flex: 1 0 64px;
+    min-height: 46px;
+    padding: 5px 4px;
+  }
+
+  .mcap-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mcap-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mcap-command-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mcap-gadget span {
+    font-size: 10px;
+  }
+}
+
+/* ---- Static states for docs/specimens [A] ----
+   A <dialog open> not shown with showModal() stays in flow (spout still anchors to it). */
+.mcap-window[open]:not(:modal),
+.mcap-dialog[open]:not(:modal) {
+  position: relative;
+  inset: auto;
+  margin: 0;
+}
+
+/* Latched / pressed button: same black invert as :active (Concepts31) */
+.mcap-btn[aria-pressed="true"] {
+  background: var(--mcap-select-bg);
+  color: var(--mcap-select-ink);
+  box-shadow: inset 2px 2px 0 var(--mcap-ink);
+  transform: translate(1px, 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

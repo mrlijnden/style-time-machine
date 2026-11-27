@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jane Doe — Illustrator</title>
+<meta name="description" content="Portfolio of Jane Doe, illustrator. Demo of the Android Holo (2012) style skill.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page layout only — every colour/size still comes from tokens.
+     Unprefixed classes (wrap, brand-mark, cta, section-head, about, art*,
+     form, row*, budget, inset, form-title) are this page's own grid/spacing and
+     are NOT part of the skill's API. Every holo-* class is listed in SKILL.md. */
+  *, *::before, *::after { box-sizing: border-box; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--holo-margin); }
+  .holo-actionbar__title { margin: 0; }
+  .project-art { position: relative; aspect-ratio: 16 / 10; max-height: 55vh; }
+  .project-image { margin: 0; }
+  .project-image figcaption { margin-block: var(--holo-gap); }
+  .brand-mark { width: 32px; height: 32px; }
+  [hidden] { display: none !important; }
+  .holo-stacked-tabs { display: block; }
+  .holo-tab { min-width: 0; padding-inline: 8px; }
+  .holo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .holo-grid__item { min-height: 125px; aspect-ratio: 1; }
+  .holo-grid__label { min-width: 0; overflow-wrap: anywhere; padding: 6px; }
+  .holo-grid__label span { font-size: var(--holo-text-micro); }
+  @media (max-width: 460px) { .holo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  section { padding: var(--holo-margin) 0 var(--holo-unit); scroll-margin-top: 104px; }
+  .section-head { margin-bottom: var(--holo-margin); }
+  .about { display: grid; gap: var(--holo-unit); }
+  .about p { margin: var(--holo-margin) var(--holo-gap) 0; max-width: 34em; }
+  @media (min-width: 800px) { .about { grid-template-columns: 3fr 2fr; } }
+  .art { position: absolute; inset: 0; }
+  .art--a { background:
+      radial-gradient(circle at 30% 35%, var(--holo-orange) 0 18%, transparent 18.5%),
+      linear-gradient(160deg, var(--holo-blue-dark) 0 55%, #0b3f55 55%); }
+  .art--b { background:
+      radial-gradient(circle at 70% 40%, var(--holo-red) 0 22%, transparent 22.5%),
+      repeating-linear-gradient(90deg, var(--holo-green-dark) 0 14px, #4f7600 14px 28px); }
+  .art--c { background:
+      conic-gradient(from 200deg at 40% 55%, var(--holo-purple), var(--holo-purple-dark), var(--holo-blue), var(--holo-purple)); }
+  .form { display: grid; gap: 0 var(--holo-margin); max-width: 720px; }
+  .row { display: grid; grid-template-columns: 1fr; gap: 0 var(--holo-margin); margin-bottom: var(--holo-gap); }
+  @media (min-width: 600px) { .row--2 { grid-template-columns: 2fr 1fr; } }
+  .form .holo-section-header { margin-top: var(--holo-margin); }
+  .budget { display: flex; align-items: center; gap: var(--holo-margin); padding: 0 var(--holo-gap); }
+  .budget output { min-width: 5ch; color: var(--holo-text-secondary); font-size: var(--holo-text-small); }
+  .inset { padding: 0 var(--holo-gap); }
+  .form-title { margin: 0 0 var(--holo-gap); }
+  .about .holo-kv { margin-top: var(--holo-margin); }
+  footer { padding: var(--holo-margin) 0 var(--holo-unit); }
+  footer p { margin: var(--holo-gap) var(--holo-gap) 0; font-size: var(--holo-text-small); color: var(--holo-text-secondary); }
+</style>
+</head>
+<body class="holo">
+<a class="holo-skip" href="#main">Skip to content</a>
+
+<header class="holo-actionbar">
+  <a class="holo-actionbar__home" href="#top" aria-label="Jane Doe, home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="4" y="4" width="24" height="24" rx="2" fill="#33b5e5"/>
+      <path d="M10 22l9-12 3 2-9 12-4 1z" fill="#ffffff"/>
+    </svg>
+    <h1 class="holo-actionbar__title">Jane Doe<span class="holo-actionbar__subtitle">Portfolio</span></h1>
+  </a>
+  <span class="holo-actionbar__spacer"></span>
+  <details class="holo-overflow" id="overflow">
+    <summary class="holo-action" aria-label="More options">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v4h-4zm0 7h4v4h-4zm0 7h4v4h-4z"/></svg>
+    </summary>
+    <ul class="holo-menu">
+      <li><button class="holo-menu__item" id="theme" type="button" aria-pressed="false">Holo Light</button></li>
+    </ul>
+  </details>
+</header>
+
+<nav class="holo-stacked-tabs" aria-label="Portfolio sections">
+  <ul class="holo-tabs">
+    <li><a class="holo-tab" href="#work" aria-current="page">Work</a></li>
+    <li><a class="holo-tab" href="#about">About</a></li>
+    <li><a class="holo-tab" href="#rates">Rates</a></li>
+    <li><a class="holo-tab" href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+  <div class="wrap" id="top">
+    <section id="work" aria-labelledby="work-h">
+      <h2 class="holo-section-header section-head" id="work-h">Selected work</h2>
+      <ul class="holo-grid">
+        <li><a class="holo-grid__item" href="#harbour-lights" aria-label="Harbour Lights, editorial series, 2024">
+          <span class="art art--a" aria-hidden="true"></span>
+          <span class="holo-grid__label"><strong>Harbour Lights</strong><span>Editorial · 6 pieces</span></span></a></li>
+        <li><a class="holo-grid__item" href="#allotment" aria-label="The Allotment, picture book, 2023">
+          <span class="art art--b" aria-hidden="true"></span>
+          <span class="holo-grid__label"><strong>The Allotment</strong><span>Picture book · 32 pages</span></span></a></li>
+        <li><a class="holo-grid__item" href="#night-garden" aria-label="Night Garden, exhibition poster, 2023">
+          <span class="art art--c" aria-hidden="true"></span>
+          <span class="holo-grid__label"><strong>Night Garden</strong><span>Poster · Exhibition</span></span></a></li>
+      </ul>
+    </section>
+
+    <section id="harbour-lights" data-project aria-labelledby="harbour-lights-title" hidden>
+      <h2 class="holo-section-header section-head" id="harbour-lights-title">Harbour Lights</h2>
+      <figure class="project-image">
+        <div class="project-art"><div class="art art--a" role="img" aria-label="An orange sun above a blue harbour"></div></div>
+        <figcaption>Editorial · 6 pieces</figcaption>
+      </figure>
+      <a class="holo-btn holo-btn--borderless" href="#work">Back to work</a>
+    </section>
+
+    <section id="allotment" data-project aria-labelledby="allotment-title" hidden>
+      <h2 class="holo-section-header section-head" id="allotment-title">The Allotment</h2>
+      <figure class="project-image">
+        <div class="project-art"><div class="art art--b" role="img" aria-label="A red circle over green stripes"></div></div>
+        <figcaption>Picture book · 32 pages</figcaption>
+      </figure>
+      <a class="holo-btn holo-btn--borderless" href="#work">Back to work</a>
+    </section>
+
+    <section id="night-garden" data-project aria-labelledby="night-garden-title" hidden>
+      <h2 class="holo-section-header section-head" id="night-garden-title">Night Garden</h2>
+      <figure class="project-image">
+        <div class="project-art"><div class="art art--c" role="img" aria-label="Purple and blue rays"></div></div>
+        <figcaption>Poster · Exhibition</figcaption>
+      </figure>
+      <a class="holo-btn holo-btn--borderless" href="#work">Back to work</a>
+    </section>
+
+    <section id="about" aria-labelledby="about-h" class="about" hidden>
+      <div>
+        <h2 class="holo-section-header" id="about-h">About</h2>
+        <p>I work in ink and finish digitally. Clients come to me when a story needs a clear picture rather than a pretty one.</p>
+        <p>Recent clients include newspapers, two small publishers and a city archive.</p>
+        <dl class="holo-kv">
+          <div><dt>Based in</dt><dd>Rotterdam</dd></div>
+          <div><dt>Turnaround</dt><dd>2–4 weeks</dd></div>
+          <div><dt>Available from</dt><dd>March</dd></div>
+          <div><dt>Studio hours</dt><dd>Mon–Thu 9:00–17:00, Fri 9:00–13:00</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2 class="holo-section-header">Recent</h2>
+        <ul class="holo-list">
+          <li><div class="holo-list__item"><span><span class="holo-list__primary">Book cover, Field Notes</span><span class="holo-list__secondary">Small Press Co.</span></span><span class="holo-list__meta">Oct 2026</span></div></li>
+          <li><div class="holo-list__item"><span><span class="holo-list__primary">City archive map</span><span class="holo-list__secondary">Wayfinding, 3 floors</span></span><span class="holo-list__meta">Jun 2026</span></div></li>
+          <li><div class="holo-list__item"><span><span class="holo-list__primary">Weekly column art</span><span class="holo-list__secondary">Ongoing since 2024</span></span><span class="holo-list__meta">Weekly</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rates" aria-labelledby="rates-h" hidden>
+      <h2 class="holo-section-header section-head" id="rates-h">Rates</h2>
+      <ul class="holo-pricelist">
+        <li><h3 class="holo-pricelist__name">Spot illustration</h3><span class="holo-pricelist__price">from €250</span><p class="holo-pricelist__desc">One small drawing for an article or product page</p></li>
+        <li><h3 class="holo-pricelist__name">Editorial spread</h3><span class="holo-pricelist__price">from €900</span><p class="holo-pricelist__desc">Full or double page, two rounds of sketches</p></li>
+        <li><h3 class="holo-pricelist__name">Picture book</h3><span class="holo-pricelist__price">on request</span><p class="holo-pricelist__desc">32 pages including cover</p></li>
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h" hidden>
+      <h2 class="holo-text-large form-title" id="contact-h">Start a project</h2>
+      <form class="form" id="form" novalidate>
+        <p class="holo-hint"><span class="holo-required" aria-hidden="true">*</span> Required</p>
+        <h3 class="holo-section-header">You</h3>
+        <div class="row row--2">
+          <div><label class="holo-label" for="name">Name<span class="holo-required" aria-hidden="true">*</span></label><input class="holo-field" id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="holo-error" id="name-err" hidden>Add your name so Jane can reply</p></div>
+          <div><label class="holo-label" for="kind">Contact type</label>
+            <select class="holo-select" id="kind" name="kind"><option>Studio</option><option>Personal</option></select></div>
+        </div>
+        <div class="row row--2">
+          <div><label class="holo-label" for="email">Email<span class="holo-required" aria-hidden="true">*</span></label><input class="holo-field" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email-err"><p class="holo-error" id="email-err" hidden>Add an address like name@example.com</p></div>
+          <div><label class="holo-label" for="deadline">Deadline</label><input class="holo-field" id="deadline" name="deadline" type="date"></div>
+        </div>
+
+        <h3 class="holo-section-header">Project</h3>
+        <div class="row"><label class="holo-label" for="msg">What do you need?</label><textarea class="holo-field" id="msg" name="msg" placeholder="A few lines is plenty"></textarea></div>
+        <div class="row">
+          <label class="budget" for="budget"><span>Budget</span>
+            <input class="holo-seek" id="budget" name="budget" type="range" min="500" max="10000" step="500" value="3000" style="--holo-seek:26%">
+            <output id="budget-out" for="budget">€3,000</output></label>
+        </div>
+        <fieldset class="holo-fieldset">
+          <legend class="holo-label">Format</legend>
+          <label class="holo-option"><input class="holo-radio" type="radio" name="format" value="print" checked> Print</label>
+          <label class="holo-option"><input class="holo-radio" type="radio" name="format" value="digital"> Digital</label>
+        </fieldset>
+        <div class="inset">
+          <label class="holo-switch holo-switch--row"><span>Rush job</span>
+            <input type="checkbox" role="switch" name="rush">
+            <span class="holo-switch__track" aria-hidden="true"><span>Off</span><span>On</span></span></label>
+        </div>
+        <label class="holo-option inset"><input class="holo-check" type="checkbox" name="news" checked> Send me the yearly newsletter</label>
+        <div class="holo-actions">
+          <button class="holo-btn holo-btn--borderless" type="reset">Clear</button>
+          <button class="holo-btn" type="submit">Send</button>
+        </div>
+        <p class="holo-hint" id="err" role="alert"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<div class="wrap"><footer aria-labelledby="foot-h" hidden>
+  <h2 class="holo-section-header" id="foot-h">Visit the studio</h2>
+  <address class="holo-address">Jane Doe Illustration<br>Witte de Withstraat 1, 3012 BL Rotterdam<br><a href="tel:+31101234567">+31 10 123 4567</a><br><a href="mailto:hello@example.com">hello@example.com</a></address>
+  <p>© 2026 Jane Doe. Style inspired by Android Design (2012); not affiliated with Google.</p>
+</footer></div>
+
+<dialog class="holo-dialog" id="confirm" aria-labelledby="confirm-text">
+  <div class="holo-dialog__body" id="confirm-text">Send your message to Jane?</div>
+  <form method="dialog" class="holo-btnbar">
+    <button class="holo-btn" value="cancel">Cancel</button>
+    <button class="holo-btn" value="send">Send</button>
+  </form>
+</dialog>
+<div class="holo-toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function apply(t) {
+    if (t === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+    var light = t === 'light';
+    btn.setAttribute('aria-pressed', String(light));
+    btn.textContent = light ? 'Holo Dark' : 'Holo Light';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('holo-theme'); } catch (e) {}
+  var q = new URLSearchParams(location.search).get('theme');
+  apply(q || saved || 'dark');
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    apply(next);
+    try { localStorage.setItem('holo-theme', next); } catch (e) {}
+  });
+
+  var r = document.getElementById('budget'), out = document.getElementById('budget-out');
+  function seek() {
+    var p = (r.value - r.min) / (r.max - r.min) * 100;
+    r.style.setProperty('--holo-seek', p + '%');
+    out.textContent = '€' + Number(r.value).toLocaleString('en');
+  }
+  r.addEventListener('input', seek); seek();
+
+  var form = document.getElementById('form'), dlg = document.getElementById('confirm'),
+      toast = document.getElementById('toast'), err = document.getElementById('err');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (f) {
+      var ok = f.checkValidity(); f.setAttribute('aria-invalid', String(!ok));
+      var m = document.getElementById(f.id + '-err'); if (m) m.hidden = ok; return !ok;
+    });
+    if (bad.length) { err.textContent = 'Add your name and a valid email.'; bad[0].focus(); return; }
+    err.textContent = '';
+    if (dlg.showModal) dlg.showModal();
+  });
+  dlg.addEventListener('close', function () {
+    if (dlg.returnValue !== 'send') return;
+    form.reset(); seek();
+    toast.textContent = 'Message sent.'; toast.hidden = false;
+    setTimeout(function () { toast.hidden = true; }, 3000);
+  });
+
+  const panels = [...document.querySelectorAll('main section')];
+  const links = document.querySelectorAll('.holo-tab');
+
+  function showScreen(moveFocus) {
+    const id = location.hash.slice(1);
+    if (moveFocus && id === 'main') return;
+    const current = panels.find(panel => panel.id === id) || document.getElementById('work');
+    panels.forEach(panel => { panel.hidden = current !== panel; });
+    document.querySelector('footer').hidden = current.id !== 'contact';
+    const tabId = current.hasAttribute('data-project') ? 'work' : current.id;
+    links.forEach(link => {
+      if (link.hash === '#' + tabId) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (moveFocus) window.scrollTo(0, 0);
+  }
+
+  document.getElementById('theme').addEventListener('click', () => {
+    const overflow = document.getElementById('overflow');
+    overflow.open = false;
+    overflow.querySelector('summary').focus();
+  });
+  window.addEventListener('hashchange', () => showScreen(true));
+  showScreen(false);
+})();
+</script>
+</body>
+</html>

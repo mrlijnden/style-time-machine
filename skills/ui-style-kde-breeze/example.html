@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel Climbing Gym — KDE Plasma Breeze demo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Page-layout helpers only (unprefixed classes never draw chrome) */
+    .stack > * + * { margin-top: 12px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .wall-art { background:
+      linear-gradient(135deg, transparent 0 40%, rgba(255,255,255,.12) 40% 55%, transparent 55%),
+      linear-gradient(160deg, #2c3e50, #3daee9); }
+    .wall-art--b { background:
+      linear-gradient(120deg, transparent 0 35%, rgba(255,255,255,.14) 35% 50%, transparent 50%),
+      linear-gradient(160deg, #31363b, #27ae60); }
+    .wall-art--c { background:
+      linear-gradient(150deg, transparent 0 45%, rgba(255,255,255,.12) 45% 60%, transparent 60%),
+      linear-gradient(160deg, #3b4045, #f67400); }
+    .grade { font-family: var(--breeze-mono); }
+    .section-title { margin-bottom: 6px; }
+    @media (max-width: 760px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="breeze">
+<a class="breeze-skip" href="#page-area">Skip to content</a>
+
+<!-- Monochrome Breeze-style glyphs: original drawings, 1px strokes, currentColor -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 22 22"><path d="M4 6.5h14M4 11.5h14M4 16.5h14" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
+    <symbol id="i-home" viewBox="0 0 22 22"><path d="M3.5 11 11 4l7.5 7M5.5 9.5v8.5h4.5v-5h2v5h4.5V9.5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wall" viewBox="0 0 22 22"><path d="M3 18.5 9 6l3.5 6 2-3 4.5 9.5z" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/><circle cx="8.5" cy="13" r="1" fill="currentColor"/><circle cx="12" cy="16" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 22 22"><path d="M4 4h7l7.5 7.5-7 7L4 11z" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-people" viewBox="0 0 22 22"><circle cx="8" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M3 18c0-3 2.2-5 5-5s5 2 5 5" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="15.5" cy="8.5" r="2.2" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M14.5 13.2c2.6-.3 4.5 1.6 4.5 4.3" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 22 22"><rect x="3.5" y="5" width="15" height="13.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M3.5 9h15M7.5 3v4M14.5 3v4" stroke="currentColor" stroke-width="1.2"/><path d="M7 12h2v2H7zM10 12h2v2h-2zM13 12h2v2h-2z" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 22 22"><path d="M11 19s-5.5-5.6-5.5-9.5a5.5 5.5 0 0 1 11 0C16.5 13.4 11 19 11 19z" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="11" cy="9.5" r="2" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 22 22"><path d="M6 3.5h2.5l1.5 4-2 1.5c.9 2 2.5 3.6 4.5 4.5l1.5-2 4 1.5V16c0 1.2-1 2.2-2.2 2C10 17.3 4.7 12 4 6.2 3.8 5 4.8 3.5 6 3.5z" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 22 22"><rect x="3.5" y="5.5" width="15" height="11" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="m3.5 5.5 7.5 6.5 7.5-6.5" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M11 6.5V11l3 2" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="1" stroke="currentColor" fill="none"/><path d="M8 7v5M8 4.2v1.3" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-error" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4v5M8 10.8v1.4" stroke="#fcfcfc" stroke-width="1.6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 16 16"><path d="M5.5 5.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1V10M8 12v1.5" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
+    <symbol id="i-min" viewBox="0 0 16 16"><path d="m4 6.5 4 4 4-4" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
+    <symbol id="i-max" viewBox="0 0 16 16"><path d="m4 10 4-4 4 4" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-app" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1" stroke="currentColor" fill="none"/><path d="M4 10.5 7 6l2 3 1.2-1.5 2 3" stroke="currentColor" fill="none"/></symbol>
+    <symbol id="i-launcher" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2H21v11H3z" fill="#3daee9"/><path d="M3 9.5h18v10H3z" fill="#1d99f3"/></symbol>
+    <symbol id="i-kestrel" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#3daee9"/><path d="M5 17 11 7l3 5 2-2.5 3.5 7.5z" fill="#fcfcfc"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1.5" fill="#31363b" stroke="#7f8c8d"/><path d="m6 9 3 3-3 3M11 15h5" stroke="#eff0f1" stroke-width="1.4" fill="none"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 18 18"><path d="M3 7h3l4-3.5v11L6 11H3z" stroke="currentColor" fill="none"/><path d="M12.5 6.5c1 1.4 1 3.6 0 5M14.5 4.5c2 2.6 2 6.4 0 9" stroke="currentColor" fill="none"/></symbol>
+    <symbol id="i-network" viewBox="0 0 18 18"><path d="M2 7a10 10 0 0 1 14 0M4.5 9.8a6.5 6.5 0 0 1 9 0M7 12.5a3 3 0 0 1 4 0" stroke="currentColor" fill="none"/><circle cx="9" cy="15" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-print" viewBox="0 0 16 16"><path d="M4.5 6V2.5h7V6M4.5 11.5h-3V6h13v5.5h-3M4.5 9.5h7v4h-7z" stroke="currentColor" fill="none"/></symbol>
+    <symbol id="i-quit" viewBox="0 0 16 16"><path d="M8 2v6M4.5 4.2a5 5 0 1 0 7 0" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" stroke="currentColor" fill="none"/><path d="M8 2v12A6 6 0 0 0 8 2z" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4" stroke="currentColor" fill="none"/><path d="m9.5 9.5 4.5 4.5" stroke="currentColor"/></symbol>
+    <symbol id="i-more" viewBox="0 0 22 22"><g fill="currentColor"><circle cx="11" cy="5.5" r="1.4"/><circle cx="11" cy="11" r="1.4"/><circle cx="11" cy="16.5" r="1.4"/></g></symbol>
+    <symbol id="i-shoe" viewBox="0 0 22 22"><path d="M3.5 15.5V9l4-2.5 2 3.5h3l6 3.5v2z" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M3.5 17.5h15" stroke="currentColor" stroke-width="1.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="breeze-desktop">
+  <div class="breeze-window" id="main-window">
+    <!-- Window decoration: caption is decoration, NOT the page heading -->
+    <div class="breeze-titlebar">
+      <span class="breeze-titlebar__icon" aria-hidden="true"><svg><use href="#i-app"/></svg></span>
+      <span class="breeze-titlebar__title" id="window-caption">Overview — Kestrel Climbing Gym</span>
+      <span class="breeze-titlebar__buttons" aria-hidden="true">
+        <span class="breeze-titlebar__btn"><svg><use href="#i-help"/></svg></span>
+        <span class="breeze-titlebar__btn"><svg><use href="#i-min"/></svg></span>
+        <span class="breeze-titlebar__btn"><svg><use href="#i-max"/></svg></span>
+        <span class="breeze-titlebar__btn breeze-titlebar__btn--close"><svg><use href="#i-close"/></svg></span>
+      </span>
+    </div>
+
+    <!-- Menu bar -->
+    <nav class="breeze-menubar" aria-label="Menu bar">
+      <div class="breeze-menubar__item">
+        <button type="button" class="breeze-menubar__btn" aria-haspopup="true" aria-expanded="false" aria-controls="m-file">File</button>
+        <div class="breeze-menu" id="m-file" role="menu" hidden>
+          <button type="button" class="breeze-menu__item" role="menuitem" data-action="print"><svg><use href="#i-print"/></svg><span>Print Price List…</span><span class="breeze-menu__shortcut">Ctrl+P</span></button>
+          <div class="breeze-menu__sep" role="separator"></div>
+          <button type="button" class="breeze-menu__item" role="menuitem" aria-disabled="true"><svg><use href="#i-quit"/></svg><span>Quit</span><span class="breeze-menu__shortcut">Ctrl+Q</span></button>
+        </div>
+      </div>
+      <div class="breeze-menubar__item">
+        <button type="button" class="breeze-menubar__btn" aria-haspopup="true" aria-expanded="false" aria-controls="m-go">Go</button>
+        <div class="breeze-menu" id="m-go" role="menu" hidden>
+          <button type="button" class="breeze-menu__item" role="menuitem" data-go="overview"><svg><use href="#i-home"/></svg><span>Overview</span><span class="breeze-menu__shortcut">Alt+Home</span></button>
+          <button type="button" class="breeze-menu__item" role="menuitem" data-go="walls"><svg><use href="#i-wall"/></svg><span>Walls and Routes</span><span></span></button>
+          <button type="button" class="breeze-menu__item" role="menuitem" data-go="prices"><svg><use href="#i-tag"/></svg><span>Prices</span><span></span></button>
+          <button type="button" class="breeze-menu__item" role="menuitem" data-go="book"><svg><use href="#i-calendar"/></svg><span>Book a Course</span><span></span></button>
+          <button type="button" class="breeze-menu__item" role="menuitem" data-go="contact"><svg><use href="#i-pin"/></svg><span>Contact and Directions</span><span></span></button>
+        </div>
+      </div>
+      <div class="breeze-menubar__item">
+        <button type="button" class="breeze-menubar__btn" aria-haspopup="true" aria-expanded="false" aria-controls="m-settings">Settings</button>
+        <div class="breeze-menu" id="m-settings" role="menu" hidden>
+          <button type="button" class="breeze-menu__item" role="menuitemradio" aria-checked="true" data-theme-set="light"><span class="breeze-menu__check"></span><span>Breeze Colors</span><span></span></button>
+          <button type="button" class="breeze-menu__item" role="menuitemradio" aria-checked="false" data-theme-set="dark"><span class="breeze-menu__check"></span><span>Breeze Dark Colors</span><span></span></button>
+        </div>
+      </div>
+      <div class="breeze-menubar__item">
+        <button type="button" class="breeze-menubar__btn" aria-haspopup="true" aria-expanded="false" aria-controls="m-help">Help</button>
+        <div class="breeze-menu" id="m-help" role="menu" hidden>
+          <button type="button" class="breeze-menu__item" role="menuitem" data-action="about"><svg><use href="#i-info"/></svg><span>About Kestrel Climbing Gym</span><span></span></button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main toolbar: icon beside text; title on the left like a Kirigami page header -->
+    <div class="breeze-toolbar" role="toolbar" aria-label="Main toolbar">
+      <button type="button" class="breeze-toolbutton breeze-toolbutton--icon breeze-toolbutton--drawer" id="drawer-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <span class="breeze-toolbar__title" aria-hidden="true">Kestrel</span>
+      <span class="breeze-toolbar__spacer"></span>
+      <button type="button" class="breeze-toolbutton" data-go="book"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span class="breeze-toolbutton__label">Book a Course</span></button>
+      <button type="button" class="breeze-toolbutton" data-go="prices"><svg aria-hidden="true"><use href="#i-tag"/></svg><span class="breeze-toolbutton__label">Prices</span></button>
+      <span class="breeze-toolbar__sep" aria-hidden="true"></span>
+      <a class="breeze-toolbutton" href="tel:+493415550142"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="breeze-toolbutton__label">Call the Desk</span></a>
+    </div>
+
+    <div class="breeze-split">
+      <!-- Sidebar (becomes the Global Drawer below 760px) -->
+      <nav class="breeze-sidebar" id="sidebar" aria-label="Sections">
+        <div class="breeze-sidebar__head">
+          <button type="button" class="breeze-toolbutton breeze-toolbutton--icon breeze-drawer__close" id="drawer-close" aria-label="Close menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+          <input class="breeze-field" type="search" placeholder="Search…" aria-label="Search sections" id="side-search">
+        </div>
+        <p class="breeze-sidebar__section" id="sec-gym">The Gym</p>
+        <ul class="breeze-sidebar__list" aria-labelledby="sec-gym">
+          <li><a class="breeze-sidebar__item" href="#overview" data-page="overview" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg>Overview</a></li>
+          <li><a class="breeze-sidebar__item" href="#walls" data-page="walls"><svg aria-hidden="true"><use href="#i-wall"/></svg>Walls and Routes</a></li>
+          <li><a class="breeze-sidebar__item" href="#prices" data-page="prices"><svg aria-hidden="true"><use href="#i-tag"/></svg>Prices</a></li>
+        </ul>
+        <p class="breeze-sidebar__section" id="sec-learn">Learn</p>
+        <ul class="breeze-sidebar__list" aria-labelledby="sec-learn">
+          <li><a class="breeze-sidebar__item" href="#courses" data-page="courses"><svg aria-hidden="true"><use href="#i-people"/></svg>Courses</a></li>
+          <li><a class="breeze-sidebar__item" href="#book" data-page="book"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Book a Course</a></li>
+        </ul>
+        <p class="breeze-sidebar__section" id="sec-visit">Visit</p>
+        <ul class="breeze-sidebar__list" aria-labelledby="sec-visit">
+          <li><a class="breeze-sidebar__item" href="#contact" data-page="contact"><svg aria-hidden="true"><use href="#i-pin"/></svg>Contact and Directions</a></li>
+        </ul>
+      </nav>
+      <div class="breeze-scrim" id="scrim" hidden></div>
+
+      <main id="page-area" tabindex="-1">
+        <!-- ============ Overview ============ -->
+        <section class="breeze-page" id="overview" data-title="Overview" aria-labelledby="h-overview">
+          <div class="breeze-hero">
+            <div>
+              <p class="breeze-hero__kicker">Bouldering in Leipzig-Plagwitz</p>
+              <h1 class="breeze-hero__title" id="h-overview">Kestrel Climbing Gym</h1>
+              <p class="breeze-hero__lead">Eleven hundred square metres of bouldering in an old cotton-mill hall by the Karl-Heine canal. New problems on one wall every week, a training room, and a sauna for the tired forearms.</p>
+              <div class="breeze-hero__actions">
+                <button type="button" class="breeze-btn breeze-btn--default" data-go="book">Book a Course…</button>
+                <button type="button" class="breeze-btn" data-go="prices">See Prices</button>
+              </div>
+            </div>
+            <!-- (a) key–value rows inside a group box; on mobile this stacks right after the title -->
+            <fieldset class="breeze-groupbox breeze-hero__facts">
+              <legend>Opening Hours</legend>
+              <dl class="breeze-kv" id="hours">
+                <dt>Monday</dt><dd>10:00 – 23:00</dd>
+                <dt>Tuesday</dt><dd>10:00 – 23:00</dd>
+                <dt>Wednesday</dt><dd>10:00 – 23:00</dd>
+                <dt>Thursday</dt><dd>10:00 – 23:00</dd>
+                <dt>Friday</dt><dd>10:00 – 23:00</dd>
+                <dt>Saturday</dt><dd>09:00 – 22:00</dd>
+                <dt>Sunday</dt><dd>09:00 – 22:00</dd>
+                <dt>Holidays</dt><dd>09:00 – 20:00</dd>
+              </dl>
+            </fieldset>
+          </div>
+
+          <div class="breeze-message" role="status" id="news-msg">
+            <svg class="breeze-message__icon" aria-hidden="true"><use href="#i-info"/></svg>
+            <span class="breeze-message__text">The overhang wall is closed for re-setting on Monday 30 November until 16:00.</span>
+            <button type="button" class="breeze-message__close" aria-label="Dismiss message" data-dismiss="news-msg"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+
+          <div>
+            <h2 class="breeze-h2 section-title">This Week</h2>
+            <div class="breeze-cards">
+              <article class="breeze-card">
+                <div class="breeze-card__banner wall-art"><span class="breeze-card__banner-title">Fresh on the Slab</span></div>
+                <div class="breeze-card__body"><p>Fourteen new problems from 4 to 7a, set on Tuesday. Mostly balance, a few mean smears.</p></div>
+                <div class="breeze-card__actions"><button type="button" class="breeze-toolbutton" data-go="walls"><svg aria-hidden="true"><use href="#i-wall"/></svg>Show Walls</button></div>
+              </article>
+              <article class="breeze-card">
+                <div class="breeze-card__banner wall-art--b"><span class="breeze-card__banner-title">Thursday Ladies' Night</span></div>
+                <div class="breeze-card__body"><p>From 18:00, with a setter on the mats for beta and a reduced entry of 9.00 €.</p></div>
+                <div class="breeze-card__actions"><button type="button" class="breeze-toolbutton" data-go="prices"><svg aria-hidden="true"><use href="#i-tag"/></svg>Show Prices</button></div>
+              </article>
+              <article class="breeze-card">
+                <div class="breeze-card__banner wall-art--c"><span class="breeze-card__banner-title">Kids Club Restarts</span></div>
+                <div class="breeze-card__body"><p>Saturday mornings for ages 7–12. Shoes and chalk are included.</p></div>
+                <div class="breeze-card__actions"><button type="button" class="breeze-toolbutton" data-go="book"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Book a Place</button></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Walls ============ -->
+        <section class="breeze-page" id="walls" data-title="Walls and Routes" aria-labelledby="h-walls" hidden>
+          <h1 class="breeze-page__title" id="h-walls">Walls and Routes</h1>
+          <div class="two-col">
+            <ul class="breeze-list" aria-label="Walls">
+              <li class="breeze-list__item"><svg aria-hidden="true"><use href="#i-wall"/></svg><span class="breeze-list__text"><span>The Mill Slab</span><span class="breeze-list__sub">4.2 m · 38 problems · re-set 24 Nov</span></span></li>
+              <li class="breeze-list__item"><svg aria-hidden="true"><use href="#i-wall"/></svg><span class="breeze-list__text"><span>Canal Overhang</span><span class="breeze-list__sub">4.5 m · 45° · 41 problems</span></span></li>
+              <li class="breeze-list__item"><svg aria-hidden="true"><use href="#i-wall"/></svg><span class="breeze-list__text"><span>Spinning Room Cave</span><span class="breeze-list__sub">Roof and arête · 29 problems</span></span></li>
+              <li class="breeze-list__item"><svg aria-hidden="true"><use href="#i-shoe"/></svg><span class="breeze-list__text"><span>Training Room</span><span class="breeze-list__sub">Moon board, campus board, hangboards</span></span></li>
+            </ul>
+            <div class="breeze-table-wrap">
+              <table class="breeze-table">
+                <caption class="breeze-small breeze-muted" style="text-align:left;padding:4px 8px">Problems by colour circuit</caption>
+                <thead><tr><th scope="col">Circuit</th><th scope="col">Grade</th><th scope="col" class="is-num">Problems</th></tr></thead>
+                <tbody>
+                  <tr><td>Yellow</td><td class="grade">3 – 4</td><td class="is-num">22</td></tr>
+                  <tr><td>Green</td><td class="grade">4+ – 5+</td><td class="is-num">31</td></tr>
+                  <tr><td>Blue</td><td class="grade">6a – 6b</td><td class="is-num">28</td></tr>
+                  <tr><td>Red</td><td class="grade">6b+ – 7a</td><td class="is-num">19</td></tr>
+                  <tr><td>Black</td><td class="grade">7a+ and up</td><td class="is-num">13</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Prices ============ -->
+        <section class="breeze-page" id="prices" data-title="Prices" aria-labelledby="h-prices" hidden>
+          <h1 class="breeze-page__title" id="h-prices">Prices</h1>
+          <div>
+            <div class="breeze-tabs" role="tablist" aria-label="Price categories">
+              <button type="button" class="breeze-tab" role="tab" id="t-day" aria-controls="p-day" aria-selected="true">Day Entry</button>
+              <button type="button" class="breeze-tab" role="tab" id="t-cards" aria-controls="p-cards" aria-selected="false" tabindex="-1">Multi-Visit Cards</button>
+              <button type="button" class="breeze-tab" role="tab" id="t-member" aria-controls="p-member" aria-selected="false" tabindex="-1">Membership</button>
+              <button type="button" class="breeze-tab" role="tab" id="t-rental" aria-controls="p-rental" aria-selected="false" tabindex="-1">Rental</button>
+            </div>
+            <div class="breeze-tabpanel" role="tabpanel" id="p-day" aria-labelledby="t-day">
+              <ul class="breeze-pricelist">
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">Adult</span><span class="breeze-pricelist__price">13.50 €</span><span class="breeze-pricelist__desc">All day, all walls, sauna included.</span></li>
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">Student or Apprentice</span><span class="breeze-pricelist__price">11.00 €</span><span class="breeze-pricelist__desc">With a valid ID card.</span></li>
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">Child, 6–14</span><span class="breeze-pricelist__price">8.00 €</span><span class="breeze-pricelist__desc">Under 14 only with a supervising adult.</span></li>
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">Early Bird</span><span class="breeze-pricelist__price">10.00 €</span><span class="breeze-pricelist__desc">Weekdays, entry before 14:00.</span></li>
+              </ul>
+            </div>
+            <div class="breeze-tabpanel" role="tabpanel" id="p-cards" aria-labelledby="t-cards" hidden>
+              <ul class="breeze-pricelist">
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">10-Visit Card</span><span class="breeze-pricelist__price">120.00 €</span><span class="breeze-pricelist__desc">Transferable, valid for two years.</span></li>
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">10-Visit Card, Reduced</span><span class="breeze-pricelist__price">98.00 €</span><span class="breeze-pricelist__desc">Students, apprentices and pensioners.</span></li>
+              </ul>
+            </div>
+            <div class="breeze-tabpanel" role="tabpanel" id="p-member" aria-labelledby="t-member" hidden>
+              <ul class="breeze-pricelist">
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">Monthly</span><span class="breeze-pricelist__price">54.00 €</span><span class="breeze-pricelist__desc">Cancel at the end of any month.</span></li>
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">Yearly</span><span class="breeze-pricelist__price">540.00 €</span><span class="breeze-pricelist__desc">Two months free, includes one guest pass per quarter.</span></li>
+              </ul>
+            </div>
+            <div class="breeze-tabpanel" role="tabpanel" id="p-rental" aria-labelledby="t-rental" hidden>
+              <ul class="breeze-pricelist">
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">Climbing Shoes</span><span class="breeze-pricelist__price">4.00 €</span><span class="breeze-pricelist__desc">Sizes 34 to 48, disinfected after every use.</span></li>
+                <li class="breeze-pricelist__row"><span class="breeze-pricelist__name">Chalk Bag</span><span class="breeze-pricelist__price">2.00 €</span><span class="breeze-pricelist__desc">Liquid chalk at the desk is free.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="breeze-buttons">
+            <button type="button" class="breeze-btn" data-action="print">Print Price List…</button>
+          </div>
+        </section>
+
+        <!-- ============ Courses ============ -->
+        <section class="breeze-page" id="courses" data-title="Courses" aria-labelledby="h-courses" hidden>
+          <h1 class="breeze-page__title" id="h-courses">Courses</h1>
+          <ul class="breeze-list" aria-label="Courses">
+            <li class="breeze-list__item"><svg aria-hidden="true"><use href="#i-people"/></svg><span class="breeze-list__text"><span>Introduction to Bouldering</span><span class="breeze-list__sub">2 × 2 hours · Tuesdays 18:30 · 69.00 € incl. entry and shoes</span></span></li>
+            <li class="breeze-list__item"><svg aria-hidden="true"><use href="#i-people"/></svg><span class="breeze-list__text"><span>Technique Clinic</span><span class="breeze-list__sub">Footwork, flagging and reading problems · 3 hours · 45.00 €</span></span></li>
+            <li class="breeze-list__item"><svg aria-hidden="true"><use href="#i-people"/></svg><span class="breeze-list__text"><span>Kids Club</span><span class="breeze-list__sub">Saturdays 10:00 · ages 7–12 · 85.00 € per term</span></span></li>
+            <li class="breeze-list__item"><svg aria-hidden="true"><use href="#i-people"/></svg><span class="breeze-list__text"><span>Strength for Climbers</span><span class="breeze-list__sub">Hangboard and antagonist training · 4 weeks · 79.00 €</span></span></li>
+          </ul>
+          <div class="breeze-buttons"><button type="button" class="breeze-btn breeze-btn--default" data-go="book">Book a Course…</button></div>
+        </section>
+
+        <!-- ============ Book ============ -->
+        <section class="breeze-page" id="book" data-title="Book a Course" aria-labelledby="h-book" hidden>
+          <h1 class="breeze-page__title" id="h-book">Book a Course</h1>
+          <div class="breeze-message breeze-message--error" id="form-msg" role="alert" hidden>
+            <svg class="breeze-message__icon" aria-hidden="true"><use href="#i-error"/></svg>
+            <span class="breeze-message__text">Some fields need your attention before the request can be sent.</span>
+          </div>
+          <form class="breeze-form" id="book-form" novalidate>
+            <p class="breeze-legend">Fields marked <span class="breeze-req" aria-hidden="true">*</span> are required.</p>
+            <div class="breeze-form__row">
+              <label class="breeze-form__label" for="f-course">Course:<span class="breeze-req" aria-hidden="true">*</span></label>
+              <div class="breeze-form__control">
+                <select class="breeze-combo" id="f-course" required aria-describedby="e-course">
+                  <option value="">Choose a course</option>
+                  <option>Introduction to Bouldering</option>
+                  <option>Technique Clinic</option>
+                  <option>Kids Club</option>
+                  <option>Strength for Climbers</option>
+                </select>
+                <p class="breeze-error" id="e-course" hidden>Choose the course you want to join.</p>
+              </div>
+            </div>
+            <div class="breeze-form__row">
+              <label class="breeze-form__label" for="f-name">Name:<span class="breeze-req" aria-hidden="true">*</span></label>
+              <div class="breeze-form__control">
+                <input class="breeze-field" id="f-name" type="text" autocomplete="name" required aria-describedby="e-name">
+                <p class="breeze-error" id="e-name" hidden>Enter your full name.</p>
+              </div>
+            </div>
+            <div class="breeze-form__row">
+              <label class="breeze-form__label" for="f-email">Email address:<span class="breeze-req" aria-hidden="true">*</span></label>
+              <div class="breeze-form__control">
+                <input class="breeze-field" id="f-email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="e-email">
+                <p class="breeze-error" id="e-email" hidden>Enter an email address like name@example.com.</p>
+              </div>
+            </div>
+            <div class="breeze-form__row">
+              <label class="breeze-form__label" for="f-date">Preferred start:</label>
+              <div class="breeze-form__control"><input class="breeze-field" id="f-date" type="date" style="max-width:200px"></div>
+            </div>
+            <div class="breeze-form__row">
+              <span class="breeze-form__label breeze-form__label--plain" id="lbl-exp">Experience:</span>
+              <div class="breeze-form__control">
+                <div class="breeze-options" role="radiogroup" aria-labelledby="lbl-exp">
+                  <label class="breeze-option"><input class="breeze-radio" type="radio" name="exp" value="none" checked><span>Never climbed before</span></label>
+                  <label class="breeze-option"><input class="breeze-radio" type="radio" name="exp" value="some"><span>Climbed a few times</span></label>
+                  <label class="breeze-option"><input class="breeze-radio" type="radio" name="exp" value="regular"><span>Climb regularly</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="breeze-form__row">
+              <span class="breeze-form__label breeze-form__label--plain" id="lbl-extra">Extras:</span>
+              <div class="breeze-form__control">
+                <div class="breeze-options" role="group" aria-labelledby="lbl-extra">
+                  <label class="breeze-option"><input class="breeze-check" type="checkbox" checked><span>Rent climbing shoes</span></label>
+                  <label class="breeze-option"><input class="breeze-check" type="checkbox"><span>Add a 10-visit card at the course price</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="breeze-form__row">
+              <label class="breeze-form__label" for="f-notes">Notes:</label>
+              <div class="breeze-form__control"><textarea class="breeze-field" id="f-notes" rows="3" placeholder="Injuries, shoe size or questions"></textarea></div>
+            </div>
+            <div class="breeze-form__row">
+              <span class="breeze-form__label breeze-form__label--plain"></span>
+              <div class="breeze-form__control">
+                <label class="breeze-option"><input class="breeze-check" type="checkbox" id="f-terms" required aria-describedby="e-terms"><span>I have read the gym rules and waiver<span class="breeze-req" aria-hidden="true">*</span></span></label>
+                <p class="breeze-error" id="e-terms" hidden>Accept the gym rules to continue.</p>
+              </div>
+            </div>
+            <div class="breeze-buttons breeze-form__actions">
+              <button type="reset" class="breeze-btn breeze-buttons__left">Reset</button>
+              <button type="submit" class="breeze-btn breeze-btn--default">Send Request</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ============ Contact ============ -->
+        <section class="breeze-page" id="contact" data-title="Contact and Directions" aria-labelledby="h-contact" hidden>
+          <h1 class="breeze-page__title" id="h-contact">Contact and Directions</h1>
+          <div class="two-col">
+            <fieldset class="breeze-groupbox">
+              <legend>Address</legend>
+              <address class="breeze-address">
+                <svg aria-hidden="true"><use href="#i-pin"/></svg>
+                <span>Kestrel Climbing Gym<br>Spinnereihof 7, Halle C<br>04229 Leipzig, Germany</span>
+                <svg aria-hidden="true"><use href="#i-phone"/></svg>
+                <a href="tel:+493415550142">+49 341 555 0142</a>
+                <svg aria-hidden="true"><use href="#i-mail"/></svg>
+                <a href="mailto:hallo@kestrel-climbing.example">hallo@kestrel-climbing.example</a>
+              </address>
+            </fieldset>
+            <fieldset class="breeze-groupbox">
+              <legend>Getting Here</legend>
+              <dl class="breeze-kv">
+                <dt>Tram</dt><dd>Line 14, stop Karl-Heine-Platz (4 min walk)</dd>
+                <dt>S-Bahn</dt><dd>Leipzig-Plagwitz (9 min walk)</dd>
+                <dt>Bicycle</dt><dd>60 covered stands in the courtyard</dd>
+                <dt>Car</dt><dd>Limited parking; first hour free</dd>
+              </dl>
+            </fieldset>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Status bar doubles as the site footer -->
+    <footer class="breeze-statusbar">
+      <span id="open-status">Open now</span>
+      <span class="breeze-statusbar__sep" aria-hidden="true"></span>
+      <span>Spinnereihof 7, 04229 Leipzig</span>
+      <span class="breeze-statusbar__sep" aria-hidden="true"></span>
+      <span>© 2026 Kestrel Climbing Gym · Inspired by KDE Breeze; not affiliated with KDE</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Plasma panel -->
+<div class="breeze-panel">
+  <button type="button" class="breeze-panel__launcher" aria-label="Application launcher"><svg aria-hidden="true"><use href="#i-launcher"/></svg></button>
+  <div class="breeze-panel__tasks">
+    <button type="button" class="breeze-panel__task is-active" aria-label="Kestrel Climbing Gym window"><svg aria-hidden="true"><use href="#i-kestrel"/></svg><span>Kestrel Climbing Gym</span></button>
+    <button type="button" class="breeze-panel__task" aria-label="File manager"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Home — Files</span></button>
+    <button type="button" class="breeze-panel__task" aria-label="Terminal"><svg aria-hidden="true"><use href="#i-terminal"/></svg><span>Terminal</span></button>
+  </div>
+  <div class="breeze-panel__tray">
+    <button type="button" class="breeze-panel__tray-btn" aria-label="Volume"><svg aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <button type="button" class="breeze-panel__tray-btn" aria-label="Network"><svg aria-hidden="true"><use href="#i-network"/></svg></button>
+    <div class="breeze-panel__clock"><span id="clock-time">10:39</span><small id="clock-date">Fri 27 Nov</small></div>
+  </div>
+</div>
+
+<!-- Dialog: secondary window with its own decoration -->
+<dialog class="breeze-dialog" id="dlg" aria-labelledby="dlg-heading">
+  <div class="breeze-titlebar">
+    <span class="breeze-titlebar__icon" aria-hidden="true"><svg><use href="#i-app"/></svg></span>
+    <span class="breeze-titlebar__title" id="dlg-caption">Booking Request — Kestrel Climbing Gym</span>
+    <span class="breeze-titlebar__buttons"><button type="button" class="breeze-titlebar__btn breeze-titlebar__btn--close" aria-label="Close" data-close><svg aria-hidden="true"><use href="#i-close"/></svg></button></span>
+  </div>
+  <div class="breeze-dialog__body">
+    <svg class="breeze-dialog__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="currentColor"/><path d="m14 24.5 7 7 13-14" stroke="#fcfcfc" stroke-width="3" fill="none"/></svg>
+    <div>
+      <h2 class="breeze-dialog__heading" id="dlg-heading">Request sent</h2>
+      <p id="dlg-text">We will confirm your place by email within one working day.</p>
+    </div>
+  </div>
+  <form method="dialog" class="breeze-dialog__footer breeze-buttons">
+    <button class="breeze-btn breeze-btn--default" value="ok" autofocus>Close</button>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const pages = $$('.breeze-page');
+  const sidebar = $('#sidebar'), scrim = $('#scrim'), drawerBtn = $('#drawer-btn');
+
+  /* ---- Page switching (sidebar = page row) ---- */
+  function show(id, focus) {
+    const page = document.getElementById(id);
+    if (!page || !page.classList.contains('breeze-page')) return;
+    pages.forEach(p => p.hidden = p !== page);
+    $$('.breeze-sidebar__item').forEach(a => {
+      if (a.dataset.page === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    const t = page.dataset.title;
+    $('#window-caption').textContent = t + ' — Kestrel Climbing Gym';
+    document.title = t + ' — Kestrel Climbing Gym';
+    closeDrawer();
+    if (focus) { const h = page.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus(); } }
+  }
+  $$('.breeze-sidebar__item').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); show(a.dataset.page, true); history.replaceState(null, '', '#' + a.dataset.page);
+  }));
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => { closeMenus(); show(b.dataset.go, true); }));
+  const start = location.hash.slice(1);
+  if (start && document.getElementById(start)) show(start, false);
+
+  /* ---- Sidebar search filter ---- */
+  $('#side-search').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    $$('.breeze-sidebar__item').forEach(a => a.parentElement.hidden = q && !a.textContent.toLowerCase().includes(q));
+  });
+
+  /* ---- Menu bar ---- */
+  const menuBtns = $$('.breeze-menubar__btn');
+  function closeMenus(except) {
+    menuBtns.forEach(b => { if (b !== except) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; } });
+  }
+  function openMenu(b, focusFirst) {
+    closeMenus(b);
+    b.setAttribute('aria-expanded', 'true');
+    const m = document.getElementById(b.getAttribute('aria-controls'));
+    m.hidden = false;
+    if (focusFirst) { const f = m.querySelector('.breeze-menu__item:not([aria-disabled="true"])'); if (f) f.focus(); }
+  }
+  menuBtns.forEach((b, i) => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      b.getAttribute('aria-expanded') === 'true' ? closeMenus() : openMenu(b, e.detail === 0);
+    });
+    b.addEventListener('mouseenter', () => { if (menuBtns.some(x => x.getAttribute('aria-expanded') === 'true') && b.getAttribute('aria-expanded') !== 'true') openMenu(b, false); });
+    b.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(b, true); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault(); const n = menuBtns[(i + (e.key === 'ArrowRight' ? 1 : menuBtns.length - 1)) % menuBtns.length]; n.focus();
+      }
+    });
+  });
+  $$('.breeze-menu').forEach(m => m.addEventListener('keydown', e => {
+    const items = $$('.breeze-menu__item:not([aria-disabled="true"])', m);
+    const idx = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+    if (e.key === 'Escape') { const b = $(`[aria-controls="${m.id}"]`); closeMenus(); b.focus(); }
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.breeze-menubar')) closeMenus(); });
+
+  /* ---- Colour scheme (Settings menu) ---- */
+  $$('[data-theme-set]').forEach(it => it.addEventListener('click', () => {
+    const v = it.dataset.themeSet;
+    if (v === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+    $$('[data-theme-set]').forEach(x => x.setAttribute('aria-checked', String(x === it)));
+    closeMenus();
+  }));
+
+  /* ---- Dialog ---- */
+  const dlg = $('#dlg');
+  function openDialog(caption, heading, text) {
+    $('#dlg-caption').textContent = caption; $('#dlg-heading').textContent = heading; $('#dlg-text').textContent = text;
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  $$('[data-close]', dlg).forEach(b => b.addEventListener('click', () => dlg.close()));
+  $$('[data-action="about"]').forEach(b => b.addEventListener('click', () => { closeMenus();
+    openDialog('About Kestrel Climbing Gym', 'Kestrel Climbing Gym', 'Independent bouldering gym in Leipzig-Plagwitz since 2019. This page is a style demo inspired by KDE Plasma Breeze.'); }));
+  $$('[data-action="print"]').forEach(b => b.addEventListener('click', () => { closeMenus(); show('prices', false); window.print(); }));
+
+  /* ---- Inline message dismiss ---- */
+  $$('[data-dismiss]').forEach(b => b.addEventListener('click', () => { document.getElementById(b.dataset.dismiss).hidden = true; }));
+
+  /* ---- Tabs (arrow keys, Home/End) ---- */
+  const tabs = $$('.breeze-tab');
+  function selectTab(t) {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      let n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n); n.focus(); }
+    });
+  });
+
+  /* ---- Global drawer (narrow layout) ---- */
+  function openDrawer() { sidebar.classList.add('is-open'); scrim.hidden = false; drawerBtn.setAttribute('aria-expanded', 'true'); const f = sidebar.querySelector('[aria-current]'); if (f) f.focus(); }
+  function closeDrawer() { if (!sidebar.classList.contains('is-open')) return; sidebar.classList.remove('is-open'); scrim.hidden = true; drawerBtn.setAttribute('aria-expanded', 'false'); }
+  drawerBtn.addEventListener('click', openDrawer);
+  $('#drawer-close').addEventListener('click', () => { closeDrawer(); drawerBtn.focus(); });
+  scrim.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sidebar.classList.contains('is-open')) { closeDrawer(); drawerBtn.focus(); } });
+
+  /* ---- Form validation ---- */
+  const form = $('#book-form');
+  const rules = [
+    ['f-course', el => el.value !== ''],
+    ['f-name', el => el.value.trim().length > 1],
+    ['f-email', el => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())],
+    ['f-terms', el => el.checked],
+  ];
+  function check(id, test) {
+    const el = document.getElementById(id), err = document.getElementById(el.getAttribute('aria-describedby'));
+    const ok = test(el);
+    if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
+    err.hidden = ok; return ok;
+  }
+  rules.forEach(([id, test]) => {
+    const el = document.getElementById(id);
+    el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur', () => { if (el.hasAttribute('aria-invalid') || el.value) check(id, test); });
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const results = rules.map(([id, test]) => check(id, test));
+    const firstBad = rules.find((r, i) => !results[i]);
+    $('#form-msg').hidden = !firstBad;
+    if (firstBad) { document.getElementById(firstBad[0]).focus(); return; }
+    const course = $('#f-course').value;
+    openDialog('Booking Request — Kestrel Climbing Gym', 'Request sent', `Thanks, ${$('#f-name').value.trim()}. We will confirm your place in “${course}” by email within one working day.`);
+    form.reset();
+  });
+  form.addEventListener('reset', () => {
+    rules.forEach(([id]) => { const el = document.getElementById(id); el.removeAttribute('aria-invalid'); document.getElementById(el.getAttribute('aria-describedby')).hidden = true; });
+    $('#form-msg').hidden = true;
+  });
+
+  /* ---- Panel clock + today's hours ---- */
+  function tick() {
+    const d = new Date();
+    $('#clock-time').textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    $('#clock-date').textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  tick(); setInterval(tick, 30000);
+  const day = (new Date().getDay() + 6) % 7;
+  const dts = $$('#hours dt');
+  if (dts[day]) { dts[day].classList.add('is-today'); dts[day].nextElementSibling.classList.add('is-today'); }
+  const h = new Date().getHours(), close = day >= 5 ? 22 : 23, open = day >= 5 ? 9 : 10;
+  $('#open-status').textContent = h >= open && h < close ? `Open now · until ${close}:00` : `Closed · opens ${open}:00`;
+})();
+</script>
+</body>
+</html>

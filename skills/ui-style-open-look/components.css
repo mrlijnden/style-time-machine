@@ -1,0 +1,532 @@
+/* ==========================================================================
+   OPEN LOOK (1989–1990) — components. Requires tokens.css.
+   Pill buttons, double-ring defaults, L-corner resize handles, pushpins,
+   halftone stippled drop shadows, and cable-and-elevator scrollbars.
+   ========================================================================== */
+
+.ol {
+  margin: 0;
+  min-height: 100%;
+  color: var(--ol-ink);
+  font-family: var(--ol-font);
+  font-size: var(--ol-text-m);
+  line-height: var(--ol-line);
+  /* 50% stippled halftone workspace [O] (Plate 1) */
+  background-color: var(--ol-stipple-b);
+  background-image:
+    linear-gradient(45deg, var(--ol-stipple-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ol-stipple-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ol-stipple-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ol-stipple-a) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+}
+.ol *, .ol *::before, .ol *::after { box-sizing: border-box; }
+.ol a { color: var(--ol-ink); text-underline-offset: 2px; }
+.ol :focus-visible { outline: 2px solid var(--ol-ink); outline-offset: 2px; }
+
+.ol-skip { position: absolute; left: -9999px; }
+.ol-skip:focus { position: fixed; left: 10px; top: 10px; z-index: 100; padding: 4px 10px; background: var(--ol-invert-bg); color: var(--ol-invert-ink); text-decoration: none; }
+
+.ol-workspace {
+  max-width: var(--ol-max-w);
+  margin: 0 auto;
+  padding: 20px 16px 36px;
+}
+
+/* ---------- Halftone Stippled Shadow Mixin Pattern ---------- */
+.ol-halftone-shadow {
+  position: relative;
+}
+.ol-halftone-shadow::after {
+  content: "";
+  position: absolute;
+  inset: var(--ol-shadow-off) calc(-1 * var(--ol-shadow-off)) calc(-1 * var(--ol-shadow-off)) var(--ol-shadow-off);
+  z-index: -1;
+  background-image:
+    linear-gradient(45deg, var(--ol-shadow-dot) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ol-shadow-dot) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ol-shadow-dot) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ol-shadow-dot) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  pointer-events: none;
+}
+
+/* ---------- Base Window with L-Shaped Resize Corners [O] (Plate 1) ---------- */
+.ol-window {
+  position: relative;
+  background: var(--ol-surface);
+  border: 1px solid var(--ol-border);
+  box-shadow: inset 1px 1px 0 var(--ol-bevel-light), inset -1px -1px 0 var(--ol-bevel-dark), 2px 2px 0 rgba(0, 0, 0, 0.25);
+  margin-bottom: 22px;
+}
+/* Four distinctive L-shaped corner resize brackets [O] (Plate 1) */
+.ol-window::before,
+.ol-window::after,
+.ol-window__corners::before,
+.ol-window__corners::after {
+  content: "";
+  position: absolute;
+  width: 11px; height: 11px;
+  border: 2px solid var(--ol-border);
+  background: var(--ol-surface);
+  pointer-events: none;
+}
+.ol-window::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.ol-window::after { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
+.ol-window__corners { position: absolute; inset: 0; pointer-events: none; }
+.ol-window__corners::before { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
+.ol-window__corners::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+.ol-window__hdr {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--ol-border);
+  background: var(--ol-surface);
+}
+.ol-window__wmenu {
+  width: 22px; height: 18px; padding: 0;
+  border: 1px solid var(--ol-border); border-radius: 2px;
+  background: var(--ol-control-bg); color: var(--ol-ink);
+  font-size: 11px; line-height: 1; cursor: pointer;
+  display: inline-grid; place-items: center;
+  box-shadow: 1px 1px 0 var(--ol-border);
+}
+.ol-window__wmenu:active { background: var(--ol-invert-bg); color: var(--ol-invert-ink); }
+.ol-window__title {
+  margin: 0;
+  text-align: center;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.01em;
+}
+/* Control area bar with pill menu buttons */
+.ol-window__controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 8px var(--ol-pad);
+  border-bottom: 1px solid var(--ol-border);
+  background: var(--ol-surface);
+}
+.ol-window__body { padding: var(--ol-pad); background: var(--ol-surface); }
+
+/* ---------- Pop-up / Property Window with Pushpin [O] (Plates 1, 5) ---------- */
+.ol-popup {
+  position: relative;
+  background: var(--ol-surface);
+  border: 1px solid var(--ol-border);
+  margin-bottom: 22px;
+}
+.ol-popup__hdr {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 30px; padding: 4px 10px;
+  background: var(--ol-invert-bg);
+  color: var(--ol-invert-ink);
+  border-bottom: 1px solid var(--ol-border);
+}
+.ol-popup__title {
+  margin: 0; flex: 1; text-align: center;
+  font-size: 14px; font-weight: 700; padding-right: 32px;
+}
+.ol-popup__body { position: relative; z-index: 1; padding: var(--ol-pad); background: var(--ol-surface); }
+
+/* Interactive OPEN LOOK Pushpin [O] (Plates 1, 2, 3, 5) */
+.ol-pin {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 20px; padding: 0;
+  border: 0; background: transparent; cursor: pointer; color: inherit;
+}
+.ol-pin svg { width: 32px; height: 18px; display: block; }
+.ol-pin .ol-pin__body { transition: transform 120ms ease; }
+.ol-pin[aria-pressed="true"] .ol-pin__body { transform: translateX(-6px); }
+
+/* ---------- Pill Buttons & Double-Ring Default [O] (Plates 1, 3, 5) ---------- */
+.ol-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
+.ol-buttons--start { justify-content: flex-start; }
+.ol-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 28px; padding: 3px 16px;
+  border: 1px solid var(--ol-border);
+  border-radius: var(--ol-radius-pill);
+  background: var(--ol-control-bg);
+  color: var(--ol-ink);
+  font: inherit; font-size: var(--ol-text-s); font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 0 1px 0 var(--ol-border), inset 0 1px 0 var(--ol-bevel-light);
+}
+.ol-btn:hover { background: var(--ol-bg); }
+.ol-btn:active, .ol-btn[aria-expanded="true"] {
+  background: var(--ol-invert-bg); color: var(--ol-invert-ink);
+  box-shadow: none;
+}
+/* Signature double-ring default outline [O] (Plate 1 "Apply", Plate 5 "Save") */
+.ol-btn--default {
+  padding: 4px 18px;
+  box-shadow: 0 1px 0 var(--ol-border), inset 0 0 0 2px var(--ol-control-bg), inset 0 0 0 3px var(--ol-border);
+}
+.ol-btn--default:active {
+  box-shadow: inset 0 0 0 2px var(--ol-invert-bg), inset 0 0 0 3px var(--ol-invert-ink);
+}
+.ol-btn__mark { font-size: 10px; line-height: 1; }
+
+/* ---------- Abbreviated Menu Button [O] (Plate 1: "Font: [▾] Roman") ---------- */
+.ol-abbrev { display: inline-flex; align-items: center; gap: 8px; }
+.ol-abbrev__select {
+  appearance: none; -webkit-appearance: none;
+  padding: 3px 8px 3px 28px;
+  border: 0; background:
+    no-repeat left 0 center / 20px 20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='0.5' y='0.5' width='18' height='18' fill='%23ffffff' stroke='%23000000'/%3E%3Cpath d='M5 7h10l-5 7z' fill='none' stroke='%23000000' stroke-width='1.4'/%3E%3C/svg%3E");
+  font: inherit; font-size: var(--ol-text-m); color: var(--ol-ink);
+  cursor: pointer;
+}
+
+/* ---------- Exclusive & Non-Exclusive Rectangular Settings [O] (Plate 1) ---------- */
+.ol-exclusive { display: inline-flex; flex-wrap: wrap; }
+.ol-exclusive__opt {
+  min-width: 44px; min-height: 28px; padding: 3px 12px;
+  border: 1px solid var(--ol-border); border-left: 0;
+  background: var(--ol-control-bg); color: var(--ol-ink);
+  font: inherit; font-size: var(--ol-text-s); cursor: pointer;
+}
+.ol-exclusive__opt:first-child { border-left: 1px solid var(--ol-border); }
+.ol-exclusive__opt[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--ol-border);
+  font-weight: 700; background: var(--ol-bg);
+}
+
+.ol-nonexclusive { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.ol-nonexclusive__opt {
+  position: relative; display: inline-flex; align-items: center;
+  min-height: 28px; padding: 3px 12px;
+  border: 1px solid var(--ol-border);
+  background: var(--ol-control-bg); color: var(--ol-ink);
+  font-size: var(--ol-text-s); cursor: pointer;
+}
+.ol-nonexclusive__opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ol-nonexclusive__opt:has(input:checked) {
+  box-shadow: inset 0 0 0 2px var(--ol-border);
+  font-weight: 700; background: var(--ol-bg);
+}
+
+/* Check box */
+.ol-option { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; margin-right: 14px; cursor: pointer; font-size: var(--ol-text-s); }
+.ol-check {
+  appearance: none; -webkit-appearance: none;
+  width: 15px; height: 15px; margin: 0;
+  border: 1px solid var(--ol-border); background: var(--ol-bg);
+  display: inline-grid; place-content: center; cursor: pointer;
+}
+.ol-check:checked::before {
+  content: ""; width: 8px; height: 5px; margin-top: -2px;
+  border: solid var(--ol-ink); border-width: 0 0 2px 2px; transform: rotate(-45deg);
+}
+
+/* ---------- Form Fields (Underlined per Plate 5) ---------- */
+.ol-field-row {
+  display: grid; grid-template-columns: 1fr; gap: 4px;
+  margin-bottom: 12px; align-items: baseline;
+}
+@media (min-width: 520px) {
+  .ol-field-row { grid-template-columns: 118px minmax(0, 1fr); gap: 10px; }
+  .ol-label { text-align: right; }
+}
+.ol-label { font-weight: 700; font-size: var(--ol-text-s); }
+.ol-field, .ol input[type="date"] {
+  width: 100%; min-height: 28px; padding: 3px 4px;
+  border: 0; border-bottom: 1px solid var(--ol-border); border-radius: 0;
+  background: var(--ol-bg); color: var(--ol-ink);
+  font: inherit; font-family: var(--ol-mono); font-size: var(--ol-text-m);
+}
+textarea.ol-field { border: 1px solid var(--ol-border); min-height: 76px; padding: 6px; resize: vertical; }
+.ol-field:focus { border-bottom-width: 2px; outline: none; background: #f6f6f6; }
+.ol-field[aria-invalid="true"] { border-color: var(--ol-error); }
+.ol-error { margin: 2px 0 0; font-size: var(--ol-text-xs); color: var(--ol-error); font-weight: 600; }
+.ol-error[hidden] { display: none; }
+
+/* ---------- Scrolling List Pane + Cable-and-Elevator Scrollbar [O] (Plates 1, 4) ---------- */
+.ol-scrollpane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  gap: 6px;
+  align-items: stretch;
+}
+.ol-pane {
+  border: 1px solid var(--ol-border);
+  background: #ffffff;
+  min-width: 0;
+}
+.ol-list { margin: 0; padding: 0; list-style: none; }
+.ol-list__hdr {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ol-border);
+  font-weight: 700; font-size: 15px;
+}
+.ol-list__item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 6px 10px;
+  border: 0; border-bottom: 1px dotted #bbbbbb;
+  background: transparent; color: var(--ol-ink);
+  font: inherit; font-family: var(--ol-mono); font-size: var(--ol-text-s); text-align: left;
+  cursor: pointer;
+}
+.ol-list__item:last-child { border-bottom: 0; }
+.ol-list__item:hover, .ol-list__item[aria-selected="true"] {
+  background: var(--ol-invert-bg); color: var(--ol-invert-ink);
+}
+/* Iconic Cable-and-Elevator Scrollbar [O] (Plate 4) */
+.ol-scrollbar {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 1px 0; user-select: none;
+}
+.ol-scrollbar__anchor {
+  width: 18px; height: 7px;
+  border: 1px solid var(--ol-border);
+  background: var(--ol-control-bg);
+}
+.ol-scrollbar__cable {
+  flex: 1; position: relative; width: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 4px 0;
+}
+.ol-scrollbar__cable::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 3px;
+  background: linear-gradient(180deg, var(--ol-border) 0 58%, transparent 58%),
+              repeating-linear-gradient(180deg, var(--ol-border) 0 2px, transparent 2px 4px);
+}
+.ol-scrollbar__elevator {
+  position: relative; z-index: 1; margin-top: 12px;
+  width: 18px; border: 1px solid var(--ol-border);
+  background: var(--ol-control-bg);
+  box-shadow: 1px 1px 0 var(--ol-border);
+  display: flex; flex-direction: column;
+}
+.ol-scrollbar__elevator span {
+  display: grid; place-items: center; height: 18px;
+  font-size: 9px; line-height: 1;
+  border-bottom: 1px solid var(--ol-border);
+}
+.ol-scrollbar__elevator span:last-child { border-bottom: 0; }
+
+/* ---------- Halftone-Shadow Pop-up Menu [O] (Plates 2, 3) ---------- */
+.ol-menu {
+  padding: 0; border: 1px solid var(--ol-border);
+  background: #ffffff; color: var(--ol-ink);
+  width: 210px; max-width: 85vw; overflow: visible;
+  box-shadow: 6px 6px 0 0 rgba(0, 0, 0, 0.28);
+}
+.ol-menu::backdrop { background: rgba(0, 0, 0, 0.14); }
+.ol-menu__hdr {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ol-border);
+  font-weight: 700; font-size: 15px;
+}
+.ol-menu__list { margin: 0; padding: 8px; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.ol-menu__item {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: 4px 12px; border: 1px solid transparent; border-radius: var(--ol-radius-pill);
+  background: transparent; color: var(--ol-ink);
+  font: inherit; font-size: var(--ol-text-m); text-align: left; text-decoration: none; cursor: pointer;
+}
+.ol-menu__item.is-default { border-color: var(--ol-border); }
+.ol-menu__item:hover, .ol-menu__item:focus-visible {
+  background: var(--ol-invert-bg); color: var(--ol-invert-ink); outline: none;
+}
+
+/* ---------- Notice Dialog [O] (Plate 5: Double-Border + Halftone Shadow) ---------- */
+.ol-notice {
+  padding: 3px; border: 1px solid var(--ol-border);
+  background: #ffffff; color: var(--ol-ink);
+  width: min(90vw, 380px);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.3);
+}
+.ol-notice::backdrop { background: rgba(0, 0, 0, 0.25); }
+.ol-notice__inner { border: 1px solid var(--ol-border); padding: 16px 18px; }
+.ol-notice__msg { margin: 0 0 12px; font-weight: 600; line-height: 1.4; }
+
+/* ---------- Content Patterns ---------- */
+.ol-kv { margin: 0; padding: 0; }
+.ol-kv > div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dotted #999; font-size: var(--ol-text-s); }
+.ol-kv dt { font-weight: 700; }
+.ol-kv dd { margin: 0; font-family: var(--ol-mono); text-align: right; }
+
+.ol-pricelist { margin: 0; padding: 0; list-style: none; }
+.ol-pricelist > li { padding: 8px 0; border-bottom: 1px solid var(--ol-border); }
+.ol-pricelist > li:last-child { border-bottom: 0; }
+.ol-pricelist__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ol-pricelist__name { margin: 0; font-size: 15px; font-weight: 700; }
+.ol-pricelist__price { padding: 1px 10px; border: 1px solid var(--ol-border); border-radius: var(--ol-radius-pill); font-family: var(--ol-mono); font-size: 14px; font-weight: 600; }
+.ol-pricelist__desc { margin: 3px 0 0; font-size: var(--ol-text-s); color: var(--ol-ink-muted); }
+
+.ol-address { font-style: normal; font-family: var(--ol-mono); font-size: var(--ol-text-s); line-height: 1.55; }
+.ol-footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 6px 12px; background: var(--ol-surface); border: 1px solid var(--ol-border);
+  font-size: var(--ol-text-xs);
+}
+
+/* ==========================================================================
+   Inactive states, static menus/notices, sliders, gauges, icons
+   ========================================================================== */
+
+/* Inactive (dimmed) controls: grey ink, same shapes [S] */
+.ol-btn:disabled,
+.ol-btn[aria-disabled="true"] {
+  color: var(--ol-ink-muted);
+  border-color: var(--ol-ink-muted);
+  box-shadow: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ol-btn:disabled:hover { background: var(--ol-control-bg); }
+
+/* Pressed button drawn statically (same inversion as :active) */
+.ol-btn.is-pressed {
+  background: var(--ol-invert-bg);
+  color: var(--ol-invert-ink);
+  box-shadow: none;
+}
+
+.ol-exclusive__opt:disabled,
+.ol-nonexclusive__opt:has(input:disabled),
+.ol-option:has(input:disabled) {
+  color: var(--ol-ink-muted);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ol-check:disabled { border-color: var(--ol-ink-muted); cursor: not-allowed; }
+
+.ol-field:disabled {
+  color: var(--ol-ink-muted);
+  border-bottom-style: dotted;
+  cursor: not-allowed;
+}
+
+/* Required marker + legend */
+.ol-req { margin-left: 2px; font-weight: 700; color: var(--ol-error); }
+.ol-req-legend { margin: 0 0 12px; font-size: var(--ol-text-xs); color: var(--ol-ink-muted); }
+
+/* Menu separator, inactive item, keyboard equivalent */
+.ol-menu__sep { height: 0; margin: 2px 6px; border: 0; border-top: 1px solid var(--ol-border); list-style: none; }
+.ol-menu__item:disabled,
+.ol-menu__item[aria-disabled="true"] {
+  color: var(--ol-ink-muted);
+  opacity: 0.6;
+  cursor: default;
+}
+.ol-menu__item:disabled:hover { background: transparent; color: var(--ol-ink-muted); }
+.ol-menu__key { margin-left: 16px; font-family: var(--ol-mono); font-size: var(--ol-text-xs); }
+
+/* Menu or notice drawn in place (non-modal <dialog open>) with halftone shadow.
+   Like .ol-halftone-shadow, the parent must form a stacking context (e.g. isolation: isolate). */
+.ol-menu--static,
+.ol-notice--static {
+  position: relative;
+  inset: auto;
+  display: block;
+  margin: 0 var(--ol-shadow-off) var(--ol-shadow-off) 0;
+  box-shadow: none;
+}
+.ol-menu--static::after,
+.ol-notice--static::after {
+  content: "";
+  position: absolute;
+  inset: var(--ol-shadow-off) calc(-1 * var(--ol-shadow-off)) calc(-1 * var(--ol-shadow-off)) var(--ol-shadow-off);
+  z-index: -1;
+  background-image:
+    linear-gradient(45deg, var(--ol-shadow-dot) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ol-shadow-dot) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ol-shadow-dot) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ol-shadow-dot) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  pointer-events: none;
+}
+
+/* Slider [S]: thin channel filled black up to a rounded drag box.
+   Set the filled length with style="--ol-value: 40%". */
+.ol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ol-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border: 1px solid var(--ol-border);
+  border-radius: var(--ol-radius-pill);
+  background: linear-gradient(90deg, var(--ol-ink) 0 var(--ol-value, 50%), var(--ol-bg) var(--ol-value, 50%));
+}
+.ol-slider::-moz-range-track {
+  height: 6px;
+  border: 1px solid var(--ol-border);
+  border-radius: var(--ol-radius-pill);
+  background: linear-gradient(90deg, var(--ol-ink) 0 var(--ol-value, 50%), var(--ol-bg) var(--ol-value, 50%));
+}
+.ol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 16px;
+  margin-top: -6px;
+  border: 1px solid var(--ol-border);
+  border-radius: 3px;
+  background: var(--ol-control-bg);
+  box-shadow: 1px 1px 0 var(--ol-border);
+}
+.ol-slider::-moz-range-thumb {
+  width: 22px;
+  height: 16px;
+  border: 1px solid var(--ol-border);
+  border-radius: 3px;
+  background: var(--ol-control-bg);
+  box-shadow: 1px 1px 0 var(--ol-border);
+}
+.ol-slider:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Gauge [S]: read-only slider without drag box, with end labels */
+.ol-gauge { display: grid; gap: 3px; }
+.ol-gauge__bar {
+  height: 8px;
+  border: 1px solid var(--ol-border);
+  border-radius: var(--ol-radius-pill);
+  background: var(--ol-bg);
+  overflow: hidden;
+}
+.ol-gauge__fill { height: 100%; background: var(--ol-ink); }
+.ol-gauge__ends { display: flex; justify-content: space-between; font-size: var(--ol-text-xs); color: var(--ol-ink-muted); }
+
+/* Window icon [O]: framed square, picture above, label inside the frame */
+.ol-icons { display: flex; flex-wrap: wrap; gap: 14px; }
+.ol-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 72px;
+  height: 72px;
+  padding: 8px 4px 4px;
+  border: 1px solid var(--ol-border);
+  background: var(--ol-surface);
+  color: var(--ol-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.ol-icon__glyph { width: 32px; height: 32px; display: block; }
+.ol-icon__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ol-icon[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--ol-border); }

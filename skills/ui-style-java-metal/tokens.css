@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Java Look and Feel "Metal" (Sun Microsystems, 1999) — Design Tokens
+   Source: Java Look and Feel Design Guidelines (1999), Ch. 4: Visual Design,
+   Table 2 (DefaultMetalTheme) & Table 3 (Type Styles).
+   Prefix: --jmetal-*
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans:ital,wght@0,400;0,700;1,400&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ── DefaultMetalTheme (Steel) — exact 1999 Table 2 palette ─────────────── */
+  --jmetal-primary-1: #666699;     /* RGB 102-102-153: active borders, bump shadows, labels */
+  --jmetal-primary-2: #9999cc;     /* RGB 153-153-204: menu selection, scroll box, progress, focus */
+  --jmetal-primary-3: #ccccff;     /* RGB 204-204-255: active titlebar, text/row selection, tooltips */
+
+  --jmetal-secondary-1: #666666;   /* RGB 102-102-102: flush 3D dark border */
+  --jmetal-secondary-2: #999999;   /* RGB 153-153-153: inactive borders, pressed face, unselected tab, disabled */
+  --jmetal-secondary-3: #cccccc;   /* RGB 204-204-204: canvas/control background, inactive titlebar */
+
+  --jmetal-black: #000000;         /* RGB 000-000-000: control, button, title, tab, user text */
+  --jmetal-white: #ffffff;         /* RGB 255-255-255: flush 3D highlights, editable fields, doc panes */
+
+  /* ── Semantic roles (mapped to the 8-color model + WCAG AA text inks) ──── */
+  --jmetal-desktop-bg: #586475;    /* Workstation desktop backdrop behind primary JFrame (adapted) */
+  --jmetal-surface: var(--jmetal-secondary-3);
+  --jmetal-surface-field: var(--jmetal-white);
+  --jmetal-surface-readonly: var(--jmetal-secondary-3);
+  --jmetal-surface-pressed: var(--jmetal-secondary-2);
+  --jmetal-surface-tab-inactive: var(--jmetal-secondary-2);
+  --jmetal-surface-selection: var(--jmetal-primary-3);
+  --jmetal-surface-menu-active: var(--jmetal-primary-2);
+  --jmetal-surface-title-active: var(--jmetal-primary-3);
+  --jmetal-surface-title-inactive: var(--jmetal-secondary-3);
+  --jmetal-surface-palette: var(--jmetal-primary-2);
+  --jmetal-surface-tooltip: var(--jmetal-primary-3);
+
+  --jmetal-ink: var(--jmetal-black);
+  /* Deepened Primary 1 (#44446e) preserves Metal's steel-indigo label hue at 5.69:1 on #cccccc */
+  --jmetal-ink-label: #44446e;
+  --jmetal-ink-link: #333366;      /* Matches 1999 JLF HTML guide link color (7.5:1 on #cccccc) */
+  --jmetal-ink-muted: #4d4d4d;     /* Readable secondary metadata (5.26:1 on #cccccc) */
+  --jmetal-ink-disabled: var(--jmetal-secondary-2);
+  --jmetal-ink-error: #8a0000;     /* Error text (6.28:1 on #cccccc, 10.1:1 on #ffffff) */
+  --jmetal-error-bg: #f6e4e4;
+
+  /* ── Alert symbol palette (Ch. 8 JOptionPane icons) ────────────────────── */
+  --jmetal-alert-info: #6666cc;
+  --jmetal-alert-warn: #d8b838;
+  --jmetal-alert-error: #cc3333;
+  --jmetal-alert-question: #4d9966;
+
+  /* ── Metal Bump Drag Textures (exact 4x4 diagonal highlight/shadow dots) ─ */
+  /* Active titlebar: #ffffff highlight + #666699 shadow over #ccccff */
+  --jmetal-bumps-primary: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23666699'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23666699'/%3E%3C/svg%3E");
+  /* Scrollbar thumb & palette bar: #ccccff highlight + #666699 shadow over #9999cc */
+  --jmetal-bumps-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ccccff'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23666699'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ccccff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23666699'/%3E%3C/svg%3E");
+  /* Toolbar grip, split divider, slider thumb, inactive titlebar: #ffffff + #666666 over #cccccc */
+  --jmetal-bumps-neutral: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23666666'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23666666'/%3E%3C/svg%3E");
+
+  /* ── Typography (Ch. 4 Table 3: Dialog 12pt bold/plain, 10pt small) ────── */
+  /* Scaled gently for modern HiDPI legibility while preserving crisp Swing proportions */
+  --jmetal-font-ui: "Noto Sans", "Liberation Sans", Helvetica, Arial, sans-serif;
+  --jmetal-font-mono: "IBM Plex Mono", "Liberation Mono", ui-monospace, monospace;
+
+  --jmetal-size-title: 1.25rem;    /* 20px hero <h1> inside web content */
+  --jmetal-size-heading: 0.9375rem;/* 15px pane section heading */
+  --jmetal-size-control: 0.8125rem;/* 13px Control font (12pt Dialog bold) */
+  --jmetal-size-body: 0.875rem;    /* 14px User/System body & table/price text */
+  --jmetal-size-small: 0.75rem;    /* 12px Small font (10pt shortcuts, tooltips, ticks) */
+  --jmetal-line-tight: 1.25;
+  --jmetal-line-body: 1.48;
+
+  /* ── Flush 3D Borders & Shadows (no Gaussian drop shadows) ─────────────── */
+  --jmetal-border-dark: var(--jmetal-secondary-1);
+  --jmetal-border-light: var(--jmetal-white);
+  --jmetal-border-active: var(--jmetal-primary-1);
+  --jmetal-border-inactive: var(--jmetal-secondary-2);
+  --jmetal-radius: 0px;            /* Metal is strictly square except 45° beveled tab corner */
+
+  /* Raised Flush 3D: 1px #666666 outer box + 1px #ffffff inner top/left + 1px #ffffff outer bottom/right */
+  --jmetal-flush-raised: inset 1px 1px 0 var(--jmetal-white), 1px 1px 0 var(--jmetal-white);
+  /* Recessed Flush 3D: 1px #666666 box + subtle #999999 inner top/left + 1px #ffffff outer bottom/right */
+  --jmetal-flush-inset: inset 1px 1px 0 var(--jmetal-secondary-2), 1px 1px 0 var(--jmetal-white);
+  /* Default command button: heavy double dark outline */
+  --jmetal-flush-default: inset 0 0 0 1px var(--jmetal-white), inset 0 0 0 2px var(--jmetal-secondary-1), 1px 1px 0 var(--jmetal-white);
+  /* Pressed command/toggle button */
+  --jmetal-flush-pressed: inset 1px 1px 0 var(--jmetal-secondary-1), 1px 1px 0 var(--jmetal-white);
+
+  /* ── Spacing (Ch. 4 & 10: 6px multiples minus 1px for white Flush 3D edge) */
+  --jmetal-space-toolbar: 2px;     /* Perceived 3px between toolbar buttons */
+  --jmetal-space-tight: 5px;       /* Perceived 6px between related controls / buttons / checkboxes */
+  --jmetal-space-group: 11px;      /* Perceived 12px between component groups & bottom/right margins */
+  --jmetal-space-margin: 12px;     /* Standard top/left margin, label-to-control gap, button side padding */
+  --jmetal-space-cmd-gap: 17px;    /* Perceived 18px vertical gap above dialog command button row (Fig. 29) */
+  --jmetal-space-section: 18px;    /* 3x6px major section rhythm */
+
+  /* ── Sizing ────────────────────────────────────────────────────────────── */
+  --jmetal-scrollbar-size: 16px;   /* Documented 16x16px minimum scroll box (Ch. 7) */
+  --jmetal-control-min-h: 28px;
+  --jmetal-container-max: 1080px;
+}
+
+/* ── Optional Chapter 4, Figure 25: Green Color Theme ("Emerald") ────────── */
+:root[data-theme="emerald"] {
+  --jmetal-primary-1: #336633;
+  --jmetal-primary-2: #669966;
+  --jmetal-primary-3: #99cc99;
+  --jmetal-ink-label: #234d23;
+  --jmetal-ink-link: #1d471d;
+  --jmetal-desktop-bg: #475d52;
+  --jmetal-bumps-primary: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23336633'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23336633'/%3E%3C/svg%3E");
+  --jmetal-bumps-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='%2399cc99'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23336633'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%2399cc99'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23336633'/%3E%3C/svg%3E");
+}
+
+/* ── Optional Chapter 4, Figure 26: High-Contrast Color Theme ────────────── */
+:root[data-theme="high-contrast"] {
+  --jmetal-primary-1: #000000;
+  --jmetal-primary-2: #666666;
+  --jmetal-primary-3: #e6e6e6;
+  --jmetal-secondary-1: #000000;
+  --jmetal-secondary-2: #666666;
+  --jmetal-secondary-3: #ffffff;
+  --jmetal-ink-label: #000000;
+  --jmetal-ink-link: #000000;
+  --jmetal-ink-muted: #222222;
+  --jmetal-desktop-bg: #333333;
+  --jmetal-surface-tab-inactive: #d9d9d9;
+  --jmetal-surface-menu-active: #000000;
+  --jmetal-bumps-primary: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23000000'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23000000'/%3E%3C/svg%3E");
+  --jmetal-bumps-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23000000'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23000000'/%3E%3C/svg%3E");
+}

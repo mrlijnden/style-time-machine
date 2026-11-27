@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cam Valley Cartography — Bespoke Topographic Press (RISC OS 3)</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    /* Unprefixed classes are page-specific layout helpers only; all UI chrome uses .riscos-* */
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    .specimen-box {
+      margin-top: 12px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid #000000;
+      position: relative;
+    }
+
+    .specimen-box.has-print-borders {
+      outline: 1px dashed #004499;
+      outline-offset: -6px;
+    }
+
+    .specimen-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px 12px;
+      margin-top: 6px;
+      font-family: var(--riscos-font-mono);
+      font-size: 12px;
+      color: var(--riscos-ink-muted);
+    }
+
+    .sheet-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .save-sprite-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .desktop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="riscos">
+  <div class="riscos-desktop">
+    <main class="riscos-workspace" id="workspace">
+
+      <!-- Desktop Pinboard Icons -->
+      <div class="riscos-pinboard" aria-label="Pinned desktop items">
+        <button type="button" class="riscos-pin-icon" data-focus-window="win-main">
+          <svg class="riscos-sprite" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="3" y="4" width="28" height="26" fill="#eeeeaa" stroke="#000000" stroke-width="2"/>
+            <path d="M5 12 Q12 8 18 14 T29 12" fill="none" stroke="#558800" stroke-width="2"/>
+            <path d="M5 19 Q14 15 20 21 T29 19" fill="none" stroke="#558800" stroke-width="2"/>
+            <path d="M9 5 C11 13 21 17 23 29" fill="none" stroke="#004499" stroke-width="3"/>
+          </svg>
+          <span class="riscos-pin-icon__label">!CamValley</span>
+        </button>
+
+        <button type="button" class="riscos-pin-icon" data-open-dialog="dlg-save">
+          <svg class="riscos-sprite" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="4" y="3" width="26" height="28" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+            <rect x="8" y="7" width="18" height="10" fill="#dddddd" stroke="#000000" stroke-width="1"/>
+            <line x1="8" y1="21" x2="26" y2="21" stroke="#000000" stroke-width="2"/>
+            <line x1="8" y1="25" x2="21" y2="25" stroke="#555555" stroke-width="2"/>
+          </svg>
+          <span class="riscos-pin-icon__label">Fenland_93</span>
+        </button>
+      </div>
+
+      <!-- ================================================================
+           PRIMARY WINDOW (Active: warm cream #eeeeaa title bar)
+           Title bar text is decorative; real <h1> lives inside .riscos-hero
+           ================================================================ -->
+      <section class="riscos-window riscos-window--active" id="win-main" aria-label="Cam Valley Cartography workspace">
+        <header class="riscos-window__bar">
+          <button type="button" class="riscos-window__gadget" aria-label="Send window to back" data-action="back">
+            <svg viewBox="0 0 14 14" aria-hidden="true">
+              <rect x="2" y="2" width="7" height="7" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+              <rect x="5" y="5" width="7" height="7" fill="#dddddd" stroke="#000000" stroke-width="1.2"/>
+            </svg>
+          </button>
+          <button type="button" class="riscos-window__gadget" aria-label="Close window" data-open-dialog="dlg-warn">
+            <svg viewBox="0 0 14 14" aria-hidden="true">
+              <path d="M3 3 L11 11 M11 3 L3 11" stroke="#000000" stroke-width="1.6"/>
+            </svg>
+          </button>
+          <div class="riscos-window__title">ADFS::Maps.$.CamValley</div>
+          <button type="button" class="riscos-window__gadget riscos-window__gadget--right" aria-label="Toggle window size" data-action="toggle-size">
+            <svg viewBox="0 0 14 14" aria-hidden="true">
+              <rect x="2" y="2" width="10" height="10" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+              <rect x="2" y="2" width="6" height="6" fill="#dddddd" stroke="#000000" stroke-width="1.2"/>
+            </svg>
+          </button>
+        </header>
+
+        <!-- Attached Toolpane (RISC OS omits per-window menu bars; floating Menu is triggered here or via right-click) -->
+        <div class="riscos-toolpane" role="toolbar" aria-label="Window tools">
+          <div class="riscos-toolpane__group">
+            <button type="button" class="riscos-btn riscos-btn--compact" id="btn-main-menu" aria-haspopup="menu" aria-expanded="false">
+              Menu <span aria-hidden="true">▾</span>
+            </button>
+            <button type="button" class="riscos-btn riscos-btn--compact" data-open-dialog="dlg-save">Save as…</button>
+            <button type="button" class="riscos-btn riscos-btn--compact" data-open-dialog="dlg-warn">Close check…</button>
+          </div>
+          <div class="riscos-toolpane__group">
+            <button type="button" class="riscos-btn riscos-btn--compact" id="btn-theme-toggle" aria-pressed="false">A4 Greyscale</button>
+          </div>
+        </div>
+
+        <div class="riscos-window__frame">
+          <div class="riscos-window__body">
+
+            <!-- (c) Hero / Site Header with side facts (stacks facts directly after hero on mobile) -->
+            <div class="riscos-hero">
+              <div class="riscos-hero__main">
+                <h1>Cam Valley Cartography</h1>
+                <p class="riscos-hero__lead">
+                  Bespoke topographic engraving, vector map sheets, and Ordnance-grade survey proofs drawn on Acorn Archimedes workstations in Cambridge.
+                </p>
+                <div class="riscos-buttons riscos-buttons--start">
+                  <span class="riscos-btn-default">
+                    <a href="#win-commission" class="riscos-btn">Commission a sheet</a>
+                  </span>
+                  <button type="button" class="riscos-btn" data-open-dialog="dlg-save">Export sample…</button>
+                </div>
+              </div>
+
+              <aside class="riscos-hero__facts" aria-label="Press hours and desk details">
+                <h2 class="riscos-hero__facts-title">Press Room Hours</h2>
+                <dl class="riscos-kv">
+                  <dt class="riscos-kv__key">Mon–Fri</dt>
+                  <dd class="riscos-kv__val">09:00 – 17:30</dd>
+                  <dt class="riscos-kv__key">Saturday</dt>
+                  <dd class="riscos-kv__val">10:00 – 14:00</dd>
+                  <dt class="riscos-kv__key">Grid Ref</dt>
+                  <dd class="riscos-kv__val">TL 458 594</dd>
+                  <dt class="riscos-kv__key">Turnaround</dt>
+                  <dd class="riscos-kv__val">5 working days</dd>
+                </dl>
+              </aside>
+            </div>
+
+            <!-- (b) Sheet Editions & Price List + Interactive Filter Tabs -->
+            <section aria-labelledby="editions-heading">
+              <div class="sheet-bar">
+                <h2 id="editions-heading" class="riscos-heading">Engraved Sheet Editions</h2>
+                <div class="riscos-tabs" role="tablist" aria-label="Filter map series">
+                  <button type="button" class="riscos-tabs__tab" role="tab" aria-selected="true" data-filter="all">All sheets</button>
+                  <button type="button" class="riscos-tabs__tab" role="tab" aria-selected="false" data-filter="fenland">Fenland</button>
+                  <button type="button" class="riscos-tabs__tab" role="tab" aria-selected="false" data-filter="upland">Chalk Uplands</button>
+                </div>
+              </div>
+
+              <ul class="riscos-pricelist" id="price-list">
+                <li class="riscos-pricelist__item" data-series="fenland">
+                  <span class="riscos-pricelist__name">Sheet 14 — Lower Cam &amp; Wicken Fen (1:25,000)</span>
+                  <span class="riscos-pricelist__desc">Two-colour vector lithograph on 140 gsm archival cotton rag, 5 m contours.</span>
+                  <span class="riscos-pricelist__price">£38.00</span>
+                </li>
+                <li class="riscos-pricelist__item" data-series="fenland">
+                  <span class="riscos-pricelist__name">Sheet 19 — Ely Isle &amp; Ouse Washes (1:25,000)</span>
+                  <span class="riscos-pricelist__desc">Drainage lodes, pumping stations, and historical parish boundaries.</span>
+                  <span class="riscos-pricelist__price">£44.00</span>
+                </li>
+                <li class="riscos-pricelist__item" data-series="upland">
+                  <span class="riscos-pricelist__name">Sheet 22 — Gog Magog &amp; Icknield Way (1:10,000)</span>
+                  <span class="riscos-pricelist__desc">Fine 2.5 m chalk escarpment contours with Roman road alignments.</span>
+                  <span class="riscos-pricelist__price">£64.00</span>
+                </li>
+                <li class="riscos-pricelist__item" data-series="upland">
+                  <span class="riscos-pricelist__name">Custom Estate or Parish Vector Plate (A1 Proof)</span>
+                  <span class="riscos-pricelist__desc">Surveyed to brief, supplied as RISC OS !Draw file plus three signed proofs.</span>
+                  <span class="riscos-pricelist__price">£240.00</span>
+                </li>
+              </ul>
+
+              <!-- Vector Engraving Preview Specimen -->
+              <div class="specimen-box has-print-borders" id="specimen-box">
+                <svg viewBox="0 0 640 132" width="100%" height="118" role="img" aria-label="Vector contour map specimen of the River Cam valley">
+                  <rect width="640" height="132" fill="#ffffff"/>
+                  <!-- Blue gridlines (Ch. 12 p. 80: blue works well for guides and gridlines) -->
+                  <g stroke="#004499" stroke-opacity="0.22" stroke-width="1">
+                    <line x1="80" y1="0" x2="80" y2="132"/>
+                    <line x1="160" y1="0" x2="160" y2="132"/>
+                    <line x1="240" y1="0" x2="240" y2="132"/>
+                    <line x1="320" y1="0" x2="320" y2="132"/>
+                    <line x1="400" y1="0" x2="400" y2="132"/>
+                    <line x1="480" y1="0" x2="480" y2="132"/>
+                    <line x1="560" y1="0" x2="560" y2="132"/>
+                    <line x1="0" y1="44" x2="640" y2="44"/>
+                    <line x1="0" y1="88" x2="640" y2="88"/>
+                  </g>
+                  <!-- Contour curves -->
+                  <path d="M0 30 Q120 12 240 42 T490 28 T640 50" fill="none" stroke="#558800" stroke-width="1.5"/>
+                  <path d="M0 54 Q140 36 270 68 T520 56 T640 76" fill="none" stroke="#558800" stroke-width="1.5"/>
+                  <path d="M0 98 Q180 78 330 106 T640 96" fill="none" stroke="#558800" stroke-width="1.5"/>
+                  <!-- River Cam -->
+                  <path d="M0 84 C110 62 190 112 310 74 C420 40 510 94 640 60" fill="none" stroke="#004499" stroke-width="4"/>
+                  <!-- Labels -->
+                  <text x="16" y="22" font-family="IBM Plex Mono, monospace" font-size="11" fill="#000000">SHEET TL45NE · CONTOURS 5M</text>
+                  <text x="275" y="66" font-family="Tinos, Georgia, serif" font-style="italic" font-size="13" fill="#004499">River Cam</text>
+                  <circle cx="445" cy="54" r="3.5" fill="#dd0000"/>
+                  <text x="454" y="58" font-family="Arimo, sans-serif" font-size="12" font-weight="700" fill="#000000">Chesterton Press</text>
+                </svg>
+                <div class="specimen-caption">
+                  <span>!Draw vector proof · Print borders: <strong id="border-state">On</strong></span>
+                  <span>Right-click or press Menu ▾ for options</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Classic RISC OS right-hand window scroll bar -->
+          <div class="riscos-scrollbar" aria-hidden="true">
+            <button type="button" class="riscos-scrollbar__arrow" tabindex="-1">▲</button>
+            <div class="riscos-scrollbar__well">
+              <span class="riscos-scrollbar__slider"></span>
+            </div>
+            <button type="button" class="riscos-scrollbar__arrow" tabindex="-1">▼</button>
+            <button type="button" class="riscos-scrollbar__resize" tabindex="-1">◰</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECONDARY WINDOWS ROW
+           Left: Commission Sheet Dialogue Box (Required fields, Adjusters, Pop-up, Option groups)
+           Right: About This Press Info Box (Key-Value rows + Semantic <address>)
+           ================================================================ -->
+      <div class="desktop-grid">
+
+        <!-- Window 2: Commission Dialogue Box -->
+        <section class="riscos-window" id="win-commission" aria-labelledby="commission-heading">
+          <header class="riscos-window__bar">
+            <button type="button" class="riscos-window__gadget" aria-label="Send window to back" data-action="back">
+              <svg viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="2" y="2" width="7" height="7" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+                <rect x="5" y="5" width="7" height="7" fill="#dddddd" stroke="#000000" stroke-width="1.2"/>
+              </svg>
+            </button>
+            <button type="button" class="riscos-window__gadget" aria-label="Close window" data-open-dialog="dlg-warn">
+              <svg viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M3 3 L11 11 M11 3 L3 11" stroke="#000000" stroke-width="1.6"/>
+              </svg>
+            </button>
+            <div class="riscos-window__title">Commission sheet</div>
+          </header>
+
+          <div class="riscos-window__body">
+            <h2 id="commission-heading" class="riscos-heading">Order a Custom Proof</h2>
+            <p class="riscos-legend"><span class="riscos-required" aria-hidden="true">*</span> Required field — labels omit trailing colons per RISC OS convention.</p>
+
+            <form id="commission-form" novalidate>
+              <!-- (e) Required writable fields + aria-describedby inline errors -->
+              <div class="riscos-field-row">
+                <label class="riscos-label" for="f-name">Name <span class="riscos-required" aria-hidden="true">*</span></label>
+                <div>
+                  <input class="riscos-field" id="f-name" name="name" type="text" required autocomplete="name" aria-describedby="err-name" placeholder="Dr H. Aldridge">
+                  <span class="riscos-error" id="err-name" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="riscos-field-row">
+                <label class="riscos-label" for="f-email">Email <span class="riscos-required" aria-hidden="true">*</span></label>
+                <div>
+                  <input class="riscos-field" id="f-email" name="email" type="email" required autocomplete="email" aria-describedby="err-email" placeholder="aldridge@cam.example">
+                  <span class="riscos-error" id="err-email" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="riscos-field-row">
+                <label class="riscos-label" for="f-date">Required by <span class="riscos-required" aria-hidden="true">*</span></label>
+                <div>
+                  <input class="riscos-field" id="f-date" name="date" type="date" required aria-describedby="err-date">
+                  <span class="riscos-error" id="err-date" role="alert"></span>
+                </div>
+              </div>
+
+              <!-- Adjuster Arrows (down on left, up on right, 0px apart per p. 99) -->
+              <div class="riscos-field-row">
+                <label class="riscos-label" for="f-copies">Copies</label>
+                <div class="riscos-adjust">
+                  <input class="riscos-field riscos-adjust__field" id="f-copies" name="copies" type="number" min="1" max="50" value="3">
+                  <span class="riscos-adjust__pair">
+                    <button type="button" class="riscos-adjust__btn" id="adj-down" aria-label="Decrease copies">▽</button>
+                    <button type="button" class="riscos-adjust__btn" id="adj-up" aria-label="Increase copies">△</button>
+                  </span>
+                  <span class="riscos-adjust__unit">sheets</span>
+                </div>
+              </div>
+
+              <!-- Pop-up Menu Selector (R2 Display Field + Blue Arrow Menu Icon per p. 55 & p. 100) -->
+              <div class="riscos-field-row">
+                <span class="riscos-label" id="lbl-stock">Paper stock</span>
+                <div class="riscos-popup">
+                  <div class="riscos-display riscos-popup__value" id="stock-display" aria-labelledby="lbl-stock">140 gsm Cotton Rag</div>
+                  <button type="button" class="riscos-popup__btn" id="btn-stock-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Choose paper stock">
+                    <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true">
+                      <path d="M1 7 H6 V4 L10 9 L6 14 V11 H1 Z" fill="#004499"/>
+                      <rect x="11" y="2" width="6" height="14" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+                      <rect x="11" y="2" width="6" height="4" fill="#bbbbbb" stroke="#000000" stroke-width="1"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Classic 3-part RISC OS Slider -->
+              <div class="riscos-field-row">
+                <label class="riscos-label" for="f-ink">Line weight</label>
+                <div class="riscos-slider">
+                  <div class="riscos-slider__well" aria-hidden="true">
+                    <div class="riscos-slider__track">
+                      <div class="riscos-slider__bar" id="ink-bar" style="width: 60%;"></div>
+                    </div>
+                  </div>
+                  <input class="riscos-slider__input" id="f-ink" type="range" min="20" max="100" value="60" style="width: 78px;" aria-label="Line weight percentage">
+                </div>
+              </div>
+
+              <!-- Etched 3D Group Box containing (f) Option Groups with enforced 16px separation -->
+              <fieldset class="riscos-group">
+                <legend class="riscos-group__legend">Plate Options</legend>
+
+                <fieldset class="riscos-option-group">
+                  <legend class="riscos-option-group__legend">Layers</legend>
+                  <label class="riscos-option">
+                    <input type="checkbox" name="layers" value="contours" checked>
+                    <span>Metric contour lines</span>
+                  </label>
+                  <label class="riscos-option">
+                    <input type="checkbox" name="layers" value="parishes" checked>
+                    <span>Historical parish boundaries</span>
+                  </label>
+                  <label class="riscos-option">
+                    <input type="checkbox" name="layers" value="waterproof">
+                    <span>Field-proof waxed finish</span>
+                  </label>
+                </fieldset>
+
+                <fieldset class="riscos-option-group riscos-option-group--inline">
+                  <legend class="riscos-option-group__legend">Orientation</legend>
+                  <label class="riscos-radio">
+                    <input type="radio" name="orientation" value="upright" checked>
+                    <span>Upright</span>
+                  </label>
+                  <label class="riscos-radio">
+                    <input type="radio" name="orientation" value="sideways">
+                    <span>Sideways</span>
+                  </label>
+                </fieldset>
+
+                <div class="riscos-field-row" style="margin-bottom: 0;">
+                  <label class="riscos-label" for="f-notes">Survey brief</label>
+                  <textarea class="riscos-field" id="f-notes" name="notes" rows="2" placeholder="Grid square, boundary notes, or title cartouche text"></textarea>
+                </div>
+              </fieldset>
+
+              <!-- Action buttons: right-aligned by default; default action sits bottom-right in cream trough -->
+              <div class="riscos-buttons">
+                <button type="reset" class="riscos-btn">Cancel</button>
+                <span class="riscos-btn-default">
+                  <button type="submit" class="riscos-btn">Send order</button>
+                </span>
+              </div>
+              <div class="riscos-status" id="form-status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Window 3: About This Press (Info Box + Address + File List) -->
+        <section class="riscos-window" id="win-info" aria-labelledby="info-heading">
+          <header class="riscos-window__bar">
+            <button type="button" class="riscos-window__gadget" aria-label="Send window to back" data-action="back">
+              <svg viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="2" y="2" width="7" height="7" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+                <rect x="5" y="5" width="7" height="7" fill="#dddddd" stroke="#000000" stroke-width="1.2"/>
+              </svg>
+            </button>
+            <button type="button" class="riscos-window__gadget" aria-label="Close window" data-open-dialog="dlg-warn">
+              <svg viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M3 3 L11 11 M11 3 L3 11" stroke="#000000" stroke-width="1.6"/>
+              </svg>
+            </button>
+            <div class="riscos-window__title">About this press</div>
+          </header>
+
+          <div class="riscos-window__body">
+            <h2 id="info-heading" class="riscos-heading">Press Specification</h2>
+
+            <!-- (a) Authentic RISC OS Info-box Key–Value rows (p. 44) -->
+            <dl class="riscos-kv">
+              <dt class="riscos-kv__key">Name</dt>
+              <dd class="riscos-kv__val">Cam Valley Cartography</dd>
+              <dt class="riscos-kv__key">Purpose</dt>
+              <dd class="riscos-kv__val">Topographic engraving &amp; proofs</dd>
+              <dt class="riscos-kv__key">Datum</dt>
+              <dd class="riscos-kv__val">OSGB36 / Airy 1830</dd>
+              <dt class="riscos-kv__key">System</dt>
+              <dd class="riscos-kv__val">Archimedes A5000 · RISC OS 3.1</dd>
+              <dt class="riscos-kv__key">Edition</dt>
+              <dd class="riscos-kv__val">3.12 (19-Jul-93)</dd>
+            </dl>
+
+            <h3 class="riscos-heading" style="margin-top: 16px; font-size: 1rem;">Recent Archive Files</h3>
+            <div class="riscos-scrollpane" tabindex="0" aria-label="Recent archive files">
+              <ul class="riscos-list">
+                <li class="riscos-list__item riscos-list__item--selected">
+                  <span>Sheet14_Wicken</span>
+                  <span>DrawFile · 142K</span>
+                </li>
+                <li class="riscos-list__item">
+                  <span>Sheet19_ElyIsle</span>
+                  <span>DrawFile · 188K</span>
+                </li>
+                <li class="riscos-list__item">
+                  <span>Sheet22_GogMagog</span>
+                  <span>DrawFile · 119K</span>
+                </li>
+                <li class="riscos-list__item">
+                  <span>ParishIndex_93</span>
+                  <span>TextFile · 18K</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- (d) Semantic <address> Contact Block with full selectable tel:/mailto: -->
+            <h3 class="riscos-heading" style="margin-top: 16px; font-size: 1rem;">Press Desk &amp; Post</h3>
+            <address class="riscos-address">
+              <p class="riscos-address__line"><strong>Cam Valley Cartography</strong></p>
+              <p class="riscos-address__line">142 Chesterton Road, Cambridge CB4 1DA, United Kingdom</p>
+              <div class="riscos-address__contact">
+                <a href="tel:+441223550193">+44 1223 550193</a>
+                <a href="mailto:press@camvalley.example">press@camvalley.example</a>
+              </div>
+            </address>
+
+            <footer class="riscos-footer">
+              <span>Inspired by Acorn RISC OS 3 (1993)</span>
+              <span>Fictitious Cambridge press demo</span>
+            </footer>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================================================================
+         BOTTOM ICON BAR (Ch. 3 p. 10 & Ch. 16 p. 94: drives left, apps right)
+         ================================================================ -->
+    <nav class="riscos-iconbar" aria-label="Desktop icon bar">
+      <div class="riscos-iconbar__left">
+        <button type="button" class="riscos-iconbar__slot" data-focus-window="win-main" title="Open :Maps directory">
+          <svg class="riscos-sprite" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="4" y="9" width="26" height="16" fill="#bbbbbb" stroke="#000000" stroke-width="2"/>
+            <rect x="7" y="12" width="20" height="5" fill="#777777"/>
+            <rect x="23" y="20" width="4" height="2" fill="#00cc00"/>
+          </svg>
+          <span>:Maps</span>
+        </button>
+
+        <button type="button" class="riscos-iconbar__slot" data-focus-window="win-info" title="Open :Archive press info">
+          <svg class="riscos-sprite" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="6" y="5" width="22" height="24" fill="#004499" stroke="#000000" stroke-width="2"/>
+            <rect x="10" y="6" width="14" height="9" fill="#dddddd" stroke="#000000" stroke-width="1"/>
+            <rect x="10" y="18" width="14" height="9" fill="#ffffff"/>
+          </svg>
+          <span>:Archive</span>
+        </button>
+      </div>
+
+      <div class="riscos-iconbar__right">
+        <button type="button" class="riscos-iconbar__slot" id="icon-camdraw" aria-haspopup="menu" aria-expanded="false" title="Open !CamDraw menu">
+          <svg class="riscos-sprite" viewBox="0 0 34 34" aria-hidden="true">
+            <line x1="11" y1="6" x2="6" y2="28" stroke="#000000" stroke-width="2"/>
+            <line x1="11" y1="6" x2="16" y2="28" stroke="#000000" stroke-width="2"/>
+            <circle cx="11" cy="6" r="2.5" fill="#777777" stroke="#000000" stroke-width="1"/>
+            <rect x="21" y="5" width="7" height="18" fill="#00cc00" stroke="#000000" stroke-width="1.5"/>
+            <polygon points="21,23 28,23 24.5,30" fill="#eeeeaa" stroke="#000000" stroke-width="1.5"/>
+          </svg>
+          <span>!CamDraw</span>
+        </button>
+
+        <button type="button" class="riscos-iconbar__slot" data-focus-window="win-commission" title="Open !Survey order box">
+          <svg class="riscos-sprite" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="5" y="5" width="24" height="24" fill="#eeeeaa" stroke="#000000" stroke-width="2"/>
+            <line x1="13" y1="5" x2="13" y2="29" stroke="#004499" stroke-width="1.5"/>
+            <line x1="21" y1="5" x2="21" y2="29" stroke="#004499" stroke-width="1.5"/>
+            <line x1="5" y1="13" x2="29" y2="13" stroke="#004499" stroke-width="1.5"/>
+            <line x1="5" y1="21" x2="29" y2="21" stroke="#004499" stroke-width="1.5"/>
+          </svg>
+          <span>!Survey</span>
+        </button>
+
+        <button type="button" class="riscos-iconbar__slot" data-open-dialog="dlg-save" title="Save or export sheet">
+          <svg class="riscos-sprite" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="7" y="13" width="20" height="13" fill="#dddddd" stroke="#000000" stroke-width="2"/>
+            <rect x="10" y="5" width="14" height="9" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+            <rect x="10" y="21" width="14" height="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+          </svg>
+          <span>!Print</span>
+        </button>
+
+        <button type="button" class="riscos-iconbar__slot" id="icon-tasks" title="Desktop tasks">
+          <svg class="riscos-sprite" viewBox="0 0 34 34" aria-hidden="true">
+            <rect x="4" y="6" width="26" height="22" fill="#eeeeaa" stroke="#000000" stroke-width="2"/>
+            <rect x="8" y="10" width="18" height="12" fill="#dddddd" stroke="#000000" stroke-width="1.5"/>
+            <rect x="22" y="24" width="4" height="2" fill="#00cc00"/>
+          </svg>
+          <span>Tasks</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ================================================================
+       FLOATING CONTEXT MENU (No drop shadow; grey title, white body, dotted rules)
+       ================================================================ -->
+  <div class="riscos-menu" id="main-menu" role="menu" aria-label="CamValley menu" hidden>
+    <div class="riscos-menu__title">CamValley</div>
+    <ul class="riscos-menu__list">
+      <li><button type="button" class="riscos-menu__item" role="menuitem" data-menu-cmd="info"><span>Info</span><span class="riscos-menu__arrow" aria-hidden="true">▸</span></button></li>
+      <li><button type="button" class="riscos-menu__item" role="menuitem" data-menu-cmd="save"><span>Save as…</span><span class="riscos-menu__shortcut">F3</span></button></li>
+      <li><button type="button" class="riscos-menu__item" role="menuitem" data-menu-cmd="commission"><span>Commission…</span><span class="riscos-menu__shortcut">^N</span></button></li>
+      <li><hr class="riscos-menu__sep"></li>
+      <li><button type="button" class="riscos-menu__item riscos-menu__item--ticked" role="menuitemcheckbox" aria-checked="true" id="menu-print-borders" data-menu-cmd="toggle-borders"><span>Print borders</span></button></li>
+      <li><button type="button" class="riscos-menu__item" role="menuitem" disabled><span>Undo</span><span class="riscos-menu__shortcut">F8</span></button></li>
+      <li><hr class="riscos-menu__sep"></li>
+      <li><button type="button" class="riscos-menu__item" role="menuitem" data-menu-cmd="warn"><span>Quit</span><span class="riscos-menu__shortcut">^Q</span></button></li>
+    </ul>
+  </div>
+
+  <!-- Pop-up Menu for Paper Stock -->
+  <div class="riscos-menu" id="stock-menu" role="menu" aria-label="Paper stock menu" hidden>
+    <div class="riscos-menu__title">Paper stock</div>
+    <ul class="riscos-menu__list">
+      <li><button type="button" class="riscos-menu__item riscos-menu__item--ticked" role="menuitemradio" aria-checked="true" data-stock="140 gsm Cotton Rag"><span>140 gsm Cotton Rag</span></button></li>
+      <li><button type="button" class="riscos-menu__item" role="menuitemradio" aria-checked="false" data-stock="180 gsm Archival Laid"><span>180 gsm Archival Laid</span></button></li>
+      <li><button type="button" class="riscos-menu__item" role="menuitemradio" aria-checked="false" data-stock="115 gsm Field Tyvek"><span>115 gsm Field Tyvek</span></button></li>
+      <li><button type="button" class="riscos-menu__item" role="menuitemradio" aria-checked="false" data-stock="Digital !Draw Proof"><span>Digital !Draw Proof</span></button></li>
+    </ul>
+  </div>
+
+  <!-- Standard RISC OS Save As Dialogue Box (Ch. 9 p. 57) -->
+  <dialog class="riscos-dialog" id="dlg-save" aria-labelledby="dlg-save-title">
+    <header class="riscos-window__bar">
+      <div class="riscos-window__title" id="dlg-save-title" style="background: var(--riscos-title-active);">Save as</div>
+    </header>
+    <form method="dialog" class="riscos-dialog__body">
+      <div class="save-sprite-row">
+        <div class="riscos-file-icon" aria-hidden="true">
+          <svg viewBox="0 0 34 34" width="32" height="32">
+            <rect x="3" y="3" width="28" height="28" fill="#ffffff"/>
+            <path d="M5 12 Q12 6 19 14 T29 12" fill="none" stroke="#558800" stroke-width="2"/>
+            <path d="M6 22 C14 14 22 25 28 18" fill="none" stroke="#004499" stroke-width="3"/>
+          </svg>
+        </div>
+        <label class="riscos-label riscos-label--start" for="save-filename">Filename</label>
+        <input class="riscos-field" id="save-filename" type="text" value="Sheet14_Wicken">
+      </div>
+      <fieldset class="riscos-option-group">
+        <label class="riscos-option">
+          <input type="checkbox" id="save-selection">
+          <span>Selection</span>
+        </label>
+      </fieldset>
+      <div class="riscos-buttons">
+        <button type="submit" value="cancel" class="riscos-btn">Cancel</button>
+        <span class="riscos-btn-default">
+          <button type="submit" value="save" class="riscos-btn">Save</button>
+        </span>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Standard RISC OS Modified Warning Box (Ch. 9 p. 61: Discard / Cancel / Save) -->
+  <dialog class="riscos-alert" id="dlg-warn" aria-labelledby="dlg-warn-title">
+    <header class="riscos-window__bar">
+      <div class="riscos-window__title" id="dlg-warn-title" style="background: var(--riscos-title-active);">CamValley</div>
+    </header>
+    <form method="dialog" class="riscos-alert__body">
+      <p class="riscos-alert__msg">This survey sheet has been modified</p>
+      <div class="riscos-buttons">
+        <button type="submit" value="discard" class="riscos-btn">Discard</button>
+        <button type="submit" value="cancel" class="riscos-btn">Cancel</button>
+        <span class="riscos-btn-default">
+          <button type="submit" value="save" class="riscos-btn">Save</button>
+        </span>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const windows = Array.from(document.querySelectorAll('.riscos-window'));
+      const mainMenu = document.getElementById('main-menu');
+      const stockMenu = document.getElementById('stock-menu');
+      const btnMainMenu = document.getElementById('btn-main-menu');
+      const btnStockMenu = document.getElementById('btn-stock-menu');
+      const iconCamDraw = document.getElementById('icon-camdraw');
+
+      function activateWindow(win) {
+        if (!win) return;
+        windows.forEach((w) => w.classList.toggle('riscos-window--active', w === win));
+      }
+
+      windows.forEach((win) => {
+        win.addEventListener('pointerdown', () => activateWindow(win));
+      });
+
+      document.querySelectorAll('[data-focus-window]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.focusWindow);
+          if (target) {
+            activateWindow(target);
+            target.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+          }
+        });
+      });
+
+      // Floating menus helper
+      function closeMenus() {
+        mainMenu.hidden = true;
+        stockMenu.hidden = true;
+        btnMainMenu.setAttribute('aria-expanded', 'false');
+        btnStockMenu.setAttribute('aria-expanded', 'false');
+        iconCamDraw.setAttribute('aria-expanded', 'false');
+      }
+
+      function positionMenu(menu, x, y) {
+        menu.hidden = false;
+        const rect = menu.getBoundingClientRect();
+        const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+        const maxY = Math.max(8, window.innerHeight - rect.height - 74);
+        menu.style.left = Math.min(Math.max(8, x), maxX) + 'px';
+        menu.style.top = Math.min(Math.max(8, y), maxY) + 'px';
+      }
+
+      btnMainMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wasOpen = !mainMenu.hidden;
+        closeMenus();
+        if (!wasOpen) {
+          const r = btnMainMenu.getBoundingClientRect();
+          positionMenu(mainMenu, r.left, r.bottom + 2);
+          btnMainMenu.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      iconCamDraw.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wasOpen = !mainMenu.hidden;
+        closeMenus();
+        if (!wasOpen) {
+          const r = iconCamDraw.getBoundingClientRect();
+          positionMenu(mainMenu, r.left - 32, r.top - 220);
+          iconCamDraw.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      // Right-click (RISC OS Menu button emulation) inside main window
+      document.getElementById('win-main').addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        closeMenus();
+        positionMenu(mainMenu, e.clientX - 32, e.clientY);
+      });
+
+      btnStockMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wasOpen = !stockMenu.hidden;
+        closeMenus();
+        if (!wasOpen) {
+          const r = btnStockMenu.getBoundingClientRect();
+          positionMenu(stockMenu, r.right + 4, r.top);
+          btnStockMenu.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', () => closeMenus());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenus();
+      });
+
+      // Main menu commands
+      mainMenu.addEventListener('click', (e) => {
+        const item = e.target.closest('[data-menu-cmd]');
+        if (!item || item.disabled) return;
+        const cmd = item.dataset.menuCmd;
+        if (cmd === 'info') {
+          activateWindow(document.getElementById('win-info'));
+          document.getElementById('win-info').scrollIntoView({ block: 'nearest' });
+        } else if (cmd === 'save') {
+          document.getElementById('dlg-save').showModal();
+        } else if (cmd === 'commission') {
+          activateWindow(document.getElementById('win-commission'));
+          document.getElementById('f-name').focus();
+        } else if (cmd === 'warn') {
+          document.getElementById('dlg-warn').showModal();
+        } else if (cmd === 'toggle-borders') {
+          const box = document.getElementById('specimen-box');
+          const next = !box.classList.contains('has-print-borders');
+          box.classList.toggle('has-print-borders', next);
+          item.classList.toggle('riscos-menu__item--ticked', next);
+          item.setAttribute('aria-checked', String(next));
+          document.getElementById('border-state').textContent = next ? 'On' : 'Off';
+        }
+        closeMenus();
+      });
+
+      // Pop-up paper stock selection
+      stockMenu.addEventListener('click', (e) => {
+        const item = e.target.closest('[data-stock]');
+        if (!item) return;
+        document.getElementById('stock-display').textContent = item.dataset.stock;
+        stockMenu.querySelectorAll('[data-stock]').forEach((btn) => {
+          const active = btn === item;
+          btn.classList.toggle('riscos-menu__item--ticked', active);
+          btn.setAttribute('aria-checked', String(active));
+        });
+        closeMenus();
+      });
+
+      // Catalogue filter tabs
+      document.querySelectorAll('.riscos-tabs__tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.filter;
+          document.querySelectorAll('.riscos-tabs__tab').forEach((t) => {
+            t.setAttribute('aria-selected', String(t === tab));
+          });
+          document.querySelectorAll('#price-list .riscos-pricelist__item').forEach((row) => {
+            row.hidden = filter !== 'all' && row.dataset.series !== filter;
+          });
+        });
+      });
+
+      // Adjuster arrows
+      const copiesInput = document.getElementById('f-copies');
+      document.getElementById('adj-down').addEventListener('click', () => {
+        copiesInput.value = Math.max(1, (parseInt(copiesInput.value, 10) || 1) - 1);
+      });
+      document.getElementById('adj-up').addEventListener('click', () => {
+        copiesInput.value = Math.min(50, (parseInt(copiesInput.value, 10) || 1) + 1);
+      });
+
+      // 3-part slider visual sync
+      const inkRange = document.getElementById('f-ink');
+      const inkBar = document.getElementById('ink-bar');
+      inkRange.addEventListener('input', () => {
+        inkBar.style.width = inkRange.value + '%';
+      });
+
+      // Dialog triggers
+      document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dlg = document.getElementById(btn.dataset.openDialog);
+          if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+        });
+      });
+
+      // Acorn A4 Greyscale theme toggle
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      themeBtn.addEventListener('click', () => {
+        const isGrey = document.documentElement.getAttribute('data-theme') === 'greyscale';
+        if (isGrey) {
+          document.documentElement.removeAttribute('data-theme');
+          themeBtn.setAttribute('aria-pressed', 'false');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'greyscale');
+          themeBtn.setAttribute('aria-pressed', 'true');
+        }
+      });
+
+      // Form validation with aria-invalid + aria-describedby in plain Acorn English
+      const form = document.getElementById('commission-form');
+      const statusBox = document.getElementById('form-status');
+      const checks = [
+        { id: 'f-name', err: 'err-name', test: (v) => v.trim().length > 0, msg: 'Please fill in the Name field' },
+        { id: 'f-email', err: 'err-email', test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: 'Please enter a valid Email address' },
+        { id: 'f-date', err: 'err-date', test: (v) => v.trim().length > 0, msg: 'Please choose a Required by date' }
+      ];
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let firstBad = null;
+        checks.forEach(({ id, err, test, msg }) => {
+          const el = document.getElementById(id);
+          const errEl = document.getElementById(err);
+          const ok = test(el.value);
+          el.setAttribute('aria-invalid', String(!ok));
+          errEl.textContent = ok ? '' : msg;
+          if (!ok && !firstBad) firstBad = el;
+        });
+
+        if (firstBad) {
+          statusBox.textContent = '';
+          firstBad.focus();
+          return;
+        }
+
+        const stock = document.getElementById('stock-display').textContent;
+        statusBox.textContent = 'Commission logged for ' + document.getElementById('f-name').value.trim() + ' (' + copiesInput.value + ' sheets, ' + stock + ').';
+      });
+
+      form.addEventListener('reset', () => {
+        checks.forEach(({ id, err }) => {
+          document.getElementById(id).removeAttribute('aria-invalid');
+          document.getElementById(err).textContent = '';
+        });
+        statusBox.textContent = '';
+      });
+    })();
+  </script>
+</body>
+</html>

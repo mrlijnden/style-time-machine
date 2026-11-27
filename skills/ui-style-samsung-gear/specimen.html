@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samsung Gear round UI — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+
+  /* Watch screens at their native 360 x 360 device px (1 u = 1 CSS px), on the desk colour */
+  .spec-sheet { --gear-d: 360px; --gear-u: 1px; }
+  .spec-stage { background: var(--gear-desk); }
+  .spec-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 12px; padding: 0 56px; text-align: center; }
+  .spec-center--wide { padding: 0 40px; }
+  .spec-row { display: flex; justify-content: center; gap: 18px; }
+  .spec-icons { display: grid; grid-template-columns: repeat(4, 40px); gap: 22px 26px; justify-content: center; color: var(--gear-text); }
+  .spec-icons--point { color: var(--gear-point); }
+  .spec-caption { width: 100%; margin: 0; color: var(--gear-caption); font-size: 14px; }
+  .spec-head p { margin: 0; }
+</style>
+</head>
+<body class="gear">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <p style="font-size:20px">Samsung Gear round UI <span style="color:var(--gear-caption)">· Tizen wearable · 2015</span></p>
+    <p style="color:var(--gear-caption)">Component sheet: 360 × 360 round screens, Dark blue theme. The watch case is left out.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-view--has-bottom" aria-labelledby="w-t">
+          <div class="gear-view__scroll">
+            <h3 class="gear-title gear-title--body" id="w-t">Next run</h3>
+            <div class="gear-body">
+              <p>Sat 30 Nov 06:30<br>Gwangalli loop 8km</p>
+              <p>Meet at Millak waterfront stage.</p>
+            </div>
+          </div>
+          <button class="gear-bottom-btn" type="button">I'm in</button>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-face" aria-labelledby="w-f">
+          <span class="gear-face__marks" aria-hidden="true"></span>
+          <h3 class="gear-face__brand" id="w-f">Tidewater RC</h3>
+          <time class="gear-face__time" datetime="06:30">06:30</time>
+          <span class="gear-face__date">Sat 30 Nov</span>
+          <ul class="gear-face__facts" aria-label="Club runs">
+            <li class="gear-complication"><span class="gear-complication__value">19:30</span><span class="gear-complication__label">Tue Thu</span></li>
+            <li class="gear-complication"><span class="gear-complication__value">06:30</span><span class="gear-complication__label">Sat</span></li>
+          </ul>
+          <button class="gear-cue gear-cue--bottom" type="button" aria-label="Open app"><span></span></button>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-screen (+ --standalone here), .gear-view, .gear-view__scroll, .gear-title (--body), .gear-body; home: .gear-face — one view at a time, no inactive state</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-view--has-bottom" aria-label="Normal">
+          <div class="spec-center"><p class="gear-no-item">Bottom button</p></div>
+          <button class="gear-cue" type="button" aria-label="More options"><span></span></button>
+          <button class="gear-bottom-btn" type="button">Set</button>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-view--has-bottom" aria-label="Pressed">
+          <div class="spec-center"><p class="gear-no-item">Pressed</p></div>
+          <button class="gear-bottom-btn is-pressed" type="button">Set</button>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-view--has-bottom" aria-label="Disabled and icon">
+          <div class="spec-center"><p class="gear-no-item">Disabled</p></div>
+          <button class="gear-bottom-btn" type="button" disabled aria-label="OK"><svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l8 8L33 12"/></svg></button>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-bottom-btn (.is-pressed, :disabled, ✓ icon), .gear-cue (visual cue) — the bottom arc is the only push button; there is no default-button style</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-labelledby="f-t">
+          <form class="gear-view__scroll" novalidate onsubmit="return false">
+            <h3 class="gear-title gear-title--body" id="f-t">Join a run</h3>
+            <div class="gear-body">
+              <p class="gear-legend"><span class="gear-req" aria-hidden="true">*</span> Required</p>
+              <div class="gear-field"><label class="gear-field__label" for="f-email">Email<span class="gear-req" aria-hidden="true">*</span></label><input class="gear-field__input" id="f-email" type="email" value="jane@" required aria-invalid="true" aria-describedby="f-email-err"><p class="gear-error" id="f-email-err">Check email format.</p></div>
+            </div>
+          </form>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="More fields">
+          <div class="spec-center">
+            <div class="gear-field"><label class="gear-field__label" for="f-filled">Name</label><input class="gear-field__input" id="f-filled" value="Jane Doe"></div>
+            <div class="gear-field"><label class="gear-field__label" for="f-dis">Member no.</label><input class="gear-field__input" id="f-dis" value="TRC-0042" disabled></div>
+          </div>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Empty and date fields">
+          <div class="spec-center">
+            <div class="gear-field"><label class="gear-field__label" for="f-empty">Club</label><input class="gear-field__input" id="f-empty" placeholder="Tap to enter text"></div>
+            <div class="gear-field"><label class="gear-field__label" for="f-date">Run date</label><input class="gear-field__input" id="f-date" type="date" value="2026-11-30"></div>
+          </div>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Note field">
+          <div class="spec-center">
+            <div class="gear-field"><label class="gear-field__label" for="f-note">Note</label><textarea class="gear-field__input" id="f-note" placeholder="Tap to enter text"></textarea></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-legend, .gear-field, __label, __input (:disabled, aria-invalid, type=date, textarea), .gear-req, .gear-error</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Checkboxes">
+          <div class="spec-center spec-center--wide">
+            <fieldset class="gear-options" style="margin:0">
+              <legend class="gear-options__legend">Extras</legend>
+              <label class="gear-option"><span>First run</span><input class="gear-check" type="checkbox"></label>
+              <label class="gear-option"><span>Need locker</span><input class="gear-check" type="checkbox" checked></label>
+              <label class="gear-option"><span>Shower</span><input class="gear-check" type="checkbox" disabled></label>
+            </fieldset>
+            <label class="gear-check-row"><input class="gear-check gear-check--small" type="checkbox" checked> Remind me</label>
+          </div>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Switches">
+          <div class="spec-center spec-center--wide">
+            <label class="gear-option"><span>Reminders</span><input class="gear-switch" type="checkbox" role="switch" checked></label>
+            <label class="gear-option"><span>Auto pause</span><input class="gear-switch" type="checkbox" role="switch"></label>
+            <label class="gear-option"><span>GPS</span><input class="gear-switch" type="checkbox" role="switch" disabled></label>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-options, .gear-option, .gear-check (:checked, :disabled, --small), .gear-check-row; switch: .gear-switch — no mixed state</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Pace group">
+          <div class="spec-center spec-center--wide" style="gap:0">
+            <fieldset class="gear-options">
+              <legend class="gear-options__legend">Pace group</legend>
+              <label class="gear-option"><span>Easy 6:00</span><input class="gear-radio" type="radio" name="pace" checked></label>
+              <label class="gear-option"><span>Fast 4:45</span><input class="gear-radio" type="radio" name="pace" disabled></label>
+            </fieldset>
+            <div class="gear-field"><label class="gear-field__label" for="r-next">Distance</label><input class="gear-field__input" id="r-next" value="8km"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-options, __legend, .gear-option, .gear-radio (:checked, :disabled) — 28 u gap after the group</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Closed select">
+          <div class="spec-center">
+            <div class="gear-field"><label class="gear-field__label" for="s-closed">Run</label>
+              <select class="gear-select" id="s-closed"><option>Sat 06:30</option><option>Tue 19:30</option></select></div>
+          </div>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-labelledby="s-t">
+          <div class="gear-view__scroll">
+            <h3 class="gear-title" id="s-t">Run</h3>
+            <ul class="gear-list" role="radiogroup" aria-labelledby="s-t">
+              <li><label class="gear-list__item gear-list__item--control is-focus" style="--gear-dist:0"><span class="gear-list__text"><span class="gear-list__main">Sat 06:30</span><span class="gear-list__sub">Gwangalli</span></span><input class="gear-radio" type="radio" name="run" checked></label></li>
+              <li><label class="gear-list__item gear-list__item--control"><span class="gear-list__text"><span class="gear-list__main">Tue 19:30</span></span><input class="gear-radio" type="radio" name="run"></label></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-select (closed); opened, it becomes a full-screen .gear-list of .gear-list__item--control rows with .gear-radio</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-caption">No menu bar. The visual cue on the right edge opens the Circular More Menu: up to three round actions turned with the bezel; no separators, shortcuts, submenus or ellipses.</p>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-more" aria-label="More options">
+          <div class="gear-more__slots">
+            <button class="gear-more__opt gear-more__opt--left" type="button" aria-label="Share"><svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="20" r="4"/><circle cx="28" cy="11" r="4"/><circle cx="28" cy="29" r="4"/><path d="M15.5 18l9-5M15.5 22l9 5"/></svg></button>
+            <button class="gear-more__opt gear-more__opt--centre is-focus" type="button" aria-label="Join a run"><svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="22" rx="3"/><path d="M8 17h24M14 6v6M26 6v6M20 21v8M16 25h8"/></svg></button>
+            <button class="gear-more__opt gear-more__opt--right" type="button" aria-label="Call club"><svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8h5l2 7-3 2.5a16 16 0 0 0 8.5 8.5L28 23l7 2v5a3 3 0 0 1-3 3C19 33 7 21 7 11a3 3 0 0 1 3-3z"/></svg></button>
+            <span class="gear-more__side-label" style="left:12px" aria-hidden="true">Share</span>
+            <span class="gear-more__side-label" style="right:12px" aria-hidden="true">Call</span>
+          </div>
+          <svg class="gear-more__label" viewBox="0 0 360 360" aria-hidden="true">
+            <path id="spec-more-arc" d="M70 250 A130 130 0 0 0 290 250" fill="none"/>
+            <text text-anchor="middle"><textPath href="#spec-more-arc" startOffset="50%">Join a run</textPath></text>
+          </svg>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-cue → .gear-more, __slots, __opt (--left / --centre / --right, .is-focus), __side-label, __label</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-caption">No tabs: sibling views are horizontal pages, turned with the bezel; dots on the top arc show which page is current.</p>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Routes">
+          <ol class="gear-page-indicator" aria-hidden="true" style="--n:4">
+            <li class="gear-page-indicator__dot is-current" style="--i:0"></li>
+            <li class="gear-page-indicator__dot" style="--i:1"></li>
+            <li class="gear-page-indicator__dot" style="--i:2"></li>
+            <li class="gear-page-indicator__dot" style="--i:3"></li>
+          </ol>
+          <div class="gear-pages" tabindex="0" aria-label="Routes, 4 pages">
+            <article class="gear-page" aria-label="Route 1 of 4">
+              <div class="gear-thumb"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="#0b4f7a"/><path d="M0 62 Q30 52 48 60 T100 50 V100 H0Z" fill="#c9b28a"/><path d="M12 70 Q34 56 52 64 T90 56" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="12" cy="70" r="4" fill="#74be10"/></svg></div>
+              <p class="gear-page__name">Gwangalli loop</p>
+              <p class="gear-page__meta">7km · flat</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-page-indicator, __dot (.is-current, --i, --n), .gear-pages, .gear-page, __name, __meta, .gear-thumb</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-labelledby="l-t">
+          <div class="gear-view__scroll">
+            <h3 class="gear-title" id="l-t">Tidewater RC</h3>
+            <ul class="gear-list">
+              <li><button class="gear-list__item is-focus" type="button" style="--gear-dist:0"><span class="gear-list__main">Next run</span><span class="gear-list__sub">Sat 06:30 Gwangalli</span></button></li>
+              <li><button class="gear-list__item" type="button"><span class="gear-list__main">Run schedule</span></button></li>
+              <li><button class="gear-list__item" type="button"><span class="gear-list__main">Membership</span></button></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Pressed row and group index">
+          <div class="gear-view__scroll">
+            <ul class="gear-list" style="padding-top:67px">
+              <li><h4 class="gear-group-index">Weekend</h4></li>
+              <li><button class="gear-list__item is-focus is-pressed" type="button" style="--gear-dist:0"><span class="gear-list__main">Join a run</span></button></li>
+              <li><button class="gear-list__item" type="button" style="--gear-dist:.8"><span class="gear-list__main">Contact</span></button></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-list, .gear-list__item (.is-focus, .is-pressed, --gear-dist), __main, __sub, .gear-group-index — no table header</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-labelledby="sb-t">
+          <div class="gear-view__scroll" tabindex="0">
+            <h3 class="gear-title gear-title--body" id="sb-t">Next run</h3>
+            <div class="gear-body">
+              <p>Meet at Millak waterfront stage. Easy group 6:00/km. Fast group 4:45/km.</p>
+              <p>Bring a light. Sunrise 07:14.</p>
+              <p>Coffee after at the pier.</p>
+            </div>
+          </div>
+          <svg class="gear-scrollbar is-visible" viewBox="0 0 360 360" aria-hidden="true">
+            <path class="gear-scrollbar__track" d="M318.8 80.9 A171 171 0 0 1 318.8 279.1" pathLength="100"/>
+            <path class="gear-scrollbar__thumb" d="M318.8 80.9 A171 171 0 0 1 318.8 279.1" pathLength="100" stroke-dasharray="35 100"/>
+          </svg>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-scrollbar.is-visible, __track, __thumb — an arc on the right rim, shown while scrolling</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-popup" aria-label="Progress">
+          <svg class="gear-rim" viewBox="0 0 360 360" aria-hidden="true">
+            <circle class="gear-rim__track" cx="180" cy="180" r="176"/>
+            <circle class="gear-rim__value" cx="180" cy="180" r="176" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="38"/>
+          </svg>
+          <span class="gear-rim-label">62%</span>
+          <div class="gear-popup__body" style="align-items:center">
+            <p class="gear-popup__text">Sending request…</p>
+            <span class="gear-spinner gear-spinner--small" role="progressbar" aria-label="Working" style="margin-top:14px"></span>
+          </div>
+          <button class="gear-bottom-btn" type="button">Cancel</button>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-picker gear-view--has-bottom" aria-labelledby="pk-t" style="--gear-pick-angle:96deg">
+          <span class="gear-picker__ticks" aria-hidden="true"></span>
+          <span class="gear-picker__marker" aria-hidden="true"></span>
+          <div class="gear-picker__body">
+            <h3 class="gear-picker__title" id="pk-t">Distance</h3>
+            <span class="gear-picker__unit">km</span>
+            <output class="gear-picker__value">8</output>
+          </div>
+          <button class="gear-bottom-btn" type="button">Set</button>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-rim, __track, __value, .gear-rim-label, .gear-spinner (--small); bezel picker: .gear-picker, __ticks, __marker (--gear-pick-angle), __body, __title, __unit, __value</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-popup" role="dialog" aria-labelledby="d-t" aria-describedby="d-b">
+          <div class="gear-popup__body">
+            <h3 class="gear-popup__title" id="d-t">Join run?</h3>
+            <p class="gear-popup__text" id="d-b">Sat 06:30 Gwangalli loop.</p>
+          </div>
+          <button class="gear-popup__side gear-popup__side--cancel" type="button" aria-label="Cancel"><svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 11l18 18M29 11L11 29"/></svg></button>
+          <button class="gear-popup__side gear-popup__side--ok" type="button" aria-label="Join"><svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l8 8L33 12"/></svg></button>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-popup gear-popup--info" role="dialog" aria-describedby="d-i">
+          <div class="gear-popup__body"><p class="gear-popup__text" id="d-i">Link copied. Paste it in any chat.</p></div>
+          <button class="gear-bottom-btn" type="button" aria-label="OK"><svg class="gear-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l8 8L33 12"/></svg></button>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-popup, __body, __title, __text, __side--cancel (left ✕) / --ok (right ✓); .gear-popup--info + .gear-bottom-btn — no icon in the message</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <p class="spec-na spec-caption">No toolbar or tab bar. Navigation is the hardware: the bezel moves focus, Back steps out, Home returns to the face. On screen there is only the visual cue and one bottom arc button.</p>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view gear-view--has-bottom" aria-labelledby="tb-t">
+          <div class="gear-view__scroll">
+            <h3 class="gear-title gear-title--body" id="tb-t">Contact</h3>
+            <div class="gear-body"><p>Call or message the club captain.</p></div>
+          </div>
+          <button class="gear-cue" type="button" aria-label="More options"><span></span></button>
+          <a class="gear-bottom-btn" href="tel:+82511234567">Call</a>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-cue (right edge), .gear-cue--bottom (on the face), .gear-bottom-btn</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-label="Icons">
+          <div class="spec-center">
+            <div class="spec-icons">
+              <svg class="gear-icon" viewBox="0 0 40 40" role="img" aria-label="OK"><path d="M8 21l8 8L33 12"/></svg>
+              <svg class="gear-icon" viewBox="0 0 40 40" role="img" aria-label="Cancel"><path d="M11 11l18 18M29 11L11 29"/></svg>
+              <svg class="gear-icon" viewBox="0 0 40 40" role="img" aria-label="Share"><circle cx="12" cy="20" r="4"/><circle cx="28" cy="11" r="4"/><circle cx="28" cy="29" r="4"/><path d="M15.5 18l9-5M15.5 22l9 5"/></svg>
+              <svg class="gear-icon" viewBox="0 0 40 40" role="img" aria-label="Call"><path d="M13 8h5l2 7-3 2.5a16 16 0 0 0 8.5 8.5L28 23l7 2v5a3 3 0 0 1-3 3C19 33 7 21 7 11a3 3 0 0 1 3-3z"/></svg>
+            </div>
+            <div class="spec-icons spec-icons--point">
+              <svg class="gear-icon" viewBox="0 0 40 40" role="img" aria-label="Calendar"><rect x="8" y="10" width="24" height="22" rx="3"/><path d="M8 17h24M14 6v6M26 6v6"/></svg>
+              <svg class="gear-icon" viewBox="0 0 40 40" role="img" aria-label="Location"><path d="M20 35s-10-10-10-18a10 10 0 0 1 20 0c0 8-10 18-10 18z"/><circle cx="20" cy="17" r="3.5"/></svg>
+              <svg class="gear-icon" viewBox="0 0 40 40" role="img" aria-label="Heart rate"><path d="M5 21h7l3-7 5 14 4-10 2 3h9"/></svg>
+              <svg class="gear-icon" viewBox="0 0 40 40" role="img" aria-label="Timer"><circle cx="20" cy="22" r="12"/><path d="M20 22v-6M16 5h8M20 5v5"/></svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-icon — white or point-blue line drawings, 2.4 stroke, round caps, viewBox 0 0 40 40</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-labelledby="p-kv">
+          <div class="gear-view__scroll">
+            <h3 class="gear-title" id="p-kv">Run schedule</h3>
+            <div class="gear-list">
+              <dl class="gear-kv">
+                <div class="gear-list__item is-focus" style="--gear-dist:0"><dt class="gear-list__main">Tue 19:30</dt><dd class="gear-list__sub">Gwangalli loop · 7km</dd></div>
+                <div class="gear-list__item"><dt class="gear-list__main">Sat 06:30</dt><dd class="gear-list__sub">Dalmaji · 12km</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-labelledby="p-pr">
+          <div class="gear-view__scroll">
+            <h3 class="gear-title" id="p-pr">Membership</h3>
+            <ul class="gear-list gear-price">
+              <li class="gear-list__item is-focus" style="--gear-dist:0"><span class="gear-list__main">Monthly</span><span class="gear-price__amount">KRW 30000</span><span class="gear-list__sub">All runs</span></li>
+              <li class="gear-list__item"><span class="gear-list__main">Student</span><span class="gear-price__amount">KRW 15000</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <div class="gear-screen gear-screen--standalone">
+        <section class="gear-view" aria-labelledby="p-ad">
+          <div class="spec-center spec-center--wide">
+            <div>
+              <h3 class="gear-group-index" id="p-ad">Contact</h3>
+              <address class="gear-address">Millak stage, Busan<br><a href="tel:+82511234567">+82 51 123 4567</a><br><a href="mailto:run@example.com">run@example.com</a></address>
+              <p class="gear-footer">Since 2009</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.gear-kv (list rows: key = __main, value = __sub), .gear-price + __amount (32 px), .gear-address, .gear-footer</p>
+  </section>
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

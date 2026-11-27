@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone OS 2 — Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Specimen layout only: unprefixed spec-* classes. Never restyle the skill's components here. */
+  body { margin: 0; }
+  .spec-sheet { padding: 24px; display: grid; gap: 28px; }
+  .spec { display: grid; gap: 8px; }
+  .spec-label { margin: 0; font: 600 12px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .spec-stage { padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; overflow: auto; }
+  .spec-note { margin: 0; font: 400 12px/1.5 ui-monospace, Menlo, monospace; opacity: .75; }
+  .spec-na { margin: 0; font-style: italic; }
+  html.spec-only .spec-sheet { padding: 0; gap: 0; }
+  html.spec-only .spec:not(.spec--on), html.spec-only .spec-label, html.spec-only .spec-note, html.spec-only .spec-head { display: none; }
+  .spec-sheet { grid-template-columns: minmax(0, 1fr); }
+  .spec-note { overflow-wrap: anywhere; }
+  .spec-head h1 { margin: 0; font-size: 24px; color: #1d2229; text-shadow: 0 1px 0 #fff; }
+  .spec-head p { margin: 4px 0 0; color: var(--iph-group-label); }
+  .spec-label, .spec-note { color: var(--iph-desk-ink); }
+  .spec-stage { width: 320px; max-width: 100%; padding: 0; display: block; background: var(--iph-cell-bg); box-shadow: 0 0 0 1px #000; }
+  .spec-stage > .iph-view__body--grouped { overflow: visible; display: flow-root; }
+  .spec-stage .iph-screen { max-width: 100%; }
+  .spec-stage .spec-na { padding-top: 12px; padding-bottom: 12px; margin: 0 var(--iph-group-inset); }
+  .spec-dim { background: radial-gradient(circle at 50% 45%, rgba(0,0,0,.12), rgba(0,0,0,.55) 75%), repeating-linear-gradient(90deg, var(--iph-pin-base) 0 5px, var(--iph-pin-stripe) 5px 7px); }
+  .spec-dim .spec-na { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.5); }
+  .spec-center { display: flex; justify-content: center; padding: 60px 18px; }
+  .spec-grow { flex: 1; }
+  .spec-scrollbox { height: 220px; }
+  .spec-gap { height: 16px; background: var(--iph-desk); }
+  .spec-art { width: 100%; height: 100%; display: grid; place-items: center; }
+  .spec-art svg { width: 40px; height: 40px; fill: #fff; }
+  .spec-art--brown { background: radial-gradient(circle at 50% 35%, #b5713f, #6b3a1c 70%); }
+  .spec-art--blue { background: radial-gradient(circle at 50% 35%, #7fb4f0, #1d4f9e 70%); }
+  .spec-art--green { background: radial-gradient(circle at 50% 35%, #9fd67f, #2e7a1d 70%); }
+  .spec-stage .iph-navbar, .spec-stage .iph-statusbar, .spec-stage .iph-tabbar { position: relative; top: auto; bottom: auto; } /* no sticky bars inside specimen stages */
+</style>
+</head>
+<body class="iph">
+<main class="spec-sheet">
+  <header class="spec-head">
+    <h1>iPhone OS 2</h1>
+    <p>Apple, 2008 · 320×480 glossy bars, pinstriped grouped tables, black tab bar.</p>
+  </header>
+
+  <section class="spec" id="window">
+    <h2 class="spec-label">Window</h2>
+    <div class="spec-stage">
+      <div class="iph-screen">
+        <div class="iph-statusbar" aria-hidden="true">
+          <span class="iph-statusbar__left">
+            <span class="iph-statusbar__bars"><i></i><i></i><i></i><i></i><i></i></span>
+            Carrier
+            <svg class="iph-statusbar__wifi" viewBox="0 0 15 11"><path d="M7.5 11 5.3 8.4a3.2 3.2 0 0 1 4.4 0zM3.6 6.6a5.6 5.6 0 0 1 7.8 0l1.3-1.5a7.7 7.7 0 0 0-10.4 0zM.5 3.4a10 10 0 0 1 14 0L15 2.9 13.6 1.4a12 12 0 0 0-12.2 0L0 2.9z"/></svg>
+          </span>
+          <span class="iph-statusbar__time">4:30 PM</span>
+          <span class="iph-statusbar__right"><span class="iph-statusbar__batt"></span></span>
+        </div>
+        <div class="iph-views">
+          <section class="iph-view" aria-labelledby="w-title">
+            <header class="iph-navbar">
+              <div class="iph-navbar__left"><button class="iph-barbtn iph-barbtn--back" type="button">Settings</button></div>
+              <h2 class="iph-navbar__title" id="w-title">General</h2>
+              <div class="iph-navbar__right"><button class="iph-barbtn" type="button">Edit</button></div>
+            </header>
+            <div class="iph-view__body iph-view__body--grouped">
+              <section class="iph-group" aria-label="About">
+                <ul class="iph-cells">
+                  <li><button class="iph-cell iph-cell--more" type="button"><span class="iph-cell__label">About</span></button></li>
+                  <li><button class="iph-cell iph-cell--more" type="button"><span class="iph-cell__label">Usage</span></button></li>
+                </ul>
+              </section>
+              <section class="iph-group" aria-labelledby="w-g2">
+                <h3 class="iph-group__head" id="w-g2">Display</h3>
+                <ul class="iph-cells">
+                  <li><button class="iph-cell iph-cell--more" type="button"><span class="iph-cell__label">Auto-Lock</span><span class="iph-cell__value">1 Minute</span></button></li>
+                  <li><button class="iph-cell iph-cell--more" type="button"><span class="iph-cell__label">Date &amp; Time</span></button></li>
+                </ul>
+                <p class="iph-group__foot">Grouped tables sit on the blue pinstripes.</p>
+              </section>
+            </div>
+          </section>
+        </div>
+        <nav class="iph-tabbar" role="tablist" aria-label="Sections">
+          <button class="iph-tab" role="tab" aria-selected="true" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 2c-1 2 1 3 0 5h2c1-2-1-3 0-5zm5 0c-1 2 1 3 0 5h2c1-2-1-3 0-5zM4 9h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zm16 2h2a3 3 0 0 1 0 6h-2v-2h2a1 1 0 0 0 0-2h-2zM3 24h19v2H3z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Today</button>
+          <button class="iph-tab" role="tab" aria-selected="false" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 4h5v5H3zm7 1h15v3H10zM3 11.5h5v5H3zm7 1h15v3H10zM3 19h5v5H3zm7 1h15v3H10z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Menu</button>
+          <button class="iph-tab" role="tab" aria-selected="false" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 2c6 0 10 5.4 10 12s-4 12-10 12S4 20.6 4 14 8 2 14 2zm-.7 3.4c3.3 4-2.6 9.3.9 17.3l1.5-.6c-3.3-7.4 2.8-12.8-.7-17.3z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Beans</button>
+          <button class="iph-tab" role="tab" aria-selected="false" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 1a9 9 0 0 1 9 9c0 7-9 17-9 17S5 17 5 10a9 9 0 0 1 9-9zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Visit</button>
+        </nav>
+      </div>
+    </div>
+    <p class="spec-note">.iph-screen › .iph-statusbar, .iph-views › .iph-view › .iph-navbar + .iph-view__body--grouped, .iph-tabbar · one screen at a time: no inactive window</p>
+  </section>
+
+  <section class="spec" id="buttons">
+    <h2 class="spec-label">Buttons</h2>
+    <div class="spec-stage">
+      <header class="iph-navbar">
+        <div class="iph-navbar__left"><button class="iph-barbtn iph-barbtn--back" type="button">Back</button></div>
+        <h2 class="iph-navbar__title">Bar Buttons</h2>
+        <div class="iph-navbar__right"><button class="iph-barbtn iph-barbtn--done" type="button">Done</button></div>
+      </header>
+      <div class="iph-toolbar">
+        <button class="iph-barbtn" type="button">Edit</button>
+        <button class="iph-barbtn iph-barbtn--pressed" type="button">Pressed</button>
+        <button class="iph-barbtn" type="button" disabled>Send</button>
+      </div>
+      <div class="iph-view__body iph-view__body--grouped">
+        <div class="iph-btnrow">
+          <button class="iph-rrbtn" type="button">Call</button>
+          <button class="iph-rrbtn iph-rrbtn--pressed" type="button">Pressed</button>
+        </div>
+        <div class="iph-btnrow iph-btnrow--stack">
+          <button class="iph-bigbtn iph-bigbtn--green" type="button">Order Ahead</button>
+          <button class="iph-bigbtn" type="button">Copy Address</button>
+          <button class="iph-bigbtn iph-bigbtn--red" type="button">Delete Order</button>
+          <button class="iph-bigbtn iph-bigbtn--dark" type="button">Cancel</button>
+          <button class="iph-bigbtn" type="button" disabled>Unavailable</button>
+        </div>
+        <section class="iph-group" aria-label="Detail disclosure">
+          <ul class="iph-cells">
+            <li class="iph-cell"><span class="iph-cell__label iph-cell__label--wide">Kochere</span><button class="iph-ddb" type="button" aria-label="Details"></button></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">.iph-barbtn (--done, --back, --pressed, :disabled) · .iph-rrbtn (--pressed) in .iph-btnrow · .iph-bigbtn (--green, --red, --dark, :disabled) · .iph-ddb</p>
+  </section>
+
+  <section class="spec" id="fields">
+    <h2 class="spec-label">Fields</h2>
+    <div class="spec-stage">
+      <div class="iph-view__body iph-view__body--grouped">
+        <p class="iph-legend">Fields marked <span class="iph-req" aria-hidden="true">*</span> are required.</p>
+        <section class="iph-group" aria-labelledby="f-head">
+          <h3 class="iph-group__head" id="f-head">Your Details</h3>
+          <ul class="iph-cells">
+            <li><label class="iph-cell" for="f-name"><span class="iph-cell__label">Name</span><input class="iph-cell__input" id="f-name" placeholder="Optional"></label></li>
+            <li><label class="iph-cell" for="f-city"><span class="iph-cell__label">City</span><input class="iph-cell__input" id="f-city" value="Portland"></label></li>
+            <li><label class="iph-cell" for="f-phone"><span class="iph-cell__label">Phone<span class="iph-req" aria-hidden="true">*</span></span><input class="iph-cell__input" id="f-phone" type="tel" placeholder="Required" required aria-invalid="true" aria-describedby="f-phone-err"></label></li>
+            <li><label class="iph-cell" for="f-acct"><span class="iph-cell__label">Account</span><input class="iph-cell__input" id="f-acct" value="LS-0042" disabled></label></li>
+            <li><label class="iph-cell" for="f-date"><span class="iph-cell__label">Day</span><input class="iph-cell__input" id="f-date" type="date" value="2008-07-11"></label></li>
+            <li><label class="iph-cell" for="f-notes"><span class="iph-sr">Notes</span><textarea class="iph-cell__input" id="f-notes" rows="3" placeholder="Notes for the bar">Extra hot, please.</textarea></label></li>
+          </ul>
+          <p class="iph-error" id="f-phone-err">Enter a phone number with at least 7 digits.</p>
+        </section>
+        <section class="iph-group" aria-label="Rounded field">
+          <input class="iph-field" aria-label="Rounded text field" placeholder="Rounded text field">
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">label.iph-cell › .iph-cell__label + input.iph-cell__input (text, tel, date, textarea, :disabled) · .iph-req, .iph-legend, .iph-error + aria-invalid / aria-describedby · .iph-field (rounded)</p>
+  </section>
+
+  <section class="spec" id="checkboxes">
+    <h2 class="spec-label">Checkboxes</h2>
+    <div class="spec-stage">
+      <div class="iph-view__body iph-view__body--grouped">
+        <p class="spec-na iph-legend">No checkboxes in iPhone OS: an on/off choice is a switch in a table row.</p>
+        <section class="iph-group" aria-label="Switches">
+          <ul class="iph-cells">
+            <li class="iph-cell"><label class="iph-cell__label" for="c1">Oat Milk</label>
+              <span class="iph-switch"><input type="checkbox" role="switch" id="c1"><span class="iph-switch__track" aria-hidden="true"><span class="iph-switch__strip"><span class="iph-switch__on">ON</span><span class="iph-switch__knob"></span><span class="iph-switch__off">OFF</span></span></span></span></li>
+            <li class="iph-cell"><label class="iph-cell__label" for="c2">Extra Shot</label>
+              <span class="iph-switch"><input type="checkbox" role="switch" id="c2" checked><span class="iph-switch__track" aria-hidden="true"><span class="iph-switch__strip"><span class="iph-switch__on">ON</span><span class="iph-switch__knob"></span><span class="iph-switch__off">OFF</span></span></span></span></li>
+            <li class="iph-cell"><label class="iph-cell__label" for="c3">Delivery</label>
+              <span class="iph-switch"><input type="checkbox" role="switch" id="c3" disabled><span class="iph-switch__track" aria-hidden="true"><span class="iph-switch__strip"><span class="iph-switch__on">ON</span><span class="iph-switch__knob"></span><span class="iph-switch__off">OFF</span></span></span></span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">li.iph-cell › .iph-cell__label + .iph-switch › input[role=switch] + .iph-switch__track › __strip (__on, __knob, __off) · off, :checked, :disabled</p>
+  </section>
+
+  <section class="spec" id="radios">
+    <h2 class="spec-label">Radios</h2>
+    <div class="spec-stage">
+      <div class="iph-view__body iph-view__body--grouped">
+        <fieldset class="iph-group iph-options">
+          <legend class="iph-group__head">Grind</legend>
+          <ul class="iph-cells">
+            <li><label class="iph-cell iph-check"><input type="radio" name="grind" checked><span class="iph-cell__label">Whole Bean</span></label></li>
+            <li><label class="iph-cell iph-check"><input type="radio" name="grind"><span class="iph-cell__label">Drip</span></label></li>
+            <li><label class="iph-cell iph-check"><input type="radio" name="grind" disabled><span class="iph-cell__label">Turkish (sold out)</span></label></li>
+          </ul>
+        </fieldset>
+        <section class="iph-group" aria-label="Next field">
+          <ul class="iph-cells">
+            <li><label class="iph-cell" for="r-next"><span class="iph-cell__label">Bags</span><input class="iph-cell__input" id="r-next" value="1"></label></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">No radio buttons: one-of-many is a checkmark list · fieldset.iph-group.iph-options › label.iph-cell.iph-check › input[type=radio] · 20px group gap before the next field</p>
+  </section>
+
+  <section class="spec" id="select">
+    <h2 class="spec-label">Select</h2>
+    <div class="spec-stage">
+      <div class="iph-view__body iph-view__body--grouped">
+        <section class="iph-group" aria-label="Beans">
+          <ul class="iph-cells">
+            <li class="iph-cell"><label class="iph-cell__label" for="s-bag">Beans</label>
+              <span class="iph-cell__value spec-grow"><select class="iph-select" id="s-bag"><option>Kochere</option><option selected>House Blend</option><option>Night Owl Decaf</option></select></span></li>
+          </ul>
+        </section>
+        <p class="iph-legend">Open: Safari shows the options on a picker wheel.</p>
+      </div>
+      <div class="iph-picker" role="group" aria-label="Beans">
+        <ul class="iph-picker__col" tabindex="0" aria-label="Beans">
+          <li class="iph-picker__item">House Blend</li><li class="iph-picker__item">Kochere</li><li class="iph-picker__item">Night Owl Decaf</li><li class="iph-picker__item">Las Flores</li>
+        </ul>
+        <span class="iph-picker__shade" aria-hidden="true"></span>
+        <span class="iph-picker__bar" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="spec-note">select.iph-select (closed pop-up) · open list = .iph-picker › .iph-picker__col › .iph-picker__item + __shade + __bar</p>
+  </section>
+
+  <section class="spec" id="menu">
+    <h2 class="spec-label">Menu</h2>
+    <div class="spec-stage spec-dim">
+      <p class="spec-na iph-legend">No menus: commands live in bar buttons and action sheets that rise from the bottom (destructive first in red, Cancel last).</p>
+      <div class="iph-sheet iph-sheet--static" role="dialog" aria-label="Order options">
+        <p class="iph-sheet__title">Clear this order?</p>
+        <button class="iph-bigbtn iph-bigbtn--red" type="button">Clear Order</button>
+        <button class="iph-bigbtn" type="button">Save as Favorite</button>
+        <button class="iph-bigbtn" type="button" disabled>Share…</button>
+        <button class="iph-bigbtn iph-bigbtn--dark" type="button">Cancel</button>
+      </div>
+    </div>
+    <p class="spec-note">.iph-sheet.iph-sheet--static (inside .iph-overlay--sheet in an app) › .iph-sheet__title, .iph-bigbtn--red, .iph-bigbtn, .iph-bigbtn--dark · no shortcuts, separators or submenus</p>
+  </section>
+
+  <section class="spec" id="tabs">
+    <h2 class="spec-label">Tabs</h2>
+    <div class="spec-stage">
+      <div class="iph-view__body iph-view__body--grouped">
+        <section class="iph-group" aria-label="Account type">
+          <div class="iph-seg" role="tablist" aria-label="Account type">
+            <button class="iph-seg__btn" type="button" role="tab" aria-selected="true" aria-controls="tab-p">IMAP</button>
+            <button class="iph-seg__btn" type="button" role="tab" aria-selected="false">POP</button>
+            <button class="iph-seg__btn" type="button" role="tab" aria-selected="false">Exchange</button>
+          </div>
+        </section>
+        <section class="iph-group" id="tab-p" role="tabpanel" aria-label="IMAP">
+          <ul class="iph-cells">
+            <li><label class="iph-cell" for="t-host"><span class="iph-cell__label">Host Name</span><input class="iph-cell__input" id="t-host" value="mail.example.com"></label></li>
+            <li><label class="iph-cell" for="t-user"><span class="iph-cell__label">User Name</span><input class="iph-cell__input" id="t-user" placeholder="Required"></label></li>
+          </ul>
+        </section>
+      </div>
+      <div class="iph-toolbar">
+        <div class="iph-seg iph-seg--bar" role="group" aria-label="Show">
+          <button class="iph-seg__btn" type="button" aria-pressed="true">All</button>
+          <button class="iph-seg__btn" type="button" aria-pressed="false">Drinks</button>
+          <button class="iph-seg__btn" type="button" aria-pressed="false">Bakery</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.iph-seg › .iph-seg__btn[aria-selected|aria-pressed="true"] (44px form style) · .iph-seg--bar in a toolbar · the tab bar is under Toolbar</p>
+  </section>
+
+  <section class="spec" id="list">
+    <h2 class="spec-label">List</h2>
+    <div class="spec-stage">
+      <ul class="iph-list">
+        <li class="iph-list__section">Tuesday</li>
+        <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Kochere</span><span class="iph-row__sub">Ethiopia · light, 12 kg</span></span><span class="iph-row__aside">7:00 AM</span></div></li>
+        <li><button class="iph-row iph-row--tap iph-row--more iph-row--selected" type="button" aria-current="true"><span class="iph-row__main"><span class="iph-row__title">House Blend</span><span class="iph-row__sub">Colombia + Honduras · medium</span></span><span class="iph-row__aside">9:30 AM</span></button></li>
+        <li class="iph-list__section">Friday</li>
+        <li><button class="iph-row iph-row--tap iph-row--more" type="button"><span class="iph-row__main"><span class="iph-row__title">El Paraíso</span><span class="iph-row__sub">Colombia · medium-light</span></span><span class="iph-row__aside">7:00 AM</span></button></li>
+        <li><button class="iph-row iph-row--tap iph-row--more" type="button"><span class="iph-row__main"><span class="iph-row__title">Night Owl Decaf</span><span class="iph-row__sub">Mexico, Swiss Water</span></span><span class="iph-row__aside">10:15 AM</span></button></li>
+      </ul>
+      <div class="iph-view__body iph-view__body--grouped">
+        <section class="iph-group" aria-label="Grouped list">
+          <ul class="iph-cells">
+            <li><button class="iph-cell iph-cell--more" type="button"><span class="iph-cell__label">Sounds</span></button></li>
+            <li><button class="iph-cell iph-cell--more iph-cell--selected" type="button" aria-current="true"><span class="iph-cell__label">Brightness</span></button></li>
+            <li><button class="iph-cell iph-cell--more" type="button"><span class="iph-cell__label">Wallpaper</span></button></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <p class="spec-note">Plain: ul.iph-list › .iph-list__section, .iph-row (--tap, --more, --selected) › __main, __title, __sub, __aside · Grouped: .iph-cells › .iph-cell (--more, --selected)</p>
+  </section>
+
+  <section class="spec" id="scrollbar">
+    <h2 class="spec-label">Scrollbar</h2>
+    <div class="spec-stage">
+      <ul class="iph-list iph-scroll spec-scrollbox" tabindex="0" aria-label="Scrolling list">
+        <li class="iph-list__section">Brewed</li>
+        <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Drip of the Day</span></span><span class="iph-row__aside">$2.25</span></div></li>
+        <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Pour-Over</span></span><span class="iph-row__aside">$4.00</span></div></li>
+        <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Cold Brew</span></span><span class="iph-row__aside">$3.75</span></div></li>
+        <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Espresso</span></span><span class="iph-row__aside">$2.75</span></div></li>
+        <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Cortado</span></span><span class="iph-row__aside">$3.50</span></div></li>
+        <li><div class="iph-row"><span class="iph-row__main"><span class="iph-row__title">Latte</span></span><span class="iph-row__aside">$4.25</span></div></li>
+      </ul>
+    </div>
+    <p class="spec-note">.iph-scroll (and .iph-view__body): thin dark rounded indicator over the content, no track or arrows</p>
+  </section>
+
+  <section class="spec" id="range">
+    <h2 class="spec-label">Range</h2>
+    <div class="spec-stage">
+      <div class="iph-view__body iph-view__body--grouped">
+        <section class="iph-group" aria-labelledby="rg-h">
+          <h3 class="iph-group__head" id="rg-h">Brightness</h3>
+          <ul class="iph-cells">
+            <li class="iph-cell"><input class="iph-slider" type="range" min="0" max="100" value="60" style="--iph-range: 60%" aria-label="Brightness"></li>
+          </ul>
+        </section>
+        <section class="iph-group" aria-labelledby="rg-p">
+          <h3 class="iph-group__head" id="rg-p">Syncing Menu</h3>
+          <ul class="iph-cells">
+            <li class="iph-cell"><progress class="iph-progress" max="100" value="35" aria-label="Sync progress">35%</progress></li>
+          </ul>
+        </section>
+      </div>
+      <div class="iph-toolbar">
+        <span class="iph-toolbar__label">Downloading 3 of 8<progress class="iph-progress iph-progress--bar" max="8" value="3"></progress></span>
+      </div>
+    </div>
+    <p class="spec-note">input.iph-slider (fill share via --iph-range) · progress.iph-progress (default) and .iph-progress--bar (in toolbars)</p>
+  </section>
+
+  <section class="spec" id="dialog">
+    <h2 class="spec-label">Dialog</h2>
+    <div class="spec-stage spec-dim spec-center">
+      <div class="iph-alert iph-alert--static" role="alertdialog" aria-labelledby="d-t" aria-describedby="d-m">
+        <h2 class="iph-alert__title" id="d-t">Save a Seat at the Cupping?</h2>
+        <p class="iph-alert__msg" id="d-m">Saturday at 10 AM. Eight seats, free, about an hour.</p>
+        <div class="iph-alert__btns">
+          <button class="iph-alert__btn iph-alert__btn--dark" type="button">Not Now</button>
+          <button class="iph-alert__btn" type="button">Save Seat</button>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">.iph-alert.iph-alert--static (in .iph-overlay--alert in an app) › __title, __msg, __btns › .iph-alert__btn--dark (cancel, left) + .iph-alert__btn (safe default, right) · no icon</p>
+  </section>
+
+  <section class="spec" id="toolbar">
+    <h2 class="spec-label">Toolbar</h2>
+    <div class="spec-stage">
+      <div class="iph-toolbar">
+        <button class="iph-toolbar__item" type="button" aria-label="Refresh"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3a8 8 0 1 0 7.7 10h-2.2A6 6 0 1 1 11 5c1.7 0 3.1.7 4.2 1.8L12 10h7V3l-2.4 2.4A8 8 0 0 0 11 3z"/></svg></button>
+        <span class="iph-toolbar__label">Updated 4:30 PM</span>
+        <button class="iph-toolbar__item" type="button" aria-label="Compose"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 5h9v2H5v10h10v-7h2v9H3zM17 2l3 3-8 8H9v-3z"/></svg></button>
+      </div>
+      <div class="spec-gap"></div>
+      <nav class="iph-tabbar" role="tablist" aria-label="Sections">
+        <button class="iph-tab" role="tab" aria-selected="true" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 2c-1 2 1 3 0 5h2c1-2-1-3 0-5zm5 0c-1 2 1 3 0 5h2c1-2-1-3 0-5zM4 9h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zm16 2h2a3 3 0 0 1 0 6h-2v-2h2a1 1 0 0 0 0-2h-2zM3 24h19v2H3z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Today</button>
+        <button class="iph-tab" role="tab" aria-selected="false" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 4h5v5H3zm7 1h15v3H10zM3 11.5h5v5H3zm7 1h15v3H10zM3 19h5v5H3zm7 1h15v3H10z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Menu</button>
+        <button class="iph-tab" role="tab" aria-selected="false" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 2c6 0 10 5.4 10 12s-4 12-10 12S4 20.6 4 14 8 2 14 2zm-.7 3.4c3.3 4-2.6 9.3.9 17.3l1.5-.6c-3.3-7.4 2.8-12.8-.7-17.3z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Beans<span class="iph-badge" aria-label="2 new">2</span></button>
+        <button class="iph-tab" role="tab" aria-selected="false" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 1a9 9 0 0 1 9 9c0 7-9 17-9 17S5 17 5 10a9 9 0 0 1 9-9zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Visit</button>
+        <button class="iph-tab" role="tab" aria-selected="false" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M10 3a4 4 0 0 1 8 0h5v24H5V3zm-1 9v2h10v-2zm0 5v2h10v-2zm0 5v2h6v-2z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Order</button>
+      </nav>
+    </div>
+    <p class="spec-note">.iph-toolbar › .iph-toolbar__item, .iph-toolbar__label · .iph-tabbar › .iph-tab[aria-selected="true"] › .iph-tab__icon (--iph-glyph mask), .iph-badge</p>
+  </section>
+
+  <section class="spec" id="icons">
+    <h2 class="spec-label">Icons</h2>
+    <div class="spec-stage">
+      <div class="iph-tabbar" aria-label="Tab glyphs">
+        <span class="iph-tab" aria-current="page" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 2c-1 2 1 3 0 5h2c1-2-1-3 0-5zm5 0c-1 2 1 3 0 5h2c1-2-1-3 0-5zM4 9h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zm16 2h2a3 3 0 0 1 0 6h-2v-2h2a1 1 0 0 0 0-2h-2zM3 24h19v2H3z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Cup</span>
+        <span class="iph-tab" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 4h5v5H3zm7 1h15v3H10zM3 11.5h5v5H3zm7 1h15v3H10zM3 19h5v5H3zm7 1h15v3H10z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>List</span>
+        <span class="iph-tab" aria-current="page" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 2c6 0 10 5.4 10 12s-4 12-10 12S4 20.6 4 14 8 2 14 2zm-.7 3.4c3.3 4-2.6 9.3.9 17.3l1.5-.6c-3.3-7.4 2.8-12.8-.7-17.3z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Bean</span>
+        <span class="iph-tab" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M14 1a9 9 0 0 1 9 9c0 7-9 17-9 17S5 17 5 10a9 9 0 0 1 9-9zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Pin</span>
+        <span class="iph-tab" aria-current="page" style="--iph-glyph:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath fill-rule='evenodd' d='M10 3a4 4 0 0 1 8 0h5v24H5V3zm-1 9v2h10v-2zm0 5v2h10v-2zm0 5v2h6v-2z'/%3E%3C/svg%3E&quot;)"><span class="iph-tab__icon" aria-hidden="true"></span>Order</span>
+      </div>
+      <div class="iph-view__body iph-view__body--grouped">
+        <div class="iph-hero">
+          <div class="iph-hero__icon" aria-hidden="true"><div class="spec-art spec-art--brown"><svg viewBox="0 0 28 28"><path fill-rule="evenodd" d="M14 3c5.5 0 9 4.8 9 11s-3.5 11-9 11-9-4.8-9-11 3.5-11 9-11zm-.6 3.2c3 3.6-2.4 8.4.8 15.6l1.3-.5c-3-6.6 2.5-11.6-.6-15.6z"/></svg></div></div>
+          <div class="iph-hero__icon" aria-hidden="true"><div class="spec-art spec-art--blue"><svg viewBox="0 0 28 28"><path fill-rule="evenodd" d="M14 1a9 9 0 0 1 9 9c0 7-9 17-9 17S5 17 5 10a9 9 0 0 1 9-9zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></div></div>
+          <div class="iph-hero__icon" aria-hidden="true"><div class="spec-art spec-art--green"><svg viewBox="0 0 28 28"><path d="M3 4h5v5H3zm7 1h15v3H10zM3 11.5h5v5H3zm7 1h15v3H10zM3 19h5v5H3zm7 1h15v3H10z"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="spec-note">Tab glyphs: flat silhouettes masked by a gradient (.iph-tab__icon + --iph-glyph; gray, glossy blue when selected) · app icons: .iph-hero__icon tile with the system-added shine</p>
+  </section>
+
+  <section class="spec" id="patterns">
+    <h2 class="spec-label">Patterns</h2>
+    <div class="spec-stage">
+      <div class="iph-view__body iph-view__body--grouped">
+        <section class="iph-group" aria-labelledby="p-hours">
+          <h2 class="iph-group__head" id="p-hours">Hours</h2>
+          <dl class="iph-cells iph-kv">
+            <div><dt>Monday–Friday</dt><dd>6:30 AM – 6 PM</dd></div>
+            <div><dt>Saturday</dt><dd>7 AM – 5 PM</dd></div>
+            <div><dt>Sunday</dt><dd>8 AM – 3 PM</dd></div>
+          </dl>
+        </section>
+        <address class="iph-address">
+          <section class="iph-group" aria-labelledby="p-contact">
+            <h3 class="iph-group__head" id="p-contact">Lark Street Coffee Roasters</h3>
+            <div class="iph-cells">
+              <div><span class="iph-address__label">address</span><span class="iph-address__value">2140 SE Lark Street<br>Portland, OR 97214</span></div>
+              <div><span class="iph-address__label">phone</span><span class="iph-address__value"><a href="tel:+15035550147">+1 (503) 555-0147</a></span></div>
+              <div><span class="iph-address__label">email</span><span class="iph-address__value"><a href="mailto:hello@larkstreet.example">hello@larkstreet.example</a></span></div>
+            </div>
+          </section>
+        </address>
+      </div>
+      <ul class="iph-list">
+        <li class="iph-list__section">Espresso</li>
+        <li><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Cortado</span><span class="iph-price__desc">Equal parts espresso and steamed milk.</span></span><span class="iph-price__amount">$3.50</span></div></li>
+        <li><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Latte</span><span class="iph-price__desc">Twelve ounces. Oat milk at no charge.</span></span><span class="iph-price__amount">$4.25</span></div></li>
+        <li class="iph-list__section">Bakery</li>
+        <li><div class="iph-price"><span class="iph-price__main"><span class="iph-price__name">Morning Bun</span><span class="iph-price__desc">Orange zest and cardamom sugar.</span></span><span class="iph-price__amount">$3.25</span></div></li>
+      </ul>
+    </div>
+    <p class="spec-note">dl.iph-cells.iph-kv · address.iph-address › .iph-group › .iph-address__label / __value · .iph-list › .iph-price › __main, __name, __desc, __amount</p>
+  </section>
+
+</main>
+<script>
+  // ?only=<id> shows a single section, used by the gallery's Compare view. Copy verbatim.
+  (function () {
+    var id = new URLSearchParams(location.search).get("only");
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    document.documentElement.classList.add("spec-only");
+    el.classList.add("spec--on");
+  })();
+</script>
+</body>
+</html>

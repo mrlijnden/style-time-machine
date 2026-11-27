@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jane Doe — Illustrator</title>
+<meta name="description" content="Portfolio of Jane Doe, illustrator. Demo of the BlackBerry 10 (2013–2015) style skill.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  [hidden] { display: none !important; }
+  .bb-titlebar { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr) 5.25rem; }
+  .bb-titlebar__title { grid-column: 2; grid-row: 1; text-align: center; }
+  .header-start { grid-column: 1; grid-row: 1; justify-self: start; }
+  .header-end { grid-column: 3; grid-row: 1; justify-self: end; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .about, .form { padding: var(--bb-margin); }
+  .about p { max-width: 40em; }
+  .work-row { padding-inline: var(--bb-margin); }
+  .art { display: block; }
+  .work-thumb { width: 46px; aspect-ratio: 1; flex: none; }
+  .work-arrow { font-size: 24px; color: var(--bb-text-2); }
+  .art--a { background: radial-gradient(circle at 68% 38%, var(--bb-yellow) 0 16%, transparent 16.5%), linear-gradient(180deg, var(--bb-sky) 0 62%, var(--bb-sky-base) 62%); }
+  .art--b { background: radial-gradient(circle at 30% 60%, var(--bb-red) 0 22%, transparent 22.5%), repeating-linear-gradient(90deg, #323232 0 18px, #282828 18px 36px); }
+  .art--c { background: conic-gradient(from 210deg at 50% 70%, var(--bb-green), var(--bb-green-base), var(--bb-yellow-base), var(--bb-green)); }
+  .project { margin: 0; }
+  .project .art { aspect-ratio: 4 / 3; max-height: 60vh; }
+  .project figcaption { padding: var(--bb-margin); }
+  .row { display: grid; gap: 0 var(--bb-margin); }
+  @media (min-width: 600px) { .row--2 { grid-template-columns: 1fr 1fr; } }
+  .budget { display: flex; align-items: center; gap: var(--bb-margin); }
+  .budget output { min-width: 6ch; text-align: right; }
+  .bb-sidebar {
+    position: fixed; inset: var(--bb-titlebar-h) auto 0 0; z-index: 46;
+    height: auto; visibility: hidden; overflow-y: auto;
+    transform: translateX(-100%); transition: transform var(--bb-dur-slide) var(--bb-ease), visibility var(--bb-dur-slide);
+  }
+  .bb-sidebar[data-open] { transform: none; visibility: visible; }
+  .bb-sidebar-scrim { display: block; position: fixed; inset: 0; z-index: 45; background: var(--bb-scrim); }
+  .bb-action { min-width: var(--bb-target); }
+  @media (prefers-reduced-motion: reduce) { .bb-sidebar { transition: none; } }
+</style>
+</head>
+<body class="bb">
+<a class="bb-skip" href="#main">Skip to content</a>
+
+<!-- Inline icon set: flat single-colour glyphs (no emoji, no vendor icons). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18v2.5H3zM3 10.75h18v2.5H3zM3 16.5h18V19H3z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M16.6 2.6l4.8 4.8L9 19.8 3 21l1.2-6zM5.9 15.6l-.5 3 3-.6z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M11 2h9a2 2 0 012 2v9L12.5 22.5 1.5 11.5zm6 3.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2.6 2.5L12 13l7.4-5.5v-.1H4.6z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 2h13v15h-3V5H8z"/><path d="M3 7h13v15H3z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M10.5 2h3v10.2l3.9-3.9 2.1 2.1-7.5 7.5-7.5-7.5 2.1-2.1 3.9 3.9zM3 19h18v3H3z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M8 2h8l1 2h5v3H2V4h5zM4 8.5h16L18.7 22H5.3z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M10 1h4l.6 3 2.2 1.3 2.9-1 2 3.4-2.3 2v2.6l2.3 2-2 3.4-2.9-1-2.2 1.3L14 23h-4l-.6-3-2.2-1.3-2.9 1-2-3.4 2.3-2v-2.6l-2.3-2 2-3.4 2.9 1L9.4 4zm2 7a4 4 0 100 8 4 4 0 000-8z"/></symbol>
+</svg>
+
+<header class="bb-titlebar">
+  <a class="bb-titlebar__action bb-titlebar__action--start header-start" id="cancel-compose" href="#work" hidden>Cancel</a>
+  <h1 class="bb-titlebar__title" id="screen-title">Portfolio</h1>
+  <div class="header-end">
+    <button class="bb-titlebar__action" type="button" id="appmenu-btn" aria-expanded="false" aria-controls="appmenu" aria-label="Display settings">
+      <svg class="bb-icon bb-icon--s" aria-hidden="true"><use href="#i-gear"/></svg>
+    </button>
+    <button class="bb-titlebar__action bb-titlebar__action--end" id="send" type="submit" form="contact-form" hidden disabled>Send</button>
+  </div>
+</header>
+
+<!-- Application menu: drops down from the top and pushes the page down. -->
+<div class="bb-appmenu" id="appmenu" hidden>
+  <div class="bb-appmenu__inner">
+    <label class="bb-toggle">
+      <span>Bright theme</span>
+      <input type="checkbox" role="switch" id="theme-switch">
+      <span class="bb-toggle__track" aria-hidden="true"></span>
+    </label>
+    <div role="group" aria-labelledby="accent-label" style="flex:1; min-width:260px; max-width:440px">
+      <span class="bb-label" id="accent-label">Primary colour</span>
+      <ul class="bb-segmented" id="accent-picker">
+        <li><button class="bb-segment" type="button" data-accent-value="sky" aria-pressed="true">Sky</button></li>
+        <li><button class="bb-segment" type="button" data-accent-value="red" aria-pressed="false">Red</button></li>
+        <li><button class="bb-segment" type="button" data-accent-value="yellow" aria-pressed="false">Yellow</button></li>
+        <li><button class="bb-segment" type="button" data-accent-value="green" aria-pressed="false">Green</button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+  <!-- Tab menu slides in from the left. -->
+  <nav class="bb-sidebar" id="sidebar" aria-label="Sections">
+    <ul class="bb-sidebar__list">
+      <li><a class="bb-sidebar__item" href="#about"><svg class="bb-icon" aria-hidden="true"><use href="#i-user"/></svg>About</a></li>
+      <li><a class="bb-sidebar__item" href="#work"><svg class="bb-icon" aria-hidden="true"><use href="#i-grid"/></svg>Work</a></li>
+      <li><a class="bb-sidebar__item" href="#rates"><svg class="bb-icon" aria-hidden="true"><use href="#i-tag"/></svg>Rates</a></li>
+      <li><a class="bb-sidebar__item" href="#contact"><svg class="bb-icon" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a></li>
+    </ul>
+  </nav>
+  <div class="bb-sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="wrap" id="top">
+      <section id="about" aria-labelledby="about-h" hidden>
+        <h2 class="bb-header" id="about-h">About</h2>
+        <div class="about">
+          <p>I studied graphic design in Utrecht and spent six years drawing maps and diagrams for a daily paper before going freelance. Most of my work starts as a phone call and a pencil sketch, and ends as a clean vector file you can print at any size.</p>
+          <p>I work alone, reply within a day and keep every project to a fixed price.</p>
+          <h3 class="bb-header bb-header--plain">Studio</h3>
+          <dl class="bb-kv">
+            <div><dt>Based in</dt><dd>Utrecht, NL</dd></div>
+            <div><dt>Clients since 2016</dt><dd>48</dd></div>
+            <div><dt>Typical turnaround</dt><dd>2–3 weeks</dd></div>
+            <div><dt>Studio hours</dt><dd>Mon–Thu 9:00–17:00</dd></div>
+          </dl>
+          <p class="bb-progress-label" id="slots-label">Spring slots · 2 of 3 booked</p>
+          <progress class="bb-progress" max="3" value="2" aria-labelledby="slots-label">2 of 3</progress>
+          <address class="bb-address">Jane Doe Illustration<br>Oudegracht 1, 3511 AA Utrecht<br><a href="tel:+31301234567">+31 30 123 4567</a><br><a href="mailto:hello@janedoe.example">hello@janedoe.example</a></address>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-h">
+        <h2 class="bb-header"><span id="work-h">Selected work</span> <span class="bb-header__meta">3 projects</span></h2>
+        <ul class="bb-list">
+          <li><a class="bb-list__item work-row" href="#long-summer">
+            <span class="art art--a work-thumb" aria-hidden="true"></span>
+            <span class="bb-list__body"><span class="bb-list__primary">Long Summer</span><span class="bb-list__secondary">Book cover · 2024</span></span>
+            <span class="work-arrow" aria-hidden="true">›</span>
+          </a></li>
+          <li><a class="bb-list__item work-row" href="#grid-works">
+            <span class="art art--b work-thumb" aria-hidden="true"></span>
+            <span class="bb-list__body"><span class="bb-list__primary">How the Grid Works</span><span class="bb-list__secondary">Newspaper explainer · 2023</span></span>
+            <span class="work-arrow" aria-hidden="true">›</span>
+          </a></li>
+          <li><a class="bb-list__item work-row" href="#field-guide">
+            <span class="art art--c work-thumb" aria-hidden="true"></span>
+            <span class="bb-list__body"><span class="bb-list__primary">Field Guide to Moss</span><span class="bb-list__secondary">Poster series · 2023</span></span>
+            <span class="work-arrow" aria-hidden="true">›</span>
+          </a></li>
+        </ul>
+      </section>
+
+      <section id="long-summer" data-project="Long Summer" hidden>
+        <figure class="project">
+          <div class="art art--a" role="img" aria-label="Blue sky with a yellow sun over a dark horizon"></div>
+          <figcaption class="bb-text-2">Book cover · 2024</figcaption>
+        </figure>
+      </section>
+
+      <section id="grid-works" data-project="How the Grid Works" hidden>
+        <figure class="project">
+          <div class="art art--b" role="img" aria-label="Red circle over dark vertical stripes"></div>
+          <figcaption class="bb-text-2">Newspaper explainer · 2023</figcaption>
+        </figure>
+      </section>
+
+      <section id="field-guide" data-project="Field Guide to Moss" hidden>
+        <figure class="project">
+          <div class="art art--c" role="img" aria-label="Fan of green and olive shapes"></div>
+          <figcaption class="bb-text-2">Poster series · 2023</figcaption>
+        </figure>
+      </section>
+
+      <section id="rates" aria-labelledby="rates-h" hidden>
+        <h2 class="bb-header"><span id="rates-h">Rates</span> <span class="bb-header__meta">EUR, excl. VAT</span></h2>
+        <ul class="bb-pricelist">
+          <li><h3 class="bb-pricelist__name">Spot illustration</h3><span class="bb-pricelist__price">€350</span><p class="bb-pricelist__desc">One small drawing for an article or web page, two rounds of changes.</p></li>
+          <li><h3 class="bb-pricelist__name">Explainer diagram</h3><span class="bb-pricelist__price">€900</span><p class="bb-pricelist__desc">Research call, sketch, final vector file and a print-ready PDF.</p></li>
+          <li><h3 class="bb-pricelist__name">Book cover</h3><span class="bb-pricelist__price">€1,600</span><p class="bb-pricelist__desc">Front, spine and back, including lettering and three concepts.</p></li>
+        </ul>
+      </section>
+
+      <section id="contact" aria-labelledby="screen-title" hidden>
+        <form class="form" id="contact-form" novalidate>
+          <p class="bb-help form-note"><span class="bb-required" aria-hidden="true">*</span> required</p>
+          <div class="row row--2">
+            <div class="bb-field-group">
+              <label class="bb-label" for="f-name">Name<span class="bb-required" aria-hidden="true">*</span></label>
+              <input class="bb-field" id="f-name" name="name" autocomplete="name" required placeholder="Your full name">
+            </div>
+            <div class="bb-field-group">
+              <label class="bb-label" for="f-email">Email<span class="bb-required" aria-hidden="true">*</span></label>
+              <input class="bb-field" id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="f-email-err">
+              <p class="bb-error" id="f-email-err" hidden>Add the full address, like name@example.com.</p>
+            </div>
+          </div>
+          <div class="row row--2">
+            <div class="bb-field-group">
+              <label class="bb-label" for="f-type">Project type<span class="bb-required" aria-hidden="true">*</span></label>
+              <select class="bb-dropdown" id="f-type" name="type" required>
+                <option>Spot illustration</option>
+                <option selected>Explainer diagram</option>
+                <option>Book cover</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="bb-field-group">
+              <label class="bb-label" for="f-date">Deadline<span class="bb-required" aria-hidden="true">*</span></label>
+              <input class="bb-field" id="f-date" name="deadline" type="date" required>
+            </div>
+          </div>
+          <div class="bb-field-group">
+            <label class="bb-label" for="f-budget">Budget</label>
+            <div class="budget">
+              <input class="bb-slider" id="f-budget" name="budget" type="range" min="300" max="3000" step="50" value="900" style="--bb-value:22.2%">
+              <output for="f-budget" id="f-budget-out">€900</output>
+            </div>
+          </div>
+          <div class="bb-field-group">
+            <label class="bb-label" for="f-msg">Message</label>
+            <textarea class="bb-field" id="f-msg" name="message" rows="4" placeholder="What is it for, and where will it appear?"></textarea>
+          </div>
+          <label class="bb-toggle">
+            <span>Rush job (under 7 days)</span>
+            <input type="checkbox" role="switch" name="rush">
+            <span class="bb-toggle__track" aria-hidden="true"></span>
+          </label>
+          <fieldset class="bb-fieldset">
+            <legend class="bb-label">Where will it appear?</legend>
+            <label class="bb-option"><input class="bb-check" type="checkbox" name="where" value="print" checked> Print</label>
+            <label class="bb-option"><input class="bb-check" type="checkbox" name="where" value="web"> Web</label>
+          </fieldset>
+          <label class="bb-option"><input class="bb-check" type="checkbox" name="copy" checked> Send me a copy</label>
+          <div class="bb-buttons">
+            <button class="bb-btn bb-btn--plain" type="button" data-open-dialog="clear-dialog">Clear</button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- Action bar: tab-menu button far left, signature action centre, action menu far right. -->
+<nav class="bb-actionbar" id="actionbar" aria-label="Actions">
+  <div class="bb-actionbar__start">
+    <button class="bb-action bb-action--icon" type="button" id="sidebar-btn" aria-expanded="false" aria-controls="sidebar">
+      <svg class="bb-icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Sections</span>
+    </button>
+    <a class="bb-action bb-actionbar__back" id="back" href="#work" aria-label="Back" hidden><span class="work-arrow" aria-hidden="true">‹</span></a>
+    <a class="bb-action" id="work-tab" href="#work"><svg class="bb-icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Work</span></a>
+  </div>
+  <div class="bb-actionbar__center">
+    <a class="bb-signature" href="#contact">
+      <span class="bb-signature__circle"><svg class="bb-icon" aria-hidden="true"><use href="#i-pencil"/></svg></span>
+      <span class="bb-signature__label">Compose</span>
+    </a>
+  </div>
+  <div class="bb-actionbar__end">
+    <a class="bb-action" href="#rates" id="rates-tab"><svg class="bb-icon" aria-hidden="true"><use href="#i-tag"/></svg><span>Rates</span></a>
+    <button class="bb-action bb-action--icon" type="button" id="more-btn" aria-haspopup="dialog" aria-controls="action-menu">
+      <svg class="bb-icon" aria-hidden="true"><use href="#i-more"/></svg><span>More</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Action menu: slides in from the right; app actions first, destructive action last. -->
+<dialog class="bb-actionmenu" id="action-menu" aria-label="More actions">
+  <ul class="bb-actionmenu__list">
+    <li><button class="bb-actionmenu__item" type="button" id="copy-email"><svg class="bb-icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy email address</button></li>
+    <li><a class="bb-actionmenu__item" href="data:text/plain;charset=utf-8,Jane%20Doe%20Illustration%0AUtrecht%2C%20NL%0AEditorial%20illustrations%2C%20explainer%20diagrams%20and%20book%20covers.%0Ahello%40janedoe.example" download="jane-doe-cv.txt"><svg class="bb-icon" aria-hidden="true"><use href="#i-down"/></svg>Download CV</a></li>
+    <li><a class="bb-actionmenu__item" href="mailto:hello@janedoe.example"><svg class="bb-icon" aria-hidden="true"><use href="#i-mail"/></svg>Email Jane</a></li>
+    <li><button class="bb-actionmenu__item bb-actionmenu__item--delete" type="button" data-open-dialog="clear-dialog"><svg class="bb-icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear form</button></li>
+  </ul>
+  <form method="dialog"><button class="bb-actionmenu__item bb-actionmenu__close">Close</button></form>
+</dialog>
+
+<!-- Dialog: short title, one question, single-word verb buttons side by side. -->
+<dialog class="bb-dialog" id="clear-dialog" aria-labelledby="clear-title">
+  <h2 class="bb-dialog__title" id="clear-title">Clear form</h2>
+  <div class="bb-dialog__body"><p>Clear everything you typed in the project form?</p></div>
+  <form method="dialog" class="bb-dialog__buttons">
+    <button class="bb-btn" value="cancel">Cancel</button>
+    <button class="bb-btn" value="clear">Clear</button>
+  </form>
+</dialog>
+
+<div class="bb-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  // Theme + primary colour (application menu)
+  var themeSwitch = document.getElementById('theme-switch');
+  function setTheme(t) { root.setAttribute('data-theme', t); themeSwitch.checked = t === 'bright'; store.set('bb-theme', t); }
+  setTheme(store.get('bb-theme') || 'dark');
+  themeSwitch.addEventListener('change', function () { setTheme(themeSwitch.checked ? 'bright' : 'dark'); });
+  var segs = document.querySelectorAll('#accent-picker .bb-segment');
+  function setAccent(a) {
+    if (a === 'sky') root.removeAttribute('data-accent'); else root.setAttribute('data-accent', a);
+    segs.forEach(function (s) { s.setAttribute('aria-pressed', String(s.dataset.accentValue === a)); });
+    store.set('bb-accent', a);
+  }
+  setAccent(store.get('bb-accent') || 'sky');
+  segs.forEach(function (s) { s.addEventListener('click', function () { setAccent(s.dataset.accentValue); }); });
+  var appBtn = document.getElementById('appmenu-btn'), appMenu = document.getElementById('appmenu');
+  appBtn.addEventListener('click', function () {
+    var open = appMenu.hidden; appMenu.hidden = !open; appBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  // Tab menu (sidebar) on narrow screens
+  var sb = document.getElementById('sidebar'), sbBtn = document.getElementById('sidebar-btn'), scrim = document.getElementById('sidebar-scrim');
+  function sidebar(open) {
+    if (open) sb.setAttribute('data-open', ''); else sb.removeAttribute('data-open');
+    scrim.hidden = !open; sbBtn.setAttribute('aria-expanded', String(open));
+    if (open) { var first = sb.querySelector('a'); first && first.focus(); }
+  }
+  sbBtn.addEventListener('click', function () { sidebar(!sb.hasAttribute('data-open')); });
+  scrim.addEventListener('click', function () { sidebar(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sb.hasAttribute('data-open')) { sidebar(false); sbBtn.focus(); } });
+  sb.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { if (sb.hasAttribute('data-open')) sidebar(false); }); });
+
+  const screens = [...document.querySelectorAll('main section')];
+  const title = document.getElementById('screen-title');
+  const titles = { work: 'Portfolio', about: 'About Jane', rates: 'Rates', contact: 'New inquiry' };
+  const send = document.getElementById('send');
+  const workTab = document.getElementById('work-tab');
+  const ratesTab = document.getElementById('rates-tab');
+
+  function showScreen(moveFocus) {
+    const id = location.hash.slice(1);
+    if (moveFocus && id === 'main') return;
+    const current = screens.find(screen => screen.id === id) || document.getElementById('work');
+    const composing = current.id === 'contact';
+    const viewingProject = Boolean(current.dataset.project);
+    screens.forEach(screen => { screen.hidden = screen !== current; });
+    title.textContent = current.dataset.project || titles[current.id];
+    document.getElementById('cancel-compose').hidden = !composing;
+    send.hidden = !composing;
+    appBtn.hidden = composing;
+    document.getElementById('actionbar').hidden = composing;
+    document.getElementById('back').hidden = !viewingProject;
+    sbBtn.hidden = workTab.hidden = viewingProject;
+    [...sb.querySelectorAll('a'), workTab, ratesTab].forEach(link => {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (moveFocus) {
+      sidebar(false);
+      appMenu.hidden = true;
+      appBtn.setAttribute('aria-expanded', 'false');
+      window.scrollTo(0, 0);
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
+  }
+
+  window.addEventListener('hashchange', () => showScreen(true));
+  showScreen(false);
+
+  // Action menu: closes on outside tap
+  var menu = document.getElementById('action-menu');
+  document.getElementById('more-btn').addEventListener('click', function () { menu.showModal(); });
+  menu.addEventListener('click', function (e) { if (e.target === menu) menu.close(); });
+
+  // Toast: one line, gone after 3 s
+  var toast = document.getElementById('toast'), timer;
+  function showToast(msg) { toast.textContent = msg; toast.hidden = false; clearTimeout(timer); timer = setTimeout(function () { toast.hidden = true; }, 3000); }
+  document.getElementById('copy-email').addEventListener('click', function () {
+    menu.close();
+    var done = function () { showToast('Email address copied.'); };
+    const failed = () => showToast('Copy unavailable. Email Jane from the action menu.');
+    if (navigator.clipboard) navigator.clipboard.writeText('hello@janedoe.example').then(done, failed);
+    else failed();
+  });
+
+  // Dialogs
+  var form = document.getElementById('contact-form');
+  function updateSend() { send.disabled = !form.checkValidity(); }
+  form.addEventListener('input', updateSend);
+  updateSend();
+  document.querySelectorAll('[data-open-dialog]').forEach(function (b) {
+    b.addEventListener('click', function () { if (menu.open) menu.close(); document.getElementById(b.dataset.openDialog).showModal(); });
+  });
+  var clearDialog = document.getElementById('clear-dialog');
+  clearDialog.addEventListener('close', function () { if (clearDialog.returnValue === 'clear') { form.reset(); updateBudget(); updateSend(); } });
+
+  // Slider fill
+  var budget = document.getElementById('f-budget'), out = document.getElementById('f-budget-out');
+  function updateBudget() {
+    var p = (budget.value - budget.min) / (budget.max - budget.min) * 100;
+    budget.style.setProperty('--bb-value', p + '%');
+    out.textContent = '€' + Number(budget.value).toLocaleString('en');
+  }
+  budget.addEventListener('input', updateBudget); updateBudget();
+
+  // Inline validation as the user leaves a field; focus the first error on submit
+  var email = document.getElementById('f-email'), emailErr = document.getElementById('f-email-err');
+  function checkEmail() { var bad = email.value !== '' && !email.checkValidity(); email.setAttribute('aria-invalid', String(bad)); emailErr.hidden = !bad; return !bad; }
+  email.addEventListener('blur', checkEmail);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var firstBad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
+    checkEmail();
+    if (firstBad) { firstBad.setAttribute('aria-invalid', 'true'); firstBad.focus(); return; }
+    location.hash = 'work';
+    showToast('Demo inquiry completed.');
+    form.reset(); updateBudget(); updateSend();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jane Doe — Palm OS (2003) Demo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px var(--palm-pad); border-bottom: 1px dotted var(--palm-dot); }
+  .detail-note { margin: 0; padding: 8px var(--palm-pad); background: #f8f6fc; border-bottom: 1px solid var(--palm-dot); font-size: var(--palm-text-s); }
+  [data-theme="mono"] .detail-note { background: #ccd9c1; }
+  .kv-mini { padding: 8px var(--palm-pad); margin: 0; }
+  .kv-mini > div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--palm-dot); font-size: var(--palm-text-s); }
+  .kv-mini dt { font-weight: 700; }
+  .kv-mini dd { margin: 0; }
+</style>
+</head>
+<body class="palm">
+<a class="palm-skip" href="#main">Skip to content</a>
+
+<div class="palm-screen">
+  <!-- Iconic Palm OS Rounded-Top Indigo Title Tab + 2px Rule + Category Trigger (palm-os/1.png) -->
+  <header class="palm-tabbar">
+    <h1 class="palm-tabbar__tab" id="title-menu-trigger" title="Tap title to open Menu">Jane Doe</h1>
+    <div class="palm-tabbar__right">
+      <button class="palm-trigger" type="button" id="menu-btn" aria-haspopup="dialog" aria-controls="palm-menu">▾ Menu</button>
+      <button class="palm-trigger" type="button" id="cat-btn" aria-live="polite">▾ All Work</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero + Stippled Week Availability Grid (palm-os/4.png) -->
+    <section class="palm-hero" aria-label="Studio introduction">
+      <div class="palm-hero__main">
+        <p class="palm-hero__headline">Clear editorial diagrams &amp; book covers.</p>
+        <p class="palm-hero__lede">Utrecht illustration studio. Select any project below, tap a dotted selector trigger, or open the classic Palm modal dialog.</p>
+        <div class="palm-buttons">
+          <button class="palm-btn" type="button" id="open-loan-dialog">New Inquiry…</button>
+          <a class="palm-btn" href="#rates">Rates</a>
+          <button class="palm-btn" type="button" id="toggle-mono">Mono LCD</button>
+        </div>
+      </div>
+
+      <aside class="palm-hero__aside" aria-label="Studio schedule">
+        <div class="palm-week">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14px">
+            <strong>Studio Week</strong>
+            <span>◀ Week 48 ▶</span>
+          </div>
+          <div class="palm-week__days">
+            <span></span><span>S</span><span>M</span><span>T</span><span class="palm-week__day is-today">W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div class="palm-week__grid">
+            <span class="palm-week__time">9:00</span><span class="palm-week__cell"></span><span class="palm-week__cell"><span class="palm-week__block" title="Sketching"></span></span><span class="palm-week__cell"><span class="palm-week__block"></span></span><span class="palm-week__cell"></span><span class="palm-week__cell"><span class="palm-week__block"></span></span><span class="palm-week__cell"></span><span class="palm-week__cell"></span>
+            <span class="palm-week__time">12:00</span><span class="palm-week__cell"></span><span class="palm-week__cell"></span><span class="palm-week__cell"><span class="palm-week__block"></span></span><span class="palm-week__cell"><span class="palm-week__block" title="Client reviews"></span></span><span class="palm-week__cell"></span><span class="palm-week__cell"></span><span class="palm-week__cell"></span>
+            <span class="palm-week__time">3:00</span><span class="palm-week__cell"></span><span class="palm-week__cell"><span class="palm-week__block"></span></span><span class="palm-week__cell"></span><span class="palm-week__cell"><span class="palm-week__block"></span></span><span class="palm-week__cell"><span class="palm-week__block"></span></span><span class="palm-week__cell"></span><span class="palm-week__cell"></span>
+          </div>
+        </div>
+        <dl class="kv-mini">
+          <div><dt>Hours:</dt><dd>Mon–Thu 9:00–17:00</dd></div>
+          <div><dt>Spring Slots:</dt><dd>2 of 3 Booked</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Selected Work List + Push Button Category Strip (palm-os/1.png, 2.png) -->
+    <section id="work" aria-labelledby="work-h">
+      <div class="palm-subtab">
+        <h2 class="palm-subtab__title" id="work-h">Projects</h2>
+        <span class="palm-subtab__meta">Tap row for details</span>
+      </div>
+      <div class="toolbar-row">
+        <div class="palm-pushgroup" role="group" aria-label="Filter projects" id="cat-group">
+          <button class="palm-push" type="button" data-cat="all" aria-pressed="true">All</button>
+          <button class="palm-push" type="button" data-cat="book" aria-pressed="false">Books</button>
+          <button class="palm-push" type="button" data-cat="diagram" aria-pressed="false">Diagrams</button>
+          <button class="palm-push" type="button" data-cat="map" aria-pressed="false">Maps</button>
+        </div>
+        <button class="palm-btn" type="button" id="tips-btn">Tips</button>
+      </div>
+      <ul class="palm-list" id="project-list" role="listbox" aria-label="Projects">
+        <li data-cat="book"><button class="palm-list__item" type="button" aria-selected="true" data-note="Long Summer — Front, spine, and back cover for North Sea Press (2024). Two spot CMYK inks.">
+          <span>Long Summer</span><span>North Sea Press</span><span class="palm-list__price">2024</span>
+        </button></li>
+        <li data-cat="diagram"><button class="palm-list__item" type="button" aria-selected="false" data-note="How the Grid Works — Full-page explanatory power-balancing schematic for De Morgen Weekly.">
+          <span>How the Grid Works</span><span>De Morgen</span><span class="palm-list__price">2024</span>
+        </button></li>
+        <li data-cat="book"><button class="palm-list__item" type="button" aria-selected="false" data-note="Field Guide to Moss — Six botanical exhibition plates printed in cobalt and ochre.">
+          <span>Field Guide to Moss</span><span>Botanic Archive</span><span class="palm-list__price">2023</span>
+        </button></li>
+        <li data-cat="map"><button class="palm-list__item" type="button" aria-selected="false" data-note="Harbour Transit Map — Crisp pocket wayfinding diagram legible at 6pt on newsprint.">
+          <span>Harbour Transit Map</span><span>City Transit</span><span class="palm-list__price">2023</span>
+        </button></li>
+      </ul>
+      <p class="detail-note" id="project-note" aria-live="polite">Long Summer — Front, spine, and back cover for North Sea Press (2024). Two spot CMYK inks.</p>
+    </section>
+
+    <!-- Rates List -->
+    <section id="rates" aria-labelledby="rates-h">
+      <div class="palm-subtab">
+        <h2 class="palm-subtab__title" id="rates-h">Rates</h2>
+        <span class="palm-subtab__meta">EUR · Fixed Price</span>
+      </div>
+      <ul class="palm-list">
+        <li><div class="palm-list__item"><span>Spot Illustration</span><span>Article or column</span><span class="palm-list__price">€350</span></div></li>
+        <li><div class="palm-list__item"><span>Explainer Diagram</span><span>Research + vector</span><span class="palm-list__price">€900</span></div></li>
+        <li><div class="palm-list__item"><span>Book Cover</span><span>Front, spine, back</span><span class="palm-list__price">€1,600</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Commission Form with Dotted-Underline Fields & Dotted Selector Triggers (palm-os/1.png, 2.png) -->
+    <section id="commission" aria-labelledby="comm-h">
+      <div class="palm-subtab">
+        <h2 class="palm-subtab__title" id="comm-h">Commission</h2>
+        <span class="palm-subtab__meta">* Required · Select text to see yellow highlight</span>
+      </div>
+      <form class="palm-form" id="palm-form" novalidate>
+        <div class="palm-formrow">
+          <label class="palm-label" for="pm-name">Client:<span class="palm-required" aria-hidden="true">*</span></label>
+          <input class="palm-field" id="pm-name" name="name" required value="Gordon Ostrem">
+        </div>
+        <div class="palm-formrow">
+          <label class="palm-label" for="pm-email">Email:<span class="palm-required" aria-hidden="true">*</span></label>
+          <div>
+            <input class="palm-field" id="pm-email" name="email" type="email" required placeholder="name@example.com" aria-describedby="pm-email-err">
+            <p class="palm-error" id="pm-email-err" hidden>Add a full address like name@example.com.</p>
+          </div>
+        </div>
+        <div class="palm-formrow">
+          <span class="palm-label">Project Type:</span>
+          <div><button class="palm-selector" type="button" id="sel-type">Explainer Diagram</button></div>
+        </div>
+        <div class="palm-formrow">
+          <span class="palm-label">Due Back:</span>
+          <div><button class="palm-selector" type="button" id="sel-date">12/19/26</button></div>
+        </div>
+        <div class="palm-formrow">
+          <label class="palm-label" for="pm-notes">Notes:</label>
+          <textarea class="palm-field" id="pm-notes" rows="3">Full-page diagram for the spring issue, CMYK print plates and SVG web version.</textarea>
+        </div>
+        <div class="palm-formrow">
+          <span class="palm-label">Options:</span>
+          <div>
+            <label class="palm-option"><input class="palm-check" type="checkbox" checked> Print CMYK</label>
+            <label class="palm-option"><input class="palm-check" type="checkbox"> Rush (&lt;7 days)</label>
+          </div>
+        </div>
+        <div class="palm-formrow">
+          <span></span>
+          <div class="palm-buttons">
+            <button class="palm-btn" type="submit">OK</button>
+            <button class="palm-btn" type="reset">Cancel</button>
+            <button class="palm-btn" type="button" id="lookup-btn">Lookup</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Address -->
+    <section aria-labelledby="addr-h">
+      <div class="palm-subtab"><h2 class="palm-subtab__title" id="addr-h">Address</h2></div>
+      <address class="palm-address">
+        <strong>Jane Doe Illustration</strong> · Oudegracht 1, 3511 AA Utrecht<br>
+        Tel: <a href="tel:+31301234567">+31 30 123 4567</a> · Email: <a href="mailto:hello@janedoe.example">hello@janedoe.example</a>
+      </address>
+    </section>
+  </main>
+
+  <footer class="palm-footer">
+    <span>Inspired by Palm OS User Interface Guidelines (PalmSource, 2003).</span>
+    <span>Not affiliated with PalmSource or ACCESS.</span>
+  </footer>
+</div>
+
+<!-- Pull-Down Menu with Graffiti Shortcuts (Guide Ch. 4) -->
+<dialog class="palm-menu" id="palm-menu" aria-label="Palm menu">
+  <ul class="palm-menu__list">
+    <li><button class="palm-menu__item" type="button" data-act="new"><span>New Inquiry…</span><span class="palm-menu__shortcut">/N</span></button></li>
+    <li><button class="palm-menu__item" type="button" data-act="rates"><span>View Rates</span><span class="palm-menu__shortcut">/R</span></button></li>
+    <li class="palm-menu__sep" role="separator"></li>
+    <li><button class="palm-menu__item" type="button" data-act="mono"><span>Mono / Color LCD</span><span class="palm-menu__shortcut">/M</span></button></li>
+    <li><button class="palm-menu__item" type="button" data-act="tips"><span>Studio Tips…</span><span class="palm-menu__shortcut">/I</span></button></li>
+    <li class="palm-menu__sep" role="separator"></li>
+    <li><button class="palm-menu__item" type="button" data-act="close"><span>Close Menu</span><span class="palm-menu__shortcut">Esc</span></button></li>
+  </ul>
+</dialog>
+
+<!-- Classic 3px Indigo-Bordered Modal Dialog (palm-os/1.png "Loan Book") -->
+<dialog class="palm-dialog" id="loan-dialog" aria-labelledby="dlg-title">
+  <header class="palm-dialog__hdr">
+    <span></span>
+    <h2 class="palm-dialog__title" id="dlg-title">Quick Inquiry</h2>
+    <button class="palm-dialog__tips" type="button" id="dlg-tips" aria-label="Tips">i</button>
+  </header>
+  <div class="palm-dialog__body">
+    <form method="dialog">
+      <div class="palm-formrow">
+        <label class="palm-label" for="d-to">Project:</label>
+        <input class="palm-field" id="d-to" value="Book Cover">
+      </div>
+      <div class="palm-formrow">
+        <span class="palm-label">Date:</span>
+        <span><button class="palm-selector" type="button">11/26/26</button></span>
+      </div>
+      <div class="palm-formrow">
+        <span class="palm-label">Due Back:</span>
+        <span><button class="palm-selector" type="button">12/19/26</button></span>
+      </div>
+      <div class="palm-formrow">
+        <span class="palm-label">Print Ready:</span>
+        <label class="palm-option"><input class="palm-check" type="checkbox" checked> Yes</label>
+      </div>
+      <div class="palm-buttons">
+        <button class="palm-btn" value="ok">OK</button>
+        <button class="palm-btn" value="cancel">Cancel</button>
+        <button class="palm-btn" value="lookup">Lookup</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Tips Dialog (Guide p. 69) -->
+<dialog class="palm-dialog" id="tips-dialog" aria-labelledby="tips-title">
+  <header class="palm-dialog__hdr">
+    <span></span>
+    <h2 class="palm-dialog__title" id="tips-title">Tips</h2>
+    <span></span>
+  </header>
+  <div class="palm-dialog__body">
+    <p style="margin:0 0 10px">• Tap the indigo title tab or <strong>▾ Menu</strong> to reveal hidden commands.<br>• Tap any dotted selector box to cycle values.<br>• Select text inside any dotted field to see the authentic Palm OS yellow highlight.</p>
+    <form method="dialog" class="palm-buttons"><button class="palm-btn" value="done">Done</button></form>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var menu = document.getElementById('palm-menu');
+  var loanDlg = document.getElementById('loan-dialog');
+  var tipsDlg = document.getElementById('tips-dialog');
+
+  function toggleMono() {
+    if (root.getAttribute('data-theme') === 'mono') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', 'mono');
+  }
+  document.getElementById('toggle-mono').addEventListener('click', toggleMono);
+  document.getElementById('menu-btn').addEventListener('click', function () { menu.showModal(); });
+  document.getElementById('title-menu-trigger').addEventListener('click', function () { menu.showModal(); });
+  menu.addEventListener('click', function (e) { if (e.target === menu) menu.close(); });
+  menu.querySelectorAll('[data-act]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.dataset.act; menu.close();
+      if (a === 'new') loanDlg.showModal();
+      if (a === 'rates') document.getElementById('rates').scrollIntoView();
+      if (a === 'mono') toggleMono();
+      if (a === 'tips') tipsDlg.showModal();
+    });
+  });
+
+  document.getElementById('open-loan-dialog').addEventListener('click', function () { loanDlg.showModal(); });
+  document.getElementById('lookup-btn').addEventListener('click', function () { loanDlg.showModal(); });
+  document.getElementById('tips-btn').addEventListener('click', function () { tipsDlg.showModal(); });
+  document.getElementById('dlg-tips').addEventListener('click', function () { loanDlg.close(); tipsDlg.showModal(); });
+
+  // Category Push-Button Filter
+  var catBtns = document.querySelectorAll('#cat-group .palm-push');
+  var catTrigger = document.getElementById('cat-btn');
+  var rows = document.querySelectorAll('#project-list > li');
+  function setCat(cat, label) {
+    catBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === cat)); });
+    catTrigger.textContent = '▾ ' + label;
+    rows.forEach(function (li) { li.hidden = cat !== 'all' && li.dataset.cat !== cat; });
+  }
+  catBtns.forEach(function (b) { b.addEventListener('click', function () { setCat(b.dataset.cat, b.textContent); }); });
+  var catList = [['all', 'All Work'], ['book', 'Books'], ['diagram', 'Diagrams'], ['map', 'Maps']], catIdx = 0;
+  catTrigger.addEventListener('click', function () { catIdx = (catIdx + 1) % catList.length; setCat(catList[catIdx][0], catList[catIdx][1]); });
+
+  // List selection
+  var items = document.querySelectorAll('#project-list .palm-list__item');
+  var note = document.getElementById('project-note');
+  items.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      items.forEach(function (x) { x.setAttribute('aria-selected', String(x === btn)); });
+      note.textContent = btn.dataset.note;
+    });
+  });
+
+  // Dotted Selector Triggers cycle values
+  var types = ['Explainer Diagram', 'Book Cover', 'Spot Illustration', 'Wayfinding Map'], ti = 0;
+  var dates = ['12/19/26', '01/15/27', '02/01/27', '03/10/27'], di = 0;
+  document.getElementById('sel-type').addEventListener('click', function (e) { ti = (ti + 1) % types.length; e.target.textContent = types[ti]; });
+  document.getElementById('sel-date').addEventListener('click', function (e) { di = (di + 1) % dates.length; e.target.textContent = dates[di]; });
+
+  // Form submit
+  var form = document.getElementById('palm-form'), email = document.getElementById('pm-email'), err = document.getElementById('pm-email-err');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = !email.checkValidity();
+    email.setAttribute('aria-invalid', String(bad));
+    err.hidden = !bad;
+    if (bad) { email.focus(); return; }
+    tipsDlg.querySelector('.palm-dialog__title').textContent = 'Sent';
+    tipsDlg.querySelector('p').textContent = 'Commission logged. Jane replies within one business day.';
+    tipsDlg.showModal();
+  });
+})();
+</script>
+</body>
+</html>

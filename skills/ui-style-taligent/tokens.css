@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Taligent CommonPoint (1995) — Design Tokens
+   Measured from the 1995 CommonPoint Human Interface Guidelines plates
+   (aresluna.org mirror) and adapted for crisp modern web rendering.
+   Prefix: --tal-*
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces (sampled from 1995 HIG figures HI104WIN / HI106CTR / HI107COM) */
+  --tal-desktop: #c8c8c4;          /* Neutral stone workspace backdrop */
+  --tal-desktop-dot: #bcbcb7;      /* Subtle drafting grid/grain tone */
+  --tal-surface: #dddddd;          /* Window title tab, controls, buttons, panels */
+  --tal-surface-hover: #e6e6e6;    /* Subtle web-only hover lift */
+  --tal-surface-pressed: #bbbbbb;  /* Recessed control face on mouse down */
+  --tal-surface-light: #efefef;    /* Floating menu palette & dialog interior */
+  --tal-surface-doc: #ffffff;      /* Document canvas, text fields, list panes */
+  --tal-surface-recess: #bbbbbb;   /* Scrollbar channel, active frame border track */
+  --tal-dragbar: #ababab;          /* Floating menu palette top tear-off bar */
+  --tal-inactive-tab: #e4e4e4;     /* Inactive window title tab shading */
+
+  /* Ink & borders */
+  --tal-ink: #000000;              /* Primary ink & crisp 1px window outline */
+  --tal-ink-secondary: #383838;    /* Secondary metadata & captions (high contrast) */
+  --tal-ink-disabled: #767676;     /* Dimmed menu items & controls (AA-safe >= 4.5 on #fff/#efefef) */
+  --tal-ink-disabled-raw: #898989; /* Original 1995 disabled menu grey */
+  --tal-border: #000000;           /* 1px active window, menu, control frame */
+  --tal-border-inactive: #888888;  /* Inactive window frame & horizontal rules */
+  --tal-border-subtle: #aaaaaa;    /* Hairline dividers inside tables & cards */
+
+  /* 3D Bevel shading (sampled from HI104WIN & HI106CTR) */
+  --tal-bevel-light: #ffffff;      /* Top & left highlight edge */
+  --tal-bevel-mid: #cccccc;        /* Soft inner bevel step */
+  --tal-bevel-soft: #888888;       /* Light shadow edge */
+  --tal-bevel-dark: #545454;       /* Bottom & right deep shadow edge */
+
+  /* Signature CommonPoint highlights & accents */
+  --tal-select-bg: #ffff00;        /* Active text/list/field highlight (HI105DOC, HI106CTR) */
+  --tal-select-soft: #fff89c;      /* Soft focus wash for active typing fields */
+  --tal-select-ink: #000000;       /* Always pure black on yellow (19.6:1 contrast) */
+  --tal-default-outer: #000066;    /* Default command button outer 2px navy frame */
+  --tal-default-inner: #003299;    /* Default command button inner blue edge & links */
+  --tal-link: #003299;             /* Reference / hypertext link color */
+  --tal-link-visited: #4a237a;     /* Visited link tone */
+
+  /* Semantic feedback */
+  --tal-error: #a61b1b;            /* Inline validation error text & border */
+  --tal-error-bg: #fdecec;         /* Soft error highlight wash */
+  --tal-success: #165e2a;          /* Confirmation text */
+  --tal-success-bg: #eaf6ed;       /* Confirmation banner fill */
+
+  /* Typography (HIG Ch. 6: TaligentSans Regular 14pt / 19pt leading / 0.02 tracking) */
+  --tal-font-ui: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --tal-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --tal-size-h1: 22px;             /* Document hero title */
+  --tal-size-h2: 16px;             /* Document section & embedded frame heading */
+  --tal-size-h3: 14px;             /* Subsection & Border Area label */
+  --tal-size-ui: 14px;             /* System font: 14pt TaligentSans Regular/Bold */
+  --tal-size-body: 14px;           /* Document prose & price list figures */
+  --tal-size-icon: 12px;           /* Workspace icon labels (stated: 12pt) */
+  --tal-size-caption: 12px;        /* Folder status strip, shortcut keys, notes */
+
+  --tal-lh-ui: 1.36;               /* 19pt / 14pt ≈ 1.357 (stated in HI_55) */
+  --tal-lh-body: 1.48;             /* Comfortable web reading leading */
+  --tal-track-ui: 0.02em;          /* Stated 0.02 tracking in HI_55 */
+
+  /* Geometry & spacing (observed & stated) */
+  --tal-radius: 0px;               /* Crisp architectural square corners throughout */
+  --tal-gap-xs: 4px;
+  --tal-gap-sm: 8px;
+  --tal-gap-md: 12px;
+  --tal-gap-lg: 16px;
+  --tal-gap-xl: 24px;
+  --tal-option-gap: 16px;          /* Enforced gap after radio/checkbox groups */
+
+  /* Component metrics */
+  --tal-title-h: 28px;             /* Active window title tab height */
+  --tal-panel-hdr-h: 22px;         /* Floating panel / torn-off menu title height */
+  --tal-dragbar-h: 11px;           /* Bottom window drag bar height */
+  --tal-scroll-w: 17px;            /* Scrollbar channel width */
+  --tal-btn-h: 28px;               /* Standard command button height */
+  --tal-btn-min-w: 76px;           /* Balanced minimum command button width */
+  --tal-frame-border: 4px;         /* Active embedded frame border (stated: 4pt) */
+  --tal-handle-sz: 6px;            /* Solid black frame resize handle square */
+
+  /* Crisp 3D bevel box-shadow helpers */
+  --tal-bevel-raised:
+    inset 1px 1px 0 var(--tal-bevel-light),
+    inset -1px -1px 0 var(--tal-bevel-dark);
+  --tal-bevel-raised-soft:
+    inset 1px 1px 0 var(--tal-bevel-light),
+    inset -1px -1px 0 var(--tal-bevel-soft);
+  --tal-bevel-sunken:
+    inset 1px 1px 0 var(--tal-bevel-dark),
+    inset -1px -1px 0 var(--tal-bevel-light);
+  --tal-bevel-sunken-soft:
+    inset 1px 1px 0 var(--tal-bevel-soft),
+    inset -1px -1px 0 var(--tal-bevel-light);
+  --tal-focus-ring: 0 0 0 2px var(--tal-surface-doc), 0 0 0 4px var(--tal-default-outer);
+}
+
+/* Optional warm Cupertino stone chrome variant */
+[data-theme="stone"] {
+  --tal-desktop: #c4bfb4;
+  --tal-desktop-dot: #b6b1a5;
+  --tal-surface: #dedad0;
+  --tal-surface-hover: #e7e4dc;
+  --tal-surface-pressed: #bab5a9;
+  --tal-surface-light: #f1eee7;
+  --tal-surface-recess: #b8b3a8;
+  --tal-dragbar: #a9a499;
+  --tal-inactive-tab: #e6e2d9;
+  --tal-bevel-dark: #58544c;
+  --tal-bevel-soft: #8a857b;
+}

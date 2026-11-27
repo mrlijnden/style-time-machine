@@ -1,0 +1,1260 @@
+/* ==========================================================================
+   SGI Indigo Magic (IRIX 5.x / 4Dwm, 1994) — components. Requires tokens.css.
+   Burnished aluminum chrome, 1px crisp widget outlines, mitered 4Dwm window
+   frames, Toolchest launcher, bold-oblique titles/menus with stroked mnemonics,
+   red checkmarks, blue diamond radios, ridged thumbwheels, and Indigo scales.
+   ========================================================================== */
+
+.sgi {
+  margin: 0;
+  min-height: 100%;
+  color: var(--sgi-ink);
+  font-family: var(--sgi-font);
+  font-size: var(--sgi-text-m);
+  line-height: var(--sgi-line);
+  background-color: var(--sgi-desk-top);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      var(--sgi-desk-grid) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(165deg, var(--sgi-desk-top) 0%, var(--sgi-desk-bot) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+.sgi *, .sgi *::before, .sgi *::after { box-sizing: border-box; }
+
+/* Scope bare links so buttons, menus, Toolchest, and tabs are never clobbered */
+.sgi a:not([class]) {
+  color: var(--sgi-radio-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sgi a:not([class]):hover { color: var(--sgi-ink); }
+
+.sgi :focus-visible {
+  outline: 2px solid var(--sgi-focus);
+  outline-offset: 2px;
+}
+
+.sgi-skip { position: absolute; left: -9999px; }
+.sgi-skip:focus {
+  position: fixed; left: 10px; top: 10px; z-index: 200;
+  padding: 6px 12px;
+  background: var(--sgi-select-bg); color: var(--sgi-select-ink);
+  border: 2px solid var(--sgi-bevel-light);
+  text-decoration: none; font-weight: 700;
+}
+
+/* ---------- Workspace Layout ---------- */
+.sgi-workspace {
+  max-width: var(--sgi-max-w);
+  margin: 0 auto;
+  padding: 16px 14px 30px;
+}
+
+/* ---------- SGI Toolchest Launcher [O] (sgi-1.png) ---------- */
+.sgi-toolchest {
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-outline);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark),
+    3px 3px 0 rgba(0, 0, 0, 0.32);
+  width: 148px;
+  flex-shrink: 0;
+}
+.sgi-toolchest__hdr {
+  padding: 4px 8px;
+  background: var(--sgi-inactive-frame);
+  color: var(--sgi-ink);
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  font-style: italic;
+  border-bottom: 1px solid var(--sgi-outline);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-inactive-light),
+    inset -1px -1px 0 var(--sgi-inactive-dark);
+}
+.sgi-toolchest__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.sgi-toolchest__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 27px;
+  padding: 4px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--sgi-bevel-dark);
+  background: var(--sgi-chrome);
+  color: var(--sgi-ink);
+  font: inherit;
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  font-style: italic;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-toolchest__list > li:last-child .sgi-toolchest__item { border-bottom: 0; }
+.sgi-toolchest__item:hover { background: var(--sgi-chrome-hi); }
+.sgi-toolchest__item:active,
+.sgi-toolchest__item[aria-expanded="true"] {
+  background: var(--sgi-chrome-lo);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-dark),
+    inset -1px -1px 0 var(--sgi-bevel-light);
+}
+/* Iconic SGI Toolchest vertical roll/cascade glyph [O] (sgi-1.png) */
+.sgi-toolchest__glyph {
+  width: 9px;
+  height: 11px;
+  flex-shrink: 0;
+  border: 1px solid var(--sgi-outline);
+  background: linear-gradient(180deg, var(--sgi-bevel-light) 0 3px, var(--sgi-chrome) 3px 8px, var(--sgi-bevel-dark) 8px 100%);
+  box-shadow: inset 0 1px 0 var(--sgi-bevel-light);
+}
+
+/* Mobile Toolchest bar (responsive navigation <= 780px) */
+@media (max-width: 780px) {
+  .sgi-toolchest { width: 100%; }
+  .sgi-toolchest__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .sgi-toolchest__list > li { flex: 1 1 auto; }
+  .sgi-toolchest__item {
+    min-height: 36px;
+    justify-content: center;
+    border-right: 1px solid var(--sgi-bevel-dark);
+  }
+}
+
+/* ---------- Minimized Window Icon Tiles [O] (sgi-1.png) ---------- */
+.sgi-min-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 78px;
+  padding: 5px 4px 4px;
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-outline);
+  color: var(--sgi-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark),
+    2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+.sgi-min-tile:hover { background: var(--sgi-chrome-hi); }
+.sgi-min-tile__screen {
+  width: 64px;
+  height: 44px;
+  margin-bottom: 4px;
+  display: grid;
+  place-items: center;
+  background: var(--sgi-viewport);
+  border: 1px solid var(--sgi-outline);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-dark),
+    inset -1px -1px 0 var(--sgi-bevel-light);
+}
+.sgi-min-tile__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 4Dwm Window with Mitered Beveled Resize Corners [S][O] ---------- */
+.sgi-window {
+  --_frame: var(--sgi-active-frame);
+  --_frame-hi: var(--sgi-active-light);
+  --_frame-lo: var(--sgi-active-dark);
+  --_frame-ink: var(--sgi-active-ink);
+  position: relative;
+  padding: var(--sgi-frame-w);
+  background: var(--_frame);
+  border: 1px solid var(--sgi-outline);
+  box-shadow:
+    inset 1px 1px 0 var(--_frame-hi),
+    inset -1px -1px 0 var(--_frame-lo),
+    4px 5px 0 rgba(0, 0, 0, 0.34);
+}
+.sgi-window--inactive {
+  --_frame: var(--sgi-inactive-frame);
+  --_frame-hi: var(--sgi-inactive-light);
+  --_frame-lo: var(--sgi-inactive-dark);
+  --_frame-ink: var(--sgi-inactive-ink);
+}
+/* 4Dwm corner resize joint ticks (mitered corner handle markers) */
+.sgi-window::before,
+.sgi-window::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--sgi-frame-w);
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      transparent 0 calc(var(--sgi-corner-l) - 1px),
+      var(--_frame-lo) calc(var(--sgi-corner-l) - 1px) var(--sgi-corner-l),
+      var(--_frame-hi) var(--sgi-corner-l) calc(var(--sgi-corner-l) + 1px),
+      transparent calc(var(--sgi-corner-l) + 1px) calc(100% - var(--sgi-corner-l) - 1px),
+      var(--_frame-lo) calc(100% - var(--sgi-corner-l) - 1px) calc(100% - var(--sgi-corner-l)),
+      var(--_frame-hi) calc(100% - var(--sgi-corner-l)) calc(100% - var(--sgi-corner-l) + 1px),
+      transparent calc(100% - var(--sgi-corner-l) + 1px) 100%
+    );
+}
+.sgi-window::before { top: 0; }
+.sgi-window::after { bottom: 0; }
+/* Left & right vertical 4Dwm corner resize joint ticks */
+.sgi-window {
+  background-image:
+    linear-gradient(180deg,
+      transparent 0 calc(var(--sgi-corner-l) - 1px),
+      var(--_frame-lo) calc(var(--sgi-corner-l) - 1px) var(--sgi-corner-l),
+      var(--_frame-hi) var(--sgi-corner-l) calc(var(--sgi-corner-l) + 1px),
+      transparent calc(var(--sgi-corner-l) + 1px) calc(100% - var(--sgi-corner-l) - 1px),
+      var(--_frame-lo) calc(100% - var(--sgi-corner-l) - 1px) calc(100% - var(--sgi-corner-l)),
+      var(--_frame-hi) calc(100% - var(--sgi-corner-l)) calc(100% - var(--sgi-corner-l) + 1px),
+      transparent calc(100% - var(--sgi-corner-l) + 1px) 100%
+    );
+}
+
+.sgi-window__inner {
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-outline);
+  overflow: hidden;
+}
+
+/* 4Dwm Title Bar [S] (Ch. 3 Fig 3-3) */
+.sgi-window__hdr {
+  display: grid;
+  grid-template-columns: var(--sgi-title-h) minmax(0, 1fr) auto;
+  align-items: stretch;
+  min-height: var(--sgi-title-h);
+  background: var(--_frame);
+  color: var(--_frame-ink);
+  border-bottom: 1px solid var(--sgi-outline);
+}
+.sgi-window__title {
+  margin: 0;
+  padding: 2px 10px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: var(--sgi-text-m);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow:
+    inset 1px 1px 0 var(--_frame-hi),
+    inset -1px -1px 0 var(--_frame-lo);
+}
+.sgi-window__wbtn {
+  width: var(--sgi-title-h);
+  min-height: var(--sgi-title-h);
+  padding: 0;
+  border: 0;
+  background: var(--_frame);
+  color: var(--_frame-ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--_frame-hi),
+    inset -1px -1px 0 var(--_frame-lo);
+}
+.sgi-window__wbtn--left { border-right: 1px solid var(--sgi-outline); }
+.sgi-window__wbtn--right { border-left: 1px solid var(--sgi-outline); }
+.sgi-window__wbtn:hover { filter: brightness(1.08); }
+.sgi-window__wbtn:active {
+  box-shadow:
+    inset 1px 1px 0 var(--_frame-lo),
+    inset -1px -1px 0 var(--_frame-hi);
+}
+.sgi-window__wbtns { display: flex; align-items: stretch; }
+
+/* Authentic 4Dwm titlebar glyphs: bar, dot, square [O] (Fig 3-3) */
+.sgi-glyph-menu {
+  width: 12px; height: 4px;
+  border: 1px solid var(--sgi-outline);
+  background: var(--_frame);
+  box-shadow: inset 1px 1px 0 var(--_frame-hi), inset -1px -1px 0 var(--_frame-lo);
+}
+.sgi-glyph-min {
+  width: 5px; height: 5px;
+  border: 1px solid var(--sgi-outline);
+  background: var(--_frame);
+  box-shadow: inset 1px 1px 0 var(--_frame-hi);
+}
+.sgi-glyph-max {
+  width: 11px; height: 11px;
+  border: 1px solid var(--sgi-outline);
+  background: var(--_frame);
+  box-shadow: inset 1px 1px 0 var(--_frame-hi), inset -1px -1px 0 var(--_frame-lo);
+}
+
+.sgi-window__body {
+  padding: var(--sgi-pad);
+  background: var(--sgi-chrome);
+}
+.sgi-window__status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: var(--sgi-chrome);
+  border-top: 1px solid var(--sgi-bevel-dark);
+  box-shadow: inset 0 1px 0 var(--sgi-bevel-light);
+  font-family: var(--sgi-mono);
+  font-size: var(--sgi-text-xs);
+  color: var(--sgi-ink-muted);
+}
+
+/* ---------- Menu Bar & Stroked Mnemonics [S] (Fig 3-1D, Ch. 8) ---------- */
+.sgi-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  background: var(--sgi-chrome);
+  border-bottom: 1px solid var(--sgi-outline);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-menubar__item {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sgi-ink);
+  font: inherit;
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  font-style: italic;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sgi-menubar__item:hover {
+  background: var(--sgi-chrome-hi);
+  border-color: var(--sgi-bevel-light) var(--sgi-bevel-dark) var(--sgi-bevel-dark) var(--sgi-bevel-light);
+}
+.sgi-menubar__item[aria-expanded="true"],
+.sgi-menubar__item:active {
+  background: var(--sgi-chrome-hi);
+  border: 1px solid var(--sgi-outline);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-light), inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-menubar__help { margin-left: auto; }
+@media (max-width: 480px) {
+  .sgi-menubar__item { padding: 4px 6px; font-size: var(--sgi-text-xs); }
+}
+
+/* Signature Indigo Magic wedge/stroked mnemonic underline [S] (Fig 3-1D) */
+.sgi-mnemonic {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+.sgi-mnemonic::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--sgi-ink);
+  transform: skewX(-24deg);
+}
+
+/* ---------- Pull-Down Menu Dialog [O] (sgi-7.png) ---------- */
+.sgi-menu {
+  padding: 3px;
+  border: 1px solid var(--sgi-outline);
+  background: var(--sgi-chrome);
+  color: var(--sgi-ink);
+  width: min(88vw, 240px);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark),
+    4px 5px 0 rgba(0, 0, 0, 0.35);
+}
+.sgi-menu::backdrop { background: rgba(16, 28, 40, 0.2); }
+.sgi-menu__hdr {
+  padding: 4px 10px 5px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid var(--sgi-bevel-dark);
+  box-shadow: 0 1px 0 var(--sgi-bevel-light);
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  font-style: italic;
+}
+.sgi-menu__list { margin: 0; padding: 2px 0; list-style: none; }
+.sgi-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sgi-ink);
+  font: inherit;
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  font-style: italic;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sgi-menu__item:hover,
+.sgi-menu__item:focus-visible {
+  background: var(--sgi-chrome-hi);
+  border-color: var(--sgi-bevel-light) var(--sgi-bevel-dark) var(--sgi-bevel-dark) var(--sgi-bevel-light);
+  outline: none;
+}
+.sgi-menu__item:disabled {
+  color: var(--sgi-ink-disabled);
+  cursor: not-allowed;
+}
+.sgi-menu__accel { font-size: var(--sgi-text-xs); font-weight: 700; font-style: italic; }
+.sgi-menu__sep {
+  height: 2px;
+  margin: 4px 2px;
+  border-top: 1px solid var(--sgi-bevel-dark);
+  border-bottom: 1px solid var(--sgi-bevel-light);
+}
+
+/* ---------- Pushbuttons & Default Moat [S] (Ch. 3 p.38, Ch. 9 Fig 9-1, Ch. 10 Fig 10-3) ---------- */
+.sgi-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sgi-bevel-dark);
+  box-shadow: inset 0 1px 0 var(--sgi-bevel-light);
+}
+.sgi-buttons--start { justify-content: flex-start; }
+
+.sgi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  min-width: 72px;
+  padding: 4px 14px;
+  border: 1px solid var(--sgi-outline);
+  border-radius: var(--sgi-radius-ctrl);
+  background: linear-gradient(180deg, #cecfd3 0%, var(--sgi-chrome) 45%, #b5b9bf 100%);
+  color: var(--sgi-ink);
+  font: inherit;
+  font-size: var(--sgi-text-s);
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+/* Locate highlight on pointer hover [S] (Ch. 3 p.39) */
+.sgi-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e1e3e8 0%, var(--sgi-chrome-hi) 50%, #c8ccd3 100%);
+}
+.sgi-btn:active:not(:disabled),
+.sgi-btn[aria-pressed="true"] {
+  background: var(--sgi-chrome-lo);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-deep),
+    inset -1px -1px 0 var(--sgi-bevel-light);
+}
+.sgi-btn:disabled {
+  color: var(--sgi-ink-disabled);
+  background: var(--sgi-chrome);
+  cursor: not-allowed;
+  text-shadow: 1px 1px 0 var(--sgi-bevel-light);
+}
+/* Signature recessed default button moat [O] (sgi-9.png, Fig 10-3, Fig 10-4) */
+.sgi-btn--default {
+  font-weight: 700;
+  margin: 3px;
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark),
+    0 0 0 3px var(--sgi-chrome),
+    -1px -1px 0 3px var(--sgi-bevel-dark),
+    1px 1px 0 3px var(--sgi-bevel-light);
+}
+.sgi-btn--compact { min-width: 0; padding: 3px 10px; min-height: 26px; }
+
+/* ---------- Option Button / Select [S] (Ch. 9 Fig 9-2) ---------- */
+.sgi-select-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 280px;
+}
+.sgi-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 32px 4px 10px;
+  border: 1px solid var(--sgi-outline);
+  border-radius: var(--sgi-radius-ctrl);
+  background:
+    no-repeat right 9px center / 12px 5px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 5'%3E%3Crect x='0.5' y='0.5' width='11' height='4' fill='%23b5b9bf' stroke='%23000000' stroke-width='1'/%3E%3Cline x1='1' y1='1.2' x2='10.5' y2='1.2' stroke='%23ffffff' stroke-width='0.8'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #cecfd3 0%, var(--sgi-chrome) 50%, #b5b9bf 100%);
+  color: var(--sgi-ink);
+  font: inherit;
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  font-style: italic;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-select:hover:not(:disabled) {
+  background-color: var(--sgi-chrome-hi);
+  filter: brightness(1.05);
+}
+.sgi-select:disabled { color: var(--sgi-ink-disabled); cursor: not-allowed; }
+
+/* ---------- Text Fields & Validation [S] (Ch. 9 p.192) ---------- */
+.sgi-legend {
+  margin: 0 0 12px;
+  font-size: var(--sgi-text-xs);
+  color: var(--sgi-ink-muted);
+}
+.sgi-required { color: var(--sgi-error); font-weight: 700; }
+
+.sgi-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+  align-items: baseline;
+}
+@media (min-width: 560px) {
+  .sgi-field-row {
+    grid-template-columns: 146px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .sgi-label { text-align: right; }
+}
+.sgi-label {
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  color: var(--sgi-ink);
+}
+.sgi-field,
+.sgi input[type="date"],
+.sgi input[type="time"],
+.sgi input[type="datetime-local"] {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--sgi-outline);
+  border-radius: 0;
+  background: var(--sgi-field-edit);
+  color: var(--sgi-ink);
+  font: inherit;
+  font-family: var(--sgi-mono);
+  font-size: var(--sgi-text-m);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-deep),
+    inset -1px -1px 0 var(--sgi-bevel-light);
+}
+textarea.sgi-field { min-height: 70px; padding: 6px 8px; resize: vertical; }
+.sgi-field::placeholder { color: #544141; opacity: 1; }
+.sgi-field:focus,
+.sgi input[type="date"]:focus,
+.sgi input[type="time"]:focus,
+.sgi input[type="datetime-local"]:focus {
+  background: var(--sgi-field-edit-focus);
+  outline: 2px solid var(--sgi-focus);
+  outline-offset: 1px;
+}
+/* Non-editable text field uses distinct cool grey well [S] (Ch. 9 p.192) */
+.sgi-field[readonly],
+.sgi-field--readonly {
+  background: var(--sgi-field-readonly);
+  color: var(--sgi-ink);
+}
+.sgi-field:disabled {
+  background: var(--sgi-chrome);
+  color: var(--sgi-ink-disabled);
+  cursor: not-allowed;
+}
+/* Enhanced error selection feedback [S] (Ch. 9 p.192) */
+.sgi-field[aria-invalid="true"] {
+  background: var(--sgi-field-error);
+  border-color: var(--sgi-error);
+  box-shadow: inset 0 0 0 1px var(--sgi-error);
+}
+.sgi-error {
+  margin: 4px 0 0;
+  padding: 3px 6px;
+  background: var(--sgi-field-error);
+  border-left: 3px solid var(--sgi-error);
+  font-size: var(--sgi-text-xs);
+  font-weight: 700;
+  color: var(--sgi-error);
+}
+.sgi-error[hidden] { display: none; }
+
+/* ---------- Checkboxes (Red Check Mark) & Diamond Radios (Blue Triangle) [S] ---------- */
+.sgi-option-group {
+  border: 0;
+  margin: 0 0 var(--sgi-group-gap);
+  padding: 0;
+}
+.sgi-option-group__legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  color: var(--sgi-ink);
+}
+/* Indented below group label per Ch. 9 p.188 */
+.sgi-option-group__items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 14px;
+}
+.sgi-option-group__items--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sgi-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: var(--sgi-text-s);
+  cursor: pointer;
+}
+.sgi-option:has(input:disabled) { color: var(--sgi-ink-disabled); cursor: not-allowed; }
+
+/* Rounded recessed checkbox + Vivid SGI Red Check Mark [S] (Fig 3-1A, Fig 9-3) */
+.sgi-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--sgi-outline);
+  border-radius: var(--sgi-radius-ctrl);
+  background: linear-gradient(135deg, #d8dbe0 0%, var(--sgi-chrome) 55%, #a2a6ae 100%);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+.sgi-check:hover:not(:disabled) { filter: brightness(1.06); }
+.sgi-check:checked {
+  background: var(--sgi-pane);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-deep),
+    inset -1px -1px 0 var(--sgi-bevel-light);
+}
+.sgi-check:checked::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: no-repeat center / 13px 13px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1.5 7.2L5.2 11.4L12.8 2.2' fill='none' stroke='%23dc1414' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Rounded 45-degree diamond radio + SGI Blue Triangle [S] (Fig 3-1A, Fig 9-4) */
+.sgi-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+  border: 0;
+  background: no-repeat center / 17px 17px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpolygon points='9,1 17,9 9,17 1,9' fill='%23c2c5ca' stroke='%23000000' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpolyline points='2.5,9 9,2.5 15.5,9' fill='none' stroke='%23eef0f3' stroke-width='1.2'/%3E%3Cpolyline points='2.5,9 9,15.5 15.5,9' fill='none' stroke='%236d7178' stroke-width='1.2'/%3E%3C/svg%3E");
+  cursor: pointer;
+}
+.sgi-radio:hover:not(:disabled) { filter: brightness(1.07); }
+.sgi-radio:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpolygon points='9,1 17,9 9,17 1,9' fill='%23d2d6dc' stroke='%23000000' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpolyline points='2.5,9 9,2.5 15.5,9' fill='none' stroke='%23595d64' stroke-width='1.2'/%3E%3Cpolyline points='2.5,9 9,15.5 15.5,9' fill='none' stroke='%23eef0f3' stroke-width='1.2'/%3E%3Cpolygon points='7,5.2 12.6,9 7,12.8' fill='%23274da6'/%3E%3C/svg%3E");
+}
+
+/* ---------- Ridged SGI Thumbwheel + Home Button [S] (Ch. 9 Fig 9-9) ---------- */
+.sgi-thumbwheel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px;
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-bevel-dark);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-light);
+}
+.sgi-thumbwheel__drum {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 132px;
+  height: 22px;
+  padding: 2px;
+  border: 1px solid var(--sgi-outline);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.72) 0 1px,
+      rgba(176, 180, 188, 0.25) 1px 5px,
+      rgba(45, 48, 54, 0.65) 5px 7px
+    ),
+    linear-gradient(90deg, #4b4f56 0%, #c8ccd3 24%, #eceef2 50%, #c4c8cf 76%, #454950 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.sgi-thumbwheel__input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+.sgi-thumbwheel__input::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 18px;
+  background: var(--sgi-check-red);
+  border: 1px solid var(--sgi-outline);
+  opacity: 0.85;
+}
+.sgi-thumbwheel__input::-moz-range-thumb {
+  width: 10px;
+  height: 18px;
+  border-radius: 0;
+  background: var(--sgi-check-red);
+  border: 1px solid var(--sgi-outline);
+}
+/* Square home/reset button beside thumbwheel [S] (Fig 9-9) */
+.sgi-thumbwheel__home {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--sgi-outline);
+  background: var(--sgi-chrome);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-thumbwheel__home:hover { background: var(--sgi-chrome-hi); }
+.sgi-thumbwheel__home:active {
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-deep), inset -1px -1px 0 var(--sgi-bevel-light);
+}
+.sgi-thumbwheel__home::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--sgi-outline);
+  background: radial-gradient(circle, var(--sgi-outline) 0 2px, transparent 2.5px);
+}
+
+/* ---------- Indigo Magic Scale: Slider & Display-Only Progress [S] (Fig 9-7, sgi-9.png) ---------- */
+.sgi-scale-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sgi-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--sgi-outline);
+  background: var(--sgi-well);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-deep),
+    inset -1px -1px 0 var(--sgi-bevel-light);
+  cursor: pointer;
+}
+.sgi-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 16px;
+  border: 1px solid var(--sgi-outline);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 7px,
+      var(--sgi-bevel-deep) 7px 8px,
+      var(--sgi-bevel-light) 8px 9px,
+      transparent 9px 10px
+    ),
+    var(--sgi-chrome);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-slider::-moz-range-thumb {
+  width: 24px;
+  height: 16px;
+  border-radius: 0;
+  border: 1px solid var(--sgi-outline);
+  background: var(--sgi-chrome);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-scale-val {
+  min-width: 44px;
+  font-family: var(--sgi-mono);
+  font-size: var(--sgi-text-s);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Display-only Indigo Magic progress scale with slanted diagonal edge [O] (sgi-9.png, Fig 9-7) */
+.sgi-progress {
+  height: 18px;
+  padding: 2px;
+  border: 1px solid var(--sgi-outline);
+  background: var(--sgi-well);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-deep),
+    inset -1px -1px 0 var(--sgi-bevel-light);
+  overflow: hidden;
+}
+.sgi-progress__bar {
+  height: 100%;
+  background: linear-gradient(180deg, var(--sgi-active-light) 0%, var(--sgi-active-frame) 45%, var(--sgi-active-dark) 100%);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+  border-right: 1px solid var(--sgi-outline);
+}
+
+/* ---------- Sloped Notebook Binder Tabs [O] (sgi-1.png, sgi-3.png) ---------- */
+.sgi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 8px 0;
+  background: var(--sgi-well);
+  border: 1px solid var(--sgi-outline);
+  border-bottom: 0;
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-deep);
+}
+.sgi-tab {
+  position: relative;
+  padding: 6px 18px 6px 14px;
+  border: 1px solid var(--sgi-outline);
+  border-bottom: 0;
+  border-radius: 6px 12px 0 0;
+  background: var(--sgi-inactive-frame);
+  color: var(--sgi-ink);
+  font: inherit;
+  font-size: var(--sgi-text-s);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-inactive-light),
+    inset -1px 0 0 var(--sgi-inactive-dark);
+}
+.sgi-tab:hover { background: var(--sgi-chrome-hi); }
+.sgi-tab[aria-selected="true"] {
+  background: var(--sgi-chrome);
+  padding-bottom: 7px;
+  margin-bottom: -1px;
+  z-index: 2;
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px 0 0 var(--sgi-bevel-dark);
+}
+@media (max-width: 480px) {
+  .sgi-tabs { padding: 6px 5px 0; }
+  .sgi-tab { padding: 5px 10px 5px 8px; font-size: var(--sgi-text-xs); }
+}
+.sgi-tabpanel {
+  padding: 14px;
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-outline);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-tabpanel[hidden] { display: none; }
+
+/* ---------- Integrated Scrollpane, List & Table [S] (Fig 3-1C, Ch. 9 Fig 9-6) ---------- */
+.sgi-scrollpane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  border: 1px solid var(--sgi-outline);
+  background: var(--sgi-pane);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-deep),
+    inset -1px -1px 0 var(--sgi-bevel-light);
+}
+.sgi-scrollpane__content {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-color: var(--sgi-chrome) var(--sgi-well);
+}
+/* Integrated SGI vertical scrollbar with arrow decals & 3-groove grip [S] (Fig 3-1C) */
+.sgi-scrollbar {
+  display: flex;
+  flex-direction: column;
+  background: var(--sgi-well);
+  border-left: 1px solid var(--sgi-outline);
+  box-shadow: inset 1px 0 0 var(--sgi-bevel-deep);
+  user-select: none;
+}
+.sgi-scrollbar__btn {
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--sgi-chrome);
+  border-bottom: 1px solid var(--sgi-outline);
+  font-size: 9px;
+  line-height: 1;
+  color: var(--sgi-bevel-deep);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-light), inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-scrollbar__btn:last-child { border-bottom: 0; border-top: 1px solid var(--sgi-outline); }
+.sgi-scrollbar__track {
+  flex: 1;
+  padding: 6px 1px;
+  display: flex;
+  flex-direction: column;
+}
+.sgi-scrollbar__thumb {
+  height: 56px;
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-outline);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-light), inset -1px -1px 0 var(--sgi-bevel-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+}
+.sgi-scrollbar__thumb i {
+  display: block;
+  height: 2px;
+  border-top: 1px solid var(--sgi-bevel-deep);
+  border-bottom: 1px solid var(--sgi-bevel-light);
+}
+
+/* Native WebKit scrollbar styling */
+.sgi ::-webkit-scrollbar { width: 16px; height: 16px; }
+.sgi ::-webkit-scrollbar-track {
+  background: var(--sgi-well);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-deep);
+}
+.sgi ::-webkit-scrollbar-thumb {
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-outline);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-light), inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+
+.sgi-list { margin: 0; padding: 0; list-style: none; }
+.sgi-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--sgi-bevel-dark);
+  background: transparent;
+  color: var(--sgi-ink);
+  font: inherit;
+  font-size: var(--sgi-text-s);
+  text-align: left;
+  cursor: pointer;
+}
+.sgi-list__item:last-child { border-bottom: 0; }
+.sgi-list__item:hover { background: var(--sgi-chrome-hi); }
+.sgi-list__item[aria-selected="true"] {
+  background: var(--sgi-select-bg);
+  color: var(--sgi-select-ink);
+  font-weight: 700;
+}
+
+.sgi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--sgi-text-s);
+}
+.sgi-table th,
+.sgi-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--sgi-bevel-dark);
+}
+.sgi-table thead th {
+  background: var(--sgi-chrome);
+  font-weight: 700;
+  font-style: italic;
+  border-bottom: 1px solid var(--sgi-outline);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-light);
+}
+.sgi-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.04); }
+.sgi-table td.is-num,
+.sgi-table th.is-num { font-family: var(--sgi-mono); text-align: right; }
+
+/* ---------- Icon Catalog Grid [O] (sgi-3.png, ch03-5.png) ---------- */
+.sgi-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+  padding: 12px;
+  background: var(--sgi-catalog);
+  border: 1px solid var(--sgi-outline);
+  box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.45), inset -1px -1px 0 rgba(255, 255, 255, 0.35);
+}
+.sgi-icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sgi-ink-inverse);
+  font: inherit;
+  font-family: var(--sgi-mono);
+  font-size: var(--sgi-text-xs);
+  cursor: pointer;
+}
+.sgi-icon-tile:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.sgi-icon-tile[aria-selected="true"] {
+  background: var(--sgi-select-bg);
+  color: var(--sgi-select-ink);
+  border-color: var(--sgi-bevel-light);
+  font-weight: 600;
+}
+
+/* ---------- Modal Dialog / Alert [S] (Ch. 10 Fig 10-3, 10-4, 10-5) ---------- */
+.sgi-dialog {
+  padding: var(--sgi-frame-w);
+  border: 1px solid var(--sgi-outline);
+  background: var(--sgi-active-frame);
+  color: var(--sgi-ink);
+  width: min(92vw, 440px);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-active-light),
+    inset -1px -1px 0 var(--sgi-active-dark),
+    6px 7px 0 rgba(0, 0, 0, 0.42);
+}
+.sgi-dialog::backdrop { background: rgba(16, 28, 40, 0.45); }
+.sgi-dialog__inner {
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-outline);
+}
+.sgi-dialog__body {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.sgi-dialog__icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--sgi-outline);
+  background: var(--sgi-well);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sgi-ink);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-light), inset -1px -1px 0 var(--sgi-bevel-dark);
+}
+.sgi-dialog__icon--warn { background: #e8c768; color: var(--sgi-ink); }
+.sgi-dialog__icon--error { background: var(--sgi-field-error); color: var(--sgi-error); }
+.sgi-dialog__msg {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--sgi-pane);
+  border: 1px solid var(--sgi-bevel-dark);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-light);
+  font-size: var(--sgi-text-m);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.sgi-dialog__actions {
+  margin: 0;
+  padding: 10px 16px 14px;
+}
+
+/* ---------- Content Patterns (a–d + footer) ---------- */
+/* (c) Hero / Site Header with Side Facts */
+.sgi-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+@media (min-width: 740px) {
+  .sgi-hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+}
+.sgi-hero__main { min-width: 0; }
+.sgi-hero__title {
+  margin: 0 0 8px;
+  font-size: var(--sgi-text-hero);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+.sgi-hero__lead {
+  margin: 0 0 12px;
+  color: var(--sgi-ink-muted);
+  font-size: var(--sgi-text-m);
+}
+.sgi-hero__facts {
+  padding: 10px 12px;
+  background: var(--sgi-pane);
+  border: 1px solid var(--sgi-outline);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-deep), inset -1px -1px 0 var(--sgi-bevel-light);
+}
+
+/* (a) Key-Value Rows */
+.sgi-kv { margin: 0; padding: 0; }
+.sgi-kv > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--sgi-bevel-dark);
+  font-size: var(--sgi-text-s);
+}
+.sgi-kv > div:last-child { border-bottom: 0; }
+.sgi-kv dt { font-weight: 700; }
+.sgi-kv dd { margin: 0; font-family: var(--sgi-mono); text-align: right; }
+
+/* (b) Price List (body-size prices, never caption size) */
+.sgi-pricelist { margin: 0; padding: 0; list-style: none; }
+.sgi-pricelist > li {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--sgi-bevel-dark);
+  background: var(--sgi-pane);
+}
+.sgi-pricelist > li:nth-child(even) { background: #c9cdd4; }
+.sgi-pricelist > li:last-child { border-bottom: 0; }
+.sgi-pricelist__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.sgi-pricelist__name { margin: 0; font-size: var(--sgi-text-m); font-weight: 700; }
+.sgi-pricelist__price {
+  font-family: var(--sgi-mono);
+  font-size: var(--sgi-text-m); /* Body size, never caption size */
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sgi-pricelist__desc {
+  margin: 3px 0 0;
+  font-size: var(--sgi-text-s);
+  color: var(--sgi-ink-muted);
+}
+
+/* (d) Semantic Address / Contact Block */
+.sgi-address {
+  font-style: normal;
+  padding: 10px 12px;
+  background: var(--sgi-pane);
+  border: 1px solid var(--sgi-outline);
+  box-shadow: inset 1px 1px 0 var(--sgi-bevel-deep), inset -1px -1px 0 var(--sgi-bevel-light);
+  font-family: var(--sgi-mono);
+  font-size: var(--sgi-text-s);
+  line-height: 1.55;
+}
+.sgi-address a { color: var(--sgi-radio-blue); }
+
+/* Status-bar Footer */
+.sgi-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 7px 12px;
+  background: var(--sgi-chrome);
+  border: 1px solid var(--sgi-outline);
+  box-shadow:
+    inset 1px 1px 0 var(--sgi-bevel-light),
+    inset -1px -1px 0 var(--sgi-bevel-dark);
+  font-family: var(--sgi-mono);
+  font-size: var(--sgi-text-xs);
+  color: var(--sgi-ink-muted);
+}
+
+/* ---------- Static (non-modal) open menu & dialog [A] ----------
+   A <dialog open> that is not shown with showModal() stays in flow, so menus
+   and alerts can be drawn statically in docs and specimens. */
+.sgi-menu[open]:not(:modal),
+.sgi-dialog[open]:not(:modal) {
+  position: static;
+  margin: 0;
+}
+
+/* Cascade (submenu) arrow: right-pointing beveled triangle [O] (Motif cascade button) */
+.sgi-menu__cascade {
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--sgi-bevel-deep);
+  filter: drop-shadow(-1px -1px 0 var(--sgi-bevel-light));
+}
+.sgi-menu__item:disabled .sgi-menu__cascade { border-left-color: var(--sgi-ink-disabled); }
+
+/* Insensitive toggles: stippled-looking, still visible [S] (Ch. 9 p.187) */
+.sgi-check:disabled,
+.sgi-radio:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.4); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sgi *, .sgi *::before, .sgi *::after { transition: none !important; animation: none !important; }
+}

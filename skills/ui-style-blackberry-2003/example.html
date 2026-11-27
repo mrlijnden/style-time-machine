@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jane Doe — BlackBerry Wireless Handheld (2003) Demo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page-only layout helpers; all colours and widgets come from tokens.css / components.css */
+  .art-1 { background: repeating-linear-gradient(0deg, #2949e7 0 12px, #dee3ff 12px 24px), linear-gradient(90deg, #d6b618, #2949e7); }
+  .art-2 { background: radial-gradient(circle at 65% 40%, #d6b618 0 18px, transparent 19px), repeating-linear-gradient(90deg, #000 0 6px, #fff 6px 12px); }
+  .art-3 { background: conic-gradient(from 90deg at 45% 55%, #2949e7 0 90deg, #ffffff 90deg 180deg, #000000 180deg 270deg, #d6b618 270deg); }
+  .form-cols { display: grid; gap: 0 12px; }
+  @media (min-width: 560px) { .form-cols { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body class="bb03">
+<a class="bb03-skip" href="#main">Skip to content</a>
+
+<div class="bb03-screen">
+  <!-- Non-scrolling Banner (Guide pp. 22, 33: Date, Digital Clock, Unread, Battery & GPRS Signal + Fading Cobalt Bar) -->
+  <header class="bb03-banner">
+    <div class="bb03-banner__top">
+      <div class="bb03-banner__left">
+        <span class="bb03-bars bb03-bars--rev" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>1 ✉</span>
+      </div>
+      <div class="bb03-banner__center">
+        <span class="bb03-banner__date">MON, MAY 12</span>
+        <span class="bb03-banner__clock">12:21<small>PM</small></span>
+      </div>
+      <div class="bb03-banner__right">
+        <span>gprs</span>
+        <span class="bb03-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <div class="bb03-banner__bar" aria-hidden="true"></div>
+  </header>
+
+  <!-- Screen Title Bar (Guide pp. 11, 32) -->
+  <div class="bb03-titlebar">
+    <h1 class="bb03-titlebar__title">Jane Doe — Illustrator</h1>
+    <div class="bb03-titlebar__actions">
+      <nav class="bb03-titlebar__nav" aria-label="Views">
+        <a class="bb03-titlebar__link" href="#work" aria-current="true">Work</a>
+        <a class="bb03-titlebar__link" href="#rates">Rates</a>
+        <a class="bb03-titlebar__link" href="#compose">Compose</a>
+      </nav>
+      <button class="bb03-titlebar__menu-btn" type="button" id="open-menu" aria-haspopup="dialog" aria-controls="tw-menu">Menu</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero: Details-style intro + Composed Calendar Schedule (Guide p. 23) -->
+    <section class="bb03-hero" aria-label="Studio overview">
+      <div class="bb03-hero__intro">
+        <p class="bb03-hero__headline">Pictures that explain complex things clearly.</p>
+        <p class="bb03-hero__lede">Editorial diagrams, maps, and book covers drawn in Utrecht for publishers and newsrooms. Click any row or open the Trackwheel Menu (<kbd>M</kbd>).</p>
+        <div class="bb03-buttons">
+          <a class="bb03-btn bb03-btn--default" href="#compose"><u>C</u>ompose Inquiry</a>
+          <button class="bb03-btn" type="button" id="toggle-mono"><u>M</u>onochrome LCD</button>
+        </div>
+      </div>
+
+      <!-- Composed View: Studio Hours Calendar Strip (Guide p. 23) -->
+      <aside class="bb03-hero__aside bb03-cal" aria-label="Studio hours">
+        <div class="bb03-cal__hdr">
+          <span>Studio Hours</span>
+          <span class="bb03-cal__days" aria-label="Days of week">
+            <span class="bb03-cal__day is-active">M</span>
+            <span class="bb03-cal__day">T</span>
+            <span class="bb03-cal__day">W</span>
+            <span class="bb03-cal__day">T</span>
+            <span class="bb03-cal__day">F</span>
+            <span class="bb03-cal__day">S</span>
+            <span class="bb03-cal__day">S</span>
+          </span>
+        </div>
+        <div class="bb03-cal__row"><span class="bb03-cal__time is-active">9:00a</span><span>Mon–Thu · Open Desk</span></div>
+        <div class="bb03-cal__row"><span class="bb03-cal__time">1:00p</span><span>Client Sketch Reviews</span></div>
+        <div class="bb03-cal__row"><span class="bb03-cal__time">5:00p</span><span>Final Vector Dispatch</span></div>
+        <div class="bb03-cal__row"><span class="bb03-cal__time">Fri–Sun</span><span>Closed / Print Press</span></div>
+        <div class="bb03-options">
+          <div class="bb03-options__row"><span class="bb03-options__label">Spring Slots:</span><span class="bb03-options__value is-active">2 of 3 Booked</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- List View with Live Find: Prefix Search (Guide pp. 22, 33) -->
+    <section id="work" aria-labelledby="work-h">
+      <div class="bb03-subbar">
+        <h2 class="bb03-subbar__title" id="work-h">Selected Work (List View)</h2>
+        <span class="bb03-subbar__meta" id="work-count">4 items</span>
+      </div>
+      <label class="bb03-find">
+        <span>Find:</span>
+        <input class="bb03-find__input" id="find-input" type="search" placeholder="Type title or client…" autocomplete="off">
+      </label>
+      <ul class="bb03-list" id="work-list" role="listbox" aria-label="Selected projects">
+        <li><button class="bb03-list__item" type="button" aria-selected="true" data-from="North Sea Press" data-subj="Long Summer — Book Cover (2024)" data-body="Front, spine, and back cover illustration for a 320-page summer anthology. Delivered as print-ready CMYK vector plates in three weeks.">
+          <span class="bb03-list__icon" aria-hidden="true">✉</span>
+          <span class="bb03-list__time">2024</span>
+          <span class="bb03-list__from">Long Summer</span>
+          <span class="bb03-list__subj">Book cover · North Sea Press</span>
+        </button></li>
+        <li><button class="bb03-list__item" type="button" aria-selected="false" data-from="De Morgen Weekly" data-subj="How the Grid Works — Explainer (2024)" data-body="Full-page technical diagram breaking down national grid balancing, transformer substations, and offshore wind routing for general readers.">
+          <span class="bb03-list__icon" aria-hidden="true">✉</span>
+          <span class="bb03-list__time">2024</span>
+          <span class="bb03-list__from">How the Grid Works</span>
+          <span class="bb03-list__subj">Newspaper diagram · 1 page</span>
+        </button></li>
+        <li><button class="bb03-list__item" type="button" aria-selected="false" data-from="Botanic Archive" data-subj="Field Guide to Moss — Poster Series (2023)" data-body="Six numbered specimen plates printed in two spot inks (cobalt blue and ochre) for the museum's autumn exhibition.">
+          <span class="bb03-list__icon" aria-hidden="true">✉</span>
+          <span class="bb03-list__time">2023</span>
+          <span class="bb03-list__from">Field Guide to Moss</span>
+          <span class="bb03-list__subj">Poster series · 6 plates</span>
+        </button></li>
+        <li><button class="bb03-list__item" type="button" aria-selected="false" data-from="City Transit" data-subj="Harbour Wayfinding Map (2023)" data-body="Foldable pocket transit diagram designed for crisp legibility at 6pt on uncoated newsprint and low-light station signage.">
+          <span class="bb03-list__icon" aria-hidden="true">✉</span>
+          <span class="bb03-list__time">2023</span>
+          <span class="bb03-list__from">Harbour Wayfinding</span>
+          <span class="bb03-list__subj">Pocket transit map</span>
+        </button></li>
+      </ul>
+
+      <!-- Details View (Guide p. 23: From/Subject, 1px blue rule, body, block cursor, ▲▼ scroll indicators) -->
+      <article class="bb03-details" id="work-details" aria-live="polite">
+        <span class="bb03-details__up" aria-hidden="true">▲</span>
+        <div class="bb03-details__hdr">
+          <strong>From:</strong> <span id="det-from">North Sea Press</span><br>
+          <strong>Subject:</strong> <span id="det-subj">Long Summer — Book Cover (2024)</span>
+        </div>
+        <div class="bb03-details__body">
+          <p id="det-body">Front, spine, and back cover illustration for a 320-page summer anthology. Delivered as print-ready CMYK vector plates in three weeks.</p>
+          <p>Press <strong>Menu</strong> to open actions for the highlighted item.<span class="bb03-details__cursor" aria-hidden="true"></span></p>
+        </div>
+        <span class="bb03-details__down" aria-hidden="true">▼</span>
+      </article>
+
+      <div class="bb03-thumb-grid" aria-label="Specimen plates">
+        <div class="bb03-thumb"><div class="bb03-thumb__art art-1"></div><div class="bb03-thumb__title">Long Summer</div><div class="bb03-thumb__meta">2-spot vector</div></div>
+        <div class="bb03-thumb"><div class="bb03-thumb__art art-2"></div><div class="bb03-thumb__title">Grid Diagram</div><div class="bb03-thumb__meta">Editorial plate</div></div>
+        <div class="bb03-thumb"><div class="bb03-thumb__art art-3"></div><div class="bb03-thumb__title">Moss Guide</div><div class="bb03-thumb__meta">Exhibition print</div></div>
+      </div>
+    </section>
+
+    <!-- Options & Rates View (Guide p. 24) -->
+    <section id="rates" aria-labelledby="rates-h">
+      <div class="bb03-subbar">
+        <h2 class="bb03-subbar__title" id="rates-h">Rates &amp; Studio Options</h2>
+        <span class="bb03-subbar__meta">EUR · Fixed Price</span>
+      </div>
+      <ul class="bb03-pricelist">
+        <li>
+          <div class="bb03-pricelist__head"><h3 class="bb03-pricelist__name">Spot Illustration</h3><span class="bb03-pricelist__price">€350</span></div>
+          <p class="bb03-pricelist__desc">Single drawing for an article or web column, two sketch rounds.</p>
+        </li>
+        <li>
+          <div class="bb03-pricelist__head"><h3 class="bb03-pricelist__name">Explainer Diagram</h3><span class="bb03-pricelist__price">€900</span></div>
+          <p class="bb03-pricelist__desc">Research call, rough blueprint, final vector and print PDF.</p>
+        </li>
+        <li>
+          <div class="bb03-pricelist__head"><h3 class="bb03-pricelist__name">Book Cover</h3><span class="bb03-pricelist__price">€1,600</span></div>
+          <p class="bb03-pricelist__desc">Front, spine, back, custom lettering, and three initial concepts.</p>
+        </li>
+      </ul>
+      <dl class="bb03-options">
+        <div class="bb03-options__row"><dt class="bb03-options__label">Based In:</dt><dd class="bb03-options__value">Utrecht, NL</dd></div>
+        <div class="bb03-options__row"><dt class="bb03-options__label">Typical Turnaround:</dt><dd class="bb03-options__value">2–3 Weeks</dd></div>
+        <div class="bb03-options__row"><dt class="bb03-options__label">Reply Guarantee:</dt><dd class="bb03-options__value">Within 1 Business Day</dd></div>
+      </dl>
+    </section>
+
+    <!-- Compose Form (Guide pp. 30–31: BasicEditField, ChoiceField, GaugeField, CheckBoxField) -->
+    <section id="compose" aria-labelledby="compose-h">
+      <div class="bb03-subbar">
+        <h2 class="bb03-subbar__title" id="compose-h">Compose Project Inquiry</h2>
+        <span class="bb03-subbar__meta">* Required</span>
+      </div>
+      <form class="bb03-form" id="inquiry-form" novalidate>
+        <div class="form-cols">
+          <div class="bb03-field-row">
+            <label class="bb03-label" for="f-name">Name:<span class="bb03-required" aria-hidden="true">*</span></label>
+            <input class="bb03-field" id="f-name" name="name" required placeholder="Your full name">
+          </div>
+          <div class="bb03-field-row">
+            <label class="bb03-label" for="f-email">Email:<span class="bb03-required" aria-hidden="true">*</span></label>
+            <input class="bb03-field" id="f-email" name="email" type="email" required placeholder="name@example.com" aria-describedby="f-email-err">
+            <p class="bb03-error" id="f-email-err" hidden>Enter a valid email address such as name@example.com.</p>
+          </div>
+        </div>
+        <div class="form-cols">
+          <div class="bb03-field-row">
+            <label class="bb03-label" for="f-type">Project Choice:<span class="bb03-required" aria-hidden="true">*</span></label>
+            <select class="bb03-choice" id="f-type" name="type">
+              <option>Spot Illustration</option>
+              <option selected>Explainer Diagram</option>
+              <option>Book Cover</option>
+              <option>Wayfinding Map</option>
+            </select>
+          </div>
+          <div class="bb03-field-row">
+            <label class="bb03-label" for="f-date">Target Date:<span class="bb03-required" aria-hidden="true">*</span></label>
+            <input class="bb03-field" id="f-date" name="date" type="date" required>
+          </div>
+        </div>
+        <div class="bb03-field-row">
+          <label class="bb03-label" for="f-budget">Budget Gauge (<output id="budget-out" for="f-budget">€900</output>):</label>
+          <div class="bb03-gauge-wrap">
+            <div class="bb03-gauge" aria-hidden="true"><span class="bb03-gauge__fill" id="gauge-fill" style="width:25%"></span></div>
+          </div>
+          <input class="bb03-range" id="f-budget" type="range" min="300" max="2700" step="100" value="900">
+        </div>
+        <div class="bb03-field-row">
+          <label class="bb03-label" for="f-msg">Message:</label>
+          <textarea class="bb03-field" id="f-msg" rows="3" placeholder="Brief summary, medium, and deadline…"></textarea>
+        </div>
+        <fieldset class="bb03-fieldset">
+          <legend>Delivery Medium</legend>
+          <label class="bb03-option"><input class="bb03-check" type="checkbox" checked> Print CMYK</label>
+          <label class="bb03-option"><input class="bb03-check" type="checkbox"> Web SVG</label>
+          <label class="bb03-option"><input class="bb03-radio" type="radio" name="rush" checked> Standard</label>
+          <label class="bb03-option"><input class="bb03-radio" type="radio" name="rush"> Rush (&lt;7 days)</label>
+        </fieldset>
+        <div class="bb03-buttons">
+          <button class="bb03-btn bb03-btn--default" type="submit"><u>S</u>end</button>
+          <button class="bb03-btn" type="button" id="cancel-btn"><u>C</u>ancel Compose</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Address & Footer -->
+    <section aria-labelledby="visit-h">
+      <div class="bb03-subbar">
+        <h2 class="bb03-subbar__title" id="visit-h">Address Book Entry</h2>
+      </div>
+      <address class="bb03-address">
+        <strong>Jane Doe Illustration</strong><br>
+        Oudegracht 1, 3511 AA Utrecht, Netherlands<br>
+        Phone: <a href="tel:+31301234567">+31 30 123 4567</a> · Email: <a href="mailto:hello@janedoe.example">hello@janedoe.example</a>
+      </address>
+    </section>
+  </main>
+
+  <footer class="bb03-footer">
+    <span>Inspired by BlackBerry Wireless Handheld UI Style Guide (v1.0, 2003).</span>
+    <span>Not affiliated with BlackBerry Limited.</span>
+  </footer>
+</div>
+
+<!-- Trackwheel Pop-Up Menu (Guide pp. 28–29: #2949E7, category separators, #D6B618 gold highlight, Close last) -->
+<dialog class="bb03-menu" id="tw-menu" aria-label="Trackwheel menu">
+  <ul class="bb03-menu__list">
+    <li><button class="bb03-menu__item" type="button" data-action="view">Open Item</button></li>
+    <li><button class="bb03-menu__item" type="button" data-action="compose">Compose</button></li>
+    <li class="bb03-menu__sep" role="separator"></li>
+    <li><button class="bb03-menu__item" type="button" data-action="find">Search Work</button></li>
+    <li><button class="bb03-menu__item" type="button" data-action="rates">View Rates</button></li>
+    <li><button class="bb03-menu__item" type="button" data-action="mono">Switch LCD</button></li>
+    <li class="bb03-menu__sep" role="separator"></li>
+    <li><button class="bb03-menu__item is-default" type="button" data-action="close">Close</button></li>
+  </ul>
+</dialog>
+
+<!-- Question Dialog (Guide pp. 26–27: #2949E7, ? badge, stacked centered verb choices, white focus frame) -->
+<dialog class="bb03-dialog" id="cancel-dialog" aria-labelledby="q-msg">
+  <div class="bb03-dialog__head">
+    <span class="bb03-dialog__badge" aria-hidden="true">?</span>
+    <p class="bb03-dialog__msg" id="q-msg">Cancel compose?</p>
+  </div>
+  <form method="dialog" class="bb03-dialog__choices">
+    <button class="bb03-dialog__choice" value="save"><u>S</u>ave</button>
+    <button class="bb03-dialog__choice is-default" value="discard"><u>D</u>iscard</button>
+    <button class="bb03-dialog__choice" value="cancel"><u>C</u>ancel</button>
+  </form>
+</dialog>
+
+<!-- Information Dialog (Guide p. 26) -->
+<dialog class="bb03-dialog" id="info-dialog" aria-labelledby="i-msg">
+  <div class="bb03-dialog__head">
+    <span class="bb03-dialog__badge" aria-hidden="true">i</span>
+    <p class="bb03-dialog__msg" id="i-msg">Message queued for dispatch.</p>
+  </div>
+  <form method="dialog" class="bb03-dialog__choices">
+    <button class="bb03-dialog__choice is-default" value="ok"><u>O</u>K</button>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var twMenu = document.getElementById('tw-menu');
+  var cancelDialog = document.getElementById('cancel-dialog');
+  var infoDialog = document.getElementById('info-dialog');
+  var infoMsg = document.getElementById('i-msg');
+
+  // Trackwheel menu open/close + 'M' shortcut
+  document.getElementById('open-menu').addEventListener('click', function () { twMenu.showModal(); });
+  twMenu.addEventListener('click', function (e) { if (e.target === twMenu) twMenu.close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'm' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !twMenu.open) {
+      e.preventDefault(); twMenu.showModal();
+    }
+  });
+  function toggleMono() {
+    if (root.getAttribute('data-theme') === 'mono') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', 'mono');
+  }
+  document.getElementById('toggle-mono').addEventListener('click', toggleMono);
+  twMenu.querySelectorAll('[data-action]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var a = btn.dataset.action;
+      twMenu.close();
+      if (a === 'view') document.getElementById('work-details').scrollIntoView();
+      if (a === 'compose') document.getElementById('compose').scrollIntoView();
+      if (a === 'find') document.getElementById('find-input').focus();
+      if (a === 'rates') document.getElementById('rates').scrollIntoView();
+      if (a === 'mono') toggleMono();
+    });
+  });
+
+  // List View selection -> Details View update + Find prefix filter
+  var items = Array.prototype.slice.call(document.querySelectorAll('#work-list .bb03-list__item'));
+  var detFrom = document.getElementById('det-from');
+  var detSubj = document.getElementById('det-subj');
+  var detBody = document.getElementById('det-body');
+  var countEl = document.getElementById('work-count');
+  function selectItem(btn) {
+    items.forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+    detFrom.textContent = btn.dataset.from;
+    detSubj.textContent = btn.dataset.subj;
+    detBody.textContent = btn.dataset.body;
+  }
+  items.forEach(function (btn) { btn.addEventListener('click', function () { selectItem(btn); }); });
+  document.getElementById('find-input').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function (btn) {
+      var match = !q || btn.textContent.toLowerCase().indexOf(q) !== -1;
+      btn.parentElement.hidden = !match;
+      if (match) shown++;
+    });
+    countEl.textContent = shown + (shown === 1 ? ' item' : ' items');
+  });
+
+  // Budget GaugeField
+  var budget = document.getElementById('f-budget'), out = document.getElementById('budget-out'), fill = document.getElementById('gauge-fill');
+  function syncGauge() {
+    var pct = (budget.value - budget.min) / (budget.max - budget.min) * 100;
+    fill.style.width = pct + '%';
+    out.textContent = '€' + Number(budget.value).toLocaleString('en');
+  }
+  budget.addEventListener('input', syncGauge); syncGauge();
+
+  // Form validation & Question/Information dialogs
+  var form = document.getElementById('inquiry-form'), email = document.getElementById('f-email'), err = document.getElementById('f-email-err');
+  document.getElementById('cancel-btn').addEventListener('click', function () { cancelDialog.showModal(); });
+  cancelDialog.addEventListener('close', function () {
+    if (cancelDialog.returnValue === 'discard') { form.reset(); syncGauge(); }
+    if (cancelDialog.returnValue === 'save') { infoMsg.textContent = 'Draft cached locally.'; infoDialog.showModal(); }
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = !email.checkValidity();
+    email.setAttribute('aria-invalid', String(bad));
+    err.hidden = !bad;
+    if (bad) { email.focus(); return; }
+    infoMsg.textContent = 'Inquiry queued. Jane replies within one business day.';
+    infoDialog.showModal();
+    form.reset(); syncGauge();
+  });
+})();
+</script>
+</body>
+</html>

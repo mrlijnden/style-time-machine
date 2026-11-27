@@ -1,0 +1,813 @@
+/* =====================================================================
+   Mac OS 8 "Platinum" components. Built only on tokens.css.
+   Load order: tokens.css, then components.css.
+   Bevel recipe used everywhere: 1px black outline, then 1px white on
+   the top/left inside, 1px grey (#999 / #888 / #777) on the bottom/right.
+   Raised = light top-left. Inset/recessed = dark top-left.
+   ===================================================================== */
+
+/* ---------- Base ----------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html.mac, html.mac > body { margin: 0; }
+.mac {
+  margin: 0;
+  background: var(--desktop);
+  color: var(--text);
+  font-family: var(--font-small);
+  font-size: var(--size-body);
+  line-height: var(--line-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mac :where(h1, h2, h3, h4) {
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.mac :where(a) { color: var(--link); text-underline-offset: 2px; }
+.mac :where(a):hover { text-decoration-thickness: 2px; }
+
+/* One focus ring for everything: 2px lavender directly outside the
+   control's black outline (guide: lavender ring, only one at a time). */
+.mac :focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 0;
+}
+
+.mac ::selection { background: var(--accent-highlight); color: var(--accent-highlight-text); }
+
+.mac-label {             /* system-font label: buttons, titles, menus */
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: var(--size-system);
+  line-height: var(--line-system);
+}
+.mac-small { font-family: var(--font-small); font-size: var(--size-small); }
+.mac-small--emphasized { font-family: var(--font-small); font-size: var(--size-small); font-weight: 700; }
+.mac-dim { color: var(--text-dim); }
+
+.mac-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Window ---------------------------------------------------
+   Frame (outside → in): black, white, 2× #ccc, #999, black content line.
+   1px black drop shadow to the right and bottom.                        */
+.mac-window {
+  position: relative;
+  background: var(--surface-frame);
+  border: var(--border);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-shadow),
+    1px 1px 0 var(--plat-black);
+  padding: 3px 4px 4px;
+}
+
+.mac-window__body {
+  background: var(--surface-content);
+  border: var(--border);
+  /* inset look: grey above/left of the content line, white below/right */
+  box-shadow: -1px -1px 0 var(--bevel-shadow), 1px 1px 0 var(--bevel-light);
+  padding: var(--space-dialog);
+}
+.mac-window__body--platinum { background: var(--surface); }
+.mac-window__body--flush { padding: 0; }
+
+/* Title bar: 6+ pairs of 1px pinstripes (white over #777) on #ccc,
+   interrupted around the title and the boxes.                           */
+.mac-titlebar {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 18px;              /* 14px stripe band + 4px plain frame below */
+  margin-bottom: 1px;            /* room for the content line's grey shadow */
+  padding: 0 4px 4px;
+}
+.mac-titlebar::before {          /* the pinstripe band */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 14px;                  /* 7 stripe pairs; the guide shows 6 at 1x */
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--plat-white) 0 1px,
+    var(--plat-750) 1px 2px);
+  pointer-events: none;
+}
+.mac-titlebar__title {
+  position: relative;            /* sits on top of the stripes */
+  background: var(--surface-frame);
+  padding: 0 8px;
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: var(--size-system);
+  line-height: 14px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 64px);
+}
+/* Close / collapse / zoom boxes: 11px, #222 outline, recessed gradient,
+   etched surround. Decorative on the web unless they really do something. */
+.mac-box {
+  position: absolute;
+  top: 0;
+  height: 14px;
+  width: 18px;
+  padding: 1px 3px 2px 4px;
+  background: var(--surface-frame);   /* knocks out the stripes */
+}
+.mac-box::after {
+  content: "";
+  display: block;
+  width: 11px; height: 11px;
+  border: 1px solid var(--plat-950);
+  background: linear-gradient(135deg, var(--plat-600), var(--plat-white));
+  box-shadow: -1px -1px 0 var(--plat-700), 1px 1px 0 var(--plat-white);
+}
+.mac-box--close    { left: 0; padding-left: 2px; padding-right: 5px; }
+.mac-box--collapse { right: 0; }
+.mac-box--collapse::after {
+  background:
+    linear-gradient(var(--plat-950), var(--plat-950)) center / 100% 1px no-repeat,
+    linear-gradient(135deg, var(--plat-600), var(--plat-white));
+}
+.mac-box--zoom { right: 16px; }
+.mac-box--zoom::after {
+  background:
+    linear-gradient(var(--plat-950), var(--plat-950)) 0 4px / 6px 1px no-repeat,
+    linear-gradient(var(--plat-950), var(--plat-950)) 5px 0 / 1px 5px no-repeat,
+    linear-gradient(135deg, var(--plat-600), var(--plat-white));
+}
+/* A real collapse control: put .mac-box--collapse on a <button>. */
+button.mac-box { border: 0; cursor: pointer; }
+
+/* Inactive window: flat light-grey frame, no stripes, dim title. */
+.mac-window--inactive {
+  background: var(--plat-200);
+  border-color: var(--plat-850);
+  box-shadow: 1px 1px 0 var(--plat-850);
+}
+.mac-window--inactive .mac-titlebar::before,
+.mac-window--inactive .mac-box { display: none; }
+.mac-window--inactive .mac-titlebar__title { background: transparent; color: var(--text-dim); }
+.mac-window--inactive .mac-window__body { border-color: var(--plat-850); box-shadow: none; }
+
+/* Utility window (palette): thinner bar, small-font title. */
+.mac-window--utility .mac-titlebar { min-height: 12px; padding: 0 4px 3px; }
+.mac-window--utility .mac-titlebar::before { height: 10px; }
+.mac-window--utility .mac-titlebar__title {
+  font-family: var(--font-small); font-weight: 700; font-size: var(--size-small); line-height: 10px; max-width: calc(100% - 36px);
+}
+
+/* Movable alert: red-tinted stripes and frame. */
+.mac-window--alert { background: var(--alert-frame); box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--alert-edge), 1px 1px 0 var(--plat-black); }
+.mac-window--alert .mac-titlebar::before {
+  background: repeating-linear-gradient(to bottom, var(--plat-white) 0 1px, var(--alert-stripe) 1px 2px);
+}
+.mac-window--alert .mac-titlebar__title,
+.mac-window--alert .mac-box { background: var(--alert-frame); }
+.mac-window--alert .mac-window__body { box-shadow: -1px -1px 0 var(--alert-edge), 1px 1px 0 var(--plat-white); }
+
+/* Modal dialog (no title bar): raised platinum placard inside a black frame. */
+.mac-dialog {
+  background: var(--surface);
+  border: var(--border);
+  box-shadow:
+    inset 1px 1px 0 var(--plat-white),
+    inset -1px -1px 0 var(--plat-700),
+    1px 1px 0 var(--plat-black);
+  padding: var(--space-dialog);
+}
+
+/* Alert layout: icon top-left, bold message, small-font detail,
+   buttons bottom-right. */
+.mac-alert { display: grid; grid-template-columns: auto 1fr; gap: var(--space-dialog) calc(var(--space-dialog) * 1.5); }
+.mac-alert__icon { width: 32px; height: 32px; }
+.mac-alert__message { font-family: var(--font-system); font-weight: 700; font-size: var(--size-system); line-height: var(--line-system); margin: 0 0 var(--space-gap); }
+.mac-alert__detail  { font-size: var(--size-small); margin: 0; }
+.mac-alert .mac-buttons { grid-column: 1 / -1; }
+
+/* ---------- Push button ---------------------------------------------- */
+.mac-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--h-button);
+  min-width: var(--w-button);
+  padding: 0 var(--pad-button);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  background: var(--plat-200);
+  color: var(--text);
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: var(--size-system);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--plat-white),
+    inset 2px 2px 0 var(--plat-white),
+    inset -1px -1px 0 var(--plat-750),
+    inset -2px -2px 0 var(--plat-500);
+  transition: none;
+}
+.mac-btn:active,
+.mac-btn.is-pressed {
+  background: var(--plat-800);
+  color: var(--plat-white);
+  box-shadow:
+    inset 1px 1px 0 var(--plat-900),
+    inset 2px 2px 0 var(--plat-850),
+    inset -1px -1px 0 var(--plat-700),
+    inset -2px -2px 0 var(--plat-750);
+}
+.mac-btn:disabled,
+.mac-btn[aria-disabled="true"] {
+  border-color: var(--plat-700);
+  color: var(--text-disabled);
+  box-shadow: none;
+  cursor: default;
+}
+/* Default button: 3px ring outset from the button, coordinated with state.
+   Margin keeps the ring from colliding with neighbours. */
+.mac-btn--default {
+  margin: var(--ring-default);
+  box-shadow:
+    inset 1px 1px 0 var(--plat-white),
+    inset 2px 2px 0 var(--plat-white),
+    inset -1px -1px 0 var(--plat-750),
+    inset -2px -2px 0 var(--plat-500),
+    0 0 0 1px var(--plat-500),
+    0 0 0 2px var(--plat-300),
+    0 0 0 3px var(--plat-black);
+  border-radius: calc(var(--radius-button) + 1px);
+}
+.mac-btn--default:active,
+.mac-btn--default.is-pressed {
+  box-shadow:
+    inset 1px 1px 0 var(--plat-900),
+    inset -1px -1px 0 var(--plat-700),
+    0 0 0 1px var(--plat-500),
+    0 0 0 2px var(--plat-300),
+    0 0 0 3px var(--plat-black);
+}
+.mac-btn--default:disabled {
+  box-shadow: 0 0 0 1px var(--plat-200), 0 0 0 2px var(--plat-300), 0 0 0 3px var(--plat-700);
+}
+/* Focus on a button: lavender ring must sit outside the default ring. */
+.mac-btn--default:focus-visible { outline-offset: 3px; }
+
+/* Button row: right-aligned, 12px apart (×scale). */
+.mac-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-btn-stack) var(--space-btn-row);
+}
+.mac-buttons--start { justify-content: flex-start; } /* web: inline calls to action in body copy */
+.mac-buttons--stack { flex-direction: column; align-items: stretch; gap: var(--space-btn-stack); }
+
+/* ---------- Bevel button (toolbar / icon button) --------------------- */
+.mac-bevel {
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: var(--size-tool); min-height: var(--size-tool);
+  padding: 2px 8px;
+  border: var(--border);
+  border-radius: 0;
+  background: var(--plat-200);
+  color: var(--text);
+  font: var(--font-system-weight) var(--size-small) / 1.2 var(--font-small);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:                      /* small bevel = 2px */
+    inset 1px 1px 0 var(--plat-white), inset 2px 2px 0 var(--plat-100),
+    inset -1px -1px 0 var(--plat-700), inset -2px -2px 0 var(--plat-500);
+}
+.mac-bevel:active, .mac-bevel[aria-pressed="true"], .mac-bevel[aria-current] {
+  background: var(--plat-500);
+  box-shadow:
+    inset 1px 1px 0 var(--plat-750), inset 2px 2px 0 var(--plat-700),
+    inset -1px -1px 0 var(--plat-400), inset -2px -2px 0 var(--plat-400);
+}
+.mac-bevel:disabled { color: var(--text-disabled); border-color: var(--plat-700); box-shadow: none; }
+
+/* ---------- Edit text field ------------------------------------------
+   White fill, 1px black line, etched outer line (#888 top-left, white
+   bottom-right). Focus: 2px lavender ring outside the black line.      */
+.mac-field,
+.mac :where(input[type="date"], input[type="time"], input[type="datetime-local"]) {      /* date/time inputs get the field look with or without .mac-field */
+  display: block;
+  width: 100%;
+  min-height: var(--h-field);
+  padding: 3px 5px;
+  border: var(--border);
+  border-radius: 0;
+  background: var(--surface-content);
+  color: var(--text);
+  font-family: var(--font-small);
+  font-size: max(16px, var(--size-small)); /* ≥16px stops iOS zoom */
+  line-height: 1.3;
+  box-shadow: -1px -1px 0 var(--plat-700), 1px 1px 0 var(--plat-white);
+}
+textarea.mac-field { min-height: calc(var(--h-field) * 4); resize: vertical; }
+.mac-field:focus-visible, .mac-field:focus,
+.mac :where(input[type="date"], input[type="time"], input[type="datetime-local"]):focus { outline: 2px solid var(--accent-focus); outline-offset: 0; box-shadow: none; }
+.mac :where(input[type="date"], input[type="time"], input[type="datetime-local"]):disabled,
+.mac-field:disabled { color: var(--text-disabled); border-color: var(--plat-700); background: var(--plat-100); }
+.mac-field::placeholder { color: var(--plat-750); }
+.mac :where(input[type="date"], input[type="time"], input[type="datetime-local"])::-webkit-calendar-picker-indicator { cursor: pointer; }
+
+/* Label → control: 5px; stacked fields 6px apart (×scale). */
+.mac-formrow { display: grid; gap: var(--space-label); margin-bottom: var(--space-gap); }
+.mac-formrow > label { font-family: var(--font-system); font-weight: var(--font-system-weight); font-size: var(--size-system); }
+@media (min-width: 560px) {
+  .mac-formrow--inline { grid-template-columns: 9em 1fr; align-items: center; }
+  .mac-formrow--inline > label { text-align: right; } /* right-aligned labels with colons */
+}
+
+/* ---------- Checkbox & radio ------------------------------------------
+   12px square/circle (×scale), 5px to the label, 18px row height.       */
+.mac-check, .mac-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-label);
+  min-height: var(--h-control);
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: var(--size-system);
+  cursor: pointer;
+}
+.mac-check input, .mac-radio input {
+  appearance: none;
+  flex: none;
+  width: var(--size-check);
+  height: var(--size-check);
+  margin: 0;
+  border: var(--border);
+  background: var(--plat-200);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.mac-check input {
+  box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--plat-700);
+}
+/* Checkmark overshoots the box top-right, as in the guide. */
+.mac-check input::before {
+  content: "";
+  width: calc(var(--size-check) * 0.9);
+  height: calc(var(--size-check) * 0.5);
+  border-left: 2px solid var(--plat-black);
+  border-bottom: 2px solid var(--plat-black);
+  transform: translate(1px, -2px) rotate(-48deg);
+  opacity: 0;
+}
+.mac-check input:checked::before { opacity: 1; }
+.mac-check input:indeterminate::before,
+.mac-check input.is-mixed::before { opacity: 1; width: calc(var(--size-check) * 0.6); height: 0; border-left: 0; transform: none; }
+
+.mac-radio input {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--plat-white) 0 25%, var(--plat-300) 70%, var(--plat-600) 100%);
+}
+.mac-radio input::before {
+  content: "";
+  width: calc(var(--size-check) * 0.45); height: calc(var(--size-check) * 0.45);
+  border-radius: 50%;
+  background: var(--plat-black);
+  opacity: 0;
+}
+.mac-radio input:checked {
+  background: radial-gradient(circle at 65% 70%, var(--plat-white) 0 15%, var(--plat-600) 60%, var(--plat-850) 100%);
+}
+.mac-radio input:checked::before { opacity: 1; }
+.mac-check input:active, .mac-radio input:active { filter: brightness(0.6); }
+.mac-check input:disabled, .mac-radio input:disabled { border-color: var(--plat-700); filter: opacity(0.55); }
+.mac-check:has(input:disabled), .mac-radio:has(input:disabled) { color: var(--text-disabled); }
+.mac-choices { display: flex; flex-wrap: wrap; gap: 0 var(--space-btn-row); }
+.mac-choices--column { flex-direction: column; }
+/* Option groups end with room before the next field: a .mac-choices row or a
+   loose checkbox/radio line keeps --space-group (16px) below it. */
+.mac-choices { margin-bottom: var(--space-group); }
+.mac-choices:last-child { margin-bottom: 0; }
+:is(.mac-check, .mac-radio) + :not(.mac-check, .mac-radio, .mac-separator) { margin-top: var(--space-group); }
+
+/* Required marker + inline error (web additions; Mac OS 8 used a stop alert). */
+.mac-required { margin-left: 2px; font-weight: 700; }
+.mac-error {
+  display: flex; gap: var(--space-label); align-items: center;
+  margin: var(--space-min) 0 0; color: var(--text-error);
+  font-family: var(--font-small); font-size: var(--size-small); font-weight: 700;
+}
+.mac-error::before {
+  content: "!"; flex: none; display: grid; place-content: center;
+  width: 14px; height: 14px; border: 1px solid var(--plat-black); border-radius: 50%;
+  background: #ffcc00; color: var(--plat-black); font-size: 10px; line-height: 1;
+}
+.mac-error[hidden] { display: none; }
+.mac-field[aria-invalid="true"]:not(:focus) { border-color: var(--text-error); box-shadow: 0 0 0 1px var(--text-error); }
+/* In an inline form row the error sits under the field, not under the label. */
+@media (min-width: 560px) { .mac-formrow--inline > .mac-error { grid-column: 2; } }
+
+/* ---------- Pop-up menu button (native <select>) --------------------- */
+.mac-select {
+  appearance: none;
+  min-height: var(--h-popup);
+  padding: 0 calc(var(--h-popup) + 8px) 0 var(--pad-button);
+  border: var(--border);
+  border-radius: var(--radius-button);
+  color: var(--text);
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: max(16px, var(--size-system));
+  background:
+    /* double triangle: up + down */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='13' viewBox='0 0 9 13'%3E%3Cpath d='M4.5 0L9 5H0zM4.5 13L0 8h9z' fill='%23000'/%3E%3C/svg%3E") right 6px center / 9px 13px no-repeat,
+    /* arrow cell divider */
+    linear-gradient(var(--plat-700), var(--plat-700)) right calc(var(--h-popup) - 2px) top 0 / 1px 100% no-repeat,
+    linear-gradient(var(--plat-white), var(--plat-white)) right calc(var(--h-popup) - 3px) top 0 / 1px 100% no-repeat,
+    var(--plat-200);
+  box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--plat-700);
+  cursor: pointer;
+}
+.mac-select:disabled { color: var(--text-disabled); border-color: var(--plat-700); }
+
+/* ---------- Menu bar & menus ----------------------------------------- */
+.mac-menubar {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  min-height: var(--h-menubar);
+  background: var(--plat-200);
+  border-bottom: var(--border);
+  box-shadow: inset 0 1px 0 var(--plat-white), inset 0 -1px 0 var(--plat-600);
+  border-radius: var(--radius-menubar) var(--radius-menubar) 0 0;
+  padding: 0 calc(6px * var(--scale));
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: var(--size-system);
+}
+.mac-menubar__title,
+.mac-menubar a {
+  display: flex; align-items: center;
+  padding: 0 calc(8px * var(--scale));
+  color: var(--text);
+  text-decoration: none;
+  line-height: var(--h-menubar);
+  border: 0; background: none; font: inherit; cursor: pointer;
+}
+.mac-menubar a:hover,
+.mac-menubar a[aria-current="page"],
+.mac-menubar__title[aria-expanded="true"] {
+  background: var(--accent-highlight);
+  color: var(--accent-highlight-text);
+  text-decoration: none;
+}
+.mac-menubar a:focus-visible { outline-offset: -2px; }
+.mac-menubar__spacer { flex: 1; }
+.mac-menubar__brand { gap: 6px; }                      /* your own mark + site name, far left */
+.mac-menubar__brand svg, .mac-menubar__brand img { width: 16px; height: 16px; flex: none; }
+.mac-menubar__text {                                   /* plain status text, e.g. "Open Today" */
+  display: flex; align-items: center;
+  padding: 0 calc(8px * var(--scale));
+  font-family: var(--font-small); font-weight: 400; font-size: var(--size-small);
+}
+@media (max-width: 520px) {
+  .mac-menubar { border-radius: 0; }
+  .mac-menubar__text { display: none; }
+}
+
+.mac-menu {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  min-width: 12em;
+  background: var(--plat-200);
+  border: var(--border);
+  box-shadow:
+    inset 1px 1px 0 var(--plat-white),
+    inset -1px -1px 0 var(--plat-600),
+    1px 1px 0 var(--plat-950);
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: var(--size-system);
+}
+.mac-menu a, .mac-menu [role="menuitem"] {
+  display: flex; justify-content: space-between; gap: 2em;
+  padding: 0 calc(14px * var(--scale)) 0 calc(12px * var(--scale));
+  line-height: var(--h-menuitem);
+  color: var(--text);
+  text-decoration: none;
+}
+.mac-menu a:hover, .mac-menu a:focus-visible, .mac-menu [role="menuitem"]:hover {
+  background: var(--accent-highlight); color: var(--accent-highlight-text); outline: none;
+}
+.mac-menu [aria-disabled="true"] { color: var(--text-disabled); pointer-events: none; }
+.mac-menu__sep, .mac-menu hr {
+  height: 2px; margin: 3px 0; border: 0;
+  background: linear-gradient(var(--etch-dark) 0 1px, var(--etch-light) 1px 2px);
+}
+.mac-menu kbd { font: inherit; }
+/* Static highlight (menu drawn open in docs), check mark for the current
+   choice (pop-up menus, radio-style items), hierarchical-submenu triangle. */
+.mac-menu [role="menuitemradio"] {
+  display: flex; justify-content: space-between; gap: 2em;
+  padding: 0 calc(14px * var(--scale)) 0 calc(12px * var(--scale));
+  line-height: var(--h-menuitem);
+  color: var(--text);
+}
+.mac-menu .is-highlighted { background: var(--accent-highlight); color: var(--accent-highlight-text); }
+.mac-menu [aria-checked="true"] { position: relative; }
+.mac-menu [aria-checked="true"]::before {
+  content: "\2713";
+  position: absolute; left: 2px; top: 0;
+  line-height: var(--h-menuitem);
+}
+.mac-menu__arrow {
+  align-self: center;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 6px;
+  border-color: transparent transparent transparent currentColor;
+}
+/* Menu bar title + its pull-down: the menu hangs from the title's bottom-left. */
+.mac-menubar__menu { position: relative; display: flex; }
+.mac-menubar__menu > .mac-menu { position: absolute; top: 100%; left: 0; z-index: 20; }
+.mac-menubar__menu > .mac-menu[hidden] { display: none; }
+
+/* ---------- Separator & group box (etched) --------------------------- */
+.mac-separator, hr.mac-separator {
+  height: 2px; border: 0; margin: var(--space-group) 0;
+  background: linear-gradient(var(--etch-dark) 0 1px, var(--etch-light) 1px 2px);
+}
+.mac-separator--vertical {
+  width: 2px; height: auto; align-self: stretch; margin: 0 var(--space-group);
+  background: linear-gradient(to right, var(--etch-dark) 0 1px, var(--etch-light) 1px 2px);
+}
+
+/* Primary group box: 2px etched border (#888 + white); title sits on
+   the line in the emphasized small font with 3px knock-out each side. */
+fieldset.mac-groupbox, .mac-groupbox {
+  margin: 0 0 var(--space-gb-top);
+  padding: var(--space-gb-top) var(--space-gb-side) var(--space-gb-side);
+  border: 1px solid var(--etch-dark);
+  box-shadow: inset 1px 1px 0 var(--etch-light), 1px 1px 0 var(--etch-light);
+  min-width: 0;
+}
+.mac-groupbox > legend {
+  padding: 0 3px;
+  margin-left: calc(var(--space-gb-side) - 3px);
+  font-family: var(--font-small);
+  font-weight: 700;
+  font-size: var(--size-small);
+}
+.mac-groupbox--secondary { border-color: var(--plat-700); box-shadow: none; }
+
+/* ---------- Tabs -------------------------------------------------------
+   Slanted folder tabs with rounded tops. Inactive #ccc, selected tab is
+   the pane colour (#eee) and merges with the pane.                      */
+.mac-tabs { display: flex; flex-wrap: wrap; gap: 0; padding: 0 6px; margin: 0; list-style: none; position: relative; z-index: 1; }
+.mac-tab {
+  /* the drop-shadows draw a 1px black outline around the clipped shape */
+  filter: drop-shadow(1px 0 0 var(--plat-black)) drop-shadow(-1px 0 0 var(--plat-black)) drop-shadow(0 -1px 0 var(--plat-black));
+  margin-right: -4px;
+}
+.mac-tab > a, .mac-tab > button {
+  display: block;
+  padding: 3px calc(14px * var(--scale)) 2px;
+  background: var(--plat-300);
+  color: var(--text);
+  border: 0;
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: var(--size-system);
+  line-height: var(--line-system);
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%);
+  border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+}
+.mac-tab > [aria-selected="true"], .mac-tab > [aria-current] {
+  background: var(--plat-100);
+  padding-bottom: 3px;
+  margin-bottom: -1px;
+  box-shadow: inset 0 1px 0 var(--plat-white);
+}
+.mac-tab:has([aria-selected="true"]), .mac-tab:has([aria-current]) { z-index: 2; }
+.mac-tab > :focus-visible { outline: none; text-decoration: underline 2px var(--accent-focus); text-underline-offset: 3px; }
+.mac-tabpanel {
+  background: var(--plat-100);
+  border: var(--border);
+  box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--plat-600);
+  padding: var(--space-group);
+}
+
+/* ---------- List box / table ----------------------------------------- */
+.mac-list {
+  margin: 0; padding: 0; list-style: none;
+  background: var(--surface-content);
+  border: var(--border);
+  box-shadow: -1px -1px 0 var(--plat-700), 1px 1px 0 var(--plat-white);
+  max-height: 14em; overflow: auto;
+}
+.mac-list > li { padding: 1px 6px; font-size: var(--size-small); }
+.mac-list > li[aria-selected="true"] { background: var(--accent-highlight); color: var(--accent-highlight-text); }
+
+.mac-table { width: 100%; border-collapse: collapse; background: var(--surface-content); border: var(--border); font-size: var(--size-small); }
+.mac-table th {             /* Finder-style list-view header */
+  text-align: left; font-weight: 700; padding: 2px 6px;
+  background: var(--plat-200);
+  border-bottom: var(--border);
+  box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--plat-600);
+}
+.mac-table th[aria-sort] { background: var(--plat-300); }
+.mac-table td { padding: 2px 6px; }
+.mac-table tr:nth-child(even) td { background: transparent; } /* no zebra in Platinum */
+.mac-table tr.is-selected td { background: var(--accent-highlight); color: var(--accent-highlight-text); }
+
+/* ---------- Window header & placard ---------------------------------- */
+.mac-header {
+  display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap;
+  padding: 2px 8px;
+  background: var(--plat-200);
+  border-bottom: var(--border);
+  box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--plat-600);
+  font-size: var(--size-small);
+}
+.mac-placard {
+  display: inline-flex; align-items: center;
+  min-height: var(--w-scrollbar);
+  padding: 0 8px;
+  background: var(--plat-200);
+  border: var(--border);
+  box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--plat-600);
+  font-size: var(--size-small);
+}
+
+/* ---------- Image well / icon treatment ------------------------------ */
+.mac-well {
+  display: block;
+  background: var(--surface-content);
+  border: var(--border);
+  box-shadow: -1px -1px 0 var(--plat-700), 1px 1px 0 var(--plat-white);
+  padding: 4px;
+}
+.mac-well img, .mac-well svg { display: block; width: 100%; height: auto; image-rendering: auto; }
+.mac-well[aria-selected="true"] { background: var(--accent-tint); }
+.mac-icon { width: 32px; height: 32px; flex: none; }
+.mac-icon--small { width: 16px; height: 16px; }
+
+/* ---------- Content patterns (web) ------------------------------------
+   Key–value rows in the Get Info style: emphasised small-font labels,
+   right-aligned with colons, values left. Use for hours, specs, facts. */
+.mac-kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-min) var(--space-label);
+  margin: 0;
+  font-family: var(--font-small);
+  font-size: var(--size-body);
+  line-height: 1.35;
+}
+.mac-kv > div { display: contents; }
+.mac-kv dt { font-weight: 700; text-align: right; }
+.mac-kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* Price list: name + price in the system font (body size), detail below in
+   dim small text, etched separators between items. */
+.mac-pricelist { list-style: none; margin: 0; padding: 0; }
+.mac-pricelist > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-group);
+  padding: var(--space-gap) 0;
+}
+.mac-pricelist > li + li { border-top: 1px solid var(--etch-dark); box-shadow: inset 0 1px 0 var(--etch-light); }
+.mac-pricelist__name, .mac-pricelist__price {
+  margin: 0;
+  font-family: var(--font-system);
+  font-weight: var(--font-system-weight);
+  font-size: var(--size-system);
+  line-height: var(--line-system);
+}
+.mac-pricelist__price { grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mac-pricelist__desc { grid-column: 1; margin: 0; font-size: 14px; color: var(--text-dim); }
+
+/* Hero: the first window's body. h1 + lede + buttons left; side facts (hours)
+   in a group box right from 720px. The title bar text is decoration. */
+.mac-hero { display: grid; gap: var(--space-group); padding: calc(var(--space-group) * 1.5); }
+.mac-hero__title { margin: 0; font-size: var(--size-h1); font-weight: 800; line-height: 1.1; }
+.mac-hero__lede { margin: var(--space-group) 0; max-width: 56ch; font-size: 17px; }
+.mac-hero > .mac-groupbox { margin: 0; }
+@media (min-width: 720px) { .mac-hero { grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); align-items: start; } }
+
+/* Address block: plain text lines; phone and email stay selectable links. */
+.mac-address { margin: 0; font-style: normal; font-size: var(--size-body); line-height: 1.5; user-select: text; }
+
+/* Text set straight on the desktop pattern: section headings that group
+   several windows, and the page footer. White with a hard 1px shadow. */
+.mac-desktop-heading { margin: 0 0 var(--space-gap); color: var(--plat-white); font-size: var(--size-h2); text-shadow: 1px 1px 0 var(--plat-black); }
+.mac-desktop-text { color: var(--plat-white); font-size: 13px; text-shadow: 1px 1px 0 var(--plat-black); }
+.mac-desktop-text p { margin: 0 0 4px; }
+.mac-desktop-text a { color: inherit; }
+
+/* Skip link: a push button parked off-screen until focused. */
+.mac-skip { position: absolute; left: 8px; top: -60px; z-index: 10; }
+.mac-skip:focus { top: 8px; }
+
+/* ---------- Progress -------------------------------------------------- */
+progress.mac-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--h-progress);
+  border: var(--border);
+  background: var(--plat-300);
+  box-shadow: 1px 1px 0 var(--plat-white), -1px -1px 0 var(--plat-500);
+}
+progress.mac-progress::-webkit-progress-bar { background: #c7c7c7; box-shadow: inset 1px 1px 0 var(--plat-600); }
+progress.mac-progress::-moz-progress-bar {
+  background: linear-gradient(to bottom,
+    var(--accent-ramp-1), var(--accent-ramp-2) 15%, var(--accent-ramp-3) 30%,
+    var(--accent-ramp-4) 40%, var(--accent-ramp-5) 50%, var(--accent-ramp-4) 60%,
+    var(--accent-ramp-3) 70%, var(--accent-ramp-2) 82%, var(--accent-ramp-6));
+}
+progress.mac-progress::-webkit-progress-value {
+  background: linear-gradient(to bottom,
+    var(--accent-ramp-1), var(--accent-ramp-2) 15%, var(--accent-ramp-3) 30%,
+    var(--accent-ramp-4) 40%, var(--accent-ramp-5) 50%, var(--accent-ramp-4) 60%,
+    var(--accent-ramp-3) 70%, var(--accent-ramp-2) 82%, var(--accent-ramp-6));
+  border-right: 1px solid var(--plat-black);
+}
+
+/* ---------- Scroll bars (where the browser allows) -------------------- */
+/* Firefox only: in Chromium, setting scrollbar-color switches off every
+   ::-webkit-scrollbar rule below, so keep it behind this @supports. */
+@supports not selector(::-webkit-scrollbar) {
+  .mac-scroll, html.mac {
+    scrollbar-color: var(--accent-thumb) var(--plat-500);
+  }
+}
+.mac-scroll::-webkit-scrollbar, html.mac::-webkit-scrollbar { width: var(--w-scrollbar); height: var(--w-scrollbar); }
+.mac-scroll::-webkit-scrollbar-track, html.mac::-webkit-scrollbar-track {
+  background: var(--plat-500);
+  border-left: 1px solid var(--plat-black);
+  box-shadow: inset 1px 1px 0 var(--plat-750), inset 2px 2px 0 var(--plat-700);
+}
+.mac-scroll::-webkit-scrollbar-thumb, html.mac::-webkit-scrollbar-thumb {
+  background:
+    repeating-linear-gradient(to bottom, var(--accent-thumb-grip) 0 1px, var(--accent-thumb-light) 1px 2px) center / 6px 9px no-repeat,
+    var(--accent-thumb);
+  border: 1px solid var(--plat-black);
+  box-shadow: inset 1px 1px 0 var(--accent-thumb-light), inset -1px -1px 0 var(--accent-thumb-dark);
+  min-height: 24px;
+}
+/* One arrow at each end. :start:decrement / :end:increment also match on
+   macOS, where :single-button never does (the platform draws no buttons). */
+.mac-scroll::-webkit-scrollbar-button, html.mac::-webkit-scrollbar-button { width: 0; height: 0; }
+.mac-scroll::-webkit-scrollbar-button:start:decrement, html.mac::-webkit-scrollbar-button:start:decrement,
+.mac-scroll::-webkit-scrollbar-button:end:increment, html.mac::-webkit-scrollbar-button:end:increment {
+  display: block; height: var(--w-scrollbar); width: var(--w-scrollbar);
+  background: var(--plat-200);
+  border: 1px solid var(--plat-black);
+  box-shadow: inset 1px 1px 0 var(--plat-white), inset -1px -1px 0 var(--plat-500);
+}
+/* Arrow glyphs on the scroll-bar buttons (black triangles, as in the guide). */
+.mac-scroll::-webkit-scrollbar-button:vertical:start:decrement, html.mac::-webkit-scrollbar-button:vertical:start:decrement {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3.5 0L7 4H0z'/%3E%3C/svg%3E") center / 7px 4px no-repeat, var(--plat-200);
+}
+.mac-scroll::-webkit-scrollbar-button:vertical:end:increment, html.mac::-webkit-scrollbar-button:vertical:end:increment {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z'/%3E%3C/svg%3E") center / 7px 4px no-repeat, var(--plat-200);
+}
+.mac-scroll::-webkit-scrollbar-button:horizontal:start:decrement, html.mac::-webkit-scrollbar-button:horizontal:start:decrement {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 3.5L4 0v7z'/%3E%3C/svg%3E") center / 4px 7px no-repeat, var(--plat-200);
+}
+.mac-scroll::-webkit-scrollbar-button:horizontal:end:increment, html.mac::-webkit-scrollbar-button:horizontal:end:increment {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 0l4 3.5L0 7z'/%3E%3C/svg%3E") center / 4px 7px no-repeat, var(--plat-200);
+}
+.mac-scroll::-webkit-scrollbar-corner, html.mac::-webkit-scrollbar-corner { background: var(--plat-200); }
+
+/* ---------- Reduced motion / forced colors ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .mac *, .mac *::before, .mac *::after { transition: none !important; animation: none !important; }
+}
+@media (forced-colors: active) {
+  .mac-titlebar::before { display: none; }
+  .mac-btn, .mac-field, .mac-select, .mac-window { border: 1px solid CanvasText; }
+  .mac-tab { filter: none; }
+  .mac-tab > a, .mac-tab > button { clip-path: none; border: 1px solid CanvasText; }
+}

@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxel Foundry — SGI Indigo Magic (1994) Demo</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Unprefixed classes are strictly for page-level desktop layout */
+  .desktop-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 781px) {
+    .desktop-top {
+      grid-template-columns: 156px minmax(0, 1fr);
+    }
+  }
+  .rail-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .min-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .desktop-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (min-width: 820px) {
+    .desktop-lower {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+  }
+  .viewport-box {
+    background: var(--sgi-viewport);
+    border: 1px solid var(--sgi-outline);
+    box-shadow: inset 1px 1px 0 #000, inset -1px -1px var(--sgi-bevel-light);
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  .viewport-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .viewport-readout {
+    font-family: var(--sgi-mono);
+    font-size: 12px;
+    color: var(--sgi-ink-muted);
+  }
+  .facts-heading {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    font-style: italic;
+  }
+  .load-strip {
+    margin-top: 12px;
+    display: grid;
+    gap: 5px;
+  }
+  .load-strip__top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .catalog-info {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--sgi-pane);
+    border: 1px solid var(--sgi-outline);
+    font-family: var(--sgi-mono);
+    font-size: 12px;
+  }
+  .scheme-preview {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 12px;
+    padding: 8px;
+    background: var(--sgi-catalog);
+    border: 1px solid var(--sgi-outline);
+  }
+  .swatch {
+    width: 24px;
+    height: 18px;
+    border: 1px solid var(--sgi-outline);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .desk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+    background: var(--sgi-well);
+    border: 1px solid var(--sgi-outline);
+    box-shadow: inset 1px 1px 0 var(--sgi-bevel-deep);
+    margin-top: 12px;
+  }
+  .desk-card {
+    background: var(--sgi-chrome);
+    border: 1px solid var(--sgi-outline);
+    padding: 3px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .desk-card__mini {
+    height: 36px;
+    margin-top: 3px;
+    background: var(--sgi-desk-top);
+    border: 1px solid var(--sgi-outline);
+    position: relative;
+  }
+  .desk-card__win {
+    position: absolute;
+    background: var(--sgi-chrome);
+    border: 1px solid var(--sgi-outline);
+  }
+</style>
+</head>
+<body class="sgi">
+<a class="sgi-skip" href="#main-win">Skip to main window</a>
+
+<main class="sgi-workspace">
+  <div class="desktop-top">
+    <!-- Floating SGI Toolchest Launcher & Minimized Tiles -->
+    <div class="rail-col">
+      <nav class="sgi-toolchest" aria-label="Toolchest navigation">
+        <div class="sgi-toolchest__hdr">Toolchest</div>
+        <ul class="sgi-toolchest__list">
+          <li><a class="sgi-toolchest__item" href="#main-win"><span>Showcase</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+          <li><a class="sgi-toolchest__item" href="#tab-services" data-jump-tab="panel-services"><span>Rates</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+          <li><a class="sgi-toolchest__item" href="#tab-hardware" data-jump-tab="panel-hardware"><span>Hardware</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+          <li><a class="sgi-toolchest__item" href="#job-win"><span>Submit Job</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></a></li>
+          <li><button class="sgi-toolchest__item" type="button" data-open-menu="schemes-menu"><span>Schemes</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></button></li>
+          <li><button class="sgi-toolchest__item" type="button" id="tc-help-btn"><span>Help</span><span class="sgi-toolchest__glyph" aria-hidden="true"></span></button></li>
+        </ul>
+      </nav>
+
+      <div class="min-row" aria-label="Minimized workstation monitors">
+        <a class="sgi-min-tile" href="#tab-hardware" data-jump-tab="panel-hardware">
+          <span class="sgi-min-tile__screen" aria-hidden="true">
+            <svg width="46" height="30" viewBox="0 0 46 30">
+              <rect x="2" y="2" width="42" height="26" fill="#0d1e2b" stroke="#5f8088"/>
+              <polyline points="5,22 13,18 20,12 29,15 38,7" fill="none" stroke="#6ee7b7" stroke-width="1.8"/>
+              <line x1="5" y1="24" x2="41" y2="24" stroke="#5f8088" stroke-width="1"/>
+            </svg>
+          </span>
+          <span class="sgi-min-tile__label">RenderQ</span>
+        </a>
+        <a class="sgi-min-tile" href="#contact-win">
+          <span class="sgi-min-tile__screen" aria-hidden="true">
+            <svg width="46" height="30" viewBox="0 0 46 30">
+              <rect x="2" y="2" width="42" height="26" fill="#131e2c" stroke="#7ea6d9"/>
+              <text x="6" y="13" fill="#9bd5ff" font-family="monospace" font-size="8">onyx4%</text>
+              <text x="6" y="22" fill="#e2e8f0" font-family="monospace" font-size="7">up 48d</text>
+            </svg>
+          </span>
+          <span class="sgi-min-tile__label">Console</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Primary 4Dwm Window -->
+    <section class="sgi-window" id="main-win" aria-labelledby="main-win-title">
+      <div class="sgi-window__inner">
+        <header class="sgi-window__hdr">
+          <button class="sgi-window__wbtn sgi-window__wbtn--left" type="button" data-open-menu="project-menu" aria-label="Window menu">
+            <span class="sgi-glyph-menu" aria-hidden="true"></span>
+          </button>
+          <h2 class="sgi-window__title" id="main-win-title">Voxel Foundry : Render Bureau</h2>
+          <div class="sgi-window__wbtns">
+            <button class="sgi-window__wbtn sgi-window__wbtn--right" type="button" data-dialog-info="Minimizing is simulated on the web; use the Toolchest to jump between windows." aria-label="Minimize window">
+              <span class="sgi-glyph-min" aria-hidden="true"></span>
+            </button>
+            <button class="sgi-window__wbtn sgi-window__wbtn--right" type="button" data-dialog-info="Voxel Foundry occupies the full workstation workspace width (1080px max)." aria-label="Maximize window">
+              <span class="sgi-glyph-max" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Menu Bar with Bold Oblique Labels & Stroked Mnemonics -->
+        <div class="sgi-menubar" role="menubar" aria-label="Application menu bar">
+          <button class="sgi-menubar__item" type="button" role="menuitem" data-open-menu="project-menu"><span class="sgi-mnemonic">P</span>roject</button>
+          <a class="sgi-menubar__item" role="menuitem" href="#tab-services" data-jump-tab="panel-services"><span class="sgi-mnemonic">S</span>ervices</a>
+          <a class="sgi-menubar__item" role="menuitem" href="#tab-hardware" data-jump-tab="panel-hardware"><span class="sgi-mnemonic">H</span>ardware</a>
+          <button class="sgi-menubar__item" type="button" role="menuitem" data-open-menu="schemes-menu">S<span class="sgi-mnemonic">c</span>hemes</button>
+          <button class="sgi-menubar__item sgi-menubar__help" type="button" role="menuitem" id="bar-help-btn"><span class="sgi-mnemonic">H</span>elp</button>
+        </div>
+
+        <div class="sgi-window__body">
+          <!-- Content Pattern (c): Hero / Site Header with H1 + Side Facts -->
+          <div class="sgi-hero">
+            <div class="sgi-hero__main">
+              <h1 class="sgi-hero__title">Voxel Foundry — 3D Scientific Visualization &amp; Film Render Bureau</h1>
+              <p class="sgi-hero__lead">Dedicated Onyx RealityEngine2 compute racks and OpenGL visualization suites in Mountain View. Frame-accurate volumetric raytracing, fluid dynamics, and 35mm Cineon film-out.</p>
+
+              <!-- Interactive 3D Wireframe Viewport + Ridged Thumbwheel -->
+              <div class="viewport-box">
+                <svg id="voxel-svg" viewBox="0 0 360 118" width="100%" height="114" role="img" aria-label="Isometric voxel mesh viewport">
+                  <defs>
+                    <pattern id="vp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e3a4c" stroke-width="0.8"/>
+                    </pattern>
+                  </defs>
+                  <rect width="360" height="118" fill="url(#vp-grid)"/>
+                  <g id="voxel-mesh" transform="translate(180 59) rotate(0) scale(1)">
+                    <polygon points="0,-42 48,-18 0,6 -48,-18" fill="rgba(113,158,254,0.22)" stroke="#88b8ff" stroke-width="1.4"/>
+                    <polygon points="-48,-18 0,6 0,44 -48,20" fill="rgba(95,128,136,0.34)" stroke="#70b4c4" stroke-width="1.4"/>
+                    <polygon points="48,-18 0,6 0,44 48,20" fill="rgba(183,135,135,0.28)" stroke="#e2a8a8" stroke-width="1.4"/>
+                    <line x1="-24" y1="-30" x2="24" y2="-6" stroke="#88b8ff" stroke-width="0.9" stroke-dasharray="3 2"/>
+                    <line x1="24" y1="-30" x2="-24" y2="-6" stroke="#88b8ff" stroke-width="0.9" stroke-dasharray="3 2"/>
+                    <circle cx="0" cy="-18" r="3" fill="#ff5a5a"/>
+                    <circle cx="-48" cy="-18" r="2.5" fill="#7dd3fc"/>
+                    <circle cx="48" cy="-18" r="2.5" fill="#7dd3fc"/>
+                    <circle cx="0" cy="44" r="2.5" fill="#7dd3fc"/>
+                  </g>
+                  <text x="10" y="16" fill="#9bc2d4" font-family="IBM Plex Mono, monospace" font-size="10">IRIS GL 4.0 · REALITYENGINE2 · 24-BIT RGBA</text>
+                  <text x="10" y="110" fill="#7da2b5" font-family="IBM Plex Mono, monospace" font-size="10" id="vp-hud">YAW: 0 deg · FOV: 45 deg</text>
+                </svg>
+              </div>
+              <div class="viewport-bar">
+                <div class="sgi-thumbwheel">
+                  <span class="sgi-thumbwheel__drum">
+                    <input class="sgi-thumbwheel__input" id="yaw-wheel" type="range" min="-180" max="180" value="0" aria-label="Rotate viewport mesh with thumbwheel">
+                  </span>
+                  <button class="sgi-thumbwheel__home" type="button" id="yaw-home" title="Reset thumbwheel to 0 degrees" aria-label="Reset mesh rotation to default"></button>
+                </div>
+                <span class="viewport-readout">Drag thumbwheel to rotate mesh · Click home to reset</span>
+              </div>
+            </div>
+
+            <!-- Side Facts (Pattern a: Key-Value Rows) -->
+            <aside class="sgi-hero__facts" aria-label="Bureau operating facts">
+              <p class="facts-heading">Bureau Status &amp; Hours</p>
+              <dl class="sgi-kv">
+                <div><dt>Operator Desk:</dt><dd>Mon–Sat 07:00–21:00</dd></div>
+                <div><dt>Batch Queue:</dt><dd>24 / 7 Unattended</dd></div>
+                <div><dt>Active Racks:</dt><dd>4× Onyx RE2 (48 CPU)</dd></div>
+                <div><dt>Color Pipeline:</dt><dd>10-bit Log Cineon</dd></div>
+                <div><dt>Next Open Slot:</dt><dd>Tonight 22:00 PST</dd></div>
+              </dl>
+              <div class="sgi-buttons sgi-buttons--start">
+                <a class="sgi-btn sgi-btn--default" href="#job-win">Book Render Slot…</a>
+                <button class="sgi-btn" type="button" id="open-warn-btn">Queue Alert…</button>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Sloped Binder Tabs (Icon Catalog / Search style) -->
+          <div class="sgi-tabs" role="tablist" aria-label="Bureau sections">
+            <button class="sgi-tab" id="tab-services" type="button" role="tab" aria-selected="true" aria-controls="panel-services">Services &amp; Rates</button>
+            <button class="sgi-tab" id="tab-hardware" type="button" role="tab" aria-selected="false" aria-controls="panel-hardware">Hardware Specs</button>
+            <button class="sgi-tab" id="tab-catalog" type="button" role="tab" aria-selected="false" aria-controls="panel-catalog">Icon Catalog</button>
+          </div>
+
+          <!-- Tab Panel 1: Content Pattern (b) Price List (body-size prices) -->
+          <div class="sgi-tabpanel" id="panel-services" role="tabpanel" aria-labelledby="tab-services">
+            <ul class="sgi-pricelist">
+              <li>
+                <div class="sgi-pricelist__head">
+                  <h3 class="sgi-pricelist__name">Volumetric Raytrace Pass</h3>
+                  <span class="sgi-pricelist__price">$480 / hr</span>
+                </div>
+                <p class="sgi-pricelist__desc">Multi-CPU RenderMan &amp; Alias batch rendering on 16-processor Challenge L nodes with 16-bit depth channels.</p>
+              </li>
+              <li>
+                <div class="sgi-pricelist__head">
+                  <h3 class="sgi-pricelist__name">Scientific Fluid &amp; CFD Visualization</h3>
+                  <span class="sgi-pricelist__price">$1,250 / scene</span>
+                </div>
+                <p class="sgi-pricelist__desc">OpenInventor isosurface extraction, streamline particle advection, and interactive stereoscopic flythroughs.</p>
+              </li>
+              <li>
+                <div class="sgi-pricelist__head">
+                  <h3 class="sgi-pricelist__name">35mm Cineon Laser Film-Out</h3>
+                  <span class="sgi-pricelist__price">$950 / reel</span>
+                </div>
+                <p class="sgi-pricelist__desc">2K Academy-aperture frame recording calibrated to Kodak 5244 intermediate stock with LUT verification.</p>
+              </li>
+              <li>
+                <div class="sgi-pricelist__head">
+                  <h3 class="sgi-pricelist__name">Custom IRIX Shader &amp; GL Porting</h3>
+                  <span class="sgi-pricelist__price">$2,400 / week</span>
+                </div>
+                <p class="sgi-pricelist__desc">Direct C / OpenGL optimization, custom Renderman SL shaders, and DAT tape archive delivery.</p>
+              </li>
+            </ul>
+
+            <!-- Indigo Magic Display-Only Scale (Progress indicator with slanted edge) -->
+            <div class="load-strip">
+              <div class="load-strip__top">
+                <span>Cluster Utilization (onyx-cluster-01..04)</span>
+                <span style="font-family:var(--sgi-mono)">78%</span>
+              </div>
+              <div class="sgi-progress" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Render cluster utilization">
+                <div class="sgi-progress__bar" style="width:78%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Panel 2: Integrated Scrollpane + Table -->
+          <div class="sgi-tabpanel" id="panel-hardware" role="tabpanel" aria-labelledby="tab-hardware" hidden>
+            <div class="sgi-scrollpane">
+              <div class="sgi-scrollpane__content">
+                <table class="sgi-table">
+                  <thead>
+                    <tr>
+                      <th>Host</th>
+                      <th>Architecture</th>
+                      <th>Graphics / Pipe</th>
+                      <th class="is-num">RAM</th>
+                      <th class="is-num">Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>onyx4.vf</code></td>
+                      <td>12× MIPS R4400 200MHz</td>
+                      <td>RealityEngine2 · 4 RM4</td>
+                      <td class="is-num">1024 MB</td>
+                      <td class="is-num">$480/hr</td>
+                    </tr>
+                    <tr>
+                      <td><code>chal-02.vf</code></td>
+                      <td>16× MIPS R4400 150MHz</td>
+                      <td>Headless Render Blade</td>
+                      <td class="is-num">2048 MB</td>
+                      <td class="is-num">$360/hr</td>
+                    </tr>
+                    <tr>
+                      <td><code>indigo2-a.vf</code></td>
+                      <td>MIPS R4400 200MHz</td>
+                      <td>Extreme Graphics (24-bit)</td>
+                      <td class="is-num">256 MB</td>
+                      <td class="is-num">$190/hr</td>
+                    </tr>
+                    <tr>
+                      <td><code>indy-cam.vf</code></td>
+                      <td>MIPS R4600 133MHz</td>
+                      <td>24-bit XL + IndyCam</td>
+                      <td class="is-num">128 MB</td>
+                      <td class="is-num">$110/hr</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="sgi-scrollbar" aria-hidden="true">
+                <span class="sgi-scrollbar__btn">▲</span>
+                <span class="sgi-scrollbar__track">
+                  <span class="sgi-scrollbar__thumb"><i></i><i></i><i></i></span>
+                </span>
+                <span class="sgi-scrollbar__btn">▼</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Panel 3: SGI Isometric Icon Catalog -->
+          <div class="sgi-tabpanel" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog" hidden>
+            <div class="sgi-icon-grid" role="listbox" aria-label="Sample scene assets">
+              <button class="sgi-icon-tile" type="button" role="option" aria-selected="true" data-asset="voxel_core.iv — OpenInventor ASCII scene (14.2 MB). Volumetric MRI lattice with 3 clipping planes and phong material table.">
+                <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                  <polygon points="22,6 38,14 22,22 6,14" fill="#e2e8f0" stroke="#000" stroke-width="1.3"/>
+                  <polygon points="6,14 22,22 22,38 6,30" fill="#9fb2c4" stroke="#000" stroke-width="1.3"/>
+                  <polygon points="38,14 22,22 22,38 38,30" fill="#b78787" stroke="#000" stroke-width="1.3"/>
+                </svg>
+                <span>voxel_core.iv</span>
+              </button>
+              <button class="sgi-icon-tile" type="button" role="option" aria-selected="false" data-asset="nebula_042.rgb — SGI IRIS RGB 2048x1536 lossless plate (9.4 MB). Particle cloud pass rendered on onyx4.">
+                <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                  <rect x="8" y="6" width="28" height="32" fill="#eef0f3" stroke="#000" stroke-width="1.3"/>
+                  <rect x="12" y="10" width="20" height="16" fill="#274da6" stroke="#000" stroke-width="1"/>
+                  <circle cx="22" cy="18" r="5" fill="#e8c768"/>
+                  <line x1="12" y1="31" x2="32" y2="31" stroke="#000" stroke-width="1.4"/>
+                </svg>
+                <span>nebula_042.rgb</span>
+              </button>
+              <button class="sgi-icon-tile" type="button" role="option" aria-selected="false" data-asset="turbine_cfd.sl — RenderMan Shading Language surface shader (28 KB). Anisotropic brushed titanium with heat-flux map.">
+                <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                  <circle cx="22" cy="22" r="15" fill="#c2c5ca" stroke="#000" stroke-width="1.3"/>
+                  <circle cx="22" cy="22" r="6" fill="#5d7e89" stroke="#000" stroke-width="1.2"/>
+                  <line x1="22" y1="7" x2="22" y2="16" stroke="#dc1414" stroke-width="2"/>
+                  <line x1="22" y1="28" x2="22" y2="37" stroke="#000" stroke-width="1.5"/>
+                  <line x1="7" y1="22" x2="16" y2="22" stroke="#000" stroke-width="1.5"/>
+                  <line x1="28" y1="22" x2="37" y2="22" stroke="#000" stroke-width="1.5"/>
+                </svg>
+                <span>turbine_cfd.sl</span>
+              </button>
+              <button class="sgi-icon-tile" type="button" role="option" aria-selected="false" data-asset="reel07_lut.cin — 10-bit logarithmic Cineon film frame (12.8 MB). Calibrated for Kodak 5244 laser print-out.">
+                <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                  <rect x="6" y="10" width="32" height="24" fill="#324f63" stroke="#000" stroke-width="1.3"/>
+                  <rect x="11" y="14" width="22" height="16" fill="#d2b2b2" stroke="#000" stroke-width="1"/>
+                  <line x1="8" y1="12" x2="8" y2="32" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <line x1="36" y1="12" x2="36" y2="32" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 2"/>
+                </svg>
+                <span>reel07_lut.cin</span>
+              </button>
+            </div>
+            <div class="catalog-info" id="catalog-info" aria-live="polite">
+              <strong>Selected:</strong> voxel_core.iv — OpenInventor ASCII scene (14.2 MB). Volumetric MRI lattice with 3 clipping planes and phong material table.
+            </div>
+          </div>
+        </div>
+
+        <div class="sgi-window__status">
+          <span>Host: onyx4.voxelfoundry.local · IRIX 5.3</span>
+          <span id="scheme-status">Scheme: IndigoMagic</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Lower Two-Column Desktop: Submit Render Job Form + Contact & Color Scheme Browser -->
+  <div class="desktop-lower">
+    <!-- Co-Primary Window: Render Job Form (Patterns e & f) -->
+    <section class="sgi-window sgi-window--inactive" id="job-win" aria-labelledby="job-win-title">
+      <div class="sgi-window__inner">
+        <header class="sgi-window__hdr">
+          <button class="sgi-window__wbtn sgi-window__wbtn--left" type="button" data-open-menu="project-menu" aria-label="Job window menu">
+            <span class="sgi-glyph-menu" aria-hidden="true"></span>
+          </button>
+          <h2 class="sgi-window__title" id="job-win-title">Voxel Foundry : Submit Render Job</h2>
+          <div class="sgi-window__wbtns">
+            <button class="sgi-window__wbtn sgi-window__wbtn--right" type="button" data-dialog-info="Close job window to return to main queue." aria-label="Minimize job window">
+              <span class="sgi-glyph-min" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="sgi-window__body">
+          <form id="render-form" novalidate>
+            <p class="sgi-legend"><span class="sgi-required" aria-hidden="true">*</span> Required field · Rose wells are editable; grey wells are read-only.</p>
+
+            <div class="sgi-field-row">
+              <label class="sgi-label" for="f-project">Project Name: <span class="sgi-required" aria-hidden="true">*</span></label>
+              <div>
+                <input class="sgi-field" id="f-project" name="project" required placeholder="e.g. cryo_vortex_seq04" aria-describedby="f-project-err">
+                <p class="sgi-error" id="f-project-err" hidden>Enter a project identifier before queueing a render job.</p>
+              </div>
+            </div>
+
+            <div class="sgi-field-row">
+              <label class="sgi-label" for="f-email">Contact Email: <span class="sgi-required" aria-hidden="true">*</span></label>
+              <div>
+                <input class="sgi-field" id="f-email" name="email" type="email" required placeholder="lead@studio.example" aria-describedby="f-email-err">
+                <p class="sgi-error" id="f-email-err" hidden>Enter a valid email address (for example, lead@studio.example).</p>
+              </div>
+            </div>
+
+            <div class="sgi-field-row">
+              <label class="sgi-label" for="f-node">Node Allocation:</label>
+              <input class="sgi-field sgi-field--readonly" id="f-node" name="node" value="onyx-cluster-04 (read-only)" readonly>
+            </div>
+
+            <div class="sgi-field-row">
+              <label class="sgi-label" for="f-date">Target Delivery:</label>
+              <input class="sgi-field" id="f-date" name="delivery" type="date" value="1994-11-18">
+            </div>
+
+            <div class="sgi-field-row">
+              <label class="sgi-label" for="f-format">Output Format:</label>
+              <div class="sgi-select-wrap">
+                <select class="sgi-select" id="f-format" name="format">
+                  <option>SGI IRIS RGB (.rgb)</option>
+                  <option>Cineon 10-bit Log (.cin)</option>
+                  <option>OpenInventor (.iv)</option>
+                  <option>TIFF 16-bit (.tif)</option>
+                  <option>Alias Wavefront (.pix)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sgi-field-row">
+              <label class="sgi-label" for="f-aa">Anti-Aliasing:</label>
+              <div class="sgi-scale-wrap">
+                <input class="sgi-slider" id="f-aa" name="aa" type="range" min="1" max="16" value="8">
+                <span class="sgi-scale-val" id="f-aa-val">8×</span>
+              </div>
+            </div>
+
+            <!-- Content Pattern (f): Option Group — Diamond Radios (Blue Triangle) -->
+            <fieldset class="sgi-option-group">
+              <legend class="sgi-option-group__legend">Shader Pipeline:</legend>
+              <div class="sgi-option-group__items sgi-option-group__items--inline">
+                <label class="sgi-option"><input class="sgi-radio" type="radio" name="pipeline" value="prman" checked><span>RenderMan PRMan</span></label>
+                <label class="sgi-option"><input class="sgi-radio" type="radio" name="pipeline" value="alias"><span>Alias PowerAnimator</span></label>
+                <label class="sgi-option"><input class="sgi-radio" type="radio" name="pipeline" value="opengl"><span>OpenGL Hardware</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Content Pattern (f): Option Group — Rounded Checkboxes (Red Check Mark) -->
+            <fieldset class="sgi-option-group">
+              <legend class="sgi-option-group__legend">Deliverables:</legend>
+              <div class="sgi-option-group__items sgi-option-group__items--inline">
+                <label class="sgi-option"><input class="sgi-check" type="checkbox" name="deliv" value="zdepth" checked><span>Z-Depth Channel</span></label>
+                <label class="sgi-option"><input class="sgi-check" type="checkbox" name="deliv" value="alpha" checked><span>Alpha Matte</span></label>
+                <label class="sgi-option"><input class="sgi-check" type="checkbox" name="deliv" value="motion"><span>Motion Vectors</span></label>
+                <label class="sgi-option"><input class="sgi-check" type="checkbox" name="deliv" value="dat"><span>DAT Tape Archive</span></label>
+              </div>
+            </fieldset>
+
+            <div class="sgi-field-row">
+              <label class="sgi-label" for="f-notes">Scene Notes:</label>
+              <textarea class="sgi-field" id="f-notes" name="notes" rows="2" placeholder="Frame range, camera lens, custom shader paths…"></textarea>
+            </div>
+
+            <!-- Standard Indigo Magic response row: right-aligned, action before Reset/Help -->
+            <div class="sgi-buttons">
+              <button class="sgi-btn sgi-btn--default" type="submit">Submit Job</button>
+              <button class="sgi-btn" type="button" id="reset-job-btn">Reset…</button>
+              <button class="sgi-btn" type="button" data-dialog-info="Jobs enter the unattended Challenge L queue after operator verification. Enter a project name and email address to test submission.">Help</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Window: Contact Block (Pattern d) & Color Scheme Browser (Fig 3-2) -->
+    <aside class="sgi-window sgi-window--inactive" id="contact-win" aria-labelledby="contact-win-title">
+      <div class="sgi-window__inner">
+        <header class="sgi-window__hdr">
+          <button class="sgi-window__wbtn sgi-window__wbtn--left" type="button" data-open-menu="schemes-menu" aria-label="Contact window menu">
+            <span class="sgi-glyph-menu" aria-hidden="true"></span>
+          </button>
+          <h2 class="sgi-window__title" id="contact-win-title">Voxel Foundry : Contact &amp; Schemes</h2>
+          <div class="sgi-window__wbtns">
+            <button class="sgi-window__wbtn sgi-window__wbtn--right" type="button" data-dialog-info="Support windows remain accessible alongside the main primary window." aria-label="Minimize contact window">
+              <span class="sgi-glyph-min" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="sgi-window__body">
+          <!-- Content Pattern (d): Semantic <address> with selectable full tel: and mailto: -->
+          <p class="facts-heading">Mountain View Render Bureau</p>
+          <address class="sgi-address" style="margin-bottom:14px">
+            <strong>Voxel Foundry Inc.</strong><br>
+            2040 Shoreline Corridor, Suite 12B<br>
+            Mountain View, CA 94043<br>
+            Tel: <a href="tel:+16505550194">+1 (650) 555-0194</a><br>
+            Email: <a href="mailto:renders@voxelfoundry.example">renders@voxelfoundry.example</a>
+          </address>
+
+          <!-- Color Scheme Control Panel (modeled on Guide Figure 3-2) -->
+          <p class="facts-heading">Color Schemes (Figure 3-2)</p>
+          <div class="sgi-scrollpane">
+            <div class="sgi-scrollpane__content">
+              <ul class="sgi-list" role="listbox" aria-label="Indigo Magic color schemes" id="scheme-list">
+                <li><button class="sgi-list__item" type="button" role="option" aria-selected="true" data-set-scheme="indigo"><span>IndigoMagic</span><span>Default SGI</span></button></li>
+                <li><button class="sgi-list__item" type="button" role="option" aria-selected="false" data-set-scheme="pacific"><span>Pacific</span><span>Periwinkle-Teal</span></button></li>
+                <li><button class="sgi-list__item" type="button" role="option" aria-selected="false" data-set-scheme="gotham"><span>Gotham</span><span>Burnished Slate</span></button></li>
+              </ul>
+            </div>
+            <div class="sgi-scrollbar" aria-hidden="true">
+              <span class="sgi-scrollbar__btn">▲</span>
+              <span class="sgi-scrollbar__track">
+                <span class="sgi-scrollbar__thumb"><i></i><i></i><i></i></span>
+              </span>
+              <span class="sgi-scrollbar__btn">▼</span>
+            </div>
+          </div>
+
+          <div class="scheme-preview" aria-hidden="true">
+            <span class="swatch" style="background:var(--sgi-active-frame)"></span>
+            <span class="swatch" style="background:var(--sgi-chrome)"></span>
+            <span class="swatch" style="background:var(--sgi-field-edit)"></span>
+            <span class="swatch" style="background:var(--sgi-check-red)"></span>
+            <span class="swatch" style="background:var(--sgi-radio-blue)"></span>
+            <span style="color:#fff;font-family:var(--sgi-mono);font-size:11px;margin-left:auto">Live Palette</span>
+          </div>
+
+          <!-- Desks Overview Thumbnail Strip (echoing sgi-4.png) -->
+          <p class="facts-heading" style="margin-top:4px">Desks Overview</p>
+          <div class="desk-grid" aria-label="Virtual desktop overview">
+            <div class="desk-card">
+              <span>Main</span>
+              <div class="desk-card__mini">
+                <span class="desk-card__win" style="top:4px;left:4px;width:24px;height:18px;border-color:var(--sgi-active-frame)"></span>
+                <span class="desk-card__win" style="bottom:3px;right:4px;width:20px;height:12px"></span>
+              </div>
+            </div>
+            <div class="desk-card">
+              <span>RenderQ</span>
+              <div class="desk-card__mini">
+                <span class="desk-card__win" style="top:6px;left:6px;width:30px;height:20px"></span>
+              </div>
+            </div>
+            <div class="desk-card">
+              <span>Global</span>
+              <div class="desk-card__mini">
+                <span class="desk-card__win" style="top:4px;left:4px;width:10px;height:14px"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="sgi-footer">
+    <span>Inspired by Indigo Magic User Interface Guidelines (Silicon Graphics, 1994).</span>
+    <span>Not affiliated with Silicon Graphics, Inc. or HPE.</span>
+  </footer>
+</main>
+
+<!-- Pull-Down Menu Dialog: Project -->
+<dialog class="sgi-menu" id="project-menu" aria-label="Project menu">
+  <div class="sgi-menu__hdr">Project</div>
+  <ul class="sgi-menu__list">
+    <li><a class="sgi-menu__item" href="#job-win" data-close-menu><span><span class="sgi-mnemonic">N</span>ew Render Job…</span><span class="sgi-menu__accel">Ctrl+N</span></a></li>
+    <li><a class="sgi-menu__item" href="#tab-services" data-jump-tab="panel-services" data-close-menu><span><span class="sgi-mnemonic">R</span>ates &amp; Pricing</span><span class="sgi-menu__accel">Ctrl+R</span></a></li>
+    <li><a class="sgi-menu__item" href="#tab-catalog" data-jump-tab="panel-catalog" data-close-menu><span><span class="sgi-mnemonic">O</span>pen Icon Catalog</span><span class="sgi-menu__accel">Ctrl+O</span></a></li>
+    <li class="sgi-menu__sep" role="separator"></li>
+    <li><button class="sgi-menu__item" type="button" disabled><span>Archive to DAT…</span><span class="sgi-menu__accel">Ctrl+D</span></button></li>
+    <li><button class="sgi-menu__item" type="button" data-close-menu><span><span class="sgi-mnemonic">C</span>lose Menu</span><span class="sgi-menu__accel">Esc</span></button></li>
+  </ul>
+</dialog>
+
+<!-- Pull-Down Menu Dialog: Schemes -->
+<dialog class="sgi-menu" id="schemes-menu" aria-label="Color schemes menu">
+  <div class="sgi-menu__hdr">Color Schemes</div>
+  <ul class="sgi-menu__list">
+    <li><button class="sgi-menu__item" type="button" data-set-scheme="indigo" data-close-menu><span><span class="sgi-mnemonic">I</span>ndigoMagic (Default)</span></button></li>
+    <li><button class="sgi-menu__item" type="button" data-set-scheme="pacific" data-close-menu><span><span class="sgi-mnemonic">P</span>acific (Periwinkle)</span></button></li>
+    <li><button class="sgi-menu__item" type="button" data-set-scheme="gotham" data-close-menu><span><span class="sgi-mnemonic">G</span>otham (Slate)</span></button></li>
+    <li class="sgi-menu__sep" role="separator"></li>
+    <li><button class="sgi-menu__item" type="button" data-close-menu><span><span class="sgi-mnemonic">C</span>lose</span></button></li>
+  </ul>
+</dialog>
+
+<!-- Standard Indigo Magic Warning / Info Dialog (Guide Ch. 10 Fig 10-3, 10-4) -->
+<dialog class="sgi-dialog" id="sgi-dialog" aria-labelledby="dlg-title" aria-describedby="dlg-msg">
+  <div class="sgi-dialog__inner">
+    <header class="sgi-window__hdr">
+      <button class="sgi-window__wbtn sgi-window__wbtn--left" type="button" id="dlg-x" aria-label="Close dialog">
+        <span class="sgi-glyph-menu" aria-hidden="true"></span>
+      </button>
+      <span class="sgi-window__title" id="dlg-title">Voxel Foundry : Warning</span>
+      <span></span>
+    </header>
+    <div class="sgi-dialog__body">
+      <div class="sgi-dialog__icon sgi-dialog__icon--warn" id="dlg-icon" aria-hidden="true">!</div>
+      <p class="sgi-dialog__msg" id="dlg-msg">Discard unsaved render job parameters?</p>
+    </div>
+    <form method="dialog" class="sgi-buttons sgi-dialog__actions" id="dlg-actions">
+      <button class="sgi-btn sgi-btn--default" value="ok">OK</button>
+      <button class="sgi-btn" value="cancel">Cancel</button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var windows = document.querySelectorAll('.sgi-window');
+
+  // 4Dwm active-window focus ring switching
+  windows.forEach(function (win) {
+    win.addEventListener('pointerdown', function () {
+      windows.forEach(function (w) { w.classList.toggle('sgi-window--inactive', w !== win); });
+    });
+  });
+
+  // Scheme switcher (IndigoMagic / Pacific / Gotham)
+  var schemeStatus = document.getElementById('scheme-status');
+  var schemeOpts = document.querySelectorAll('#scheme-list .sgi-list__item');
+  var schemeLabels = { indigo: 'IndigoMagic', pacific: 'Pacific', gotham: 'Gotham' };
+  function setScheme(name) {
+    if (name === 'indigo') root.removeAttribute('data-scheme');
+    else root.setAttribute('data-scheme', name);
+    schemeStatus.textContent = 'Scheme: ' + (schemeLabels[name] || 'IndigoMagic');
+    schemeOpts.forEach(function (btn) {
+      btn.setAttribute('aria-selected', String(btn.dataset.setScheme === name));
+    });
+  }
+  document.querySelectorAll('[data-set-scheme]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setScheme(btn.dataset.setScheme); });
+  });
+
+  // Sloped binder tabs
+  var tabs = document.querySelectorAll('.sgi-tab');
+  var panels = document.querySelectorAll('.sgi-tabpanel');
+  function activateTab(panelId) {
+    tabs.forEach(function (t) {
+      var active = t.getAttribute('aria-controls') === panelId;
+      t.setAttribute('aria-selected', String(active));
+    });
+    panels.forEach(function (p) { p.hidden = p.id !== panelId; });
+  }
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { activateTab(tab.getAttribute('aria-controls')); });
+  });
+  document.querySelectorAll('[data-jump-tab]').forEach(function (el) {
+    el.addEventListener('click', function () { activateTab(el.dataset.jumpTab); });
+  });
+
+  // Interactive Thumbwheel + Home button rotating the 3D wireframe mesh
+  var wheel = document.getElementById('yaw-wheel');
+  var homeBtn = document.getElementById('yaw-home');
+  var mesh = document.getElementById('voxel-mesh');
+  var hud = document.getElementById('vp-hud');
+  function updateMesh(deg) {
+    var rad = (deg * Math.PI) / 180;
+    var sx = (0.78 + 0.22 * Math.cos(rad)).toFixed(3);
+    mesh.setAttribute('transform', 'translate(180 59) rotate(' + (deg * 0.25).toFixed(1) + ') scale(' + sx + ' 1)');
+    hud.textContent = 'YAW: ' + deg + ' deg · FOV: 45 deg';
+  }
+  wheel.addEventListener('input', function () { updateMesh(Number(wheel.value)); });
+  homeBtn.addEventListener('click', function () { wheel.value = '0'; updateMesh(0); });
+
+  // Anti-Aliasing Scale readout
+  var aaSlider = document.getElementById('f-aa');
+  var aaVal = document.getElementById('f-aa-val');
+  aaSlider.addEventListener('input', function () { aaVal.textContent = aaSlider.value + '×'; });
+
+  // Icon Catalog selection
+  var catInfo = document.getElementById('catalog-info');
+  var tiles = document.querySelectorAll('.sgi-icon-tile');
+  tiles.forEach(function (tile) {
+    tile.addEventListener('click', function () {
+      tiles.forEach(function (t) { t.setAttribute('aria-selected', String(t === tile)); });
+      catInfo.innerHTML = '<strong>Selected:</strong> ' + tile.dataset.asset;
+    });
+  });
+
+  // Pull-down menus
+  document.querySelectorAll('[data-open-menu]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = document.getElementById(btn.dataset.openMenu);
+      if (m) m.showModal();
+    });
+  });
+  document.querySelectorAll('.sgi-menu').forEach(function (menu) {
+    menu.addEventListener('click', function (e) { if (e.target === menu) menu.close(); });
+    menu.querySelectorAll('[data-close-menu]').forEach(function (el) {
+      el.addEventListener('click', function () { menu.close(); });
+    });
+  });
+
+  // Reusable Indigo Magic Warning / Info Dialog
+  var dlg = document.getElementById('sgi-dialog');
+  var dlgTitle = document.getElementById('dlg-title');
+  var dlgIcon = document.getElementById('dlg-icon');
+  var dlgMsg = document.getElementById('dlg-msg');
+  var dlgActions = document.getElementById('dlg-actions');
+  var pendingAction = null;
+
+  function showDialog(opts) {
+    dlgTitle.textContent = opts.title;
+    dlgIcon.textContent = opts.glyph || '!';
+    dlgIcon.className = 'sgi-dialog__icon ' + (opts.iconClass || 'sgi-dialog__icon--warn');
+    dlgMsg.textContent = opts.msg;
+    dlgActions.innerHTML = '';
+    (opts.buttons || [{ label: 'OK', value: 'ok', def: true }]).forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.className = 'sgi-btn' + (b.def ? ' sgi-btn--default' : '');
+      btn.value = b.value;
+      btn.textContent = b.label;
+      dlgActions.appendChild(btn);
+    });
+    pendingAction = opts.onClose || null;
+    dlg.showModal();
+  }
+  document.getElementById('dlg-x').addEventListener('click', function () { dlg.close('cancel'); });
+  dlg.addEventListener('close', function () {
+    if (pendingAction) { pendingAction(dlg.returnValue); pendingAction = null; }
+  });
+
+  document.querySelectorAll('[data-dialog-info]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showDialog({
+        title: 'Voxel Foundry : Information',
+        glyph: 'i',
+        iconClass: '',
+        msg: btn.dataset.dialogInfo
+      });
+    });
+  });
+  function openHelp() {
+    showDialog({
+      title: 'Voxel Foundry : Product Information',
+      glyph: 'i',
+      iconClass: '',
+      msg: 'Voxel Foundry Render Bureau · SGI Indigo Magic UI Demo (1994). Use the Toolchest, sloped tabs, thumbwheel, or Color Scheme Browser to inspect controls.'
+    });
+  }
+  document.getElementById('tc-help-btn').addEventListener('click', openHelp);
+  document.getElementById('bar-help-btn').addEventListener('click', openHelp);
+  document.getElementById('open-warn-btn').addEventListener('click', function () {
+    showDialog({
+      title: 'Voxel Foundry : Warning',
+      glyph: '!',
+      iconClass: 'sgi-dialog__icon--warn',
+      msg: 'Node onyx-cluster-04 is at 78% utilization. Priority film-out jobs may preempt unattended batch queues.',
+      buttons: [
+        { label: 'Reserve Slot', value: 'reserve', def: true },
+        { label: 'Cancel', value: 'cancel' }
+      ],
+      onClose: function (val) {
+        if (val === 'reserve') document.getElementById('f-project').focus();
+      }
+    });
+  });
+
+  // Form validation & Reset warning dialog (Guide Ch. 10 Fig 10-4)
+  var form = document.getElementById('render-form');
+  var proj = document.getElementById('f-project'), projErr = document.getElementById('f-project-err');
+  var email = document.getElementById('f-email'), emailErr = document.getElementById('f-email-err');
+
+  document.getElementById('reset-job-btn').addEventListener('click', function () {
+    showDialog({
+      title: 'Voxel Foundry : Warning',
+      glyph: '!',
+      iconClass: 'sgi-dialog__icon--warn',
+      msg: 'Reset all render job parameters to their default values?',
+      buttons: [
+        { label: 'Reset', value: 'reset', def: true },
+        { label: 'Cancel', value: 'cancel' }
+      ],
+      onClose: function (val) {
+        if (val === 'reset') {
+          form.reset();
+          aaVal.textContent = '8×';
+          [proj, email].forEach(function (el) { el.removeAttribute('aria-invalid'); });
+          projErr.hidden = true;
+          emailErr.hidden = true;
+        }
+      }
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var badProj = !proj.value.trim();
+    var badEmail = !email.checkValidity();
+    proj.setAttribute('aria-invalid', String(badProj));
+    projErr.hidden = !badProj;
+    email.setAttribute('aria-invalid', String(badEmail));
+    emailErr.hidden = !badEmail;
+    if (badProj) { proj.focus(); return; }
+    if (badEmail) { email.focus(); return; }
+    showDialog({
+      title: 'Voxel Foundry : Job Queued',
+      glyph: 'i',
+      iconClass: '',
+      msg: 'Job "' + proj.value.trim() + '" queued on onyx-cluster-04. Confirmation sent to ' + email.value.trim() + '.'
+    });
+    form.reset();
+    aaVal.textContent = '8×';
+  });
+})();
+</script>
+</body>
+</html>

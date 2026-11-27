@@ -1,0 +1,85 @@
+/* ==========================================================================
+   BeOS R4 (Be Inc., 1999) — design tokens
+   Derived from the "BeOS User Interface Guidelines" (The Be Book, R4.5, 1999)
+   and pixel-sampled BeOS R4 system figures. Inspired by BeOS; not affiliated
+   with Be Inc. or Access Co.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap");
+
+:root {
+  color-scheme: light;
+
+  /* ---- Desktop & Window Chrome Surfaces [O] ---- */
+  --beos-desktop: #336698;            /* Classic BeOS R4 blue-teal workspace */
+  --beos-desktop-deep: #28527d;       /* Subtle top/edge desktop tone */
+  --beos-panel: #d8d8d8;              /* B_PANEL_BACKGROUND_COLOR (216,216,216) */
+  --beos-panel-alt: #e0e0e0;          /* Toolbar / file-panel chrome surface */
+  --beos-surface: #ffffff;            /* Document, list, and text-field fill */
+  --beos-surface-soft: #f8f8f8;       /* Crisp off-white document canvas */
+  --beos-control: #e8e8e8;            /* Standard button face */
+  --beos-control-pressed: #c8c8c8;    /* Depressed button face */
+  --beos-control-disabled: #e2e2e2;   /* Disabled button face */
+  --beos-alert-strip: #b8b8b8;        /* Iconic BAlert left vertical stripe */
+  --beos-track: #c4c4c4;              /* Scrollbar & inactive tab track */
+  --beos-slider-groove: #505050;      /* BSlider recessed channel */
+  --beos-slider-fill: #336698;        /* Active slider fill bar */
+
+  /* ---- Signature Yellow Window Title Tab [O] (DocumentLook / 4.png) ---- */
+  --beos-tab-bg: #f8c800;             /* Active golden yellow tab fill */
+  --beos-tab-hi: #f8f850;             /* Top/left lemon highlight bevel */
+  --beos-tab-mid: #e6b400;            /* Close/zoom box warm gradient stop */
+  --beos-tab-lo: #b08000;             /* Bottom/right amber bevel shadow */
+  --beos-tab-box-line: #8f7412;       /* Close/zoom widget outline */
+  --beos-tab-inactive-bg: #e8e8e8;    /* Inactive window tab fill */
+  --beos-tab-inactive-ink: #505050;   /* Inactive window tab title */
+
+  /* ---- Ink & Semantic Accents [O] ---- */
+  --beos-ink: #000000;                /* Primary UI and body text */
+  --beos-ink-muted: #4a4a4a;          /* Secondary copy and metadata (≥ 7:1 on #fff, ≥ 5.8:1 on #d8d8d8) */
+  --beos-ink-disabled: #787878;       /* Disabled control label */
+  --beos-focus: #0000e5;              /* B_KEYBOARD_NAVIGATION_COLOR cobalt blue */
+  --beos-accent: #1850b8;             /* Checkmarks, radio dots, inline links */
+  --beos-accent-hover: #003594;       /* Hover link / active highlight */
+  --beos-selection-bg: #b8c8dc;       /* List / menu row selection fill */
+  --beos-selection-ink: #000000;      /* List / menu row selection text */
+  --beos-error: #b00020;              /* Inline validation error text (≥ 5.4:1 on #d8d8d8) */
+  --beos-error-bg: #fff2f2;           /* Invalid field subtle tint */
+  --beos-success: #166534;            /* Positive status indicator */
+
+  /* ---- Bevel & Border Ramp [O] (measured 5px thick / 3px thin borders) ---- */
+  --beos-bevel-light: #ffffff;        /* Pure white top/left inner highlight */
+  --beos-bevel-soft: #f0f0f0;         /* Subtle secondary highlight */
+  --beos-bevel-mid: #b8b8b8;          /* Soft inner bevel shadow */
+  --beos-bevel-gray: #989898;         /* Outer frame & groove dark edge */
+  --beos-bevel-dark: #808080;         /* Medium-dark border edge */
+  --beos-bevel-deep: #606060;         /* Outer right/bottom shadow & button outline */
+
+  /* ---- Typography [S]→[A] (Swis721 BT → Arimo, Courier10 → IBM Plex Mono) ---- */
+  --beos-font: "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --beos-mono: "IBM Plex Mono", "Courier New", monospace;
+  --beos-text-xs: 12px;
+  --beos-text-s: 13px;
+  --beos-text-m: 14px;
+  --beos-text-l: 16px;
+  --beos-text-hero: clamp(20px, 2.8vw, 28px);
+  --beos-line: 1.45;
+
+  /* ---- Layout & Control Metrics [O]/[A] ---- */
+  --beos-max-w: 1120px;
+  --beos-tab-h-lg: 24px;              /* Large title tab (Document / Titled) */
+  --beos-tab-h-sm: 19px;              /* Small title tab (Floating palette) */
+  --beos-border-thick: 5px;           /* Thick window frame width */
+  --beos-border-thin: 3px;            /* Thin floating frame width */
+  --beos-radius-btn: 2px;             /* Crisp 1–2px corner bevel on buttons */
+  --beos-radius-box: 0px;             /* Sharp rectangular windows & menus */
+  --beos-pad: 14px;
+  --beos-gap: 10px;
+  --beos-option-gap: 16px;            /* Enforced gap after checkbox/radio groups */
+}
+
+/* Optional neutral workspace backdrop for documentation or embedded apps */
+[data-workspace="neutral"] {
+  --beos-desktop: #8d969e;
+  --beos-desktop-deep: #78828a;
+}
