@@ -1,0 +1,3 @@
+build = "bash scripts/build-site.sh"
+output_dir = "dist"
+spa = false
